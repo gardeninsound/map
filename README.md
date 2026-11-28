@@ -2,7 +2,21 @@
 
 Every change that went live on [gardeninsound.website](https://gardeninsound.website), newest first, with the wish that started it, what was made, who made it, and how the spot looked before and after. Written automatically by [`.github/workflows/story.yml`](https://github.com/gardeninsound/map/blob/main/.github/workflows/story.yml) when a change merges; the raw records are in `changes/` and `wishes/`, and `story.json` indexes them all.
 
-**103** changes · **13** wishes from visitors, **11** answered · **1** still waiting
+**104** changes · **13** wishes from visitors, **11** answered · **1** still waiting
+
+---
+
+### Nov 28, 2026 · No more spoken "Thanks!" ([#99](https://github.com/gardeninsound/map/pull/99))
+
+**Asked vs made:** Mike asked to remove the "thanks" audio he kept hearing at odd moments.
+
+| before · the Duck Arcade | after |
+|---|---|
+| <img src="changes/2026-11-28-pr099-no-more-spoken-thanks/before-1.webp" width="400"> | <img src="changes/2026-11-28-pr099-no-more-spoken-thanks/after-1.webp" width="400"> |
+
+<img src="changes/2026-11-28-pr099-no-more-spoken-thanks/moving-1.webp" width="400" alt="moving">
+
+<sub>Mike · 3 files, +1 −19 · scenes & games, ui · [record](changes/2026-11-28-pr099-no-more-spoken-thanks/entry.json)</sub>
 
 ---
 

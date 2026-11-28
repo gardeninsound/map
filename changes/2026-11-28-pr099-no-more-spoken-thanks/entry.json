@@ -1,0 +1,149 @@
+{
+  "schema": 1,
+  "kind": "change",
+  "sha": "bb66d1a5bc417c4d05b942971e42b2e87fec2882",
+  "parent": "9dce200ca3ca77c26aadf08ed153847536c7e488",
+  "pr": 99,
+  "title": "No more spoken \"Thanks!\"",
+  "url": "https://github.com/gardeninsound/map/pull/99",
+  "merged_at": "2026-11-28T21:23:08Z",
+  "body": "The rabbit no longer says \"Thanks!\" out loud (the browser's speech voice) when you take the bear's licorice in the Duck Arcade; the \"Thanks!\" stays in the dialog, silent. It was the last spoken \"thanks\" left in the game.\n\n## Story\nIdea:\nWhere: arcade\nTags: sound\nAsked vs made: Mike asked to remove the \"thanks\" audio he kept hearing at odd moments.\nMike:\nNote:\n",
+  "authors": [
+    {
+      "login": "exit320-stack"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "0b2847bfc12fdfca977286fed9ed856e74e3c185",
+      "message": "No more spoken \"Thanks!\"\n\nThe rabbit's spoken thanks (the browser's speech voice, pitched up) when you\ntake the bear's licorice in the Duck Arcade was the last \"thanks\" sound left;\nMike hears it at odd moments and wants it gone. The \"Thanks!\" stays in the\ndialog, silent.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "mike",
+      "login": "exit320-stack",
+      "at": "2026-11-28T17:19:05Z"
+    }
+  ],
+  "files": [
+    {
+      "path": "src/experiences/CLAUDE.md",
+      "status": "M",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "path": "src/experiences/arcade/DuckArcade.tsx",
+      "status": "M",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "path": "src/ui/sounds.ts",
+      "status": "M",
+      "additions": 0,
+      "deletions": 17
+    }
+  ],
+  "additions": 1,
+  "deletions": 19,
+  "areas": [
+    "scenes & games",
+    "ui"
+  ],
+  "branch": "no-thanks-voice",
+  "opened_at": "2026-11-28T21:21:25Z",
+  "merged_by": "exit320-stack",
+  "summary": "The rabbit no longer says \"Thanks!\" out loud (the browser's speech voice) when you take the bear's licorice in the Duck Arcade; the \"Thanks!\" stays in the dialog, silent. It was the last spoken \"thanks\" left in the game.",
+  "story": {
+    "ideas": [],
+    "where": [
+      {
+        "query": "at=arcade",
+        "label": "the Duck Arcade"
+      }
+    ],
+    "askedVsMade": "Mike asked to remove the \"thanks\" audio he kept hearing at odd moments.",
+    "mike": null,
+    "note": null,
+    "shots": true,
+    "tags": [
+      [
+        "+",
+        "sound"
+      ]
+    ],
+    "present": true,
+    "whereSaid": true
+  },
+  "ideas": [],
+  "requested_reviewers": [],
+  "reviews": [],
+  "labels": [],
+  "discussion": [
+    {
+      "at": "2026-11-28T21:21:38Z",
+      "by": "github-actions[bot]",
+      "body": "**Preview** · updated for 0b2847b (ready when the Preview check is green)\nhttps://pr-99-garden-preview.gardeninsound.workers.dev\n\n**Go straight to it**\n- [the Duck Arcade](https://pr-99-garden-preview.gardeninsound.workers.dev/?solo&at=arcade)\n\nscene · arcade · sound · 3 files, +1 −19\n\n<sub>A full copy of the site: the other rabbits are the real ones, and the idea box files real issues (marked `[preview pr-99]`). Edit the description and this comment follows.</sub>\n",
+      "bot": true
+    }
+  ],
+  "preview_url": null,
+  "days_open": 0,
+  "made_with": {
+    "coauthors": [
+      "Claude Opus 5.5"
+    ],
+    "tools": [
+      "Claude Code"
+    ]
+  },
+  "census": {
+    "spots": 15,
+    "plugins": 22,
+    "scenes": 12,
+    "content_files": 27,
+    "arcade_cabinets_ready": 4,
+    "source_lines": 28071,
+    "commits": 121
+  },
+  "tags": [
+    "scene",
+    "arcade",
+    "sound"
+  ],
+  "where_from": "pr",
+  "shots": [
+    {
+      "query": "at=arcade",
+      "lat": null,
+      "lon": null,
+      "label": "the Duck Arcade",
+      "guessed": false,
+      "before": "before-1.webp",
+      "after": "after-1.webp",
+      "moving": "moving-1.webp",
+      "problems": {
+        "before": [],
+        "after": []
+      },
+      "via": {
+        "before": "link",
+        "after": "link"
+      }
+    }
+  ],
+  "camera": {
+    "viewport": {
+      "width": 1280,
+      "height": 768
+    },
+    "zoom": 3,
+    "build": {
+      "before": "production",
+      "after": "production"
+    },
+    "note": "stills lossless; moving loop half size. A development build only where that commit's ?at= hook worked nowhere else. via 'way': a build from before ?open= links, walked in by pressing {A} at the place's `way`."
+  },
+  "first_recorded_at": "2026-11-28T21:23:59.241Z",
+  "earlier": [],
+  "recorded_at": "2026-11-28T21:23:59.241Z",
+  "recorded_by": "https://github.com/gardeninsound/map/actions/runs/46191324220"
+}
