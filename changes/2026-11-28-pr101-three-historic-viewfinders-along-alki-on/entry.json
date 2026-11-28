@@ -1,0 +1,302 @@
+{
+  "schema": 1,
+  "kind": "change",
+  "sha": "94bfe69faa2606acd7fa7d5fae1e221cdabdd090",
+  "parent": "5b0b408d6ee7b690e477351141a049d4065bc9e1",
+  "pr": 101,
+  "title": "Three historic viewfinders along Alki; one pans over downtown",
+  "url": "https://github.com/gardeninsound/map/pull/101",
+  "merged_at": "2026-11-28T21:28:50Z",
+  "body": "Three old coin-operated viewfinders on the water side of the Alki promenade. Drop in a quarter: the one at Duwamish Head shows downtown Seattle across Elliott Bay as a pixel panorama you pan along (arrow keys or drag), seen through two round lenses, sunny, dusk or lit up at night by the clock; after a minute the shutter clicks shut. The other two describe the view toward Bainbridge and the Olympics, and Alki Point and Blake Island, with a little history.\n\nAlso: font ligatures are off everywhere (the pixel font's \"fi\" was a broken glyph, so \"viewfinder\" read \"viewAnder\").\n\n## Story\nIdea:\nWhere: 47.5950, -122.3870 — the Duwamish Head viewfinder; open:view:downtown; open:viewfinder:olympics\nTags: map, festival\nAsked vs made: Mike asked for three historic viewfinders along Alki, one with a pannable view of downtown. The other two show their view in words rather than a picture.\nMike:\nNote: A new `view` action (src/game/actions.ts) shows the panorama; `?open=view:downtown` is in the smoke test.\n",
+  "authors": [
+    {
+      "login": "exit320-stack"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "439b5a4c25943e9239d8f4e464cd88ed654a6951",
+      "message": "Three historic viewfinders along Alki; one pans over downtown\n\nCoin-operated viewfinders on the water side of the Alki promenade. Drop in a\nquarter: the one at Duwamish Head opens downtown Seattle across Elliott Bay as\na pixel panorama seen through two round lenses (Magnolia, Queen Anne and the\nSpace Needle, the Great Wheel, the towers, Smith Tower, the stadiums, the\nport cranes, Mount Rainier; day, dusk or lit at night by the clock). Pan with\nthe arrow keys or by dragging; after a minute the shutter clicks shut and {A}\ndrops in another quarter. The two further west describe the view toward\nBainbridge and the Olympics, and Alki Point and Blake Island, with a little\nhistory. New 'view' action, ?open=view:downtown, smoke-tested.\n\nAlso: no font ligatures anywhere (Press Start 2P's 'fi' was a broken glyph).\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "mike",
+      "login": "exit320-stack",
+      "at": "2026-11-28T17:17:23Z"
+    },
+    {
+      "sha": "33b25e206d7212c30b7dc9922e12dec3d654d1fa",
+      "message": "Merge remote-tracking branch 'origin/main' into alki-viewfinders\n\n# Conflicts:\n#\tsrc/game/CLAUDE.md\n#\tsrc/game/plugins/index.ts",
+      "author": "mike",
+      "login": "exit320-stack",
+      "at": "2026-11-28T21:26:55Z"
+    }
+  ],
+  "files": [
+    {
+      "path": "scripts/smoke.mjs",
+      "status": "M",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "src/App.tsx",
+      "status": "M",
+      "additions": 14,
+      "deletions": 1
+    },
+    {
+      "path": "src/content/viewfinders.ts",
+      "status": "A",
+      "additions": 69,
+      "deletions": 0
+    },
+    {
+      "path": "src/experiences/CLAUDE.md",
+      "status": "M",
+      "additions": 4,
+      "deletions": 0
+    },
+    {
+      "path": "src/experiences/viewfinder/Viewfinder.tsx",
+      "status": "A",
+      "additions": 137,
+      "deletions": 0
+    },
+    {
+      "path": "src/experiences/viewfinder/skyline.test.ts",
+      "status": "A",
+      "additions": 31,
+      "deletions": 0
+    },
+    {
+      "path": "src/experiences/viewfinder/skyline.ts",
+      "status": "A",
+      "additions": 207,
+      "deletions": 0
+    },
+    {
+      "path": "src/game/CLAUDE.md",
+      "status": "M",
+      "additions": 4,
+      "deletions": 0
+    },
+    {
+      "path": "src/game/actions.ts",
+      "status": "M",
+      "additions": 2,
+      "deletions": 0
+    },
+    {
+      "path": "src/game/plugins/index.ts",
+      "status": "M",
+      "additions": 2,
+      "deletions": 0
+    },
+    {
+      "path": "src/game/plugins/viewfinders.ts",
+      "status": "A",
+      "additions": 127,
+      "deletions": 0
+    },
+    {
+      "path": "src/game/viewfinders.test.ts",
+      "status": "A",
+      "additions": 31,
+      "deletions": 0
+    },
+    {
+      "path": "src/styles.css",
+      "status": "M",
+      "additions": 10,
+      "deletions": 0
+    },
+    {
+      "path": "src/ui/CLAUDE.md",
+      "status": "M",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "path": "src/ui/openLink.ts",
+      "status": "M",
+      "additions": 3,
+      "deletions": 0
+    },
+    {
+      "path": "src/ui/sounds.ts",
+      "status": "M",
+      "additions": 8,
+      "deletions": 0
+    }
+  ],
+  "additions": 651,
+  "deletions": 2,
+  "areas": [
+    "characters & map life",
+    "scenes & games",
+    "ui",
+    "words & content",
+    "tools"
+  ],
+  "branch": "alki-viewfinders",
+  "opened_at": "2026-11-28T21:21:38Z",
+  "merged_by": "exit320-stack",
+  "summary": "Three old coin-operated viewfinders on the water side of the Alki promenade. Drop in a quarter: the one at Duwamish Head shows downtown Seattle across Elliott Bay as a pixel panorama you pan along (arrow keys or drag), seen through two round lenses, sunny, dusk or lit up at night by the clock; after a minute the shutter clicks shut. The other two describe the view toward Bainbridge and the Olympics, and Alki Point and Blake Island, with a little history.\n\nAlso: font ligatures are off everywhere (the pixel font's \"fi\" was a broken glyph, so \"viewfinder\" read \"viewAnder\").",
+  "story": {
+    "ideas": [],
+    "where": [
+      {
+        "query": "at=47.5950,-122.3870",
+        "lat": 47.595,
+        "lon": -122.387,
+        "label": "the Duwamish Head viewfinder"
+      },
+      {
+        "query": "open=view:downtown",
+        "label": "view:downtown",
+        "goal": ".dialog"
+      },
+      {
+        "query": "open=viewfinder:olympics",
+        "label": "viewfinder:olympics",
+        "goal": ".dialog"
+      }
+    ],
+    "askedVsMade": "Mike asked for three historic viewfinders along Alki, one with a pannable view of downtown. The other two show their view in words rather than a picture.",
+    "mike": null,
+    "note": "A new `view` action (src/game/actions.ts) shows the panorama; `?open=view:downtown` is in the smoke test.",
+    "shots": true,
+    "tags": [
+      [
+        "+",
+        "map"
+      ],
+      [
+        "+",
+        "festival"
+      ]
+    ],
+    "present": true,
+    "whereSaid": true
+  },
+  "ideas": [],
+  "requested_reviewers": [
+    "vlandham"
+  ],
+  "reviews": [],
+  "labels": [],
+  "discussion": [
+    {
+      "at": "2026-11-28T21:21:50Z",
+      "by": "github-actions[bot]",
+      "body": "**Preview** · updated for 33b25e2 (ready when the Preview check is green)\nhttps://pr-101-garden-preview.gardeninsound.workers.dev\n\n**Go straight to it**\n- [the Duwamish Head viewfinder](https://pr-101-garden-preview.gardeninsound.workers.dev/?solo&at=47.5950,-122.3870)\n- [view:downtown](https://pr-101-garden-preview.gardeninsound.workers.dev/?solo&open=view:downtown)\n- [viewfinder:olympics](https://pr-101-garden-preview.gardeninsound.workers.dev/?solo&open=viewfinder:olympics)\n\nmap · character · scene · sound · words · ui · code · festival · 16 files, +651 −2 · touches Jim's area (`src/App.tsx`)\n\n<sub>A full copy of the site: the other rabbits are the real ones, and the idea box files real issues (marked `[preview pr-101]`). Edit the description and this comment follows.</sub>\n",
+      "bot": true
+    }
+  ],
+  "preview_url": null,
+  "days_open": 0,
+  "made_with": {
+    "coauthors": [
+      "Claude Opus 5.5"
+    ],
+    "tools": [
+      "Claude Code"
+    ]
+  },
+  "census": {
+    "spots": 15,
+    "plugins": 24,
+    "scenes": 13,
+    "content_files": 30,
+    "arcade_cabinets_ready": 4,
+    "source_lines": 28972,
+    "commits": 124
+  },
+  "tags": [
+    "map",
+    "character",
+    "scene",
+    "sound",
+    "words",
+    "ui",
+    "code",
+    "festival"
+  ],
+  "where_from": "pr",
+  "shots": [
+    {
+      "query": "at=47.5950,-122.3870",
+      "lat": 47.595,
+      "lon": -122.387,
+      "label": "the Duwamish Head viewfinder",
+      "guessed": false,
+      "before": "before-1.webp",
+      "after": "after-1.webp",
+      "moving": "moving-1.webp",
+      "problems": {
+        "before": [],
+        "after": []
+      },
+      "via": {
+        "before": "link",
+        "after": "link"
+      }
+    },
+    {
+      "query": "open=view:downtown",
+      "lat": null,
+      "lon": null,
+      "label": "view:downtown",
+      "guessed": false,
+      "before": "before-2.webp",
+      "after": "after-2.webp",
+      "moving": "moving-2.webp",
+      "problems": {
+        "before": [
+          "nothing opened: no .dialog on screen (on a \"before\" photo, usually because it wasn't there yet)"
+        ],
+        "after": [
+          "nothing opened: no .dialog on screen (on a \"before\" photo, usually because it wasn't there yet)"
+        ]
+      },
+      "via": {
+        "before": "link",
+        "after": "link"
+      }
+    },
+    {
+      "query": "open=viewfinder:olympics",
+      "lat": null,
+      "lon": null,
+      "label": "viewfinder:olympics",
+      "guessed": false,
+      "before": "before-3.webp",
+      "after": "after-3.webp",
+      "moving": "moving-3.webp",
+      "problems": {
+        "before": [
+          "nothing opened: no .dialog on screen (on a \"before\" photo, usually because it wasn't there yet)"
+        ],
+        "after": []
+      },
+      "via": {
+        "before": "link",
+        "after": "link"
+      }
+    }
+  ],
+  "camera": {
+    "viewport": {
+      "width": 1280,
+      "height": 768
+    },
+    "zoom": 3,
+    "build": {
+      "before": "production",
+      "after": "production"
+    },
+    "note": "stills lossless; moving loop half size. A development build only where that commit's ?at= hook worked nowhere else. via 'way': a build from before ?open= links, walked in by pressing {A} at the place's `way`."
+  },
+  "first_recorded_at": "2026-11-28T21:29:20.516Z",
+  "earlier": [],
+  "recorded_at": "2026-11-28T21:29:20.516Z",
+  "recorded_by": "https://github.com/gardeninsound/map/actions/runs/46191791404"
+}

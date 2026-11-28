@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-28T21:25:39.250Z",
+  "generated_at": "2026-11-28T21:30:26.423Z",
   "changes": [
     {
       "pr": null,
@@ -5434,6 +5434,82 @@
         "arcade_cabinets_ready": 4,
         "source_lines": 28342,
         "commits": 123
+      }
+    },
+    {
+      "pr": 101,
+      "sha": "94bfe69faa2606acd7fa7d5fae1e221cdabdd090",
+      "title": "Three historic viewfinders along Alki; one pans over downtown",
+      "url": "https://github.com/gardeninsound/map/pull/101",
+      "merged_at": "2026-11-28T21:28:50Z",
+      "dir": "changes/2026-11-28-pr101-three-historic-viewfinders-along-alki-on",
+      "ideas": [],
+      "summary": "Three old coin-operated viewfinders on the water side of the Alki promenade. Drop in a quarter: the one at Duwamish Head shows downtown Seattle across Elliott Bay as a pixel panorama you pan along (arrow keys or drag), seen through two round lenses, sunny, dusk or lit up at night by the clock; after a minute the shutter clicks shut. The other two describe the view toward Bainbridge and the Olympics, and Alki Point and Blake Island, with a little history.\n\nAlso: font ligatures are off everywhere (the pixel font's \"fi\" was a broken glyph, so \"viewfinder\" read \"viewAnder\").",
+      "story": {
+        "askedVsMade": "Mike asked for three historic viewfinders along Alki, one with a pannable view of downtown. The other two show their view in words rather than a picture.",
+        "mike": null,
+        "note": "A new `view` action (src/game/actions.ts) shows the panorama; `?open=view:downtown` is in the smoke test."
+      },
+      "authors": [
+        "Mike"
+      ],
+      "files": 16,
+      "additions": 651,
+      "deletions": 2,
+      "areas": [
+        "characters & map life",
+        "scenes & games",
+        "ui",
+        "words & content",
+        "tools"
+      ],
+      "tags": [
+        "map",
+        "character",
+        "scene",
+        "sound",
+        "words",
+        "ui",
+        "code",
+        "festival"
+      ],
+      "shots": [
+        {
+          "query": "at=47.5950,-122.3870",
+          "lat": 47.595,
+          "lon": -122.387,
+          "label": "the Duwamish Head viewfinder",
+          "before": "changes/2026-11-28-pr101-three-historic-viewfinders-along-alki-on/before-1.webp",
+          "after": "changes/2026-11-28-pr101-three-historic-viewfinders-along-alki-on/after-1.webp",
+          "moving": "changes/2026-11-28-pr101-three-historic-viewfinders-along-alki-on/moving-1.webp"
+        },
+        {
+          "query": "open=view:downtown",
+          "lat": null,
+          "lon": null,
+          "label": "view:downtown",
+          "before": "changes/2026-11-28-pr101-three-historic-viewfinders-along-alki-on/before-2.webp",
+          "after": "changes/2026-11-28-pr101-three-historic-viewfinders-along-alki-on/after-2.webp",
+          "moving": "changes/2026-11-28-pr101-three-historic-viewfinders-along-alki-on/moving-2.webp"
+        },
+        {
+          "query": "open=viewfinder:olympics",
+          "lat": null,
+          "lon": null,
+          "label": "viewfinder:olympics",
+          "before": "changes/2026-11-28-pr101-three-historic-viewfinders-along-alki-on/before-3.webp",
+          "after": "changes/2026-11-28-pr101-three-historic-viewfinders-along-alki-on/after-3.webp",
+          "moving": "changes/2026-11-28-pr101-three-historic-viewfinders-along-alki-on/moving-3.webp"
+        }
+      ],
+      "census": {
+        "spots": 15,
+        "plugins": 24,
+        "scenes": 13,
+        "content_files": 30,
+        "arcade_cabinets_ready": 4,
+        "source_lines": 28972,
+        "commits": 124
       }
     }
   ],

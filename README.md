@@ -2,7 +2,35 @@
 
 Every change that went live on [gardeninsound.website](https://gardeninsound.website), newest first, with the wish that started it, what was made, who made it, and how the spot looked before and after. Written automatically by [`.github/workflows/story.yml`](https://github.com/gardeninsound/map/blob/main/.github/workflows/story.yml) when a change merges; the raw records are in `changes/` and `wishes/`, and `story.json` indexes them all.
 
-**106** changes · **13** wishes from visitors, **11** answered · **1** still waiting
+**107** changes · **13** wishes from visitors, **11** answered · **1** still waiting
+
+---
+
+### Nov 28, 2026 · Three historic viewfinders along Alki; one pans over downtown ([#101](https://github.com/gardeninsound/map/pull/101))
+
+**Asked vs made:** Mike asked for three historic viewfinders along Alki, one with a pannable view of downtown. The other two show their view in words rather than a picture.
+
+A new `view` action (src/game/actions.ts) shows the panorama; `?open=view:downtown` is in the smoke test.
+
+| before · the Duwamish Head viewfinder | after |
+|---|---|
+| <img src="changes/2026-11-28-pr101-three-historic-viewfinders-along-alki-on/before-1.webp" width="400"> | <img src="changes/2026-11-28-pr101-three-historic-viewfinders-along-alki-on/after-1.webp" width="400"> |
+
+<img src="changes/2026-11-28-pr101-three-historic-viewfinders-along-alki-on/moving-1.webp" width="400" alt="moving">
+
+| before · view:downtown | after |
+|---|---|
+| <img src="changes/2026-11-28-pr101-three-historic-viewfinders-along-alki-on/before-2.webp" width="400"> | <img src="changes/2026-11-28-pr101-three-historic-viewfinders-along-alki-on/after-2.webp" width="400"> |
+
+<img src="changes/2026-11-28-pr101-three-historic-viewfinders-along-alki-on/moving-2.webp" width="400" alt="moving">
+
+| before · viewfinder:olympics | after |
+|---|---|
+| <img src="changes/2026-11-28-pr101-three-historic-viewfinders-along-alki-on/before-3.webp" width="400"> | <img src="changes/2026-11-28-pr101-three-historic-viewfinders-along-alki-on/after-3.webp" width="400"> |
+
+<img src="changes/2026-11-28-pr101-three-historic-viewfinders-along-alki-on/moving-3.webp" width="400" alt="moving">
+
+<sub>Mike · 16 files, +651 −2 · characters & map life, scenes & games, ui, words & content, tools · [record](changes/2026-11-28-pr101-three-historic-viewfinders-along-alki-on/entry.json)</sub>
 
 ---
 
