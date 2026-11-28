@@ -137,6 +137,11 @@ Don't use `do` to open a screen by reaching into React state. `do` is for side e
   stands on the water side of Alki Ave (`onPromenade`), {A} (target `viewfinder`) offers to drop in a quarter. The one at Duwamish
   Head opens the downtown panorama (a `view` action → `src/experiences/viewfinder/`); the Bainbridge/Olympics and Alki Point ones
   say what you see, with a little history. Words in `src/content/viewfinders.ts`; walked with `pick` in `src/game/viewfinders.test.ts`.
+- `src/game/plugins/tideSign.ts` — **the neon tide sign over the Alki bathhouse** (on the `alki-pavilion` landmark): "HIGH/LOW TIDE IN
+  2H 14M", the time and height under it, and an arrow for coming in / going out, in the tiny font with a pixel glow (brighter after
+  dark, a flicker now and then). By NOAA's predictions for Seattle (station 9447130), saved by `npm run tides` into
+  `src/content/tidesData.json` (2026–2028; the test fails once they run short). Next tide, countdown, height between turns and the
+  day's table are pure + tested in `src/game/tides.ts` (Seattle time). At the door, {A} (target `tides`) reads today's tide table.
 
 ## Other people, live (`plugins/visitors.ts`)
 

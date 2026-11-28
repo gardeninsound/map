@@ -47,7 +47,6 @@ export default function DuckArcade({ onExit, start }: { onExit(): void; start?: 
     if (bearRef.current !== 'take') return;
     sfx.pop();
     scene.current?.bearGive();
-    setTimeout(() => sfx.thanks(), 150);
     setBear('thanks');
   };
   const takeRef = useRef(takeLicorice);

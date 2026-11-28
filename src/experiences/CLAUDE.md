@@ -50,7 +50,7 @@ walk in, hooves tapping the buttons to the beat, head bobbing, tail flicking, a 
 rhythm game going with a DEER score. `content/duckArcade.test.ts` checks its cabinet and the bear's stand in the room.
 **The bear** (`arcade/ArcadeBear.ts`, low-poly three.js): after the first game of a visit it's right beside you
 with a bag of licorice (`bearLines` in `content/duckArcade.ts`); click/tap the bag (or {A}) to take one, the
-rabbit says "Thanks!" (`sounds.thanks`, the browser's speech pitched up), then it walks off and plays Avocado
+rabbit says "Thanks!" (in the dialog only: no spoken voice), then it walks off and plays Avocado
 Drop (`BEAR_GAME`, the floor cabinet by the doors) for the rest of the visit. Where it stands and walks is pure +
 tested: `src/game/arcadeBear.ts`. The smoke test takes a licorice (`window.__arcade.bagOnScreen()`).
 
