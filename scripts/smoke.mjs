@@ -132,6 +132,7 @@ try {
     ['open=arcade:duck-on-the-moon', '.arcade-game'],
     ['open=minigame:cone-catch&seed=3', '.minigame-canvas'],
     ['open=ride:whirl', '.scene'],
+    ['open=view:downtown', '.viewfinder-canvas'],
   ]) {
     check(`?${link}`);
     await page.goto(`${base}?solo&${link}`);

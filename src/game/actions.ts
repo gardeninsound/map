@@ -21,6 +21,8 @@ export type Action =
   | { kind: 'talk'; speaker?: string; portrait?: string; lines: string[]; choices?: Choice[]; then?: Action }
   /** one of Luna Park's rides */
   | { kind: 'ride'; ride: 'figure8' | 'whirl' }
+  /** through a viewfinder: a panorama to pan along (the Alki viewfinders) */
+  | { kind: 'view'; view: 'downtown' }
   /** a character's mini game (App's minigame overlay); `then` gets the score, e.g. for a closing line */
   | { kind: 'minigame'; game: 'cone-catch'; then?: (result: GameResult) => Action }
   /** inside the Duck Arcade */

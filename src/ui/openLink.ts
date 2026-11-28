@@ -9,6 +9,7 @@
  *   ?open=arcade              inside the Duck Arcade (its intro)
  *   ?open=arcade:quack-hero   straight into a cabinet's game
  *   ?open=ride:figure8        Luna Park's rides (figure8 | whirl)
+ *   ?open=view:downtown       through the Duwamish Head viewfinder
  *   ?open=minigame:cone-catch the chicken's mini game
  *   ?open=idea | spots        the idea box, the spots list
  */
@@ -17,6 +18,7 @@ export type OpenLink =
   | { kind: 'scene'; id: string }
   | { kind: 'arcade'; game: string | null }
   | { kind: 'ride'; ride: 'figure8' | 'whirl' }
+  | { kind: 'view'; view: 'downtown' }
   | { kind: 'minigame'; id: 'cone-catch' }
   | { kind: 'panel'; panel: 'idea' | 'spots' };
 
@@ -28,6 +30,7 @@ export function openFromSearch(search: string): OpenLink | null {
   if (head === 'scene' && rest) return { kind: 'scene', id: rest };
   if (head === 'arcade') return { kind: 'arcade', game: rest || null };
   if (head === 'ride') return rest === 'whirl' || rest === 'figure8' ? { kind: 'ride', ride: rest } : null;
+  if (head === 'view') return rest === 'downtown' ? { kind: 'view', view: 'downtown' } : null;
   if (head === 'minigame') return rest === 'cone-catch' ? { kind: 'minigame', id: 'cone-catch' } : null;
   if (!rest && (head === 'idea' || head === 'spots')) return { kind: 'panel', panel: head };
   return { kind: 'target', name: v };

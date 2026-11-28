@@ -19,6 +19,10 @@ One scene per spot, lazy-loaded via `registry.ts`, wrapped in
   `src/game/CLAUDE.md`).
 - `luna/GiantWhirl.tsx` — riding the Giant Whirl (idea box #41): its sign offers a whirl (App's `ride` overlay, `ride: 'whirl'`);
   a first-person circle swing at dusk (`GiantWhirlScene.ts`), spin-up / swing-out / wind-down pure + tested in `luna/whirl.ts`.
+- `viewfinder/Viewfinder.tsx` — through the Duwamish Head viewfinder (App's `view` overlay, `?open=view:downtown`): downtown across
+  Elliott Bay as a 1280×200 pixel panorama (`skyline.ts`: Magnolia, Queen Anne and the Needle, the Great Wheel, the towers, Smith Tower,
+  the stadiums, the port cranes, Rainier; day, dusk or lit at night by the game clock) seen through two round lenses; ← → or drag to
+  pan; a quarter buys `VIEW_SECONDS`, then the shutter clicks shut and {A} drops in another. Layout + pan pure + tested.
 
 **A new three.js scene** extends `PixelScene` (`src/experiences/pixelScene.ts`): it makes the renderer (1/3 size and scaled up
 for the pixel look, or `smooth`), fits it on resize, runs the loop (`frame(dt, time)`; the base renders), tracks drags
