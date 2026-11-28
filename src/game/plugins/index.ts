@@ -28,6 +28,7 @@ import { Ponies } from './ponies';
 import { Rowboat } from './rowboat';
 import { Seal } from './seal';
 import { Squirrels } from './squirrels';
+import { Viewfinders } from './viewfinders';
 import { TideSign } from './tideSign';
 import { Visitors } from './visitors';
 
@@ -63,6 +64,7 @@ export function createIsland({ visitors }: IslandOptions) {
     race: new BikeRace(),
     rowboat,
     mermaids: new Mermaids(rowboat),
+    viewfinders: new Viewfinders(),
     tides: new TideSign(),
     ponies: new Ponies(),
     maze: new ForestMaze(),

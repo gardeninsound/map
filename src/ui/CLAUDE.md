@@ -19,4 +19,4 @@ first, then `src/styles.css` (title, scenes, spots).
 - **`?open=` links** (`openLink.ts`, pure + tested; App acts on them through the same paths {A} takes): `?open=crow` /
   `garden` / `sundrop` (walks up and presses {A}: a plugin's id from `src/game/plugins/index.ts` → that plugin's own target, else
   any target by kind, key or name), `scene:<spot id>`, `arcade`,
-  `arcade:<cabinet id>`, `ride:figure8|whirl`, `minigame:cone-catch`, `idea`, `spots`. The smoke test tries one of each kind.
+  `arcade:<cabinet id>`, `ride:figure8|whirl`, `view:downtown`, `minigame:cone-catch`, `idea`, `spots`. The smoke test tries one of each kind.

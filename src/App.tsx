@@ -60,6 +60,7 @@ type Overlay =
   | { kind: 'arcade'; game?: string }
   /** riding Luna Park's Great Figure Eight */
   | { kind: 'ride'; ride?: 'whirl' }
+  | { kind: 'view'; view: 'downtown' }
   | { kind: 'spots' }
   /** the idea box: "What would you love to add?" → a GitHub issue */
   | { kind: 'idea' };
@@ -68,9 +69,10 @@ const ConeCatch = lazy(() => import('./experiences/minigames/ConeCatch'));
 const DuckArcade = lazy(() => import('./experiences/arcade/DuckArcade'));
 const FigureEight = lazy(() => import('./experiences/luna/FigureEight'));
 const GiantWhirl = lazy(() => import('./experiences/luna/GiantWhirl'));
+const Viewfinder = lazy(() => import('./experiences/viewfinder/Viewfinder'));
 
 /** Overlays that take the whole screen: the map's HUD and touch pad hide under them. */
-const FULL_SCREEN: Overlay['kind'][] = ['scene', 'minigame', 'arcade', 'ride'];
+const FULL_SCREEN: Overlay['kind'][] = ['scene', 'minigame', 'arcade', 'ride', 'view'];
 
 
 const LANDMARK_COLOR = '#5fa8a0';
@@ -165,6 +167,7 @@ export default function App() {
           ...(a.then ? { then: () => runAction(a.then!) } : {}),
         });
       } else if (a.kind === 'ride') setOverlay(a.ride === 'whirl' ? { kind: 'ride', ride: 'whirl' } : { kind: 'ride' });
+      else if (a.kind === 'view') setOverlay({ kind: 'view', view: a.view });
       else if (a.kind === 'minigame') setOverlay({ kind: 'minigame', then: (r) => (a.then ? runAction(a.then(r)) : setOverlay({ kind: 'none' })) });
       else if (a.kind === 'arcade') setOverlay({ kind: 'arcade' });
       else if (a.kind === 'scene') {
@@ -374,6 +377,8 @@ export default function App() {
         setOverlay(link.game ? { kind: 'arcade', game: link.game } : { kind: 'arcade' });
       } else if (link.kind === 'ride') {
         setOverlay(link.ride === 'whirl' ? { kind: 'ride', ride: 'whirl' } : { kind: 'ride' });
+      } else if (link.kind === 'view') {
+        setOverlay({ kind: 'view', view: link.view });
       } else if (link.kind === 'minigame') {
         setOverlay({ kind: 'minigame', then: () => setOverlay({ kind: 'none' }) });
       } else {
@@ -595,6 +600,14 @@ export default function App() {
         <SceneBoundary onError={closeOverlay}>
           <Suspense fallback={<div className="scene scene-loading">Loading…</div>}>
             {overlay.ride === 'whirl' ? <GiantWhirl onExit={closeOverlay} /> : <FigureEight onExit={closeOverlay} />}
+          </Suspense>
+        </SceneBoundary>
+      )}
+
+      {overlay.kind === 'view' && (
+        <SceneBoundary onError={closeOverlay}>
+          <Suspense fallback={<div className="scene scene-loading">Loading…</div>}>
+            <Viewfinder onExit={closeOverlay} />
           </Suspense>
         </SceneBoundary>
       )}

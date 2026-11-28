@@ -24,6 +24,14 @@ export const sounds = {
     tone(1500, 0.12, 'sawtooth', 0.018, -300);
     setTimeout(() => tone(1250, 0.22, 'sawtooth', 0.018, -500), 120);
   },
+  /** a quarter dropping into a viewfinder: clink, clunk, and the shutter opening */
+  coin: () => {
+    tone(1800, 0.05, 'square', 0.02, -200);
+    setTimeout(() => tone(140, 0.12, 'triangle', 0.06, -40), 110);
+    setTimeout(() => tone(420, 0.05, 'square', 0.02, 0), 260);
+  },
+  /** the viewfinder's time running out: the shutter clicking shut */
+  shutter: () => tone(320, 0.06, 'square', 0.03, -120),
   /** the chicken outside the vet */
   cluck: () => {
     tone(720, 0.05, 'square', 0.03, -220);
