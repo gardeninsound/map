@@ -2,7 +2,37 @@
 
 Every change that went live on [gardeninsound.website](https://gardeninsound.website), newest first, with the wish that started it, what was made, who made it, and how the spot looked before and after. Written automatically by [`.github/workflows/story.yml`](https://github.com/gardeninsound/map/blob/main/.github/workflows/story.yml) when a change merges; the raw records are in `changes/` and `wishes/`, and `story.json` indexes them all.
 
-**104** changes · **13** wishes from visitors, **11** answered · **1** still waiting
+**106** changes · **13** wishes from visitors, **11** answered · **1** still waiting
+
+---
+
+### Nov 28, 2026 · A neon tide sign over the Alki bathhouse, on NOAA's real tides ([#102](https://github.com/gardeninsound/map/pull/102))
+
+**Asked vs made:** Mike asked for accurate tides and a neon sign above the Alki bathhouse saying how long until the next high or low tide.
+
+The data runs out at the end of 2028; a test checks how far it goes, and `npm run tides` fetches more years.
+
+| before · the bathhouse and its sign | after |
+|---|---|
+| <img src="changes/2026-11-28-pr102-a-neon-tide-sign-over-the-alki-bathhouse/before-1.webp" width="400"> | <img src="changes/2026-11-28-pr102-a-neon-tide-sign-over-the-alki-bathhouse/after-1.webp" width="400"> |
+
+<img src="changes/2026-11-28-pr102-a-neon-tide-sign-over-the-alki-bathhouse/moving-1.webp" width="400" alt="moving">
+
+| before · tides | after |
+|---|---|
+| <img src="changes/2026-11-28-pr102-a-neon-tide-sign-over-the-alki-bathhouse/before-2.webp" width="400"> | <img src="changes/2026-11-28-pr102-a-neon-tide-sign-over-the-alki-bathhouse/after-2.webp" width="400"> |
+
+<img src="changes/2026-11-28-pr102-a-neon-tide-sign-over-the-alki-bathhouse/moving-2.webp" width="400" alt="moving">
+
+<sub>Mike · 11 files, +314 −3 · characters & map life, words & content, docs, tools · [record](changes/2026-11-28-pr102-a-neon-tide-sign-over-the-alki-bathhouse/entry.json)</sub>
+
+---
+
+### Nov 28, 2026 · docs: the spec to hand another AI to build for Bear Island ([#100](https://github.com/gardeninsound/map/pull/100))
+
+**Asked vs made:** Mike asked what specs to give other AIs to plug into the game.
+
+<sub>Mike · 2 files, +182 −0 · docs · [record](changes/2026-11-28-pr100-docs-the-spec-to-hand-another-ai-to-buil/entry.json)</sub>
 
 ---
 

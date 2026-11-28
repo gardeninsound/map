@@ -1,0 +1,229 @@
+{
+  "schema": 1,
+  "kind": "change",
+  "sha": "5b0b408d6ee7b690e477351141a049d4065bc9e1",
+  "parent": "873d7b41da830c9938a0bb867110fdbdea33a7d6",
+  "pr": 102,
+  "title": "A neon tide sign over the Alki bathhouse, on NOAA's real tides",
+  "url": "https://github.com/gardeninsound/map/pull/102",
+  "merged_at": "2026-11-28T21:23:37Z",
+  "body": "A neon sign on poles over the Alki bathhouse counts down to the next high or low tide (\"HIGH TIDE IN 2H 14M\"), with its time, height, and whether the water is coming in or going out; it glows brighter after dark and flickers now and then. At the bathhouse door, {A} reads today's tide table.\n\nThe tides are NOAA's official predictions for Seattle (station 9447130, Elliott Bay) for 2026–2028, saved by a new `npm run tides` into `src/content/tidesData.json` (74 KB), so the sign needs no network and matches the published tables. Next tide, countdown and heights are tested against NOAA's numbers. The tiny pixel font gains digits and `: . -`.\n\n## Story\nIdea:\nWhere: 47.5795, -122.4096 — the bathhouse and its sign; open:tides\nTags: map\nAsked vs made: Mike asked for accurate tides and a neon sign above the Alki bathhouse saying how long until the next high or low tide.\nMike:\nNote: The data runs out at the end of 2028; a test checks how far it goes, and `npm run tides` fetches more years.\n",
+  "authors": [
+    {
+      "login": "exit320-stack"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "12e5c199f862f9f8f02d69cac2b72df453048e03",
+      "message": "A neon tide sign over the Alki bathhouse, on NOAA's real tides\n\nA neon sign on poles over the bathhouse counts down to the next high or low\ntide (\"HIGH TIDE IN 2H 14M\"), with its time and height and an arrow for the\nwater coming in or going out; it glows brighter after dark and flickers now\nand then. At the door, {A} reads today's tide table.\n\nThe tides are NOAA's official predictions for Seattle (station 9447130,\nElliott Bay), 2026-2028, saved by the new `npm run tides` into\nsrc/content/tidesData.json (74 KB), so the sign needs no network and matches\nthe published tables. Next tide, countdown and heights are pure + tested\nagainst NOAA's numbers. The tiny pixel font gains digits and : . -\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "mike",
+      "login": "exit320-stack",
+      "at": "2026-11-28T18:09:09Z"
+    }
+  ],
+  "files": [
+    {
+      "path": "CLAUDE.md",
+      "status": "M",
+      "additions": 2,
+      "deletions": 0
+    },
+    {
+      "path": "package.json",
+      "status": "M",
+      "additions": 2,
+      "deletions": 1
+    },
+    {
+      "path": "scripts/tides.mjs",
+      "status": "A",
+      "additions": 31,
+      "deletions": 0
+    },
+    {
+      "path": "src/content/tides.ts",
+      "status": "A",
+      "additions": 14,
+      "deletions": 0
+    },
+    {
+      "path": "src/content/tidesData.json",
+      "status": "A",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "src/game/CLAUDE.md",
+      "status": "M",
+      "additions": 5,
+      "deletions": 0
+    },
+    {
+      "path": "src/game/plugins/index.ts",
+      "status": "M",
+      "additions": 2,
+      "deletions": 0
+    },
+    {
+      "path": "src/game/plugins/tideSign.ts",
+      "status": "A",
+      "additions": 119,
+      "deletions": 0
+    },
+    {
+      "path": "src/game/tides.test.ts",
+      "status": "A",
+      "additions": 44,
+      "deletions": 0
+    },
+    {
+      "path": "src/game/tides.ts",
+      "status": "A",
+      "additions": 78,
+      "deletions": 0
+    },
+    {
+      "path": "src/game/tinyFont.ts",
+      "status": "M",
+      "additions": 16,
+      "deletions": 2
+    }
+  ],
+  "additions": 314,
+  "deletions": 3,
+  "areas": [
+    "characters & map life",
+    "words & content",
+    "docs",
+    "tools"
+  ],
+  "branch": "alki-tides",
+  "opened_at": "2026-11-28T21:21:44Z",
+  "merged_by": "exit320-stack",
+  "summary": "A neon sign on poles over the Alki bathhouse counts down to the next high or low tide (\"HIGH TIDE IN 2H 14M\"), with its time, height, and whether the water is coming in or going out; it glows brighter after dark and flickers now and then. At the bathhouse door, {A} reads today's tide table.\n\nThe tides are NOAA's official predictions for Seattle (station 9447130, Elliott Bay) for 2026–2028, saved by a new `npm run tides` into `src/content/tidesData.json` (74 KB), so the sign needs no network and matches the published tables. Next tide, countdown and heights are tested against NOAA's numbers. The tiny pixel font gains digits and `: . -`.",
+  "story": {
+    "ideas": [],
+    "where": [
+      {
+        "query": "at=47.5795,-122.4096",
+        "lat": 47.5795,
+        "lon": -122.4096,
+        "label": "the bathhouse and its sign"
+      },
+      {
+        "query": "open=tides",
+        "label": "tides",
+        "goal": ".dialog"
+      }
+    ],
+    "askedVsMade": "Mike asked for accurate tides and a neon sign above the Alki bathhouse saying how long until the next high or low tide.",
+    "mike": null,
+    "note": "The data runs out at the end of 2028; a test checks how far it goes, and `npm run tides` fetches more years.",
+    "shots": true,
+    "tags": [
+      [
+        "+",
+        "map"
+      ]
+    ],
+    "present": true,
+    "whereSaid": true
+  },
+  "ideas": [],
+  "requested_reviewers": [
+    "vlandham"
+  ],
+  "reviews": [],
+  "labels": [],
+  "discussion": [
+    {
+      "at": "2026-11-28T21:21:59Z",
+      "by": "github-actions[bot]",
+      "body": "**Preview** · updated for 12e5c19 (ready when the Preview check is green)\nhttps://pr-102-garden-preview.gardeninsound.workers.dev\n\n**Go straight to it**\n- [the bathhouse and its sign](https://pr-102-garden-preview.gardeninsound.workers.dev/?solo&at=47.5795,-122.4096)\n- [tides](https://pr-102-garden-preview.gardeninsound.workers.dev/?solo&open=tides)\n\nmap · character · words · code · 11 files, +314 −3 · touches Jim's area (`package.json`)\n\n<sub>A full copy of the site: the other rabbits are the real ones, and the idea box files real issues (marked `[preview pr-102]`). Edit the description and this comment follows.</sub>\n",
+      "bot": true
+    }
+  ],
+  "preview_url": null,
+  "days_open": 0,
+  "made_with": {
+    "coauthors": [
+      "Claude Opus 5.5"
+    ],
+    "tools": [
+      "Claude Code"
+    ]
+  },
+  "census": {
+    "spots": 15,
+    "plugins": 23,
+    "scenes": 12,
+    "content_files": 29,
+    "arcade_cabinets_ready": 4,
+    "source_lines": 28342,
+    "commits": 123
+  },
+  "tags": [
+    "map",
+    "character",
+    "words",
+    "code"
+  ],
+  "where_from": "pr",
+  "shots": [
+    {
+      "query": "at=47.5795,-122.4096",
+      "lat": 47.5795,
+      "lon": -122.4096,
+      "label": "the bathhouse and its sign",
+      "guessed": false,
+      "before": "before-1.webp",
+      "after": "after-1.webp",
+      "moving": "moving-1.webp",
+      "problems": {
+        "before": [],
+        "after": []
+      },
+      "via": {
+        "before": "link",
+        "after": "link"
+      }
+    },
+    {
+      "query": "open=tides",
+      "lat": null,
+      "lon": null,
+      "label": "tides",
+      "guessed": false,
+      "before": "before-2.webp",
+      "after": "after-2.webp",
+      "moving": "moving-2.webp",
+      "problems": {
+        "before": [
+          "nothing opened: no .dialog on screen (on a \"before\" photo, usually because it wasn't there yet)"
+        ],
+        "after": []
+      },
+      "via": {
+        "before": "link",
+        "after": "link"
+      }
+    }
+  ],
+  "camera": {
+    "viewport": {
+      "width": 1280,
+      "height": 768
+    },
+    "zoom": 3,
+    "build": {
+      "before": "production",
+      "after": "production"
+    },
+    "note": "stills lossless; moving loop half size. A development build only where that commit's ?at= hook worked nowhere else. via 'way': a build from before ?open= links, walked in by pressing {A} at the place's `way`."
+  },
+  "first_recorded_at": "2026-11-28T21:24:53.948Z",
+  "earlier": [],
+  "recorded_at": "2026-11-28T21:24:53.948Z",
+  "recorded_by": "https://github.com/gardeninsound/map/actions/runs/46191364085"
+}

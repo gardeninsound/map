@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "kind": "change",
+  "sha": "873d7b41da830c9938a0bb867110fdbdea33a7d6",
+  "parent": "bb66d1a5bc417c4d05b942971e42b2e87fec2882",
+  "pr": 100,
+  "title": "docs: the spec to hand another AI to build for Bear Island",
+  "url": "https://github.com/gardeninsound/map/pull/100",
+  "merged_at": "2026-11-28T21:23:27Z",
+  "body": "`docs/plugging-in.md`: the spec to hand another AI so what it builds drops straight into the map — a paste-in brief, the world's coordinates and ground, plugins and {A} as data, pixel-art, word and test rules, screens of their own, sound/motion/touch, file sizes, and what \"done\" means, with a small complete example (a heron) that compiles against the real APIs. A pointer to it in CLAUDE.md.\n\n## Story\nIdea:\nWhere: none\nTags: behind-the-scenes\nAsked vs made: Mike asked what specs to give other AIs to plug into the game.\nMike:\nNote:\n",
+  "authors": [
+    {
+      "login": "exit320-stack"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "c12b53a4ee2b0843291f44e45031913c7890a063",
+      "message": "docs: the spec to hand another AI to build for Bear Island\n\ndocs/plugging-in.md: everything an outside AI needs to build something that\ndrops into the map — a paste-in brief, the world's coordinates and ground,\nplugins and {A} as data, pixel-art, word and test rules, screens of their own,\nsound/motion/touch, file sizes, and what done means — with a small complete\nexample (a heron) that compiles against the real APIs.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "mike",
+      "login": "exit320-stack",
+      "at": "2026-11-28T21:19:07Z"
+    }
+  ],
+  "files": [
+    {
+      "path": "CLAUDE.md",
+      "status": "M",
+      "additions": 2,
+      "deletions": 0
+    },
+    {
+      "path": "docs/plugging-in.md",
+      "status": "A",
+      "additions": 180,
+      "deletions": 0
+    }
+  ],
+  "additions": 182,
+  "deletions": 0,
+  "areas": [
+    "docs"
+  ],
+  "branch": "ai-plugin-spec",
+  "opened_at": "2026-11-28T21:21:31Z",
+  "merged_by": "exit320-stack",
+  "summary": "`docs/plugging-in.md`: the spec to hand another AI so what it builds drops straight into the map — a paste-in brief, the world's coordinates and ground, plugins and {A} as data, pixel-art, word and test rules, screens of their own, sound/motion/touch, file sizes, and what \"done\" means, with a small complete example (a heron) that compiles against the real APIs. A pointer to it in CLAUDE.md.",
+  "story": {
+    "ideas": [],
+    "where": [],
+    "askedVsMade": "Mike asked what specs to give other AIs to plug into the game.",
+    "mike": null,
+    "note": null,
+    "shots": true,
+    "tags": [
+      [
+        "+",
+        "behind-the-scenes"
+      ]
+    ],
+    "present": true,
+    "whereSaid": true
+  },
+  "ideas": [],
+  "requested_reviewers": [
+    "vlandham"
+  ],
+  "reviews": [],
+  "labels": [],
+  "discussion": [
+    {
+      "at": "2026-11-28T21:21:47Z",
+      "by": "github-actions[bot]",
+      "body": "**Preview** · updated for c12b53a (ready when the Preview check is green)\nhttps://pr-100-garden-preview.gardeninsound.workers.dev\n\nagent · docs · behind-the-scenes · 2 files, +182 −0\n\n<sub>A full copy of the site: the other rabbits are the real ones, and the idea box files real issues (marked `[preview pr-100]`). Edit the description and this comment follows.</sub>\n",
+      "bot": true
+    }
+  ],
+  "preview_url": null,
+  "days_open": 0,
+  "made_with": {
+    "coauthors": [
+      "Claude Opus 5.5"
+    ],
+    "tools": [
+      "Claude Code"
+    ]
+  },
+  "census": {
+    "spots": 15,
+    "plugins": 22,
+    "scenes": 12,
+    "content_files": 27,
+    "arcade_cabinets_ready": 4,
+    "source_lines": 28071,
+    "commits": 122
+  },
+  "tags": [
+    "agent",
+    "docs",
+    "behind-the-scenes"
+  ],
+  "where_from": "guessed",
+  "shots": [],
+  "first_recorded_at": "2026-11-28T21:24:53.948Z",
+  "earlier": [],
+  "recorded_at": "2026-11-28T21:24:53.948Z",
+  "recorded_by": "https://github.com/gardeninsound/map/actions/runs/46191364085"
+}
