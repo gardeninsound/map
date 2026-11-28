@@ -1,8 +1,8 @@
 /**
  * A 3×5 pixel font for the little bits of text over rabbits: name tags and emote bubbles.
  * Press Start 2P is only crisp at 8 px, which reads like the map's own place labels;
- * this one sits on the pixel grid at any zoom. Letters, space, '!' and '?' only — what
- * rabbit names and the emotes (content/emotes.ts) use.
+ * this one sits on the pixel grid at any zoom. Letters, digits, space and ! ? : . - — what
+ * rabbit names, the emotes (content/emotes.ts) and the tide sign use.
  */
 
 /** Each glyph: 5 rows of 3, '#' = ink. */
@@ -36,6 +36,20 @@ const GLYPHS: Record<string, string[]> = {
   '!': ['.#.', '.#.', '.#.', '...', '.#.'],
   '?': ['##.', '..#', '.#.', '...', '.#.'],
   ' ': ['...', '...', '...', '...', '...'],
+  // digits and a few marks: the tide sign over the Alki bathhouse
+  '0': ['###', '#.#', '#.#', '#.#', '###'],
+  '1': ['.#.', '##.', '.#.', '.#.', '###'],
+  '2': ['##.', '..#', '.#.', '#..', '###'],
+  '3': ['##.', '..#', '.#.', '..#', '##.'],
+  '4': ['#.#', '#.#', '###', '..#', '..#'],
+  '5': ['###', '#..', '##.', '..#', '##.'],
+  '6': ['.##', '#..', '###', '#.#', '###'],
+  '7': ['###', '..#', '.#.', '.#.', '.#.'],
+  '8': ['###', '#.#', '###', '#.#', '###'],
+  '9': ['###', '#.#', '###', '..#', '##.'],
+  ':': ['...', '.#.', '...', '.#.', '...'],
+  '.': ['...', '...', '...', '...', '.#.'],
+  '-': ['...', '...', '###', '...', '...'],
 };
 
 export const TINY_H = 5;
