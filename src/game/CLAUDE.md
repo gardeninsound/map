@@ -133,6 +133,11 @@ Don't use `do` to open a screen by reaching into React state. `do` is for side e
   always somewhere near you, pecking; come within `STARTLE` tiles and one flaps off away from you and lands `FLEE` tiles off
   (a caw / a gull's cry, `sounds.gull`); left `FAR` behind, it turns up again near you out of sight. Pure + tested in
   `src/game/flock.ts`; the gull sprite (`buildGull`) in `sprites.ts`.
+- `src/game/plugins/tideSign.ts` — **the neon tide sign over the Alki bathhouse** (on the `alki-pavilion` landmark): "HIGH/LOW TIDE IN
+  2H 14M", the time and height under it, and an arrow for coming in / going out, in the tiny font with a pixel glow (brighter after
+  dark, a flicker now and then). By NOAA's predictions for Seattle (station 9447130), saved by `npm run tides` into
+  `src/content/tidesData.json` (2026–2028; the test fails once they run short). Next tide, countdown, height between turns and the
+  day's table are pure + tested in `src/game/tides.ts` (Seattle time). At the door, {A} (target `tides`) reads today's tide table.
 
 ## Other people, live (`plugins/visitors.ts`)
 
