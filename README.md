@@ -2,7 +2,56 @@
 
 Every change that went live on [gardeninsound.website](https://gardeninsound.website), newest first, with the wish that started it, what was made, who made it, and how the spot looked before and after. Written automatically by [`.github/workflows/story.yml`](https://github.com/gardeninsound/map/blob/main/.github/workflows/story.yml) when a change merges; the raw records are in `changes/` and `wishes/`, and `story.json` indexes them all.
 
-**107** changes · **13** wishes from visitors, **11** answered · **1** still waiting
+**108** changes · **13** wishes from visitors, **11** answered · **1** still waiting
+
+---
+
+### Dec 6, 2026 · Admin page: plug in the Cloudflare Access login ([#103](https://github.com/gardeninsound/map/pull/103))
+
+> The new admin page (gardeninsound.website/admin/) shows visitor numbers, open PRs and things waiting on you. We want only you and Jim to be able to open it.
+> 
+> Cloudflare can put a login in front of it: you type your email, Cloudflare emails you a code, and you're in. That's set up in a part of Cloudflare called **Zero Trust**. The Cloudflare account is yours, and Jim's login on it isn't allowed into Zero Trust, so it needs you.
+> 
+> There are two ways to do it. Pick one.
+> 
+> ## Option A: let Jim do it (about 1 minute)
+> 
+> 1. Log in at dash.cloudflare.com.
+> 2. In the left sidebar, open **Manage Account → Members**.
+> 3. Find Jim, click to edit his roles, and add **Cloudflare Zero Trust** (or make him **Super Administrator**).
+> 4. Save, and comment here so Jim knows.
+> 
+> If Cloudflare asks to set up Zero Trust first (a team name and a plan), see steps 1–2 of Option B, then come back here.
+> 
+> ## Option B: set it up yourself (about 5 minutes)
+> 
+> 1. Log in at dash.cloudflare.com and click **Zero Trust** in the left sidebar.
+> 2. If it's the first time, it asks for a **team name** (`gardeninsound` is good) and a **plan**: pick **Free**. It may ask for a card even on the free plan; nothing is charged for the free plan.
+> 3. Go to **Access → Applications → Add an application → Self-hosted**.
+> 4. Fill in:
+>    - Application name: `Admin page`
+>    - Domain: `gardeninsound.website`
+>    - Path: `admin`
+> 5. On the next screen, add a **policy**:
+>    - Policy name: `Mike and Jim`
+>    - Action: **Allow**
+>    - Include → **Emails** → your email and Jim's (ask him which one he wants to use)
+> 6. Leave the login method as **One-time PIN**, then save.
+> 7. Comment here with two things (neither is a secret):
+>    - the **Application Audience (AUD) tag**: open the application you just made; it's a long string of letters and numbers on its overview page
+>    - your **team domain**: it looks like `gardeninsound.cloudflareaccess.com` (shown under Settings)
+> 
+> Jim will plug those two in, and then the page and its numbers open only for the two of you.
+> 
+> ## What changes for you
+> 
+> Visiting gardeninsound.website/admin/ will ask for your email, then a 6-digit code from Cloudflare in your inbox. After that it remembers you for a while. Nothing else on the site changes.
+>
+> — a visitor, Nov 21, 2026 ([wish #98](https://github.com/gardeninsound/map/issues/98); live 15 days later)
+
+**Asked vs made:** Asked for the login in front of /admin/; Cloudflare Access does it, and this hooks the numbers up behind it.
+
+<sub>Jim · 1 files, +2 −2 · relay · [record](changes/2026-12-06-pr103-admin-page-plug-in-the-cloudflare-access/entry.json)</sub>
 
 ---
 
