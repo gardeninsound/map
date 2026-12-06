@@ -38,7 +38,7 @@
     "CF_SITE_TAG": "334c714183db4a4086aab2bc0a1ed5d8",
     // Cloudflare Access in front of gardeninsound.website/admin/ (README, "Admin access"): the team domain
     // and the application's audience tag. Until both are set, /admin/api/ answers "locked".
-    "ACCESS_TEAM": "",
-    "ACCESS_AUD": ""
+    "ACCESS_TEAM": "withered-cake-be23.cloudflareaccess.com",
+    "ACCESS_AUD": "4f45679760a1976667b39fae43c949b0c3abe273a2abb8c3a227f815613327ca"
   }
 }
