@@ -2,7 +2,23 @@
 
 Every change that went live on [gardeninsound.website](https://gardeninsound.website), newest first, with the wish that started it, what was made, who made it, and how the spot looked before and after. Written automatically by [`.github/workflows/story.yml`](https://github.com/gardeninsound/map/blob/main/.github/workflows/story.yml) when a change merges; the raw records are in `changes/` and `wishes/`, and `story.json` indexes them all.
 
-**114** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+**115** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+
+---
+
+### Dec 9, 2026 · A pocket and the first hunt, Up the Spine (hidden behind ?hunt) ([#112](https://github.com/gardeninsound/map/pull/112))
+
+**Asked vs made:** Built hidden behind ?hunt until Mike has rewritten the words; it turns on with ready: true.
+
+The tokens went through a few rounds: places only (characters move around too much), all on California, only two of Mike's own pieces (the roller and the butterfly), and icons that read as collectible badges. Background on Mike's work for future tokens and hints is in ../bearisland-manual/docs/research/06-mike-in-the-press.md; ideas from the Admiral Tree Walk are in docs/ideas/admiral-tree-walk.md.
+
+| before | after |
+|---|---|
+| <img src="changes/2026-12-09-pr112-a-pocket-and-the-first-hunt-up-the-spine/before-1.webp" width="400"> | <img src="changes/2026-12-09-pr112-a-pocket-and-the-first-hunt-up-the-spine/after-1.webp" width="400"> |
+
+<img src="changes/2026-12-09-pr112-a-pocket-and-the-first-hunt-up-the-spine/moving-1.webp" width="400" alt="moving">
+
+<sub>Jim · 16 files, +825 −2 · characters & map life, ui, words & content, docs, tools · [record](changes/2026-12-09-pr112-a-pocket-and-the-first-hunt-up-the-spine/entry.json)</sub>
 
 ---
 

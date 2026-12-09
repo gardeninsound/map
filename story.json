@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-09T01:43:06.629Z",
+  "generated_at": "2026-12-09T19:27:09.223Z",
   "changes": [
     {
       "pr": null,
@@ -5854,6 +5854,62 @@
         "arcade_cabinets_ready": 4,
         "source_lines": 30311,
         "commits": 131
+      }
+    },
+    {
+      "pr": 112,
+      "sha": "e413378a030d88b0b694b5ecf20726bad7bb2d59",
+      "title": "A pocket and the first hunt, Up the Spine (hidden behind ?hunt)",
+      "url": "https://github.com/gardeninsound/map/pull/112",
+      "merged_at": "2026-12-09T19:25:21Z",
+      "dir": "changes/2026-12-09-pr112-a-pocket-and-the-first-hunt-up-the-spine",
+      "ideas": [],
+      "summary": "A pocket and the first treasure hunt, **Up the Spine**: nine tokens hidden up California Ave from the Junction to Luna Park, each found by walking up to a glint beside a real place and pressing {A}. Each find tells a bit of West Seattle and hints at the next one, and finding all nine earns a medal (\"Honorary Islander\"). The pocket (✦ POCKET in the rabbit corner) shows the tokens, gray until found, and the next hint. It's kept in each visitor's own browser.\n\n**Hidden for now** (`ready: false`): it shows only with `?hunt`, so the live site doesn't change. Try it on the preview with `?hunt&at=47.5612,-122.3870` (starts at Easy Street).\n\n| # | Beside | Token |\n|---|---|---|\n| 1 | Easy Street Records | a 45 record |\n| 2 | Rush Hour | a streetcar (the Junction's name) |\n| 3 | The Big Cup | a strawberry cone (Husky Deli) |\n| 4 | The Wall That Kept Turning | a paint roller |\n| 5 | 7-Eleven | a butterfly |\n| 6 | Land Use Takeover, by the high school | the West Seattle High wildcat |\n| 7 | California & Admiral Way | the key to the City of West Seattle (1902–1907) |\n| 8 | Admiral Windows | a porthole |\n| 9 | Luna Park's gate | a carousel |\n\nTo go live: `ready: true` (and optionally `starts`) in `src/content/hunts.ts`. It can run with no end date; add `ends` later and the pocket counts down (\"ENDS IN 9 DAYS\", \"LAST DAY!\"), alongside a notice-board post.\n\n@exit320-stack: every word in `src/content/hunts.ts` is a draft for you to rewrite. Two to check: the Admiral Theatre's ship-shaped front (porthole), and the butterfly story at the 7-Eleven (from a TODO in the manual).",
+      "story": {
+        "askedVsMade": "Built hidden behind ?hunt until Mike has rewritten the words; it turns on with ready: true.",
+        "mike": null,
+        "note": "The tokens went through a few rounds: places only (characters move around too much), all on California, only two of Mike's own pieces (the roller and the butterfly), and icons that read as collectible badges. Background on Mike's work for future tokens and hints is in ../bearisland-manual/docs/research/06-mike-in-the-press.md; ideas from the Admiral Tree Walk are in docs/ideas/admiral-tree-walk.md."
+      },
+      "authors": [
+        "Jim"
+      ],
+      "files": 16,
+      "additions": 825,
+      "deletions": 2,
+      "areas": [
+        "characters & map life",
+        "ui",
+        "words & content",
+        "docs",
+        "tools"
+      ],
+      "tags": [
+        "character",
+        "words",
+        "ui",
+        "code",
+        "docs",
+        "behind-the-scenes"
+      ],
+      "shots": [
+        {
+          "query": "at=47.58125,-122.38690",
+          "lat": 47.58125,
+          "lon": -122.3869,
+          "label": null,
+          "before": "changes/2026-12-09-pr112-a-pocket-and-the-first-hunt-up-the-spine/before-1.webp",
+          "after": "changes/2026-12-09-pr112-a-pocket-and-the-first-hunt-up-the-spine/after-1.webp",
+          "moving": "changes/2026-12-09-pr112-a-pocket-and-the-first-hunt-up-the-spine/moving-1.webp"
+        }
+      ],
+      "census": {
+        "spots": 15,
+        "plugins": 26,
+        "scenes": 13,
+        "content_files": 33,
+        "arcade_cabinets_ready": 4,
+        "source_lines": 31066,
+        "commits": 132
       }
     }
   ],

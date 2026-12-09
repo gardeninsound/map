@@ -1,0 +1,293 @@
+{
+  "schema": 1,
+  "kind": "change",
+  "sha": "e413378a030d88b0b694b5ecf20726bad7bb2d59",
+  "parent": "b718891a0f316edd40906896fb8f6c7747f82e1e",
+  "pr": 112,
+  "title": "A pocket and the first hunt, Up the Spine (hidden behind ?hunt)",
+  "url": "https://github.com/gardeninsound/map/pull/112",
+  "merged_at": "2026-12-09T19:25:21Z",
+  "body": "A pocket and the first treasure hunt, **Up the Spine**: nine tokens hidden up California Ave from the Junction to Luna Park, each found by walking up to a glint beside a real place and pressing {A}. Each find tells a bit of West Seattle and hints at the next one, and finding all nine earns a medal (\"Honorary Islander\"). The pocket (✦ POCKET in the rabbit corner) shows the tokens, gray until found, and the next hint. It's kept in each visitor's own browser.\n\n**Hidden for now** (`ready: false`): it shows only with `?hunt`, so the live site doesn't change. Try it on the preview with `?hunt&at=47.5612,-122.3870` (starts at Easy Street).\n\n| # | Beside | Token |\n|---|---|---|\n| 1 | Easy Street Records | a 45 record |\n| 2 | Rush Hour | a streetcar (the Junction's name) |\n| 3 | The Big Cup | a strawberry cone (Husky Deli) |\n| 4 | The Wall That Kept Turning | a paint roller |\n| 5 | 7-Eleven | a butterfly |\n| 6 | Land Use Takeover, by the high school | the West Seattle High wildcat |\n| 7 | California & Admiral Way | the key to the City of West Seattle (1902–1907) |\n| 8 | Admiral Windows | a porthole |\n| 9 | Luna Park's gate | a carousel |\n\nTo go live: `ready: true` (and optionally `starts`) in `src/content/hunts.ts`. It can run with no end date; add `ends` later and the pocket counts down (\"ENDS IN 9 DAYS\", \"LAST DAY!\"), alongside a notice-board post.\n\n@exit320-stack: every word in `src/content/hunts.ts` is a draft for you to rewrite. Two to check: the Admiral Theatre's ship-shaped front (porthole), and the butterfly story at the 7-Eleven (from a TODO in the manual).\n\n## Story\nIdea:\nWhere: none\nTags: behind-the-scenes\nAsked vs made: Built hidden behind ?hunt until Mike has rewritten the words; it turns on with ready: true.\nMike:\nNote: The tokens went through a few rounds: places only (characters move around too much), all on California, only two of Mike's own pieces (the roller and the butterfly), and icons that read as collectible badges. Background on Mike's work for future tokens and hints is in ../bearisland-manual/docs/research/06-mike-in-the-press.md; ideas from the Admiral Tree Walk are in docs/ideas/admiral-tree-walk.md.\n",
+  "authors": [
+    {
+      "login": "vlandham"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "16751620ba35f418f6f74806b7b2abd7b5f5e94e",
+      "message": "Hunts and a pocket: things hidden at real places, each with a hint to the next\n\nA hunt plugin puts the next find of the hunt that's on at its place (a landmark or a lat/lon), with\na glint. {A} there puts the thing in your pocket (localStorage, a mergeable set for saving later) and\nshows the hint to the next. POCKET in the rabbit corner shows what you've found and where next.\n\nBehind ?hunt until a hunt is ready: a draft trail, The Mayor's Lost Things, for Mike to rewrite.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-09T18:11:34Z"
+    },
+    {
+      "sha": "05bcf5cb9c8a2508912f61bda578143509c016f6",
+      "message": "Up the Spine: nine tokens from the Junction to Luna Park, with pixel art and a medal\n\nThe draft hunt is now West Seattle lore and Mike's pieces as collectible tokens (a 45 record, a\nstreetcar token, a Husky cone, a paint roller, a butterfly, a land-use sign, a ROAD CLOSED barricade,\na porthole, a Luna Park ticket), each glinting beside something you can already press {A} on. The\npocket shows the tokens (silhouettes until found) and, at the end, the Honorary Islander medal.\n\nStill behind ?hunt; the words are drafts for Mike.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-09T18:28:25Z"
+    },
+    {
+      "sha": "8dc962f2f4937dd28d32e19cb38a3101196b98b0",
+      "message": "Hunts: point at the manual's notes on Mike's work for tokens and hints\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-09T18:30:08Z"
+    },
+    {
+      "sha": "8f4fec75a3825dd5a474e299c24655d561ff7bc9",
+      "message": "Hunt tokens: a record in its sleeve, a streetcar, a strawberry cone, a torch and a carousel\n\nRedrawn after a first look: the record read as an eye and the streetcar as a game controller. The\nland-use sign (too Mike-specific; the roller and butterfly stay as his) becomes a little torch from\nAlki's Statue of Liberty, and Luna Park's crescent moon becomes its carousel.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-09T18:38:56Z"
+    },
+    {
+      "sha": "49a455f93e51e0da2c72f4cd1d19c5bd37287e4b",
+      "message": "Up the Spine stays on California: a baseball from Hiawatha Playfield and the key to the City of West Seattle\n\nThe torch (Alki) and the bridge barricade weren't on the spine. In their place: Hiawatha Playfield\nbeside the high school (1911, laid out by the Olmsted Brothers) and the Admiral District as the old\nCity of West Seattle (1902-1907), which built the first city-owned streetcar line in the country.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-09T18:41:57Z"
+    },
+    {
+      "sha": "57eeef4fdef44a519992d77482cb345f7f9a8b83",
+      "message": "Up the Spine: the key sits at the corner of California and Admiral Way, not the bike race\n\nEvery find is at a real place on California. Also drawn: a pennant and a school bell, options for\nthe high school / playfield token.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-09T18:55:59Z"
+    },
+    {
+      "sha": "1cf81f564cc35fc72a86496026871d3a945cfe2e",
+      "message": "Hunt token options for Hiawatha (wildcat, acorn, red oak leaf) + notes on the Admiral Tree Walk\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-09T19:03:26Z"
+    },
+    {
+      "sha": "231d33712a12873490f801326b3eab00ec37e68d",
+      "message": "Up the Spine: the West Seattle High wildcat at the high school, tidied up\n\nMirror-symmetric, grumpy brows, two fangs. The other options (baseball, pennant, bell, acorn, oak\nleaf) are gone.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-09T19:07:50Z"
+    },
+    {
+      "sha": "fcaf0bb5c3ab080a2df9b8848cbf88c3fa61f5c5",
+      "message": "Hunt tokens: a plain cat mouth for the wildcat, a butterfly with antennae and a body\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-09T19:11:03Z"
+    },
+    {
+      "sha": "2a34a73c2eeeca6aa938cbf6fb563c50b0d3cdb6",
+      "message": "Hunts: the pocket counts down once a hunt has an end date\n\nENDS IN N DAYS under the title, LAST DAY! on the last one (words in endsWords). A hunt can start\nwith no end and get one later.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-09T19:22:40Z"
+    }
+  ],
+  "files": [
+    {
+      "path": "docs/ideas/admiral-tree-walk.md",
+      "status": "A",
+      "additions": 47,
+      "deletions": 0
+    },
+    {
+      "path": "scripts/smoke.mjs",
+      "status": "M",
+      "additions": 2,
+      "deletions": 0
+    },
+    {
+      "path": "src/App.tsx",
+      "status": "M",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "src/content/hunts.ts",
+      "status": "A",
+      "additions": 144,
+      "deletions": 0
+    },
+    {
+      "path": "src/game/CLAUDE.md",
+      "status": "M",
+      "additions": 7,
+      "deletions": 0
+    },
+    {
+      "path": "src/game/hunt.test.ts",
+      "status": "A",
+      "additions": 78,
+      "deletions": 0
+    },
+    {
+      "path": "src/game/hunt.ts",
+      "status": "A",
+      "additions": 34,
+      "deletions": 0
+    },
+    {
+      "path": "src/game/plugins/hunt.ts",
+      "status": "A",
+      "additions": 115,
+      "deletions": 0
+    },
+    {
+      "path": "src/game/plugins/index.ts",
+      "status": "M",
+      "additions": 3,
+      "deletions": 0
+    },
+    {
+      "path": "src/game/pocket.ts",
+      "status": "A",
+      "additions": 47,
+      "deletions": 0
+    },
+    {
+      "path": "src/game/tokens.test.ts",
+      "status": "A",
+      "additions": 14,
+      "deletions": 0
+    },
+    {
+      "path": "src/game/tokens.ts",
+      "status": "A",
+      "additions": 251,
+      "deletions": 0
+    },
+    {
+      "path": "src/styles.css",
+      "status": "M",
+      "additions": 10,
+      "deletions": 0
+    },
+    {
+      "path": "src/ui/CLAUDE.md",
+      "status": "M",
+      "additions": 2,
+      "deletions": 0
+    },
+    {
+      "path": "src/ui/PocketPanel.tsx",
+      "status": "A",
+      "additions": 54,
+      "deletions": 0
+    },
+    {
+      "path": "src/ui/RabbitCorner.tsx",
+      "status": "M",
+      "additions": 16,
+      "deletions": 2
+    }
+  ],
+  "additions": 825,
+  "deletions": 2,
+  "areas": [
+    "characters & map life",
+    "ui",
+    "words & content",
+    "docs",
+    "tools"
+  ],
+  "branch": "pocket-hunt",
+  "opened_at": "2026-12-09T19:23:00Z",
+  "merged_by": "vlandham",
+  "summary": "A pocket and the first treasure hunt, **Up the Spine**: nine tokens hidden up California Ave from the Junction to Luna Park, each found by walking up to a glint beside a real place and pressing {A}. Each find tells a bit of West Seattle and hints at the next one, and finding all nine earns a medal (\"Honorary Islander\"). The pocket (✦ POCKET in the rabbit corner) shows the tokens, gray until found, and the next hint. It's kept in each visitor's own browser.\n\n**Hidden for now** (`ready: false`): it shows only with `?hunt`, so the live site doesn't change. Try it on the preview with `?hunt&at=47.5612,-122.3870` (starts at Easy Street).\n\n| # | Beside | Token |\n|---|---|---|\n| 1 | Easy Street Records | a 45 record |\n| 2 | Rush Hour | a streetcar (the Junction's name) |\n| 3 | The Big Cup | a strawberry cone (Husky Deli) |\n| 4 | The Wall That Kept Turning | a paint roller |\n| 5 | 7-Eleven | a butterfly |\n| 6 | Land Use Takeover, by the high school | the West Seattle High wildcat |\n| 7 | California & Admiral Way | the key to the City of West Seattle (1902–1907) |\n| 8 | Admiral Windows | a porthole |\n| 9 | Luna Park's gate | a carousel |\n\nTo go live: `ready: true` (and optionally `starts`) in `src/content/hunts.ts`. It can run with no end date; add `ends` later and the pocket counts down (\"ENDS IN 9 DAYS\", \"LAST DAY!\"), alongside a notice-board post.\n\n@exit320-stack: every word in `src/content/hunts.ts` is a draft for you to rewrite. Two to check: the Admiral Theatre's ship-shaped front (porthole), and the butterfly story at the 7-Eleven (from a TODO in the manual).",
+  "story": {
+    "ideas": [],
+    "where": [],
+    "askedVsMade": "Built hidden behind ?hunt until Mike has rewritten the words; it turns on with ready: true.",
+    "mike": null,
+    "note": "The tokens went through a few rounds: places only (characters move around too much), all on California, only two of Mike's own pieces (the roller and the butterfly), and icons that read as collectible badges. Background on Mike's work for future tokens and hints is in ../bearisland-manual/docs/research/06-mike-in-the-press.md; ideas from the Admiral Tree Walk are in docs/ideas/admiral-tree-walk.md.",
+    "shots": true,
+    "tags": [
+      [
+        "+",
+        "behind-the-scenes"
+      ]
+    ],
+    "present": true,
+    "whereSaid": true
+  },
+  "ideas": [],
+  "requested_reviewers": [
+    "exit320-stack"
+  ],
+  "reviews": [],
+  "labels": [],
+  "discussion": [
+    {
+      "at": "2026-12-09T19:23:13Z",
+      "by": "github-actions[bot]",
+      "body": "**Preview** · updated for 2a34a73 (ready when the Preview check is green)\nhttps://pr-112-garden-preview.gardeninsound.workers.dev\n\ncharacter · words · ui · code · docs · behind-the-scenes · 16 files, +825 −2 · touches Mike's area (`src/content/hunts.ts`)\n\n<sub>A full copy of the site: the other rabbits are the real ones, and the idea box files real issues (marked `[preview pr-112]`). Edit the description and this comment follows.</sub>\n",
+      "bot": true
+    }
+  ],
+  "preview_url": null,
+  "days_open": 0,
+  "made_with": {
+    "coauthors": [
+      "Claude Opus 5.5"
+    ],
+    "tools": [
+      "Claude Code"
+    ]
+  },
+  "census": {
+    "spots": 15,
+    "plugins": 26,
+    "scenes": 13,
+    "content_files": 33,
+    "arcade_cabinets_ready": 4,
+    "source_lines": 31066,
+    "commits": 132
+  },
+  "tags": [
+    "character",
+    "words",
+    "ui",
+    "code",
+    "docs",
+    "behind-the-scenes"
+  ],
+  "where_from": "guessed",
+  "shots": [
+    {
+      "query": "at=47.58125,-122.38690",
+      "lat": 47.58125,
+      "lon": -122.3869,
+      "label": null,
+      "guessed": true,
+      "before": "before-1.webp",
+      "after": "after-1.webp",
+      "moving": "moving-1.webp",
+      "problems": {
+        "before": [],
+        "after": []
+      },
+      "via": {
+        "before": "link",
+        "after": "link"
+      }
+    }
+  ],
+  "camera": {
+    "viewport": {
+      "width": 1280,
+      "height": 768
+    },
+    "zoom": 3,
+    "build": {
+      "before": "production",
+      "after": "production"
+    },
+    "note": "stills lossless; moving loop half size. A development build only where that commit's ?at= hook worked nowhere else. via 'way': a build from before ?open= links, walked in by pressing {A} at the place's `way`."
+  },
+  "first_recorded_at": "2026-12-09T19:26:44.971Z",
+  "earlier": [],
+  "recorded_at": "2026-12-09T19:26:44.971Z",
+  "recorded_by": "https://github.com/gardeninsound/map/actions/runs/48385703968"
+}
