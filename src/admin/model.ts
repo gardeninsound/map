@@ -242,3 +242,23 @@ export function letterCsv(list: Subscriber[]): string {
   const rows = [['email', 'joined', 'where', 'consent_version', 'consent_words'], ...list.map((s) => [s.email, s.at, s.source, s.consent, words(s.consent)])];
   return rows.map((r) => r.map(cell).join(',')).join('\r\n') + '\r\n';
 }
+
+// --- switches (relay/src/switches.ts, src/net/switches.ts) ---------------------------------------
+
+export type { Switch } from '../../relay/src/switches';
+import { switchOn, type Switch } from '../../relay/src/switches';
+
+const shortDay = (iso: string) => new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+
+/** what a switch means right now, in words: "on now · until Feb 28 (14 days)", "starts Jan 10", "over (ended Feb 28)", "off", "no switch: the code says off" */
+export function switchWords(s: Switch | undefined, byDefault: string, now: number): { state: 'on' | 'later' | 'over' | 'off' | 'default'; words: string } {
+  if (!s) return { state: 'default', words: `no switch: the code says ${byDefault}` };
+  if (!s.on) return { state: 'off', words: 'off' };
+  if (switchOn(s, now)) {
+    if (!s.ends) return { state: 'on', words: 'on now, no end date' };
+    const days = Math.max(1, Math.ceil((Date.parse(s.ends) - now) / 86_400_000));
+    return { state: 'on', words: `on now · until ${shortDay(s.ends)} (${days} ${days === 1 ? 'day' : 'days'})` };
+  }
+  if (s.starts && Date.parse(s.starts) > now) return { state: 'later', words: `starts ${shortDay(s.starts)}${s.ends ? `, until ${shortDay(s.ends)}` : ''}` };
+  return { state: 'over', words: `over (ended ${shortDay(s.ends!)})` };
+}

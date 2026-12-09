@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { normalizeBoard } from '../../relay/src/board';
-import { checkOf, daily, sumDays, lastDays, nameOf, otherIssues, pullOf, sourcesFrom, spotsTodo, totals, wishesOf, ageLabel, fromLocalInput, latLonOf, newNotice, noticeState, toLocalInput, waitersFor, letterCsv, type GhIssue, type Stats } from './model';
+import { checkOf, daily, sumDays, lastDays, nameOf, otherIssues, pullOf, sourcesFrom, spotsTodo, totals, wishesOf, ageLabel, fromLocalInput, latLonOf, newNotice, noticeState, toLocalInput, waitersFor, letterCsv, switchWords, type GhIssue, type Stats } from './model';
 
 const stats: Stats = {
   generated_at: '2026-11-19T20:00:00Z',
@@ -172,5 +172,18 @@ describe('the newsletter list as a CSV', () => {
     expect(head).toBe('email,joined,where,consent_version,consent_words');
     expect(row).toMatch(/^sam@example\.com,2026-12-09T00:00:00Z,title,1,Tell me when the next weird thing happens on the island\. \(An occasional email from Mike and Jim\. Leave any time\.\)$/);
     expect(letterCsv([{ email: 'a"b@x.co', at: '', source: 'title', consent: 9 }])).toContain('"a""b@x.co"');
+  });
+});
+
+describe('switchWords', () => {
+  const t = Date.parse('2027-01-15T20:00:00Z');
+  const s = (on: boolean, starts: string | null = null, ends: string | null = null) => ({ key: 'hunt:spine', on, starts, ends });
+  it('says what a switch does now', () => {
+    expect(switchWords(undefined, 'off (not ready yet)', t)).toEqual({ state: 'default', words: 'no switch: the code says off (not ready yet)' });
+    expect(switchWords(s(false), '', t).state).toBe('off');
+    expect(switchWords(s(true), '', t).words).toBe('on now, no end date');
+    expect(switchWords(s(true, null, '2027-01-25T20:00:00Z'), '', t).words).toMatch(/^on now · until Jan 25 \(10 days\)$/);
+    expect(switchWords(s(true, '2027-01-20T20:00:00Z'), '', t)).toMatchObject({ state: 'later', words: 'starts Jan 20' });
+    expect(switchWords(s(true, null, '2027-01-10T20:00:00Z'), '', t)).toMatchObject({ state: 'over' });
   });
 });

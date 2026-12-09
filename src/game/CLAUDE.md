@@ -176,5 +176,5 @@ no pong for ~a minute.
   or at a lat/lon, with its words and the hint to the next). One trail, in order: only the next find glints; {A} there puts it in
   **your pocket** (`src/game/pocket.ts`, localStorage, a mergeable set) and shows the story and the hint. Finishing gives the
   hunt's medal. Token and medal pixel art (16×16 grids) in `src/game/tokens.ts`, tested. Rules pure + tested in
-  `src/game/hunt.ts`. A hunt shows only with `ready: true` (and within its optional dates; with an `ends` date the pocket counts down, `endsWords`), or with `?hunt` in dev and previews.
+  `src/game/hunt.ts`. A hunt shows only with `ready: true` (and within its optional dates; with an `ends` date the pocket counts down, `endsWords`), or with `?hunt` in dev and previews. A **switch** on /admin/ (`hunt:<id>`, `src/net/switches.ts`) overrides `ready` and the dates without a deploy; `?on=hunt:spine` / `?off=` beat both.
   The pocket panel is POCKET in the rabbit corner (`src/ui/PocketPanel.tsx`). `__hunt` in dev; `?hunt&open=hunt` finds the next token.

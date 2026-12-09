@@ -7,6 +7,8 @@
  * admin page sends, `onNow` / `comingUp` pick what to show. Tested in board.test.ts.
  */
 
+import type { Switch } from './switches';
+
 export type Place = { label: string; lat: number; lon: number };
 
 export type Notice = {
@@ -23,9 +25,10 @@ export type Notice = {
   ends: string;
 };
 
-export type Board = { notices: Notice[]; updated_at: string | null; by: string | null };
+/** the notices, and the switches kept beside them (src/switches.ts) */
+export type Board = { notices: Notice[]; switches: Switch[]; updated_at: string | null; by: string | null };
 
-export const EMPTY_BOARD: Board = { notices: [], updated_at: null, by: null };
+export const EMPTY_BOARD: Board = { notices: [], switches: [], updated_at: null, by: null };
 
 export const LIMITS = { notices: 30, title: 80, body: 280, label: 60 } as const;
 /** a notice "coming up" shows this far ahead of its start */

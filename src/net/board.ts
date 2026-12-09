@@ -7,6 +7,7 @@
  * story log's photos) unless `?board=<url>` points somewhere (a fixture, a local relay's board).
  */
 import { onNow, type Notice } from '../../relay/src/board';
+import type { Switch } from '../../relay/src/switches';
 import { stored, store } from '../city/stored';
 import { APP_ID } from './counts';
 import { RELAY_URL } from './relay';
@@ -25,15 +26,15 @@ export function boardUrl(search: string): string {
 /** read it on this page? Always, except in a scripted browser with no `?board=` */
 export const boardHere = (search: string, scripted: boolean) => new URLSearchParams(search).has('board') || !scripted;
 
-/** the notices, or none if the board can't be reached (it never gets in the way) */
-export async function loadBoard(url: string): Promise<Notice[]> {
+/** the notices and the switches (src/net/switches.ts), or none if the board can't be reached (it never gets in the way) */
+export async function loadBoard(url: string): Promise<{ notices: Notice[]; switches: Switch[] }> {
   try {
     const r = await fetch(url, { signal: AbortSignal.timeout(6000) });
-    if (!r.ok) return [];
-    const body = (await r.json()) as { notices?: Notice[] };
-    return Array.isArray(body.notices) ? body.notices : [];
+    if (!r.ok) return { notices: [], switches: [] };
+    const body = (await r.json()) as { notices?: Notice[]; switches?: Switch[] };
+    return { notices: Array.isArray(body.notices) ? body.notices : [], switches: Array.isArray(body.switches) ? body.switches : [] };
   } catch {
-    return [];
+    return { notices: [], switches: [] };
   }
 }
 

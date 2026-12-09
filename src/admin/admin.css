@@ -47,7 +47,8 @@
 .board-notice.is-over { opacity: 0.6; }
 .board-notice legend { font-family: var(--pixel); font-size: 10px; padding: 0 6px; }
 .board-state { font-family: var(--body); font-size: 13px; background: var(--ink); color: var(--paper); padding: 1px 6px; margin-left: 6px; }
-.board-notice.is-on-now .board-state { background: #3d6b1f; }
+.board-notice.is-on-now .board-state, .switches-editor .is-on .board-state { background: #3d6b1f; }
+.switches-editor .is-default .board-state { background: transparent; color: var(--ink); border: 1px dashed var(--ink); }
 .board-notice label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; flex: 1; min-width: 160px; }
 .board-notice input, .board-notice textarea, .board-notice select { font-family: var(--body); font-size: 16px; padding: 6px 8px; border: 2px solid var(--ink); background: #fff; color: var(--ink); }
 .board-row { display: flex; gap: 12px; flex-wrap: wrap; }

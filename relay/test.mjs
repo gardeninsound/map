@@ -277,6 +277,21 @@ async function board() {
   assert(bad.status === 400 && /headline/.test((await bad.json()).error), 'a bad notice is refused, in words');
   assert((await fetch(`${HTTP}/board/${app}`, { method: 'POST' })).status === 405, 'the public board is read-only');
   console.log(' notice board: saved from admin, public copy leaves out what is over, bad notices refused ✓');
+
+  // switches, kept beside the notices (src/switches.ts)
+  const sw = [{ key: 'hunt:spine', on: true, starts: iso(-day), ends: null }];
+  const put2 = await fetch(`${HTTP}/admin/api/board/${app}`, { method: 'PUT', body: JSON.stringify({ notices, switches: sw }) });
+  assert(put2.ok && (await put2.json()).switches[0].key === 'hunt:spine', 'switches are saved with the board');
+  const keep = await fetch(`${HTTP}/admin/api/board/${app}`, { method: 'PUT', body: JSON.stringify({ notices }) });
+  assert((await keep.json()).switches.length === 1, 'saving only the notices keeps the switches');
+  const pub2 = await (await fetch(`${HTTP}/board/${app}`, { headers: { Origin: ORIGIN } })).json();
+  assert(pub2.switches?.[0]?.on === true, `the site reads the switches, got ${JSON.stringify(pub2)}`);
+  const badSw = await fetch(`${HTTP}/admin/api/board/${app}`, { method: 'PUT', body: JSON.stringify({ notices, switches: [{ key: 'Bad Key', on: true }] }) });
+  assert(badSw.status === 400 && /key/.test((await badSw.json()).error), 'a bad switch is refused, in words');
+  const only = await fetch(`${HTTP}/admin/api/board/${app}`, { method: 'PUT', body: JSON.stringify({ switches: [] }) });
+  const oj = await only.json();
+  assert(only.ok && oj.switches.length === 0 && oj.notices.length === 2, 'saving only the switches keeps the notices');
+  console.log(' switches: saved beside the notices, each saved without touching the other, public, bad ones refused ✓');
 }
 
 let failed = false;
