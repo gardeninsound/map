@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-09T20:13:33.294Z",
+  "generated_at": "2026-12-09T21:18:36.327Z",
   "changes": [
     {
       "pr": null,
@@ -5998,6 +5998,58 @@
         "arcade_cabinets_ready": 4,
         "source_lines": 31416,
         "commits": 134
+      }
+    },
+    {
+      "pr": 115,
+      "sha": "81026a26f9e5204b884c3e011dfb2716aabdab94",
+      "title": "Hunts: one at a time, nine finds plus a medal; a tree hunt parked for later",
+      "url": "https://github.com/gardeninsound/map/pull/115",
+      "merged_at": "2026-12-09T21:17:10Z",
+      "dir": "changes/2026-12-09-pr115-hunts-one-at-a-time-nine-finds-plus-a-me",
+      "ideas": [],
+      "summary": null,
+      "story": {
+        "askedVsMade": "Jim asked for one hunt at a time and a consistent 9–10 items, with the tree walk waiting for later. Made: `HUNT_FINDS = 9` with a test that every hunt matches, comments in the hunt rules and content, and a nine-tree shortlist with tokens in docs/ideas/admiral-tree-walk.md. No tree hunt is built yet.",
+        "mike": null,
+        "note": "Mike, the comment in src/content/hunts.ts now states the size rule. The tree shortlist is yours to change when we build it."
+      },
+      "authors": [
+        "Jim"
+      ],
+      "files": 4,
+      "additions": 37,
+      "deletions": 2,
+      "areas": [
+        "characters & map life",
+        "words & content",
+        "docs"
+      ],
+      "tags": [
+        "character",
+        "words",
+        "docs",
+        "behind-the-scenes"
+      ],
+      "shots": [
+        {
+          "query": "at=47.5612,-122.3868",
+          "lat": 47.5612,
+          "lon": -122.3868,
+          "label": "the Junction, where everyone starts",
+          "before": "changes/2026-12-09-pr115-hunts-one-at-a-time-nine-finds-plus-a-me/before-1.webp",
+          "after": "changes/2026-12-09-pr115-hunts-one-at-a-time-nine-finds-plus-a-me/after-1.webp",
+          "moving": "changes/2026-12-09-pr115-hunts-one-at-a-time-nine-finds-plus-a-me/moving-1.webp"
+        }
+      ],
+      "census": {
+        "spots": 15,
+        "plugins": 26,
+        "scenes": 13,
+        "content_files": 33,
+        "arcade_cabinets_ready": 4,
+        "source_lines": 31426,
+        "commits": 135
       }
     }
   ],

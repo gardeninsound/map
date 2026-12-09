@@ -2,7 +2,23 @@
 
 Every change that went live on [gardeninsound.website](https://gardeninsound.website), newest first, with the wish that started it, what was made, who made it, and how the spot looked before and after. Written automatically by [`.github/workflows/story.yml`](https://github.com/gardeninsound/map/blob/main/.github/workflows/story.yml) when a change merges; the raw records are in `changes/` and `wishes/`, and `story.json` indexes them all.
 
-**117** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+**118** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+
+---
+
+### Dec 9, 2026 · Hunts: one at a time, nine finds plus a medal; a tree hunt parked for later ([#115](https://github.com/gardeninsound/map/pull/115))
+
+**Asked vs made:** Jim asked for one hunt at a time and a consistent 9–10 items, with the tree walk waiting for later. Made: `HUNT_FINDS = 9` with a test that every hunt matches, comments in the hunt rules and content, and a nine-tree shortlist with tokens in docs/ideas/admiral-tree-walk.md. No tree hunt is built yet.
+
+Mike, the comment in src/content/hunts.ts now states the size rule. The tree shortlist is yours to change when we build it.
+
+| before · the Junction, where everyone starts | after |
+|---|---|
+| <img src="changes/2026-12-09-pr115-hunts-one-at-a-time-nine-finds-plus-a-me/before-1.webp" width="400"> | <img src="changes/2026-12-09-pr115-hunts-one-at-a-time-nine-finds-plus-a-me/after-1.webp" width="400"> |
+
+<img src="changes/2026-12-09-pr115-hunts-one-at-a-time-nine-finds-plus-a-me/moving-1.webp" width="400" alt="moving">
+
+<sub>Jim · 4 files, +37 −2 · characters & map life, words & content, docs · [record](changes/2026-12-09-pr115-hunts-one-at-a-time-nine-finds-plus-a-me/entry.json)</sub>
 
 ---
 

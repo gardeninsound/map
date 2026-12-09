@@ -1,0 +1,154 @@
+{
+  "schema": 1,
+  "kind": "change",
+  "sha": "81026a26f9e5204b884c3e011dfb2716aabdab94",
+  "parent": "105565549aeaf8308d17a2f31ded971923522759",
+  "pr": 115,
+  "title": "Hunts: one at a time, nine finds plus a medal; a tree hunt parked for later",
+  "url": "https://github.com/gardeninsound/map/pull/115",
+  "merged_at": "2026-12-09T21:17:10Z",
+  "body": "## Story\n\nIdea: Settle on one size for every hunt (nine finds plus a medal fill the pocket's two rows of five) and only run one at a time. Then park an Admiral Tree Walk hunt as a ready plan.\nWhere: /\nTags: behind-the-scenes\nAsked vs made: Jim asked for one hunt at a time and a consistent 9–10 items, with the tree walk waiting for later. Made: `HUNT_FINDS = 9` with a test that every hunt matches, comments in the hunt rules and content, and a nine-tree shortlist with tokens in docs/ideas/admiral-tree-walk.md. No tree hunt is built yet.\nMike:\nNote: Mike, the comment in src/content/hunts.ts now states the size rule. The tree shortlist is yours to change when we build it.",
+  "authors": [
+    {
+      "login": "vlandham"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "cb54766333c0637f1a9429b04320f70d0e81bf24",
+      "message": "Hunts: one at a time, 9 finds plus a medal each; the tree hunt parked in the ideas doc\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-09T21:14:52Z"
+    }
+  ],
+  "files": [
+    {
+      "path": "docs/ideas/admiral-tree-walk.md",
+      "status": "M",
+      "additions": 25,
+      "deletions": 0
+    },
+    {
+      "path": "src/content/hunts.ts",
+      "status": "M",
+      "additions": 2,
+      "deletions": 1
+    },
+    {
+      "path": "src/game/hunt.test.ts",
+      "status": "M",
+      "additions": 5,
+      "deletions": 1
+    },
+    {
+      "path": "src/game/hunt.ts",
+      "status": "M",
+      "additions": 5,
+      "deletions": 0
+    }
+  ],
+  "additions": 37,
+  "deletions": 2,
+  "areas": [
+    "characters & map life",
+    "words & content",
+    "docs"
+  ],
+  "branch": "hunt-size",
+  "opened_at": "2026-12-09T21:14:55Z",
+  "merged_by": "vlandham",
+  "summary": null,
+  "story": {
+    "ideas": [],
+    "where": [],
+    "askedVsMade": "Jim asked for one hunt at a time and a consistent 9–10 items, with the tree walk waiting for later. Made: `HUNT_FINDS = 9` with a test that every hunt matches, comments in the hunt rules and content, and a nine-tree shortlist with tokens in docs/ideas/admiral-tree-walk.md. No tree hunt is built yet.",
+    "mike": null,
+    "note": "Mike, the comment in src/content/hunts.ts now states the size rule. The tree shortlist is yours to change when we build it.",
+    "shots": true,
+    "tags": [
+      [
+        "+",
+        "behind-the-scenes"
+      ]
+    ],
+    "present": true,
+    "whereSaid": true
+  },
+  "ideas": [],
+  "requested_reviewers": [
+    "exit320-stack"
+  ],
+  "reviews": [],
+  "labels": [],
+  "discussion": [
+    {
+      "at": "2026-12-09T21:15:10Z",
+      "by": "github-actions[bot]",
+      "body": "**Preview** · updated for cb54766 (ready when the Preview check is green)\nhttps://pr-115-garden-preview.gardeninsound.workers.dev\n\ncharacter · words · docs · behind-the-scenes · 4 files, +37 −2 · touches Mike's area (`src/content/hunts.ts`)\n\n<sub>A full copy of the site: the other rabbits are the real ones, and the idea box files real issues (marked `[preview pr-115]`). Edit the description and this comment follows.</sub>\n",
+      "bot": true
+    }
+  ],
+  "preview_url": null,
+  "days_open": 0,
+  "made_with": {
+    "coauthors": [
+      "Claude Opus 5.5"
+    ],
+    "tools": [
+      "Claude Code"
+    ]
+  },
+  "census": {
+    "spots": 15,
+    "plugins": 26,
+    "scenes": 13,
+    "content_files": 33,
+    "arcade_cabinets_ready": 4,
+    "source_lines": 31426,
+    "commits": 135
+  },
+  "tags": [
+    "character",
+    "words",
+    "docs",
+    "behind-the-scenes"
+  ],
+  "where_from": "guessed",
+  "shots": [
+    {
+      "query": "at=47.5612,-122.3868",
+      "lat": 47.5612,
+      "lon": -122.3868,
+      "label": "the Junction, where everyone starts",
+      "guessed": true,
+      "before": "before-1.webp",
+      "after": "after-1.webp",
+      "moving": "moving-1.webp",
+      "problems": {
+        "before": [],
+        "after": []
+      },
+      "via": {
+        "before": "link",
+        "after": "link"
+      }
+    }
+  ],
+  "camera": {
+    "viewport": {
+      "width": 1280,
+      "height": 768
+    },
+    "zoom": 3,
+    "build": {
+      "before": "production",
+      "after": "production"
+    },
+    "note": "stills lossless; moving loop half size. A development build only where that commit's ?at= hook worked nowhere else. via 'way': a build from before ?open= links, walked in by pressing {A} at the place's `way`."
+  },
+  "first_recorded_at": "2026-12-09T21:18:11.395Z",
+  "earlier": [],
+  "recorded_at": "2026-12-09T21:18:11.395Z",
+  "recorded_by": "https://github.com/gardeninsound/map/actions/runs/48407368481"
+}
