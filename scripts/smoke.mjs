@@ -220,14 +220,32 @@ try {
   await page.route((u) => u.pathname === '/__gh/issues', reply([
     { number: 40, title: 'Idea: more dinosaurs', html_url: 'https://github.com/gardeninsound/map/issues/40', created_at: '2026-11-18T00:00:00Z', labels: [{ name: 'suggestion' }] },
   ]));
-  await page.goto(`${base}admin/?stats=/__stats&traffic=/__traffic&gh=/__gh`);
+  const day = 86_400_000;
+  await page.route((u) => u.pathname === '/__board', reply({
+    notices: [{ id: 'low-tide', title: 'Low tide at Alki', body: 'Bring something yellow.', where: { label: 'Alki Beach', lat: 47.5793, lon: -122.4093 },
+      starts: new Date(Date.now() - day).toISOString(), ends: new Date(Date.now() + day).toISOString() }],
+    updated_at: '2026-12-08T00:00:00Z', by: 'jim',
+  }));
+  await page.goto(`${base}admin/?stats=/__stats&traffic=/__traffic&gh=/__gh&board=/__board`);
+  await page.locator('.board-notice legend', { hasText: 'Low tide at Alki' }).waitFor({ timeout: 10_000 });
   await page.locator('.admin-rank', { hasText: 'l.instagram.com' }).waitFor({ timeout: 10_000 });
   await page.locator('.admin-top th', { hasText: 'the snack crow' }).waitFor({ timeout: 10_000 });
   await page.locator('.admin-pulls', { hasText: 'Check passed' }).waitFor({ timeout: 10_000 });
   await page.locator('.admin-list', { hasText: 'more dinosaurs' }).waitFor({ timeout: 10_000 });
   assertClean();
 
-  console.log(`smoke ok: boots, arcade, ${titles.length} cabinets, the bear, ?open= links, a sign's ride, the snack crow, /story/, /admin/`);
+  // the notice board (net/board.ts): on the title screen, then the crier on the map; GO THERE hops to the place
+  check('notice board → title card, crier');
+  await page.goto(`${base}?solo&board=/__board`);
+  await page.locator('.title-board', { hasText: 'Low tide at Alki' }).waitFor({ timeout: 10_000 });
+  await page.locator('.title-start').click();
+  await page.locator('.hud-spots').waitFor();
+  if (await page.locator('.dialog').count()) await dismiss('.dialog'); // Mike's welcome, where it's still a dialog
+  await page.locator('.crier button', { hasText: 'GO THERE' }).click({ timeout: 10_000 });
+  if (await page.locator('.crier').count()) throw new Error('the crier is still up after GO THERE');
+  assertClean();
+
+  console.log(`smoke ok: boots, arcade, ${titles.length} cabinets, the bear, ?open= links, a sign's ride, the snack crow, /story/, /admin/, the notice board`);
 } catch (e) {
   mkdirSync('screenshots/smoke', { recursive: true });
   await page.screenshot({ path: 'screenshots/smoke/failure.png' }).catch(() => {});

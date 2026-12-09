@@ -40,3 +40,21 @@
 .admin-rank li { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px dotted rgba(59, 31, 43, 0.3); }
 .admin-rank span { overflow-wrap: anywhere; }
 .admin-rank b { font-weight: 400; font-variant-numeric: tabular-nums; }
+
+/* the notice board's editor (BoardEditor.tsx) */
+.board-editor { display: flex; flex-direction: column; gap: 14px; }
+.board-notice { border: 2px solid var(--ink); background: var(--paper-2); padding: 12px 14px 14px; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.board-notice.is-over { opacity: 0.6; }
+.board-notice legend { font-family: var(--pixel); font-size: 10px; padding: 0 6px; }
+.board-state { font-family: var(--body); font-size: 13px; background: var(--ink); color: var(--paper); padding: 1px 6px; margin-left: 6px; }
+.board-notice.is-on-now .board-state { background: #3d6b1f; }
+.board-notice label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; flex: 1; min-width: 160px; }
+.board-notice input, .board-notice textarea, .board-notice select { font-family: var(--body); font-size: 16px; padding: 6px 8px; border: 2px solid var(--ink); background: #fff; color: var(--ink); }
+.board-row { display: flex; gap: 12px; flex-wrap: wrap; }
+.board-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.board-editor button { font-family: var(--body); font-size: 15px; padding: 6px 12px; background: var(--paper); color: var(--ink); border: 2px solid var(--ink); cursor: pointer; }
+.board-editor button:disabled { opacity: 0.5; cursor: default; }
+.board-editor .board-save:not(:disabled) { background: var(--ink); color: var(--paper); }
+.board-remove { align-self: flex-start; }
+.board-error { color: #b3261e; font-weight: 600; }
+.board-editor button:focus-visible, .board-notice input:focus-visible, .board-notice textarea:focus-visible, .board-notice select:focus-visible { outline: 3px dashed var(--pink); outline-offset: 2px; }

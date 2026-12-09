@@ -11,6 +11,7 @@ import {
   Minimap,
   NearbyCard,
   nearestSpot,
+  now as clockNow,
   StreetSign,
   TouchPad,
   type MapPlace,
@@ -40,6 +41,8 @@ import { createIsland, devHooks, pluginById, pluginIds, pluginList, targetsOf, t
 import { count, countKey, overlayKey } from './net/counts';
 import type { Visitors } from './game/plugins/visitors';
 import { store, storedFlag } from './city/stored';
+import { boardHere, boardUrl, comingUp, heardIds, loadBoard, markHeard, onNow, toCall, type Notice } from './net/board';
+import { BoardCard, Crier } from './ui/Crier';
 
 type Overlay =
   | { kind: 'none' }
@@ -136,6 +139,17 @@ export default function App() {
   const [muted, setMuted] = useState(sounds.isMuted());
   const touch = isTouch();
   const [island, setIsland] = useState<Island | null>(null);
+  // the notice board (net/board.ts): what's on, from /admin/; the crier calls each notice once
+  const [notices, setNotices] = useState<Notice[]>([]);
+  const [heard, setHeard] = useState(heardIds);
+  useEffect(() => {
+    if (!boardHere(location.search, navigator.webdriver)) return;
+    let live = true;
+    void loadBoard(boardUrl(location.search)).then((n) => live && setNotices(n));
+    return () => {
+      live = false;
+    };
+  }, []);
 
   useEffect(() => bindKeyboard(), []);
 
@@ -391,6 +405,9 @@ export default function App() {
   const openSpots = spots?.open ?? [];
   const landmarkPlaces = useMemo(() => (game ? mapLandmarks(game.world.landmarks) : []), [game]);
 
+  const boardNow = clockNow();
+  const calling = started && overlay.kind === 'none' ? toCall(notices, heard, boardNow) : null;
+
   const Scene = overlay.kind === 'scene' && overlay.loc.experience ? experiences[overlay.loc.experience] : null;
 
   return (
@@ -528,6 +545,24 @@ export default function App() {
               />
             )}
           </div>
+          {calling && game && (
+            <Crier
+              key={calling.id}
+              notice={calling}
+              now={boardNow}
+              onGo={
+                calling.where
+                  ? () => {
+                      sounds.confirm();
+                      game.teleport(world.project(calling.where!.lat, calling.where!.lon));
+                      input.clear();
+                      setMapOpen(false);
+                    }
+                  : null
+              }
+              onDone={() => setHeard((h) => markHeard(calling.id, h))}
+            />
+          )}
           <p className="attribution">{world.attribution}</p>
         </>
       )}
@@ -614,7 +649,7 @@ export default function App() {
 
       {pelican && game && overlay.kind === 'none' && <Pelican game={game} onDone={() => setPelican(false)} />}
 
-      {!started && <TitleScreen onStart={start} />}
+      {!started && <TitleScreen onStart={start} board={<BoardCard on={onNow(notices, boardNow)} soon={comingUp(notices, boardNow)} now={boardNow} />} />}
     </main>
   );
 }
