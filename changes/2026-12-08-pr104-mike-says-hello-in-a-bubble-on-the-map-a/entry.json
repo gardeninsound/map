@@ -1,0 +1,182 @@
+{
+  "schema": 1,
+  "kind": "change",
+  "sha": "b24e396c2a792f0110093c59850cd9bec79f1338",
+  "parent": "80848aff1998e5a0126a6676544bdbddea87b526",
+  "pr": 104,
+  "title": "Mike says hello in a bubble on the map, and you can walk right away",
+  "url": "https://github.com/gardeninsound/map/pull/104",
+  "merged_at": "2026-12-09T00:34:40Z",
+  "body": "When you press start, Mike pops up beside your rabbit and says hello in a speech bubble. He used to say it in a dialog that stopped you until you dismissed it. Now you can walk away while he talks. After 5 seconds he blinks out. On a first visit, the arrow pointing to the nearest art spot shows at the same time. Links that drop you somewhere (`?at=`, `?open=`) skip him.\n\nThe bubble uses the map's tiny font, which has only capitals and no commas, so his line now reads \"GO CHECK IT OUT SUNSHINE!\" (`src/content/locations.ts`, Mike's to rewrite).\n\n## Story\nIdea:\nWhere: title\nTags: character\nAsked vs made: Jim found the blocking welcome annoying and asked for a greeting that doesn't stop you. Mike now stands on the map and talks in a bubble, like the pegasus does.\nMike:\nNote: The pure timing lives in `src/game/mikeHello.ts`, with tests.\n",
+  "authors": [
+    {
+      "login": "vlandham"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "c21ddda65b0f53f1a804b29b78186495375e040c",
+      "message": "Mike says hello in a bubble on the map, and you can walk right away\n\nPressing start used to open a dialog with Mike's line, which stopped the rabbit until you\ndismissed it. Now Mike pops up beside your rabbit, says it in a tiny-font bubble for 5 s and\nblinks out (game/mikeHello.ts, pure + tested; plugin game/plugins/mikeHello.ts). The first-visit\nhint arrow shows at the same time. Links that drop you somewhere skip him.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-09T00:03:35Z"
+    }
+  ],
+  "files": [
+    {
+      "path": "scripts/smoke.mjs",
+      "status": "M",
+      "additions": 2,
+      "deletions": 1
+    },
+    {
+      "path": "src/App.tsx",
+      "status": "M",
+      "additions": 12,
+      "deletions": 11
+    },
+    {
+      "path": "src/content/locations.ts",
+      "status": "M",
+      "additions": 4,
+      "deletions": 3
+    },
+    {
+      "path": "src/game/CLAUDE.md",
+      "status": "M",
+      "additions": 4,
+      "deletions": 2
+    },
+    {
+      "path": "src/game/mikeHello.test.ts",
+      "status": "A",
+      "additions": 38,
+      "deletions": 0
+    },
+    {
+      "path": "src/game/mikeHello.ts",
+      "status": "A",
+      "additions": 49,
+      "deletions": 0
+    },
+    {
+      "path": "src/game/plugins/index.ts",
+      "status": "M",
+      "additions": 3,
+      "deletions": 0
+    },
+    {
+      "path": "src/game/plugins/mikeHello.ts",
+      "status": "A",
+      "additions": 56,
+      "deletions": 0
+    }
+  ],
+  "additions": 168,
+  "deletions": 17,
+  "areas": [
+    "characters & map life",
+    "words & content",
+    "tools"
+  ],
+  "branch": "welcome-bubble",
+  "opened_at": "2026-12-09T00:32:38Z",
+  "merged_by": "vlandham",
+  "summary": "When you press start, Mike pops up beside your rabbit and says hello in a speech bubble. He used to say it in a dialog that stopped you until you dismissed it. Now you can walk away while he talks. After 5 seconds he blinks out. On a first visit, the arrow pointing to the nearest art spot shows at the same time. Links that drop you somewhere (`?at=`, `?open=`) skip him.\n\nThe bubble uses the map's tiny font, which has only capitals and no commas, so his line now reads \"GO CHECK IT OUT SUNSHINE!\" (`src/content/locations.ts`, Mike's to rewrite).",
+  "story": {
+    "ideas": [],
+    "where": [
+      {
+        "query": "title",
+        "label": "the title screen"
+      }
+    ],
+    "askedVsMade": "Jim found the blocking welcome annoying and asked for a greeting that doesn't stop you. Mike now stands on the map and talks in a bubble, like the pegasus does.",
+    "mike": null,
+    "note": "The pure timing lives in `src/game/mikeHello.ts`, with tests.",
+    "shots": true,
+    "tags": [
+      [
+        "+",
+        "character"
+      ]
+    ],
+    "present": true,
+    "whereSaid": true
+  },
+  "ideas": [],
+  "requested_reviewers": [
+    "exit320-stack"
+  ],
+  "reviews": [],
+  "labels": [],
+  "discussion": [
+    {
+      "at": "2026-12-09T00:32:49Z",
+      "by": "github-actions[bot]",
+      "body": "**Preview** · updated for c21ddda (ready when the Preview check is green)\nhttps://pr-104-garden-preview.gardeninsound.workers.dev\n\ncharacter · words · code · 8 files, +168 −17 · touches Mike's area (`src/content/locations.ts`)\n\n<sub>A full copy of the site: the other rabbits are the real ones, and the idea box files real issues (marked `[preview pr-104]`). Edit the description and this comment follows.</sub>\n",
+      "bot": true
+    }
+  ],
+  "preview_url": null,
+  "days_open": 0,
+  "made_with": {
+    "coauthors": [
+      "Claude Opus 5.5"
+    ],
+    "tools": [
+      "Claude Code"
+    ]
+  },
+  "census": {
+    "spots": 15,
+    "plugins": 25,
+    "scenes": 13,
+    "content_files": 30,
+    "arcade_cabinets_ready": 4,
+    "source_lines": 29120,
+    "commits": 126
+  },
+  "tags": [
+    "character",
+    "words",
+    "code"
+  ],
+  "where_from": "pr",
+  "shots": [
+    {
+      "query": "title",
+      "lat": null,
+      "lon": null,
+      "label": "the title screen",
+      "guessed": false,
+      "before": "before-1.webp",
+      "after": "after-1.webp",
+      "moving": "moving-1.webp",
+      "problems": {
+        "before": [],
+        "after": []
+      },
+      "via": {
+        "before": "link",
+        "after": "link"
+      }
+    }
+  ],
+  "camera": {
+    "viewport": {
+      "width": 1280,
+      "height": 768
+    },
+    "zoom": 3,
+    "build": {
+      "before": "production",
+      "after": "production"
+    },
+    "note": "stills lossless; moving loop half size. A development build only where that commit's ?at= hook worked nowhere else. via 'way': a build from before ?open= links, walked in by pressing {A} at the place's `way`."
+  },
+  "first_recorded_at": "2026-12-09T00:35:13.288Z",
+  "earlier": [],
+  "recorded_at": "2026-12-09T00:35:13.288Z",
+  "recorded_by": "https://github.com/gardeninsound/map/actions/runs/48197269654"
+}

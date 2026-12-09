@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-08T21:58:19.846Z",
+  "generated_at": "2026-12-09T00:35:55.992Z",
   "changes": [
     {
       "pr": null,
@@ -5558,6 +5558,113 @@
         "arcade_cabinets_ready": 4,
         "source_lines": 28972,
         "commits": 125
+      }
+    },
+    {
+      "pr": 104,
+      "sha": "b24e396c2a792f0110093c59850cd9bec79f1338",
+      "title": "Mike says hello in a bubble on the map, and you can walk right away",
+      "url": "https://github.com/gardeninsound/map/pull/104",
+      "merged_at": "2026-12-09T00:34:40Z",
+      "dir": "changes/2026-12-08-pr104-mike-says-hello-in-a-bubble-on-the-map-a",
+      "ideas": [],
+      "summary": "When you press start, Mike pops up beside your rabbit and says hello in a speech bubble. He used to say it in a dialog that stopped you until you dismissed it. Now you can walk away while he talks. After 5 seconds he blinks out. On a first visit, the arrow pointing to the nearest art spot shows at the same time. Links that drop you somewhere (`?at=`, `?open=`) skip him.\n\nThe bubble uses the map's tiny font, which has only capitals and no commas, so his line now reads \"GO CHECK IT OUT SUNSHINE!\" (`src/content/locations.ts`, Mike's to rewrite).",
+      "story": {
+        "askedVsMade": "Jim found the blocking welcome annoying and asked for a greeting that doesn't stop you. Mike now stands on the map and talks in a bubble, like the pegasus does.",
+        "mike": null,
+        "note": "The pure timing lives in `src/game/mikeHello.ts`, with tests."
+      },
+      "authors": [
+        "Jim"
+      ],
+      "files": 8,
+      "additions": 168,
+      "deletions": 17,
+      "areas": [
+        "characters & map life",
+        "words & content",
+        "tools"
+      ],
+      "tags": [
+        "character",
+        "words",
+        "code"
+      ],
+      "shots": [
+        {
+          "query": "title",
+          "lat": null,
+          "lon": null,
+          "label": "the title screen",
+          "before": "changes/2026-12-08-pr104-mike-says-hello-in-a-bubble-on-the-map-a/before-1.webp",
+          "after": "changes/2026-12-08-pr104-mike-says-hello-in-a-bubble-on-the-map-a/after-1.webp",
+          "moving": "changes/2026-12-08-pr104-mike-says-hello-in-a-bubble-on-the-map-a/moving-1.webp"
+        }
+      ],
+      "census": {
+        "spots": 15,
+        "plugins": 25,
+        "scenes": 13,
+        "content_files": 30,
+        "arcade_cabinets_ready": 4,
+        "source_lines": 29120,
+        "commits": 126
+      }
+    },
+    {
+      "pr": 106,
+      "sha": "5663640b23e9978390d82123f9de867530f7b695",
+      "title": "A notice board for what's on the island: written on /admin/, called out by a crier",
+      "url": "https://github.com/gardeninsound/map/pull/106",
+      "merged_at": "2026-12-09T00:34:47Z",
+      "dir": "changes/2026-12-08-pr106-a-notice-board-for-whats-on-the-island-w",
+      "ideas": [],
+      "summary": "A notice board for what's on the island. Mike and Jim post notices on /admin/ in a new \"On the island now\" section. Each notice has a headline, a few words, an optional place and when it runs. The title screen lists what's on now and anything starting within a week. On the map, a crier card (\"HEAR YE! HEAR YE!\") calls out each current notice once per browser, with GO THERE when it has a place. It never stops you walking. With nothing posted, nothing shows.\n\nThe relay keeps the board (a `NoticeBoard` Durable Object; rules in `relay/src/board.ts`, tested) behind the same Access login as the admin page. The site reads a public copy that leaves out anything that's over, cached for a minute. **The relay is already deployed** with this change.\n\nThis branch also includes #104 and #105 (merged in to avoid conflicts).",
+      "story": {
+        "askedVsMade": "This is the first piece of the \"seasons\" plan: a schedule plus a crier, configured from admin. Hunts, prompts and decrees can build on it.",
+        "mike": null,
+        "note": "The crier's own words (kicker, buttons, title card heading) are in `src/content/board.ts`. The relay's locked-admin test now expects \"not signed in\", because Access is set up."
+      },
+      "authors": [
+        "Jim"
+      ],
+      "files": 24,
+      "additions": 1030,
+      "deletions": 93,
+      "areas": [
+        "ui",
+        "words & content",
+        "relay",
+        "docs",
+        "tools"
+      ],
+      "tags": [
+        "words",
+        "ui",
+        "multiplayer",
+        "code",
+        "docs",
+        "festival"
+      ],
+      "shots": [
+        {
+          "query": "title",
+          "lat": null,
+          "lon": null,
+          "label": "the title screen",
+          "before": "changes/2026-12-08-pr106-a-notice-board-for-whats-on-the-island-w/before-1.webp",
+          "after": "changes/2026-12-08-pr106-a-notice-board-for-whats-on-the-island-w/after-1.webp",
+          "moving": "changes/2026-12-08-pr106-a-notice-board-for-whats-on-the-island-w/moving-1.webp"
+        }
+      ],
+      "census": {
+        "spots": 15,
+        "plugins": 25,
+        "scenes": 13,
+        "content_files": 31,
+        "arcade_cabinets_ready": 4,
+        "source_lines": 29683,
+        "commits": 127
       }
     }
   ],

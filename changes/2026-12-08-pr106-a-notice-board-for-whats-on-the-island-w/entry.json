@@ -1,0 +1,315 @@
+{
+  "schema": 1,
+  "kind": "change",
+  "sha": "5663640b23e9978390d82123f9de867530f7b695",
+  "parent": "b24e396c2a792f0110093c59850cd9bec79f1338",
+  "pr": 106,
+  "title": "A notice board for what's on the island: written on /admin/, called out by a crier",
+  "url": "https://github.com/gardeninsound/map/pull/106",
+  "merged_at": "2026-12-09T00:34:47Z",
+  "body": "A notice board for what's on the island. Mike and Jim post notices on /admin/ in a new \"On the island now\" section. Each notice has a headline, a few words, an optional place and when it runs. The title screen lists what's on now and anything starting within a week. On the map, a crier card (\"HEAR YE! HEAR YE!\") calls out each current notice once per browser, with GO THERE when it has a place. It never stops you walking. With nothing posted, nothing shows.\n\nThe relay keeps the board (a `NoticeBoard` Durable Object; rules in `relay/src/board.ts`, tested) behind the same Access login as the admin page. The site reads a public copy that leaves out anything that's over, cached for a minute. **The relay is already deployed** with this change.\n\nThis branch also includes #104 and #105 (merged in to avoid conflicts).\n\n## Story\nIdea:\nWhere: title\nTags: ui, festival\nAsked vs made: This is the first piece of the \"seasons\" plan: a schedule plus a crier, configured from admin. Hunts, prompts and decrees can build on it.\nMike:\nNote: The crier's own words (kicker, buttons, title card heading) are in `src/content/board.ts`. The relay's locked-admin test now expects \"not signed in\", because Access is set up.\n",
+  "authors": [
+    {
+      "login": "vlandham"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "c21ddda65b0f53f1a804b29b78186495375e040c",
+      "message": "Mike says hello in a bubble on the map, and you can walk right away\n\nPressing start used to open a dialog with Mike's line, which stopped the rabbit until you\ndismissed it. Now Mike pops up beside your rabbit, says it in a tiny-font bubble for 5 s and\nblinks out (game/mikeHello.ts, pure + tested; plugin game/plugins/mikeHello.ts). The first-visit\nhint arrow shows at the same time. Links that drop you somewhere skip him.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-09T00:03:35Z"
+    },
+    {
+      "sha": "ed3d30beb09a06e31e32d6781dd4eb4a62c240bc",
+      "message": "Your rabbit's own corner: LOOK, SAY and the other rabbits, bottom left\n\nThe top bar now holds only the map's things (SPOTS, MAP, IDEA, sound). LOOK (showing your rabbit\nas dressed), SAY and \"N OTHER RABBITS HERE\" move to a corner of their own, bottom left, with their\npanels opening above (ui/RabbitCorner.tsx). On touch screens the corner sits above the D-pad and\nSAY is a round heart above the A button. Tapping your own rabbit opens LOOK (hitsRabbit, tested).\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-09T00:07:09Z"
+    },
+    {
+      "sha": "d4c1fb690dc9a02ae6b77907b1c951545435ffb2",
+      "message": "A notice board for what's on the island: written on /admin/, shown on the title screen, called out by a crier\n\nMike and Jim post notices on /admin/ (\"On the island now\"): a headline, a few words, an optional\nplace and when it runs. The relay keeps them (a NoticeBoard Durable Object; rules in\nrelay/src/board.ts, tested) behind the same Access login; the site reads a public copy that leaves\nout anything over. The title screen lists what's on now and this week; on the map a crier card\ncalls out each notice once per browser, with GO THERE for its place. Nothing posted, nothing shows.\n\nAlso: the relay test's locked-admin check accepts \"not signed in\" now that Access is set up.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-09T00:28:38Z"
+    },
+    {
+      "sha": "fe0459798b0673b6a1d1b9df0b3275fc937f3fc6",
+      "message": "Merge branch 'welcome-bubble' into rabbit-corner",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-09T00:30:54Z"
+    },
+    {
+      "sha": "b330276633d6f8e2277832d19677040b925c83d2",
+      "message": "Merge branch 'rabbit-corner' into island-crier\n\n# Conflicts:\n#\tsrc/App.tsx\n#\tsrc/styles.css\n#\tsrc/ui/CLAUDE.md",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-09T00:32:18Z"
+    }
+  ],
+  "files": [
+    {
+      "path": "CLAUDE.md",
+      "status": "M",
+      "additions": 2,
+      "deletions": 1
+    },
+    {
+      "path": "relay/README.md",
+      "status": "M",
+      "additions": 14,
+      "deletions": 0
+    },
+    {
+      "path": "relay/src/board.test.ts",
+      "status": "A",
+      "additions": 58,
+      "deletions": 0
+    },
+    {
+      "path": "relay/src/board.ts",
+      "status": "A",
+      "additions": 87,
+      "deletions": 0
+    },
+    {
+      "path": "relay/src/index.ts",
+      "status": "M",
+      "additions": 46,
+      "deletions": 2
+    },
+    {
+      "path": "relay/src/noticeBoard.ts",
+      "status": "A",
+      "additions": 19,
+      "deletions": 0
+    },
+    {
+      "path": "relay/test.mjs",
+      "status": "M",
+      "additions": 32,
+      "deletions": 1
+    },
+    {
+      "path": "relay/wrangler.jsonc",
+      "status": "M",
+      "additions": 5,
+      "deletions": 3
+    },
+    {
+      "path": "scripts/smoke.mjs",
+      "status": "M",
+      "additions": 20,
+      "deletions": 2
+    },
+    {
+      "path": "src/App.tsx",
+      "status": "M",
+      "additions": 77,
+      "deletions": 77
+    },
+    {
+      "path": "src/admin/AdminPage.tsx",
+      "status": "M",
+      "additions": 8,
+      "deletions": 1
+    },
+    {
+      "path": "src/admin/BoardEditor.tsx",
+      "status": "A",
+      "additions": 155,
+      "deletions": 0
+    },
+    {
+      "path": "src/admin/admin.css",
+      "status": "M",
+      "additions": 18,
+      "deletions": 0
+    },
+    {
+      "path": "src/admin/model.test.ts",
+      "status": "M",
+      "additions": 33,
+      "deletions": 1
+    },
+    {
+      "path": "src/admin/model.ts",
+      "status": "M",
+      "additions": 48,
+      "deletions": 2
+    },
+    {
+      "path": "src/content/board.ts",
+      "status": "A",
+      "additions": 14,
+      "deletions": 0
+    },
+    {
+      "path": "src/net/board.test.ts",
+      "status": "A",
+      "additions": 35,
+      "deletions": 0
+    },
+    {
+      "path": "src/net/board.ts",
+      "status": "A",
+      "additions": 88,
+      "deletions": 0
+    },
+    {
+      "path": "src/styles.css",
+      "status": "M",
+      "additions": 72,
+      "deletions": 0
+    },
+    {
+      "path": "src/ui/CLAUDE.md",
+      "status": "M",
+      "additions": 11,
+      "deletions": 1
+    },
+    {
+      "path": "src/ui/Crier.tsx",
+      "status": "A",
+      "additions": 57,
+      "deletions": 0
+    },
+    {
+      "path": "src/ui/RabbitCorner.test.tsx",
+      "status": "A",
+      "additions": 13,
+      "deletions": 0
+    },
+    {
+      "path": "src/ui/RabbitCorner.tsx",
+      "status": "A",
+      "additions": 114,
+      "deletions": 0
+    },
+    {
+      "path": "src/ui/TitleScreen.tsx",
+      "status": "M",
+      "additions": 4,
+      "deletions": 2
+    }
+  ],
+  "additions": 1030,
+  "deletions": 93,
+  "areas": [
+    "ui",
+    "words & content",
+    "relay",
+    "docs",
+    "tools"
+  ],
+  "branch": "island-crier",
+  "opened_at": "2026-12-09T00:32:45Z",
+  "merged_by": "vlandham",
+  "summary": "A notice board for what's on the island. Mike and Jim post notices on /admin/ in a new \"On the island now\" section. Each notice has a headline, a few words, an optional place and when it runs. The title screen lists what's on now and anything starting within a week. On the map, a crier card (\"HEAR YE! HEAR YE!\") calls out each current notice once per browser, with GO THERE when it has a place. It never stops you walking. With nothing posted, nothing shows.\n\nThe relay keeps the board (a `NoticeBoard` Durable Object; rules in `relay/src/board.ts`, tested) behind the same Access login as the admin page. The site reads a public copy that leaves out anything that's over, cached for a minute. **The relay is already deployed** with this change.\n\nThis branch also includes #104 and #105 (merged in to avoid conflicts).",
+  "story": {
+    "ideas": [],
+    "where": [
+      {
+        "query": "title",
+        "label": "the title screen"
+      }
+    ],
+    "askedVsMade": "This is the first piece of the \"seasons\" plan: a schedule plus a crier, configured from admin. Hunts, prompts and decrees can build on it.",
+    "mike": null,
+    "note": "The crier's own words (kicker, buttons, title card heading) are in `src/content/board.ts`. The relay's locked-admin test now expects \"not signed in\", because Access is set up.",
+    "shots": true,
+    "tags": [
+      [
+        "+",
+        "ui"
+      ],
+      [
+        "+",
+        "festival"
+      ]
+    ],
+    "present": true,
+    "whereSaid": true
+  },
+  "ideas": [],
+  "requested_reviewers": [
+    "exit320-stack"
+  ],
+  "reviews": [],
+  "labels": [],
+  "discussion": [
+    {
+      "at": "2026-12-09T00:32:57Z",
+      "by": "github-actions[bot]",
+      "body": "**Preview** · updated for b330276 (ready when the Preview check is green)\nhttps://pr-106-garden-preview.gardeninsound.workers.dev\n\ncharacter · words · ui · multiplayer · code · docs · festival · 30 files, +1198 −110 · touches Mike's area (`src/content/board.ts`, `src/content/locations.ts`)\n\n<sub>A full copy of the site: the other rabbits are the real ones, and the idea box files real issues (marked `[preview pr-106]`). Edit the description and this comment follows.</sub>\n",
+      "bot": true
+    }
+  ],
+  "preview_url": null,
+  "days_open": 0,
+  "made_with": {
+    "coauthors": [
+      "Claude Opus 5.5"
+    ],
+    "tools": [
+      "Claude Code"
+    ]
+  },
+  "census": {
+    "spots": 15,
+    "plugins": 25,
+    "scenes": 13,
+    "content_files": 31,
+    "arcade_cabinets_ready": 4,
+    "source_lines": 29683,
+    "commits": 127
+  },
+  "tags": [
+    "words",
+    "ui",
+    "multiplayer",
+    "code",
+    "docs",
+    "festival"
+  ],
+  "where_from": "pr",
+  "shots": [
+    {
+      "query": "title",
+      "lat": null,
+      "lon": null,
+      "label": "the title screen",
+      "guessed": false,
+      "before": "before-1.webp",
+      "after": "after-1.webp",
+      "moving": "moving-1.webp",
+      "problems": {
+        "before": [],
+        "after": []
+      },
+      "via": {
+        "before": "link",
+        "after": "link"
+      }
+    }
+  ],
+  "camera": {
+    "viewport": {
+      "width": 1280,
+      "height": 768
+    },
+    "zoom": 3,
+    "build": {
+      "before": "production",
+      "after": "production"
+    },
+    "note": "stills lossless; moving loop half size. A development build only where that commit's ?at= hook worked nowhere else. via 'way': a build from before ?open= links, walked in by pressing {A} at the place's `way`."
+  },
+  "first_recorded_at": "2026-12-09T00:35:13.288Z",
+  "earlier": [],
+  "recorded_at": "2026-12-09T00:35:13.288Z",
+  "recorded_by": "https://github.com/gardeninsound/map/actions/runs/48197269654"
+}

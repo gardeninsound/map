@@ -2,7 +2,39 @@
 
 Every change that went live on [gardeninsound.website](https://gardeninsound.website), newest first, with the wish that started it, what was made, who made it, and how the spot looked before and after. Written automatically by [`.github/workflows/story.yml`](https://github.com/gardeninsound/map/blob/main/.github/workflows/story.yml) when a change merges; the raw records are in `changes/` and `wishes/`, and `story.json` indexes them all.
 
-**108** changes · **13** wishes from visitors, **11** answered · **1** still waiting
+**110** changes · **13** wishes from visitors, **11** answered · **1** still waiting
+
+---
+
+### Dec 8, 2026 · A notice board for what's on the island: written on /admin/, called out by a crier ([#106](https://github.com/gardeninsound/map/pull/106))
+
+**Asked vs made:** This is the first piece of the "seasons" plan: a schedule plus a crier, configured from admin. Hunts, prompts and decrees can build on it.
+
+The crier's own words (kicker, buttons, title card heading) are in `src/content/board.ts`. The relay's locked-admin test now expects "not signed in", because Access is set up.
+
+| before · the title screen | after |
+|---|---|
+| <img src="changes/2026-12-08-pr106-a-notice-board-for-whats-on-the-island-w/before-1.webp" width="400"> | <img src="changes/2026-12-08-pr106-a-notice-board-for-whats-on-the-island-w/after-1.webp" width="400"> |
+
+<img src="changes/2026-12-08-pr106-a-notice-board-for-whats-on-the-island-w/moving-1.webp" width="400" alt="moving">
+
+<sub>Jim · 24 files, +1030 −93 · ui, words & content, relay, docs, tools · [record](changes/2026-12-08-pr106-a-notice-board-for-whats-on-the-island-w/entry.json)</sub>
+
+---
+
+### Dec 8, 2026 · Mike says hello in a bubble on the map, and you can walk right away ([#104](https://github.com/gardeninsound/map/pull/104))
+
+**Asked vs made:** Jim found the blocking welcome annoying and asked for a greeting that doesn't stop you. Mike now stands on the map and talks in a bubble, like the pegasus does.
+
+The pure timing lives in `src/game/mikeHello.ts`, with tests.
+
+| before · the title screen | after |
+|---|---|
+| <img src="changes/2026-12-08-pr104-mike-says-hello-in-a-bubble-on-the-map-a/before-1.webp" width="400"> | <img src="changes/2026-12-08-pr104-mike-says-hello-in-a-bubble-on-the-map-a/after-1.webp" width="400"> |
+
+<img src="changes/2026-12-08-pr104-mike-says-hello-in-a-bubble-on-the-map-a/moving-1.webp" width="400" alt="moving">
+
+<sub>Jim · 8 files, +168 −17 · characters & map life, words & content, tools · [record](changes/2026-12-08-pr104-mike-says-hello-in-a-bubble-on-the-map-a/entry.json)</sub>
 
 ---
 
