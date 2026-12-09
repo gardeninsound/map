@@ -2,7 +2,15 @@
 
 Every change that went live on [gardeninsound.website](https://gardeninsound.website), newest first, with the wish that started it, what was made, who made it, and how the spot looked before and after. Written automatically by [`.github/workflows/story.yml`](https://github.com/gardeninsound/map/blob/main/.github/workflows/story.yml) when a change merges; the raw records are in `changes/` and `wishes/`, and `story.json` indexes them all.
 
-**111** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+**112** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+
+---
+
+### Dec 8, 2026 · Admin: who's waiting to hear back sits under each wish ([#109](https://github.com/gardeninsound/map/pull/109))
+
+**Asked vs made:** Jim asked to combine the two lists, so now there's one.
+
+<sub>Jim · 7 files, +65 −38 · idea box, docs, tools · [record](changes/2026-12-08-pr109-admin-whos-waiting-to-hear-back-sits-und/entry.json)</sub>
 
 ---
 

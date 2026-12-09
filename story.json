@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-09T01:12:51.568Z",
+  "generated_at": "2026-12-09T01:13:54.376Z",
   "changes": [
     {
       "pr": null,
@@ -5723,6 +5723,46 @@
         "arcade_cabinets_ready": 4,
         "source_lines": 29989,
         "commits": 128
+      }
+    },
+    {
+      "pr": 109,
+      "sha": "35854224f3605aabcb31655e4731630795a0498b",
+      "title": "Admin: who's waiting to hear back sits under each wish",
+      "url": "https://github.com/gardeninsound/map/pull/109",
+      "merged_at": "2026-12-09T01:13:12Z",
+      "dir": "changes/2026-12-08-pr109-admin-whos-waiting-to-hear-back-sits-und",
+      "ideas": [],
+      "summary": "On /admin/, \"Waiting to hear back\" is now part of \"Wishes waiting in the idea box\". Each open wish shows the addresses that asked to hear when it's built, with a forget button. A wish that was just closed shows separately until its email goes out within the hour.",
+      "story": {
+        "askedVsMade": "Jim asked to combine the two lists, so now there's one.",
+        "mike": null,
+        "note": null
+      },
+      "authors": [
+        "Jim"
+      ],
+      "files": 7,
+      "additions": 65,
+      "deletions": 38,
+      "areas": [
+        "idea box",
+        "docs",
+        "tools"
+      ],
+      "tags": [
+        "idea-box",
+        "behind-the-scenes"
+      ],
+      "shots": [],
+      "census": {
+        "spots": 15,
+        "plugins": 25,
+        "scenes": 13,
+        "content_files": 31,
+        "arcade_cabinets_ready": 4,
+        "source_lines": 30016,
+        "commits": 129
       }
     }
   ],

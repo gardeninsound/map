@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "kind": "change",
+  "sha": "35854224f3605aabcb31655e4731630795a0498b",
+  "parent": "83a2433f4e1a5ce3e80003e1545a35b9049d0171",
+  "pr": 109,
+  "title": "Admin: who's waiting to hear back sits under each wish",
+  "url": "https://github.com/gardeninsound/map/pull/109",
+  "merged_at": "2026-12-09T01:13:12Z",
+  "body": "On /admin/, \"Waiting to hear back\" is now part of \"Wishes waiting in the idea box\". Each open wish shows the addresses that asked to hear when it's built, with a forget button. A wish that was just closed shows separately until its email goes out within the hour.\n\n## Story\nIdea:\nWhere: none\nTags: behind-the-scenes\nAsked vs made: Jim asked to combine the two lists, so now there's one.\nMike:\nNote:\n",
+  "authors": [
+    {
+      "login": "vlandham"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "48479883faf4f3b29bd105aa780b05345020df88",
+      "message": "Admin: who's waiting to hear back sits under each wish\n\nOne list instead of two: each open wish in \"Wishes waiting in the idea box\" shows the addresses\nwaiting on it, with forget; a wish just closed shows apart until its email goes out.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-09T01:08:43Z"
+    }
+  ],
+  "files": [
+    {
+      "path": "CLAUDE.md",
+      "status": "M",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "path": "scripts/smoke.mjs",
+      "status": "M",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "path": "src/admin/AdminPage.tsx",
+      "status": "M",
+      "additions": 28,
+      "deletions": 5
+    },
+    {
+      "path": "src/admin/WaitingList.tsx",
+      "status": "M",
+      "additions": 18,
+      "deletions": 29
+    },
+    {
+      "path": "src/admin/model.test.ts",
+      "status": "M",
+      "additions": 10,
+      "deletions": 1
+    },
+    {
+      "path": "src/admin/model.ts",
+      "status": "M",
+      "additions": 6,
+      "deletions": 0
+    },
+    {
+      "path": "wish/CLAUDE.md",
+      "status": "M",
+      "additions": 1,
+      "deletions": 1
+    }
+  ],
+  "additions": 65,
+  "deletions": 38,
+  "areas": [
+    "idea box",
+    "docs",
+    "tools"
+  ],
+  "branch": "admin-wishes-merge",
+  "opened_at": "2026-12-09T01:11:03Z",
+  "merged_by": "vlandham",
+  "summary": "On /admin/, \"Waiting to hear back\" is now part of \"Wishes waiting in the idea box\". Each open wish shows the addresses that asked to hear when it's built, with a forget button. A wish that was just closed shows separately until its email goes out within the hour.",
+  "story": {
+    "ideas": [],
+    "where": [],
+    "askedVsMade": "Jim asked to combine the two lists, so now there's one.",
+    "mike": null,
+    "note": null,
+    "shots": true,
+    "tags": [
+      [
+        "+",
+        "behind-the-scenes"
+      ]
+    ],
+    "present": true,
+    "whereSaid": true
+  },
+  "ideas": [],
+  "requested_reviewers": [],
+  "reviews": [],
+  "labels": [],
+  "discussion": [
+    {
+      "at": "2026-12-09T01:11:14Z",
+      "by": "github-actions[bot]",
+      "body": "**Preview** · updated for 4847988 (ready when the Preview check is green)\nhttps://pr-109-garden-preview.gardeninsound.workers.dev\n\nidea-box · behind-the-scenes · 7 files, +65 −38\n\n> [!NOTE]\n> The title mentions a wish but `Idea:` names none (e.g. `Idea: #36`).\n\n<sub>A full copy of the site: the other rabbits are the real ones, and the idea box files real issues (marked `[preview pr-109]`). Edit the description and this comment follows.</sub>\n",
+      "bot": true
+    }
+  ],
+  "preview_url": null,
+  "days_open": 0,
+  "made_with": {
+    "coauthors": [
+      "Claude Opus 5.5"
+    ],
+    "tools": [
+      "Claude Code"
+    ]
+  },
+  "census": {
+    "spots": 15,
+    "plugins": 25,
+    "scenes": 13,
+    "content_files": 31,
+    "arcade_cabinets_ready": 4,
+    "source_lines": 30016,
+    "commits": 129
+  },
+  "tags": [
+    "idea-box",
+    "behind-the-scenes"
+  ],
+  "where_from": "guessed",
+  "shots": [],
+  "first_recorded_at": "2026-12-09T01:13:51.802Z",
+  "earlier": [],
+  "recorded_at": "2026-12-09T01:13:51.802Z",
+  "recorded_by": "https://github.com/gardeninsound/map/actions/runs/48202921975"
+}
