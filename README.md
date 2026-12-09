@@ -2,7 +2,13 @@
 
 Every change that went live on [gardeninsound.website](https://gardeninsound.website), newest first, with the wish that started it, what was made, who made it, and how the spot looked before and after. Written automatically by [`.github/workflows/story.yml`](https://github.com/gardeninsound/map/blob/main/.github/workflows/story.yml) when a change merges; the raw records are in `changes/` and `wishes/`, and `story.json` indexes them all.
 
-**116** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+**117** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+
+---
+
+### Dec 9, 2026 · /admin/: the contents sidebar on a paper card, readable over the dark sky ([#114](https://github.com/gardeninsound/map/pull/114))
+
+<sub>Jim · 1 files, +1 −1 ·  · [record](changes/2026-12-09-pr114-admin-the-contents-sidebar-on-a-paper-ca/entry.json)</sub>
 
 ---
 

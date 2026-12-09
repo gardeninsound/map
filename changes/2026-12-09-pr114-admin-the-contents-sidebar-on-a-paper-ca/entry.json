@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "kind": "change",
+  "sha": "105565549aeaf8308d17a2f31ded971923522759",
+  "parent": "730fabc3d662b168372db3b35d977170fa0e1579",
+  "pr": 114,
+  "title": "/admin/: the contents sidebar on a paper card, readable over the dark sky",
+  "url": "https://github.com/gardeninsound/map/pull/114",
+  "merged_at": "2026-12-09T20:12:16Z",
+  "body": "The contents sidebar on a wide screen sat straight on the page's dark sky, so only the highlighted link could be read. It now sits on a paper card like the others.\n\n## Story\nIdea:\nWhere: none\nTags: behind-the-scenes\nAsked vs made:\nMike:\nNote:",
+  "authors": [
+    {
+      "login": "vlandham"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "86035c953f1d83ce52534c21a88f94af85c850b5",
+      "message": "/admin/: the contents sidebar sits on a paper card, readable over the dark sky\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-09T20:09:47Z"
+    }
+  ],
+  "files": [
+    {
+      "path": "src/admin/admin.css",
+      "status": "M",
+      "additions": 1,
+      "deletions": 1
+    }
+  ],
+  "additions": 1,
+  "deletions": 1,
+  "areas": [],
+  "branch": "admin-nav-card",
+  "opened_at": "2026-12-09T20:09:51Z",
+  "merged_by": "vlandham",
+  "summary": "The contents sidebar on a wide screen sat straight on the page's dark sky, so only the highlighted link could be read. It now sits on a paper card like the others.",
+  "story": {
+    "ideas": [],
+    "where": [],
+    "askedVsMade": null,
+    "mike": null,
+    "note": null,
+    "shots": true,
+    "tags": [
+      [
+        "+",
+        "behind-the-scenes"
+      ]
+    ],
+    "present": true,
+    "whereSaid": true
+  },
+  "ideas": [],
+  "requested_reviewers": [],
+  "reviews": [],
+  "labels": [],
+  "discussion": [
+    {
+      "at": "2026-12-09T20:10:05Z",
+      "by": "github-actions[bot]",
+      "body": "**Preview** · updated for 86035c9 (ready when the Preview check is green)\nhttps://pr-114-garden-preview.gardeninsound.workers.dev\n\nbehind-the-scenes · 1 file, +1 −1\n\n<sub>A full copy of the site: the other rabbits are the real ones, and the idea box files real issues (marked `[preview pr-114]`). Edit the description and this comment follows.</sub>\n",
+      "bot": true
+    }
+  ],
+  "preview_url": null,
+  "days_open": 0,
+  "made_with": {
+    "coauthors": [
+      "Claude Opus 5.5"
+    ],
+    "tools": [
+      "Claude Code"
+    ]
+  },
+  "census": {
+    "spots": 15,
+    "plugins": 26,
+    "scenes": 13,
+    "content_files": 33,
+    "arcade_cabinets_ready": 4,
+    "source_lines": 31416,
+    "commits": 134
+  },
+  "tags": [
+    "behind-the-scenes"
+  ],
+  "where_from": "guessed",
+  "shots": [],
+  "first_recorded_at": "2026-12-09T20:13:26.965Z",
+  "earlier": [],
+  "recorded_at": "2026-12-09T20:13:26.965Z",
+  "recorded_by": "https://github.com/gardeninsound/map/actions/runs/48394914717"
+}
