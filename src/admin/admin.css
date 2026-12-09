@@ -76,7 +76,7 @@
 .admin-nav a:focus-visible { outline: 3px dashed var(--pink); outline-offset: 2px; }
 .admin-card h2 { scroll-margin-top: 80px; }
 @media (min-width: 1240px) {
-  .admin-nav { position: fixed; top: 48px; left: calc(50% - 430px - 200px); width: 176px; margin: 0; padding: 0; background: none; border: 0; overflow: visible; }
+  .admin-nav { position: fixed; top: 48px; left: calc(50% - 430px - 214px); width: 176px; margin: 0; padding: 10px 0; background: var(--paper); border: 0; box-shadow: 0 0 0 4px var(--ink), 8px 8px 0 4px rgba(0,0,0,0.2); overflow: visible; }
   .admin-nav ul { flex-direction: column; gap: 2px; white-space: normal; }
   .admin-nav a { border-left: 4px solid transparent; border-width: 0 0 0 4px; padding: 5px 10px; }
   .admin-nav a:hover { border-color: var(--plum); }
