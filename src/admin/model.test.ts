@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { checkOf, daily, sumDays, lastDays, nameOf, otherIssues, pullOf, sourcesFrom, spotsTodo, totals, wishesOf, ageLabel, type GhIssue, type Stats } from './model';
+import { normalizeBoard } from '../../relay/src/board';
+import { checkOf, daily, sumDays, lastDays, nameOf, otherIssues, pullOf, sourcesFrom, spotsTodo, totals, wishesOf, ageLabel, fromLocalInput, latLonOf, newNotice, noticeState, toLocalInput, type GhIssue, type Stats } from './model';
 
 const stats: Stats = {
   generated_at: '2026-11-19T20:00:00Z',
@@ -105,9 +106,11 @@ describe('GitHub', () => {
     expect(sourcesFrom('')).toEqual({
       stats: '/admin/api/stats/bearisland/island',
       traffic: '/admin/api/traffic',
+      board: '/admin/api/board/bearisland',
       github: 'https://api.github.com/repos/gardeninsound/map',
     });
     expect(sourcesFrom('?stats=/x.json&gh=/gh/').github).toBe('/gh');
+    expect(sourcesFrom('?board=/__board').board).toBe('/__board');
   });
 });
 
@@ -119,5 +122,34 @@ describe('the spots', () => {
       { id: 'c', name: 'C', experience: 'cup' },
     ]);
     expect(t).toEqual({ unconfirmed: ['A'], comingSoon: ['B'] });
+  });
+});
+
+describe('the notice board editor', () => {
+  it('round-trips a time through the datetime input', () => {
+    const iso = '2026-12-20T18:30:00.000Z';
+    expect(fromLocalInput(toLocalInput(iso))).toBe(iso);
+    expect(fromLocalInput('')).toBe('');
+  });
+
+  it('reads a lat/lon pasted from a map', () => {
+    expect(latLonOf('47.5793, -122.4093')).toEqual({ lat: 47.5793, lon: -122.4093 });
+    expect(latLonOf(' 47.5793 -122.4093 ')).toEqual({ lat: 47.5793, lon: -122.4093 });
+    expect(latLonOf('Alki')).toBeNull();
+  });
+
+  it('a new notice starts on the hour, runs a week, with an id the board accepts', () => {
+    const n = newNotice(Date.parse('2026-12-08T17:20:00Z'));
+    expect(n.starts).toBe('2026-12-08T18:00:00.000Z');
+    expect(normalizeBoard({ notices: [{ ...n, title: 'Hi' }] }).ok).toBe(true);
+  });
+
+  it('says where a notice stands', () => {
+    const now = Date.parse('2026-12-08T12:00:00Z');
+    const n = (s: string, e: string) => ({ id: 'x', title: 'x', body: '', where: null, starts: s, ends: e });
+    expect(noticeState(n('2026-12-01T00:00:00Z', '2026-12-09T00:00:00Z'), now)).toBe('on now');
+    expect(noticeState(n('2026-12-10T00:00:00Z', '2026-12-11T00:00:00Z'), now)).toBe('coming up');
+    expect(noticeState(n('2027-01-10T00:00:00Z', '2027-01-11T00:00:00Z'), now)).toBe('later');
+    expect(noticeState(n('2026-11-01T00:00:00Z', '2026-11-02T00:00:00Z'), now)).toBe('over');
   });
 });

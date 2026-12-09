@@ -1,10 +1,11 @@
-import { useEffect } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { input } from '../city';
 import { sounds as sfx } from './sounds';
 import { FlyingRabbits } from './FlyingRabbits';
 import { TitleFerns } from './TitleFerns';
 
-export function TitleScreen({ onStart }: { onStart(): void }) {
+/** `board`: what's on the island now (ui/Crier.tsx `BoardCard`), between the words and PRESS START */
+export function TitleScreen({ onStart, board }: { onStart(): void; board?: ReactNode }) {
   useEffect(
     () =>
       input.on((b) => {
@@ -33,6 +34,7 @@ export function TitleScreen({ onStart }: { onStart(): void }) {
           IN SOUND
         </h1>
         <p className="title-sub">Social infrastructure is our best ballast. Ta-Da!</p>
+        {board}
         <button className="title-start" autoFocus onClick={() => { sfx.confirm(); onStart(); }}>
           <span className="title-caret">▶</span> PRESS START
         </button>

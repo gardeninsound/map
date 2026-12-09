@@ -2,7 +2,9 @@ import { DurableObject } from 'cloudflare:workers';
 import { Stats, type StatsReply } from './stats';
 import { checkAccess, type AccessEnv } from './access';
 import { readTraffic, TRAFFIC_TTL, type TrafficEnv } from './traffic';
-export { Stats };
+import { normalizeBoard, publicNotices } from './board';
+import { NoticeBoard } from './noticeBoard';
+export { Stats, NoticeBoard };
 
 /**
  * The arcade's relay: one Durable Object per room, holding a WebSocket per
@@ -22,12 +24,15 @@ export { Stats };
  * Counts (src/stats.ts, one Stats object per app), the only thing kept:
  *
  *   POST /count/<appId>            body: a key like `scene:gas-station-wall` (the game's beacon)
+ *   GET  /board/<appId>            → {notices}: the notice board, nothing that's over (src/board.ts), cached a minute
  *
  * and for the admin page only, at gardeninsound.website/admin/api/ (a route on the site's zone, behind
  * Cloudflare Access; every request's Access token is checked again here, src/access.ts):
  *
  *   GET  /admin/api/stats/<appId>/<roomId>   → {now, days: [{day, visits, peak, opened: {key: n}}]}, ?days=30
  *   GET  /admin/api/traffic                  → the site's traffic from Cloudflare (src/traffic.ts), cached 10 minutes
+ *   GET  /admin/api/board/<appId>            → the whole notice board, {notices, updated_at, by}
+ *   PUT  /admin/api/board/<appId>            body {notices}: replace it (checked by normalizeBoard; 400 with {error} if not)
  *
  * A room tells its app's Stats about each rabbit that joins from COUNT_ORIGINS (the live site). Numbers per day only; see stats.ts.
  *
@@ -42,6 +47,7 @@ export interface Env extends TrafficEnv, AccessEnv {
   ACCESS_DEV?: string;
   ROOMS: DurableObjectNamespace<Room>;
   STATS: DurableObjectNamespace<Stats>;
+  BOARD: DurableObjectNamespace<NoticeBoard>;
   /** Comma-separated allowed page origins, `*` as wildcard. Empty allows any. */
   ALLOWED_ORIGINS?: string;
   /** Comma-separated page origins whose rabbits count as visits (the live site; previews, dev and tests don't). Empty counts none. */
@@ -80,6 +86,8 @@ export default {
     if (url.pathname === '/') return new Response('arcade relay\n');
     const counted = /^\/count\/([^/]+)$/.exec(url.pathname);
     if (counted) return countRequest(request, env, decodeURIComponent(counted[1]!));
+    const board = /^\/board\/([^/]+)$/.exec(url.pathname);
+    if (board) return boardRequest(request, env, decodeURIComponent(board[1]!));
     if (url.pathname.startsWith('/admin/api/')) return adminRequest(request, env, ctx, url);
     const m = /^\/room\/([^/]+)\/([^/]+)$/.exec(url.pathname);
     const appId = m ? decodeURIComponent(m[1]!) : '';
@@ -105,15 +113,51 @@ const devOpen = (env: Env) => env.ACCESS_DEV === 'open';
 /** /admin/api/*: only for someone Cloudflare Access let in (src/access.ts) */
 async function adminRequest(request: Request, env: Env, ctx: ExecutionContext, url: URL): Promise<Response> {
   const dev = devOpen(env);
-  const headers = dev ? { ...PRIVATE, 'Access-Control-Allow-Origin': '*' } : PRIVATE;
+  const headers: Record<string, string> = dev
+    ? { ...PRIVATE, 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, PUT', 'Access-Control-Allow-Headers': 'Content-Type' }
+    : PRIVATE;
+  if (dev && request.method === 'OPTIONS') return new Response(null, { status: 204, headers });
+  let email: string | null = dev ? 'dev' : null;
   if (!dev) {
     const who = await checkAccess(request, env);
     if (!who.ok) return Response.json({ error: who.why }, { status: 401, headers });
+    email = who.email;
   }
+  const edit = /^\/admin\/api\/board\/([^/]+)$/.exec(url.pathname);
+  if (edit) return boardEdit(request, env, decodeURIComponent(edit[1]!), email, headers);
   if (url.pathname === '/admin/api/traffic') return trafficRequest(request, env, ctx, headers);
   const asked = /^\/admin\/api\/stats\/([^/]+)\/([^/]+)$/.exec(url.pathname);
   if (asked) return statsRequest(env, decodeURIComponent(asked[1]!), decodeURIComponent(asked[2]!), url, headers);
   return Response.json({ error: 'not found' }, { status: 404, headers });
+}
+
+/** the notice board for the site: public, nothing that's over, cached a minute (pages and Cloudflare) */
+async function boardRequest(request: Request, env: Env, appId: string): Promise<Response> {
+  if (request.method !== 'GET') return new Response('expected a GET\n', { status: 405 });
+  if (!NAME.test(appId)) return new Response('not found\n', { status: 404 });
+  const origin = request.headers.get('Origin');
+  const cors: Record<string, string> = origin && originAllowed(origin, env.ALLOWED_ORIGINS) ? { 'Access-Control-Allow-Origin': origin, Vary: 'Origin' } : {};
+  const board = await env.BOARD.get(env.BOARD.idFromName(appId)).read();
+  return Response.json({ notices: publicNotices(board.notices, Date.now()) }, { headers: { ...cors, 'Cache-Control': 'public, max-age=60' } });
+}
+
+/** /admin/api/board/<appId>: read the whole board, or replace it */
+async function boardEdit(request: Request, env: Env, appId: string, email: string | null, headers: Record<string, string>): Promise<Response> {
+  if (!NAME.test(appId)) return Response.json({ error: 'not found' }, { status: 404, headers });
+  const store = env.BOARD.get(env.BOARD.idFromName(appId));
+  if (request.method === 'GET') return Response.json(await store.read(), { headers });
+  if (request.method !== 'PUT') return Response.json({ error: 'expected GET or PUT' }, { status: 405, headers });
+  const body = await request.text();
+  if (body.length > 64 * 1024) return Response.json({ error: 'too big' }, { status: 413, headers });
+  let input: unknown;
+  try {
+    input = JSON.parse(body);
+  } catch {
+    return Response.json({ error: 'not JSON' }, { status: 400, headers });
+  }
+  const checked = normalizeBoard(input);
+  if (!checked.ok) return Response.json({ error: checked.why }, { status: 400, headers });
+  return Response.json(await store.write(checked.notices, email), { headers });
 }
 
 /** the game's beacon: one key, from an allowed page */

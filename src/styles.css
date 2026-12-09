@@ -487,3 +487,75 @@
 
 /* Press Start 2P's "fi" ligature is a broken glyph ("Viewfinder" read "ViewAnder"): no ligatures */
 body { font-variant-ligatures: none; }
+
+/* the notice board (net/board.ts): "On the island now" on the title screen, and the crier on the map */
+.title-board {
+  text-align: left; margin: 0 0 24px; padding: 12px 14px;
+  background: #2b2350; color: #fff;
+  box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--ink);
+}
+.title-board h2 { font-family: var(--pixel); font-weight: 400; font-size: 10px; color: var(--yellow); margin: 0 0 10px; }
+.title-board ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.title-board li { display: flex; flex-direction: column; gap: 2px; }
+.title-board b { font-weight: 600; font-size: 18px; }
+.title-board span { font-size: 15px; opacity: 0.85; }
+.title-board li.is-soon b { opacity: 0.8; }
+.crier {
+  position: absolute; left: 16px; top: 112px; z-index: 6; max-width: 340px;
+  background: var(--paper); color: var(--ink); padding: 12px 14px;
+  box-shadow: 0 0 0 3px var(--ink), 4px 4px 0 3px rgba(0,0,0,0.25);
+  animation: rise 200ms steps(5) both;
+}
+.crier-kicker { font-family: var(--pixel); font-size: 8px; color: #a3321e; margin: 0 0 8px; }
+.crier-title { font-family: var(--pixel); font-weight: 400; font-size: 12px; line-height: 1.5; margin: 0 0 6px; }
+.crier-body { font-size: 17px; margin: 0 0 6px; }
+.crier-when { font-size: 15px; color: #7a40a0; margin: 0 0 10px; }
+.crier-buttons { display: flex; gap: 10px; }
+.crier-buttons button {
+  font-family: var(--pixel); font-size: 9px; border: 0; cursor: pointer; padding: 7px 10px;
+  background: var(--paper); color: var(--ink); box-shadow: 0 0 0 2px var(--ink);
+}
+.crier-buttons button:first-child { background: var(--yellow); }
+.crier-buttons button:active { transform: translate(2px, 2px); }
+@media (max-width: 640px) {
+  .crier { left: 12px; right: 12px; top: 132px; max-width: none; padding: 9px 11px; }
+  .crier-title { font-size: 10px; }
+  .crier-body { font-size: 15px; }
+  .crier-when { font-size: 13px; margin-bottom: 8px; }
+}
+
+/* your rabbit's corner, bottom left (ui/RabbitCorner.tsx): LOOK, SAY, the other rabbits; panels open above */
+.rabbit-corner {
+  position: absolute; left: 16px; bottom: 16px;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 14px;
+  pointer-events: none; z-index: 5;
+}
+.rabbit-corner > * { pointer-events: auto; }
+.rabbit-corner-buttons { display: flex; gap: 12px; align-items: stretch; }
+.rabbit-corner-buttons button {
+  margin: 0; border: 0; cursor: pointer;
+  font-family: var(--pixel); font-size: 10px;
+  background: var(--paper); color: var(--ink); padding: 7px 10px;
+  display: flex; align-items: center; gap: 6px;
+  box-shadow: 0 0 0 3px var(--ink), 4px 4px 0 3px rgba(0,0,0,0.25);
+}
+.rabbit-corner-buttons button[aria-pressed='true'] { background: var(--yellow); }
+.rabbit-corner-buttons button:active { transform: translate(2px, 2px); }
+.corner-look { padding: 2px 10px 2px 4px !important; }
+.corner-look img { width: 32px; height: 32px; image-rendering: pixelated; display: block; }
+.rabbit-corner .say-picker, .rabbit-corner .look-row { justify-content: flex-start; }
+.rabbit-corner .look-picker { align-items: flex-start; }
+/* touch: above the D-pad, small; SAY is a round ♥ above the A button */
+.rabbit-corner.is-touch { left: 12px; bottom: 188px; }
+.rabbit-corner.is-touch .rabbit-corner-buttons button { font-size: 8px; }
+.rabbit-corner.is-touch .corner-look { padding: 2px 4px !important; }
+.corner-say {
+  position: absolute; right: 30px; bottom: 150px; z-index: 11;
+  width: 48px; height: 48px; border-radius: 50%; border: 0; margin: 0;
+  font-size: 20px; color: #e4202c; background: var(--paper);
+  box-shadow: 0 0 0 3px var(--ink), 3px 3px 0 3px rgba(0,0,0,0.25);
+  touch-action: none;
+}
+.corner-say[aria-pressed='true'] { background: var(--yellow); }
+/* touch: the "nearby" card moves up clear of the corner */
+.app:has(.rabbit-corner.is-touch) .nearby { bottom: 252px; }

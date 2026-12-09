@@ -8,13 +8,20 @@ import { personOf } from '../story/people.mjs';
 /** on the site itself, behind the same Cloudflare Access login as the page (relay/src/access.ts) */
 export const STATS_URL = '/admin/api/stats/bearisland/island';
 export const TRAFFIC_URL = '/admin/api/traffic';
+/** the notice board, read and saved behind the same login (relay/src/board.ts) */
+export const BOARD_URL = '/admin/api/board/bearisland';
 export const REPO = 'gardeninsound/map';
 export const GITHUB = `https://api.github.com/repos/${REPO}`;
 
-/** `?stats=<url>` for a local relay (`wrangler dev --var ACCESS_DEV:open`: http://127.0.0.1:8790/admin/api/stats/bearisland/island) or a fixture; `?traffic=` and `?gh=` likewise */
+/** `?stats=<url>` for a local relay (`wrangler dev --var ACCESS_DEV:open`: http://127.0.0.1:8790/admin/api/stats/bearisland/island) or a fixture; `?traffic=`, `?board=` and `?gh=` likewise */
 export function sourcesFrom(search: string) {
   const q = new URLSearchParams(search);
-  return { stats: q.get('stats') ?? STATS_URL, traffic: q.get('traffic') ?? TRAFFIC_URL, github: (q.get('gh') ?? GITHUB).replace(/\/$/, '') };
+  return {
+    stats: q.get('stats') ?? STATS_URL,
+    traffic: q.get('traffic') ?? TRAFFIC_URL,
+    board: q.get('board') ?? BOARD_URL,
+    github: (q.get('gh') ?? GITHUB).replace(/\/$/, ''),
+  };
 }
 
 // --- the counts --------------------------------------------------------------------------------
@@ -161,4 +168,43 @@ export function spotsTodo(spots: SpotLike[]) {
     unconfirmed: spots.filter((s) => s.approx).map((s) => s.name),
     comingSoon: spots.filter((s) => !s.experience).map((s) => s.name),
   };
+}
+
+// --- the notice board's editor ------------------------------------------------------------------
+
+export type { Board, Notice, Place } from '../../relay/src/board';
+import type { Notice, Place } from '../../relay/src/board';
+
+const pad2 = (n: number) => String(n).padStart(2, '0');
+/** an ISO time → what a `datetime-local` input shows (this browser's time zone: Seattle, for Mike and Jim) */
+export function toLocalInput(iso: string): string {
+  const d = new Date(iso);
+  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}T${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+}
+/** a `datetime-local` value → an ISO time ('' if it isn't one) */
+export function fromLocalInput(v: string): string {
+  const t = new Date(v).getTime();
+  return v && Number.isFinite(t) ? new Date(t).toISOString() : '';
+}
+
+/** "47.5793, -122.4093" (or pasted from a map with spaces) → lat/lon, or null */
+export function latLonOf(text: string): { lat: number; lon: number } | null {
+  const m = /^\s*(-?\d+(?:\.\d+)?)\s*[, ]\s*(-?\d+(?:\.\d+)?)\s*$/.exec(text);
+  return m ? { lat: Number(m[1]), lon: Number(m[2]) } : null;
+}
+export const latLonText = (p: Place | null) => (p ? `${p.lat}, ${p.lon}` : '');
+
+/** a new notice: starts at the next hour, runs a week; its id from the clock (the board wants each its own) */
+export function newNotice(now: number): Notice {
+  const start = Math.ceil(now / 3_600_000) * 3_600_000;
+  return { id: `n-${now.toString(36)}`, title: '', body: '', where: null, starts: new Date(start).toISOString(), ends: new Date(start + 7 * 86_400_000).toISOString() };
+}
+
+/** a word for where a notice stands: on now, coming up, over, or not yet within a week */
+export function noticeState(n: Notice, now: number): 'on now' | 'coming up' | 'later' | 'over' {
+  const s = Date.parse(n.starts);
+  const e = Date.parse(n.ends);
+  if (e <= now) return 'over';
+  if (s <= now) return 'on now';
+  return s - now <= 7 * 86_400_000 ? 'coming up' : 'later';
 }

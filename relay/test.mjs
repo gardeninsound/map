@@ -252,20 +252,51 @@ async function counts() {
   console.log(' no public /stats or /traffic ✓');
 }
 
+/** the notice board: Mike and Jim write it at /admin/api/board, the site reads /board */
+async function board() {
+  const HTTP = BASE.replace('ws:', 'http:');
+  const app = `board${Date.now()}`;
+  const empty = await (await fetch(`${HTTP}/board/${app}`, { headers: { Origin: ORIGIN } })).json();
+  assert(Array.isArray(empty.notices) && empty.notices.length === 0, 'a new board is empty');
+  const day = 86_400_000;
+  const iso = (ms) => new Date(Date.now() + ms).toISOString();
+  const notices = [
+    { id: 'on', title: 'Low tide party', body: 'Alki', where: { label: 'Alki', lat: 47.579, lon: -122.409 }, starts: iso(-day), ends: iso(day) },
+    { id: 'over', title: 'Last week', body: '', where: null, starts: iso(-9 * day), ends: iso(-8 * day) },
+  ];
+  const put = await fetch(`${HTTP}/admin/api/board/${app}`, { method: 'PUT', body: JSON.stringify({ notices }) });
+  assert(put.ok, `saving the board: HTTP ${put.status}`);
+  const saved = await put.json();
+  assert(saved.notices.length === 2 && saved.by === 'dev' && saved.updated_at, 'the admin copy keeps everything, and who saved it');
+  const pub = await fetch(`${HTTP}/board/${app}`, { headers: { Origin: ORIGIN } });
+  const pj = await pub.json();
+  assert(pj.notices.map((n) => n.id).join() === 'on', `the public board leaves out what is over, got ${JSON.stringify(pj)}`);
+  assert(pub.headers.get('access-control-allow-origin') === ORIGIN, 'the site may read it');
+  assert(!('by' in pj), 'the public board never says who saved it');
+  const bad = await fetch(`${HTTP}/admin/api/board/${app}`, { method: 'PUT', body: JSON.stringify({ notices: [{ ...notices[0], title: '' }] }) });
+  assert(bad.status === 400 && /headline/.test((await bad.json()).error), 'a bad notice is refused, in words');
+  assert((await fetch(`${HTTP}/board/${app}`, { method: 'POST' })).status === 405, 'the public board is read-only');
+  console.log(' notice board: saved from admin, public copy leaves out what is over, bad notices refused ✓');
+}
+
 let failed = false;
 let wrangler = await startWrangler(PORT, { ACCESS_DEV: 'open' });
 try {
   await run();
   await counts();
+  await board();
   wrangler.kill();
   wrangler = await startWrangler(PORT + 1, { STALE_MS: 2000, SWEEP_MS: 1000 });
   await sweep();
   // without ACCESS_DEV (as deployed): the admin numbers are locked to anyone Access didn't let in
   const locked = await fetch(`http://127.0.0.1:${PORT + 1}/admin/api/stats/x/y`);
-  assert(locked.status === 401 && /not set up/.test((await locked.json()).error), 'admin numbers locked without Access');
+  assert(locked.status === 401 && /not set up|not signed in/.test((await locked.json()).error), 'admin numbers locked without Access');
   const forged = await fetch(`http://127.0.0.1:${PORT + 1}/admin/api/traffic`, { headers: { 'Cf-Access-Jwt-Assertion': 'a.b.c' } });
   assert(forged.status === 401, 'a made-up token is refused');
   console.log(' admin numbers locked without a real Access sign-in ✓');
+  const lockedBoard = await fetch(`http://127.0.0.1:${PORT + 1}/admin/api/board/x`, { method: 'PUT', body: '{"notices":[]}' });
+  assert(lockedBoard.status === 401, 'nobody edits the board without Access');
+  console.log(' the board can only be edited through Access ✓');
   console.log('Relay OK');
 } catch (err) {
   failed = true;

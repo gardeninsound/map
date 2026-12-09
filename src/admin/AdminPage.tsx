@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { arcadeGames } from '../content/duckArcade';
+import { BoardEditor } from './BoardEditor';
 import { locations } from '../content/locations';
 import {
   ageLabel,
@@ -48,7 +49,7 @@ function useLoad<T>(load: () => Promise<T>, deps: unknown[]): Load<T> {
   return s;
 }
 
-export function AdminPage({ stats, traffic, github }: { stats: string; traffic: string; github: string }) {
+export function AdminPage({ stats, traffic, board, github }: { stats: string; traffic: string; board: string; github: string }) {
   const counts = useLoad(() => json<Stats>(stats), [stats]);
   const site = useLoad(() => json<Traffic>(traffic), [traffic]);
   const now = useMemo(() => Date.now(), []);
@@ -66,6 +67,12 @@ export function AdminPage({ stats, traffic, github }: { stats: string; traffic: 
         <p className="story-kicker">Garden in Sound · for Mike and Jim</p>
         <h1 className="story-title">The island today</h1>
       </header>
+
+      <section className="admin-card" aria-labelledby="board">
+        <h2 id="board">On the island now</h2>
+        <p className="admin-quiet admin-why">The notice board: what's on, by date. It shows on the title screen and the crier calls it out on the map.</p>
+        <BoardEditor url={board} />
+      </section>
 
       <section className="admin-card" aria-labelledby="visitors">
         <h2 id="visitors">Visitors</h2>

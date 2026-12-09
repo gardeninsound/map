@@ -48,6 +48,20 @@ No names, no ids, no addresses are kept: a key and a count per day. Keys are `[a
 day holds at most `MAX_KEYS`, so made-up keys can't grow it. Counts older than `KEEP_DAYS` are dropped.
 `npm test` checks visits, the peak, opened counts and the guards against a local workerd.
 
+## Notice board
+
+`src/board.ts` (pure, tested from the root `npm test`) and `src/noticeBoard.ts` (one `NoticeBoard` Durable Object per app):
+the notices Mike and Jim post on /admin/ ("On the island now"), each with a headline, a few words, an optional place in
+West Seattle and when it runs.
+
+```
+GET  /board/<appId>                 → {notices}: nothing that's over; allowed origins; cached a minute. What the site reads.
+GET  /admin/api/board/<appId>       → {notices, updated_at, by}   (Mike and Jim only, see "Admin access")
+PUT  /admin/api/board/<appId>       body {notices}: replaces the board; checked by normalizeBoard (400 + {error} in words)
+```
+
+At most 30 notices. The admin copy records who saved it last (their Access email); the public copy never does.
+
 ## Traffic
 
 `GET /admin/api/traffic` returns Cloudflare's own numbers for the whole site, for the admin page: everyone who loads
