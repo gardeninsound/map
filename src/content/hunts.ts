@@ -51,6 +51,8 @@ export type Hunt = {
   done: string[];
   /** the medal for finishing, as the pocket names it */
   medal: string;
+  /** the medal's pixel art (src/game/tokens.ts): each hunt its own, since it stays on your burrow's shelf for keeps */
+  badge: TokenKey;
 };
 
 /** the pocket's countdown once a hunt has an end date (`days` from daysLeft: 1 on the last day) */
@@ -139,7 +141,8 @@ export const HUNTS: Hunt[] = [
         found: ['Luna Park, 1907 to 1913: the Coney Island of the West, with a carousel, a giant whirl and a figure-eight coaster, all on pilings over the tide flats. At the lowest tides you can still see the pilings.'],
       },
     ],
-    done: ["That's all nine. The animal is wide awake.", "You're an Honorary Islander. The medal is in your pocket."],
+    done: ["That's all nine. The animal is wide awake.", "You're an Honorary Islander. Its badge is in your burrow."],
     medal: 'Honorary Islander',
+    badge: 'medal',
   },
 ];

@@ -257,6 +257,9 @@ try {
   // the board's switches turned the hunt on, with an end date: the pocket counts down
   await page.locator('.corner-pocket').click({ timeout: 10_000 });
   await page.locator('.pocket-ends', { hasText: 'ENDS IN' }).waitFor({ timeout: 10_000 });
+  // the burrow's shelf shows the hunt that's on as an outline, until it's finished
+  await page.locator('.corner-burrow').click();
+  await page.locator('.burrow-shelf li.is-on', { hasText: 'UP THE SPINE' }).waitFor({ timeout: 10_000 });
   assertClean();
 
   // a wish this browser sent, since built (net/myWishes.ts): the map says so; GO SEE IT hops there

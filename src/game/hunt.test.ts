@@ -17,6 +17,7 @@ const hunt: Hunt = {
   ],
   done: ['all done'],
   medal: 'Hat Finder',
+  badge: 'medal',
 };
 
 describe('a hunt', () => {
@@ -61,11 +62,16 @@ describe('a hunt', () => {
       // an art spot it sits beside is one of ours (other plugins' keys: the smoke test places every find)
       for (const f of h.finds) if ('beside' in f.place && f.place.beside.startsWith('place:')) expect(locations.map((l) => `place:${l.id}`)).toContain(f.place.beside);
       for (const f of h.finds) expect(TOKENS).toHaveProperty(f.token);
+      expect(TOKENS).toHaveProperty(h.badge);
     }
   });
 
   it('every hunt has the same number of finds, so the pocket always fills its two rows', () => {
     for (const h of HUNTS) expect(h.finds.length, h.id).toBe(HUNT_FINDS);
+  });
+
+  it('every hunt has its own badge, since the burrow keeps them side by side', () => {
+    expect(new Set(HUNTS.map((h) => h.badge)).size).toBe(HUNTS.length);
   });
 });
 

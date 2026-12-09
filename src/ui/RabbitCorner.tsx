@@ -5,11 +5,14 @@ import { dress, LOOK_SCARVES, type Look } from '../game/look';
 import type { Visitors } from '../game/plugins/visitors';
 import { LookPicker } from './LookPicker';
 import { PocketPanel, usePocket } from './PocketPanel';
+import { BurrowPanel } from './BurrowPanel';
+import { shelf } from '../game/burrow';
+import { now } from '../city';
 import { progress } from '../game/hunt';
-import type { Hunt } from '../content/hunts';
+import { HUNTS, type Hunt } from '../content/hunts';
 import { sounds } from './sounds';
 
-export type CornerPanel = 'say' | 'look' | 'rabbits' | 'pocket' | null;
+export type CornerPanel = 'say' | 'look' | 'rabbits' | 'pocket' | 'burrow' | null;
 
 type Pt = { x: number; y: number };
 
@@ -40,7 +43,7 @@ interface Props {
 
 /**
  * Your rabbit's own corner, bottom left (the top bar holds the map's things: SPOTS, MAP, IDEA, sound):
- * LOOK (your rabbit, dressed as it is), SAY and "N OTHER RABBITS", each opening its panel above.
+ * LOOK (your rabbit, dressed as it is), POCKET and BURROW (hunts), SAY and "N OTHER RABBITS", each opening its panel above.
  * On touch screens SAY is a round ♥ by the A button instead (TouchPad's corner), and the corner sits
  * above the D-pad.
  */
@@ -50,11 +53,13 @@ export function RabbitCorner({ touch, visitors, others, look, onLook, panel, onP
   const showOthers = !!visitors && others > 0;
   const pocket = usePocket();
   const found = hunt ? progress(hunt, pocket).found.length : 0;
+  const badges = shelf(HUNTS, pocket, now(), hunt?.id ?? null);
 
   return (
     <>
       <div className={`rabbit-corner${touch ? ' is-touch' : ''}`}>
         {free && panel === 'pocket' && hunt && <PocketPanel hunt={hunt} onClose={() => onPanel(null)} />}
+        {free && panel === 'burrow' && badges.length > 0 && <BurrowPanel badges={badges} onClose={() => onPanel(null)} />}
         {free && panel === 'look' && <LookPicker look={look} onChange={onLook} onClose={() => onPanel(null)} />}
         {free && panel === 'say' && visitors && (
           <div className="say-picker" role="group" aria-label="Say something">
@@ -103,6 +108,11 @@ export function RabbitCorner({ touch, visitors, others, look, onLook, panel, onP
             <button className="corner-pocket" onClick={() => toggle('pocket')} aria-pressed={panel === 'pocket'} aria-label={`Your pocket: ${found} of ${hunt.finds.length} found`}>
               ✦ {touch ? '' : 'POCKET '}
               {found}/{hunt.finds.length}
+            </button>
+          )}
+          {badges.length > 0 && (
+            <button className="corner-burrow" onClick={() => toggle('burrow')} aria-pressed={panel === 'burrow'} aria-label="Your burrow: badges for the hunts you finished">
+              ⌂{touch ? '' : ' BURROW'}
             </button>
           )}
           {visitors && !touch && (

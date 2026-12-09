@@ -4,6 +4,7 @@ import { now } from '../city';
 import { daysLeft, progress } from '../game/hunt';
 import { myPocket, onPocket, thingId } from '../game/pocket';
 import { tokenUrl } from '../game/tokens';
+import { BURROW } from '../content/burrow';
 
 /** your pocket's count for the corner button: "2/5" */
 export function usePocket() {
@@ -38,9 +39,9 @@ export function PocketPanel({ hunt, onClose }: { hunt: Hunt; onClose(): void }) 
       </ul>
       {p.done ? (
         <p className="pocket-hint pocket-medal">
-          <img src={tokenUrl('medal')} alt="" />
+          <img src={tokenUrl(hunt.badge)} alt="" />
           <span>
-            <b>{hunt.medal.toUpperCase()}</b> All {hunt.finds.length} found!
+            <b>{hunt.medal.toUpperCase()}</b> All {hunt.finds.length} found! {BURROW.inPocket}
           </span>
         </p>
       ) : (
