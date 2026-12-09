@@ -2,7 +2,21 @@
 
 Every change that went live on [gardeninsound.website](https://gardeninsound.website), newest first, with the wish that started it, what was made, who made it, and how the spot looked before and after. Written automatically by [`.github/workflows/story.yml`](https://github.com/gardeninsound/map/blob/main/.github/workflows/story.yml) when a change merges; the raw records are in `changes/` and `wishes/`, and `story.json` indexes them all.
 
-**115** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+**116** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+
+---
+
+### Dec 9, 2026 · Switches on /admin/: turn features on and off by date, plus contents to jump between cards ([#113](https://github.com/gardeninsound/map/pull/113))
+
+Rules in relay/src/switches.ts (tested); which features have a switch in src/net/switches.ts. Next: the tree walk, maybe as the second hunt behind its own switch.
+
+| before · the Junction, where everyone starts | after |
+|---|---|
+| <img src="changes/2026-12-09-pr113-switches-on-admin-turn-features-on-and-o/before-1.webp" width="400"> | <img src="changes/2026-12-09-pr113-switches-on-admin-turn-features-on-and-o/after-1.webp" width="400"> |
+
+<img src="changes/2026-12-09-pr113-switches-on-admin-turn-features-on-and-o/moving-1.webp" width="400" alt="moving">
+
+<sub>Jim · 23 files, +571 −31 · characters & map life, relay, docs, tools · [record](changes/2026-12-09-pr113-switches-on-admin-turn-features-on-and-o/entry.json)</sub>
 
 ---
 

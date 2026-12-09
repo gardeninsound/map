@@ -1,0 +1,274 @@
+{
+  "schema": 1,
+  "kind": "change",
+  "sha": "730fabc3d662b168372db3b35d977170fa0e1579",
+  "parent": "e413378a030d88b0b694b5ecf20726bad7bb2d59",
+  "pr": 113,
+  "title": "Switches on /admin/: turn features on and off by date, plus contents to jump between cards",
+  "url": "https://github.com/gardeninsound/map/pull/113",
+  "merged_at": "2026-12-09T19:56:35Z",
+  "body": "**Switches** on /admin/: turn a feature on or off by date without a deploy. Up the Spine is the first one. It can start with no end date and get one later, and then the pocket counts down to it. The admin page also gets **contents**: a sidebar beside the cards (a bar along the top on a phone) to jump between them, marking the one you're in.\n\n- A switch is \"no switch\" (the code decides), \"on\" (from / until dates, either blank) or \"off\". `?on=hunt:spine` / `?off=hunt:spine` in the address beat it, for trying things out.\n- Switches are kept beside the notice board in the relay, with the same storage, login and one-minute public read. Each editor saves only its own part. The relay is already deployed.\n- If the relay can't be reached, each feature does what its code says.\n\nTo start Up the Spine once the words are ready: Switches → Up the Spine → on, no Until; then post a notice on the board.\n\n## Story\nIdea:\nWhere: none\nTags: behind-the-scenes\nAsked vs made:\nMike:\nNote: Rules in relay/src/switches.ts (tested); which features have a switch in src/net/switches.ts. Next: the tree walk, maybe as the second hunt behind its own switch.\n",
+  "authors": [
+    {
+      "login": "vlandham"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "8120556175b8fc7abf4f94a23294b6116f610599",
+      "message": "Switches: turn features on and off by date from /admin/, without a deploy\n\nKept beside the notice board in the relay (same storage, login and one-minute public read). A switch\ndecides instead of the feature's own code: on between its dates (either open), or off; ?on=key /\n?off=key on the site beat both. Hunts are the first: hunt:spine can start with no end, get an end\ndate later, and the pocket counts down to it. /admin/ has a Switches card; each editor saves only\nits own part of the board.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-09T19:49:14Z"
+    },
+    {
+      "sha": "df1ed2e58305da3be2cc4fa1fbd4f6be205e6efd",
+      "message": "/admin/: contents to jump between the cards, marking the one you're in\n\nA sidebar beside the cards on a wide screen, a sticky bar along the top on a narrow one (slid\nsideways to keep the current card in sight). Which card you're in: currentSection, tested.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-09T19:52:55Z"
+    }
+  ],
+  "files": [
+    {
+      "path": "CLAUDE.md",
+      "status": "M",
+      "additions": 3,
+      "deletions": 3
+    },
+    {
+      "path": "relay/README.md",
+      "status": "M",
+      "additions": 9,
+      "deletions": 3
+    },
+    {
+      "path": "relay/src/board.ts",
+      "status": "M",
+      "additions": 5,
+      "deletions": 2
+    },
+    {
+      "path": "relay/src/index.ts",
+      "status": "M",
+      "additions": 14,
+      "deletions": 5
+    },
+    {
+      "path": "relay/src/noticeBoard.ts",
+      "status": "M",
+      "additions": 7,
+      "deletions": 5
+    },
+    {
+      "path": "relay/src/switches.test.ts",
+      "status": "A",
+      "additions": 58,
+      "deletions": 0
+    },
+    {
+      "path": "relay/src/switches.ts",
+      "status": "A",
+      "additions": 72,
+      "deletions": 0
+    },
+    {
+      "path": "relay/test.mjs",
+      "status": "M",
+      "additions": 15,
+      "deletions": 0
+    },
+    {
+      "path": "scripts/smoke.mjs",
+      "status": "M",
+      "additions": 8,
+      "deletions": 1
+    },
+    {
+      "path": "shots/nav-narrow-3.png",
+      "status": "A",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "shots/nav-narrow-4.png",
+      "status": "A",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "src/App.tsx",
+      "status": "M",
+      "additions": 13,
+      "deletions": 1
+    },
+    {
+      "path": "src/admin/AdminNav.tsx",
+      "status": "A",
+      "additions": 49,
+      "deletions": 0
+    },
+    {
+      "path": "src/admin/AdminPage.tsx",
+      "status": "M",
+      "additions": 9,
+      "deletions": 0
+    },
+    {
+      "path": "src/admin/SwitchesEditor.tsx",
+      "status": "A",
+      "additions": 109,
+      "deletions": 0
+    },
+    {
+      "path": "src/admin/admin.css",
+      "status": "M",
+      "additions": 19,
+      "deletions": 1
+    },
+    {
+      "path": "src/admin/model.test.ts",
+      "status": "M",
+      "additions": 26,
+      "deletions": 1
+    },
+    {
+      "path": "src/admin/model.ts",
+      "status": "M",
+      "additions": 47,
+      "deletions": 0
+    },
+    {
+      "path": "src/game/CLAUDE.md",
+      "status": "M",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "path": "src/game/plugins/hunt.ts",
+      "status": "M",
+      "additions": 20,
+      "deletions": 2
+    },
+    {
+      "path": "src/net/board.ts",
+      "status": "M",
+      "additions": 7,
+      "deletions": 6
+    },
+    {
+      "path": "src/net/switches.test.ts",
+      "status": "A",
+      "additions": 32,
+      "deletions": 0
+    },
+    {
+      "path": "src/net/switches.ts",
+      "status": "A",
+      "additions": 48,
+      "deletions": 0
+    }
+  ],
+  "additions": 571,
+  "deletions": 31,
+  "areas": [
+    "characters & map life",
+    "relay",
+    "docs",
+    "tools"
+  ],
+  "branch": "switches",
+  "opened_at": "2026-12-09T19:53:56Z",
+  "merged_by": "vlandham",
+  "summary": "**Switches** on /admin/: turn a feature on or off by date without a deploy. Up the Spine is the first one. It can start with no end date and get one later, and then the pocket counts down to it. The admin page also gets **contents**: a sidebar beside the cards (a bar along the top on a phone) to jump between them, marking the one you're in.\n\n- A switch is \"no switch\" (the code decides), \"on\" (from / until dates, either blank) or \"off\". `?on=hunt:spine` / `?off=hunt:spine` in the address beat it, for trying things out.\n- Switches are kept beside the notice board in the relay, with the same storage, login and one-minute public read. Each editor saves only its own part. The relay is already deployed.\n- If the relay can't be reached, each feature does what its code says.\n\nTo start Up the Spine once the words are ready: Switches → Up the Spine → on, no Until; then post a notice on the board.",
+  "story": {
+    "ideas": [],
+    "where": [],
+    "askedVsMade": null,
+    "mike": null,
+    "note": "Rules in relay/src/switches.ts (tested); which features have a switch in src/net/switches.ts. Next: the tree walk, maybe as the second hunt behind its own switch.",
+    "shots": true,
+    "tags": [
+      [
+        "+",
+        "behind-the-scenes"
+      ]
+    ],
+    "present": true,
+    "whereSaid": true
+  },
+  "ideas": [],
+  "requested_reviewers": [],
+  "reviews": [],
+  "labels": [],
+  "discussion": [
+    {
+      "at": "2026-12-09T19:54:11Z",
+      "by": "github-actions[bot]",
+      "body": "**Preview** · updated for df1ed2e (ready when the Preview check is green)\nhttps://pr-113-garden-preview.gardeninsound.workers.dev\n\ncharacter · multiplayer · docs · behind-the-scenes · 23 files, +571 −31\n\n<sub>A full copy of the site: the other rabbits are the real ones, and the idea box files real issues (marked `[preview pr-113]`). Edit the description and this comment follows.</sub>\n",
+      "bot": true
+    }
+  ],
+  "preview_url": null,
+  "days_open": 0,
+  "made_with": {
+    "coauthors": [
+      "Claude Opus 5.5"
+    ],
+    "tools": [
+      "Claude Code"
+    ]
+  },
+  "census": {
+    "spots": 15,
+    "plugins": 26,
+    "scenes": 13,
+    "content_files": 33,
+    "arcade_cabinets_ready": 4,
+    "source_lines": 31416,
+    "commits": 133
+  },
+  "tags": [
+    "character",
+    "multiplayer",
+    "docs",
+    "behind-the-scenes"
+  ],
+  "where_from": "guessed",
+  "shots": [
+    {
+      "query": "at=47.5612,-122.3868",
+      "lat": 47.5612,
+      "lon": -122.3868,
+      "label": "the Junction, where everyone starts",
+      "guessed": true,
+      "before": "before-1.webp",
+      "after": "after-1.webp",
+      "moving": "moving-1.webp",
+      "problems": {
+        "before": [],
+        "after": []
+      },
+      "via": {
+        "before": "link",
+        "after": "link"
+      }
+    }
+  ],
+  "camera": {
+    "viewport": {
+      "width": 1280,
+      "height": 768
+    },
+    "zoom": 3,
+    "build": {
+      "before": "production",
+      "after": "production"
+    },
+    "note": "stills lossless; moving loop half size. A development build only where that commit's ?at= hook worked nowhere else. via 'way': a build from before ?open= links, walked in by pressing {A} at the place's `way`."
+  },
+  "first_recorded_at": "2026-12-09T19:57:12.893Z",
+  "earlier": [],
+  "recorded_at": "2026-12-09T19:57:12.893Z",
+  "recorded_by": "https://github.com/gardeninsound/map/actions/runs/48391818189"
+}

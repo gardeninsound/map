@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-09T19:27:09.223Z",
+  "generated_at": "2026-12-09T19:57:38.057Z",
   "changes": [
     {
       "pr": null,
@@ -5910,6 +5910,59 @@
         "arcade_cabinets_ready": 4,
         "source_lines": 31066,
         "commits": 132
+      }
+    },
+    {
+      "pr": 113,
+      "sha": "730fabc3d662b168372db3b35d977170fa0e1579",
+      "title": "Switches on /admin/: turn features on and off by date, plus contents to jump between cards",
+      "url": "https://github.com/gardeninsound/map/pull/113",
+      "merged_at": "2026-12-09T19:56:35Z",
+      "dir": "changes/2026-12-09-pr113-switches-on-admin-turn-features-on-and-o",
+      "ideas": [],
+      "summary": "**Switches** on /admin/: turn a feature on or off by date without a deploy. Up the Spine is the first one. It can start with no end date and get one later, and then the pocket counts down to it. The admin page also gets **contents**: a sidebar beside the cards (a bar along the top on a phone) to jump between them, marking the one you're in.\n\n- A switch is \"no switch\" (the code decides), \"on\" (from / until dates, either blank) or \"off\". `?on=hunt:spine` / `?off=hunt:spine` in the address beat it, for trying things out.\n- Switches are kept beside the notice board in the relay, with the same storage, login and one-minute public read. Each editor saves only its own part. The relay is already deployed.\n- If the relay can't be reached, each feature does what its code says.\n\nTo start Up the Spine once the words are ready: Switches → Up the Spine → on, no Until; then post a notice on the board.",
+      "story": {
+        "askedVsMade": null,
+        "mike": null,
+        "note": "Rules in relay/src/switches.ts (tested); which features have a switch in src/net/switches.ts. Next: the tree walk, maybe as the second hunt behind its own switch."
+      },
+      "authors": [
+        "Jim"
+      ],
+      "files": 23,
+      "additions": 571,
+      "deletions": 31,
+      "areas": [
+        "characters & map life",
+        "relay",
+        "docs",
+        "tools"
+      ],
+      "tags": [
+        "character",
+        "multiplayer",
+        "docs",
+        "behind-the-scenes"
+      ],
+      "shots": [
+        {
+          "query": "at=47.5612,-122.3868",
+          "lat": 47.5612,
+          "lon": -122.3868,
+          "label": "the Junction, where everyone starts",
+          "before": "changes/2026-12-09-pr113-switches-on-admin-turn-features-on-and-o/before-1.webp",
+          "after": "changes/2026-12-09-pr113-switches-on-admin-turn-features-on-and-o/after-1.webp",
+          "moving": "changes/2026-12-09-pr113-switches-on-admin-turn-features-on-and-o/moving-1.webp"
+        }
+      ],
+      "census": {
+        "spots": 15,
+        "plugins": 26,
+        "scenes": 13,
+        "content_files": 33,
+        "arcade_cabinets_ready": 4,
+        "source_lines": 31416,
+        "commits": 133
       }
     }
   ],
