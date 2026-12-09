@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { arcadeGames } from '../content/duckArcade';
 import { BoardEditor } from './BoardEditor';
 import { SwitchesEditor } from './SwitchesEditor';
+import { AdminNav } from './AdminNav';
 import { useWaiting, Waiters } from './WaitingList';
 import { LetterList } from './LetterList';
 import { locations } from '../content/locations';
@@ -72,6 +73,7 @@ export function AdminPage({ stats, traffic, board, wishes, letter, github }: { s
         <p className="story-kicker">Garden in Sound · for Mike and Jim</p>
         <h1 className="story-title">The island today</h1>
       </header>
+      <AdminNav />
 
       <section className="admin-card" aria-labelledby="board">
         <h2 id="board">On the island now</h2>

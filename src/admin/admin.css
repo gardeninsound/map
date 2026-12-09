@@ -66,3 +66,20 @@
 
 /* the newsletter list (LetterList.tsx) */
 .admin-letter-count { font-size: 18px; margin: 0 0 6px; }
+
+/* the page's contents (AdminNav.tsx): a bar along the top; beside the cards once there's room */
+.admin-nav { position: sticky; top: 0; z-index: 5; background: var(--paper-2, #f5e6cc); margin: 0 -16px 24px; padding: 8px 16px; border-bottom: 3px solid var(--ink); overflow-x: auto; }
+.admin-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; white-space: nowrap; }
+.admin-nav a { display: block; font-size: 15px; padding: 4px 10px; color: var(--ink); text-decoration: none; border: 2px solid transparent; }
+.admin-nav a:hover { border-color: var(--ink); }
+.admin-nav a[aria-current] { background: var(--ink); color: var(--paper); }
+.admin-nav a:focus-visible { outline: 3px dashed var(--pink); outline-offset: 2px; }
+.admin-card h2 { scroll-margin-top: 80px; }
+@media (min-width: 1240px) {
+  .admin-nav { position: fixed; top: 48px; left: calc(50% - 430px - 200px); width: 176px; margin: 0; padding: 0; background: none; border: 0; overflow: visible; }
+  .admin-nav ul { flex-direction: column; gap: 2px; white-space: normal; }
+  .admin-nav a { border-left: 4px solid transparent; border-width: 0 0 0 4px; padding: 5px 10px; }
+  .admin-nav a:hover { border-color: var(--plum); }
+  .admin-nav a[aria-current] { border-color: var(--pink); }
+  .admin-card h2 { scroll-margin-top: 40px; }
+}

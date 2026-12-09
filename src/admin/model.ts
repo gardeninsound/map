@@ -262,3 +262,30 @@ export function switchWords(s: Switch | undefined, byDefault: string, now: numbe
   if (s.starts && Date.parse(s.starts) > now) return { state: 'later', words: `starts ${shortDay(s.starts)}${s.ends ? `, until ${shortDay(s.ends)}` : ''}` };
   return { state: 'over', words: `over (ended ${shortDay(s.ends!)})` };
 }
+
+// --- the page's contents (AdminNav.tsx) -----------------------------------------------------------
+
+/** the cards, in page order: each card's h2 id and its short name in the contents */
+export const SECTIONS = [
+  { id: 'board', label: 'Notice board' },
+  { id: 'switches', label: 'Switches' },
+  { id: 'letter', label: 'The list' },
+  { id: 'visitors', label: 'Visitors' },
+  { id: 'traffic', label: 'Whole site' },
+  { id: 'prs', label: 'Pull requests' },
+  { id: 'open', label: 'Open items' },
+] as const;
+
+/**
+ * Which section you're in: the last one whose top has scrolled up past `line` (px from the window's
+ * top), else the first. At the very bottom, the last (a short last card never reaches the line).
+ */
+export function currentSection(tops: number[], line: number, atBottom: boolean): number {
+  if (!tops.length) return -1;
+  if (atBottom) return tops.length - 1;
+  let at = 0;
+  tops.forEach((t, i) => {
+    if (t <= line) at = i;
+  });
+  return at;
+}

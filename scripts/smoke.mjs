@@ -237,6 +237,8 @@ try {
   await page.locator('.admin-waiters', { hasText: 'sam@example.com' }).waitFor({ timeout: 10_000 });
   await page.locator('.board-notice legend', { hasText: 'Low tide at Alki' }).waitFor({ timeout: 10_000 });
   await page.locator('.switches-editor legend', { hasText: 'on now · until' }).waitFor({ timeout: 10_000 });
+  await page.locator('.admin-nav a', { hasText: 'Open items' }).click();
+  await page.locator('.admin-nav a[aria-current]', { hasText: 'Open items' }).waitFor({ timeout: 5_000 });
   await page.locator('.admin-rank', { hasText: 'l.instagram.com' }).waitFor({ timeout: 10_000 });
   await page.locator('.admin-top th', { hasText: 'the snack crow' }).waitFor({ timeout: 10_000 });
   await page.locator('.admin-pulls', { hasText: 'Check passed' }).waitFor({ timeout: 10_000 });

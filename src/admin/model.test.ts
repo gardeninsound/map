@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { normalizeBoard } from '../../relay/src/board';
-import { checkOf, daily, sumDays, lastDays, nameOf, otherIssues, pullOf, sourcesFrom, spotsTodo, totals, wishesOf, ageLabel, fromLocalInput, latLonOf, newNotice, noticeState, toLocalInput, waitersFor, letterCsv, switchWords, type GhIssue, type Stats } from './model';
+import { checkOf, daily, sumDays, lastDays, nameOf, otherIssues, pullOf, sourcesFrom, spotsTodo, totals, wishesOf, ageLabel, fromLocalInput, latLonOf, newNotice, noticeState, toLocalInput, waitersFor, letterCsv, switchWords, currentSection, SECTIONS, type GhIssue, type Stats } from './model';
 
 const stats: Stats = {
   generated_at: '2026-11-19T20:00:00Z',
@@ -185,5 +185,17 @@ describe('switchWords', () => {
     expect(switchWords(s(true, null, '2027-01-25T20:00:00Z'), '', t).words).toMatch(/^on now · until Jan 25 \(10 days\)$/);
     expect(switchWords(s(true, '2027-01-20T20:00:00Z'), '', t)).toMatchObject({ state: 'later', words: 'starts Jan 20' });
     expect(switchWords(s(true, null, '2027-01-10T20:00:00Z'), '', t)).toMatchObject({ state: 'over' });
+  });
+});
+
+describe('the contents', () => {
+  it('knows where you are', () => {
+    expect(currentSection([], 100, false)).toBe(-1);
+    expect(currentSection([300, 900, 1500], 100, false)).toBe(0);
+    expect(currentSection([-400, 80, 700], 100, false)).toBe(1);
+    expect(currentSection([-1400, -800, 400], 100, true)).toBe(2);
+  });
+  it('names every card once', () => {
+    expect(new Set(SECTIONS.map((s) => s.id)).size).toBe(SECTIONS.length);
   });
 });
