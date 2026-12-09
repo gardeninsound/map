@@ -50,10 +50,11 @@ export const locations: ArtLocation[] = places.map((p) => ({ ...p, colors: COLOR
 
 /** First thing Mike says when you arrive on the map. */
 /**
- * Mike's opening line, one box: dismiss it and you're off. (For now — the longer welcome
- * is kept below to bring back.)
+ * Mike's opening line: he pops up beside your rabbit and says it in a bubble while you walk off
+ * (game/plugins/mikeHello.ts). The bubble's tiny font has capitals, digits, spaces and ! ? : . -
+ * only (no commas). (The longer welcome is kept below to bring back.)
  */
-export const welcome = ['Go check it out, sunshine!'];
+export const welcome = 'GO CHECK IT OUT SUNSHINE!';
 
 /** after Mike's greeting at a spot with a scene: go in, or not yet */
 export const spotInvite = { yes: "Let's see it", no: 'Maybe later' };
