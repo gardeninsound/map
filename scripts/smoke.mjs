@@ -228,7 +228,9 @@ try {
     updated_at: '2026-12-08T00:00:00Z', by: 'jim',
   }));
   await page.route((u) => u.pathname === '/__wishes', reply({ waiting: [{ issue: 40, emails: ['sam@example.com'], since: '2026-12-01T00:00:00Z' }] }));
-  await page.goto(`${base}admin/?stats=/__stats&traffic=/__traffic&gh=/__gh&board=/__board&wishes=/__wishes`);
+  await page.route((u) => u.pathname === '/__letter', reply({ list: [{ email: 'ana@example.com', at: '2026-12-02T00:00:00Z', source: 'title', consent: 1 }] }));
+  await page.goto(`${base}admin/?stats=/__stats&traffic=/__traffic&gh=/__gh&board=/__board&wishes=/__wishes&letter=/__letter`);
+  await page.locator('.admin-letter-count', { hasText: '1 on the list' }).waitFor({ timeout: 10_000 });
   await page.locator('.admin-waiters', { hasText: 'sam@example.com' }).waitFor({ timeout: 10_000 });
   await page.locator('.board-notice legend', { hasText: 'Low tide at Alki' }).waitFor({ timeout: 10_000 });
   await page.locator('.admin-rank', { hasText: 'l.instagram.com' }).waitFor({ timeout: 10_000 });
@@ -266,7 +268,27 @@ try {
   if (!(await page.evaluate(() => localStorage.getItem('bearisland-my-wishes') ?? '')).includes('"heard":true')) throw new Error('the wish should be marked heard');
   assertClean();
 
-  console.log(`smoke ok: boots, arcade, ${titles.length} cabinets, the bear, ?open= links, a sign's ride, the snack crow, /story/, /admin/, the notice board, a built wish`);
+  // "join the list" on the title screen (ui/JoinList.tsx), with a stand-in captcha and Worker
+  check('join the list from the title screen');
+  await page.route((u) => u.hostname === 'challenges.cloudflare.com', (route) =>
+    route.fulfill({ contentType: 'text/javascript', body: "window.turnstile={render(el,o){setTimeout(()=>o.callback('tok'),10);return 'w'},reset(){},remove(){}};" }),
+  );
+  let joined = null;
+  await page.route((u) => u.pathname === '/__wish/join', (route) => {
+    joined = JSON.parse(route.request().postData() ?? '{}');
+    return route.fulfill({ contentType: 'application/json', body: JSON.stringify({ ok: true }) });
+  });
+  await page.goto(`${base}?solo&wish=/__wish`);
+  await page.locator('.title-join').click();
+  await page.locator('#join-email').fill('ana@example.com');
+  await page.locator('.join button[type=submit]:not([disabled])').click();
+  await page.locator('.join .idea-thanks').waitFor({ timeout: 10_000 });
+  if (joined?.email !== 'ana@example.com' || joined?.consent !== 1 || joined?.token !== 'tok') throw new Error(`join sent ${JSON.stringify(joined)}`);
+  await page.locator('.join .idea-thanks button').click();
+  await page.locator('.title-start').waitFor();
+  assertClean();
+
+  console.log(`smoke ok: boots, arcade, ${titles.length} cabinets, the bear, ?open= links, a sign's ride, the snack crow, /story/, /admin/, the notice board, a built wish, joining the list`);
 } catch (e) {
   mkdirSync('screenshots/smoke', { recursive: true });
   await page.screenshot({ path: 'screenshots/smoke/failure.png' }).catch(() => {});

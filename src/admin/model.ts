@@ -12,10 +12,12 @@ export const TRAFFIC_URL = '/admin/api/traffic';
 export const BOARD_URL = '/admin/api/board/bearisland';
 /** who asked to hear when their wish is built (wish/src/waiting.ts), behind the same login */
 export const WISHES_URL = '/admin/api/wishes';
+/** the newsletter list (wish/src/letter.ts), likewise */
+export const LETTER_URL = '/admin/api/letter';
 export const REPO = 'gardeninsound/map';
 export const GITHUB = `https://api.github.com/repos/${REPO}`;
 
-/** `?stats=<url>` for a local relay (`wrangler dev --var ACCESS_DEV:open`: http://127.0.0.1:8790/admin/api/stats/bearisland/island) or a fixture; `?traffic=`, `?board=`, `?wishes=` and `?gh=` likewise */
+/** `?stats=<url>` for a local relay (`wrangler dev --var ACCESS_DEV:open`: http://127.0.0.1:8790/admin/api/stats/bearisland/island) or a fixture; `?traffic=`, `?board=`, `?wishes=`, `?letter=` and `?gh=` likewise */
 export function sourcesFrom(search: string) {
   const q = new URLSearchParams(search);
   return {
@@ -23,6 +25,7 @@ export function sourcesFrom(search: string) {
     traffic: q.get('traffic') ?? TRAFFIC_URL,
     board: q.get('board') ?? BOARD_URL,
     wishes: q.get('wishes') ?? WISHES_URL,
+    letter: q.get('letter') ?? LETTER_URL,
     github: (q.get('gh') ?? GITHUB).replace(/\/$/, ''),
   };
 }
@@ -220,4 +223,22 @@ export type Waiter = { issue: number; emails: string[]; since: string };
 export function waitersFor(wishes: { number: number }[], waiting: Waiter[]) {
   const open = new Set(wishes.map((w) => w.number));
   return { by: new Map(waiting.filter((w) => open.has(w.issue)).map((w) => [w.issue, w])), closed: waiting.filter((w) => !open.has(w.issue)) };
+}
+
+// --- the newsletter list -------------------------------------------------------------------------
+
+import { CONSENT } from '../content/letter';
+
+export type Subscriber = { email: string; at: string; source: string; consent: number };
+
+const cell = (v: string | number) => (/[",\r\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
+
+/**
+ * The list as a CSV, to import into a newsletter (Substack, Buttondown… take a column named `email`):
+ * with the record of each one's consent: when, where, and the words they agreed to.
+ */
+export function letterCsv(list: Subscriber[]): string {
+  const words = (v: number) => CONSENT.find((c) => c.version === v)?.text ?? `version ${v}`;
+  const rows = [['email', 'joined', 'where', 'consent_version', 'consent_words'], ...list.map((s) => [s.email, s.at, s.source, s.consent, words(s.consent)])];
+  return rows.map((r) => r.map(cell).join(',')).join('\r\n') + '\r\n';
 }

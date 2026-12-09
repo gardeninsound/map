@@ -147,8 +147,8 @@ root file only for new commands, workflow, conventions or a new area.
   `model.ts` (tested); covered by the smoke test on a made-up log.
 - `src/admin/` — the **/admin/** page for Mike and Jim (a third Vite entry, `admin/index.html`; not linked, `noindex`): the
   relay's counts (`relay/README.md`, "Counts"), open PRs with their Check and preview, wishes waiting, pins to confirm and
-  spots still "coming soon", who's waiting to hear when their wish is built (under each wish; `wish/CLAUDE.md`), and the **notice board** editor ("On the island now": what's on, by date; shown on the title screen
-  and called out by the crier on the map, `src/ui/CLAUDE.md`). Mike and Jim only (Cloudflare Access; its numbers at `/admin/api/`, `relay/README.md`, "Admin access"). `?stats=` / `?traffic=` / `?board=` / `?wishes=` / `?gh=` point it elsewhere; words for count keys in
+  spots still "coming soon", who's waiting to hear when their wish is built (under each wish; `wish/CLAUDE.md`), the newsletter list with its CSV download (`wish/CLAUDE.md`), and the **notice board** editor ("On the island now": what's on, by date; shown on the title screen
+  and called out by the crier on the map, `src/ui/CLAUDE.md`). Mike and Jim only (Cloudflare Access; its numbers at `/admin/api/`, `relay/README.md`, "Admin access"). `?stats=` / `?traffic=` / `?board=` / `?wishes=` / `?letter=` / `?gh=` point it elsewhere; words for count keys in
   `nameOf` (`model.ts`, tested); covered by the smoke test on made-up data.
 
 ## Conventions

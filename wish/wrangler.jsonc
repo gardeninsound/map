@@ -9,11 +9,13 @@
   "routes": [
     { "pattern": "wish.gardeninsound.website", "custom_domain": true },
     // who's waiting to hear back, for the admin page: on the site so Cloudflare Access covers it (src/index.ts)
-    { "pattern": "gardeninsound.website/admin/api/wishes*", "zone_name": "gardeninsound.website" }
+    { "pattern": "gardeninsound.website/admin/api/wishes*", "zone_name": "gardeninsound.website" },
+    // the newsletter list, likewise (src/letter.ts)
+    { "pattern": "gardeninsound.website/admin/api/letter*", "zone_name": "gardeninsound.website" }
   ],
-  // "tell me when it's built": the addresses, private (src/waiting.ts)
-  "durable_objects": { "bindings": [{ "name": "WAITING", "class_name": "Waiting" }] },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Waiting"] }],
+  // private addresses: "tell me when it's built" (src/waiting.ts) and the newsletter list (src/letterStore.ts)
+  "durable_objects": { "bindings": [{ "name": "WAITING", "class_name": "Waiting" }, { "name": "LETTER", "class_name": "Letter" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Waiting"] }, { "tag": "v2", "new_sqlite_classes": ["Letter"] }],
   // every hour: has a wish someone's waiting on been built? (src/notify.ts)
   "triggers": { "crons": ["17 * * * *"] },
   // the email to Mike and Jim when one is (free plan: only to addresses verified in Email Routing; NOTIFY_TO is a secret)

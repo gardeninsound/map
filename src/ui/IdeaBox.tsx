@@ -19,47 +19,10 @@ import {
   IDEA_THANKS,
   IDEA_THANKS_EMAIL,
   IDEA_THANKS_LATER,
-  IDEA_URL,
-  TURNSTILE_SITEKEY,
-  TURNSTILE_TEST_SITEKEY,
 } from '../content/ideas';
+import { CONSENT_NOW, LETTER } from '../content/letter';
 import { sounds } from './sounds';
-
-interface Turnstile {
-  render(el: HTMLElement, opts: Record<string, unknown>): string;
-  reset(id: string): void;
-  remove(id: string): void;
-}
-declare global {
-  interface Window {
-    turnstile?: Turnstile;
-  }
-}
-
-/** Loads Cloudflare Turnstile once, the first time the idea box opens. */
-let turnstileLoading: Promise<Turnstile> | null = null;
-function loadTurnstile(): Promise<Turnstile> {
-  if (window.turnstile) return Promise.resolve(window.turnstile);
-  turnstileLoading ??= new Promise((resolve, reject) => {
-    const s = document.createElement('script');
-    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-    s.async = true;
-    s.onload = () => (window.turnstile ? resolve(window.turnstile) : reject(new Error('no turnstile')));
-    s.onerror = () => {
-      turnstileLoading = null; // let the next open try again
-      reject(new Error('turnstile blocked'));
-    };
-    document.head.appendChild(s);
-  });
-  return turnstileLoading;
-}
-
-/** `?wish=` points at another Worker (e.g. `npm run dev` in wish/); a local one uses Turnstile's test key. */
-function endpoint() {
-  const url = new URLSearchParams(location.search).get('wish') ?? IDEA_URL;
-  const local = /^http:\/\/(localhost|127\.0\.0\.1)(:|\/|$)/.test(url);
-  return { url, sitekey: local ? TURNSTILE_TEST_SITEKEY : TURNSTILE_SITEKEY };
-}
+import { useTurnstile, wishEndpoint } from './turnstile';
 
 type Status =
   | { s: 'writing' }
@@ -78,46 +41,16 @@ export function IdeaBox({ street, onClose }: { street: string | null; onClose():
   const [text, setText] = useState('');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [token, setToken] = useState<string | null>(null);
-  const [captchaFailed, setCaptchaFailed] = useState(false);
+  const [joinList, setJoinList] = useState(false);
   const [status, setStatus] = useState<Status>({ s: 'writing' });
   const area = useRef<HTMLTextAreaElement>(null);
   const dialog = useRef<HTMLFormElement>(null);
   const captcha = useRef<HTMLDivElement>(null);
-  const widget = useRef<string | null>(null);
-  const { url, sitekey } = useRef(endpoint()).current;
+  const { url, sitekey } = useRef(wishEndpoint()).current;
+  const { token, failed: captchaFailed, reset: resetCaptcha } = useTurnstile(captcha, sitekey);
 
   const trimmed = text.trim();
   const canSend = trimmed.length >= IDEA_MIN && !!token && status.s !== 'sending';
-
-  // the captcha: Turnstile usually passes on its own while you type
-  useEffect(() => {
-    let gone = false;
-    loadTurnstile()
-      .then((t) => {
-        if (gone || !captcha.current) return;
-        widget.current = t.render(captcha.current, {
-          sitekey,
-          theme: 'light',
-          size: 'flexible',
-          callback: (tok: string) => {
-            setToken(tok);
-            setCaptchaFailed(false);
-          },
-          'expired-callback': () => setToken(null),
-          'error-callback': () => {
-            setToken(null);
-            setCaptchaFailed(true);
-          },
-        });
-      })
-      .catch(() => !gone && setCaptchaFailed(true));
-    return () => {
-      gone = true;
-      if (widget.current) window.turnstile?.remove(widget.current);
-      widget.current = null;
-    };
-  }, [sitekey]);
 
   useEffect(() => {
     area.current?.focus();
@@ -143,7 +76,7 @@ export function IdeaBox({ street, onClose }: { street: string | null; onClose():
       const res = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text: trimmed, name: name.trim() || undefined, email: email.trim() || undefined, token, street }),
+        body: JSON.stringify({ text: trimmed, name: name.trim() || undefined, email: email.trim() || undefined, letter: email.trim() && joinList ? CONSENT_NOW.version : undefined, token, street }),
       });
       const data = (await res.json().catch(() => null)) as { ok?: boolean; error?: string; issue?: number } | null;
       if (!res.ok || !data?.ok) throw new Error(data?.error || 'The idea box is stuck right now. Try again later.');
@@ -154,8 +87,7 @@ export function IdeaBox({ street, onClose }: { street: string | null; onClose():
     } catch (e) {
       sounds.back();
       // a Turnstile token works once: get a fresh one for the retry
-      setToken(null);
-      if (widget.current) window.turnstile?.reset(widget.current);
+      resetCaptcha();
       const message = e instanceof TypeError ? "Couldn't reach the idea box. Check your connection and try again." : (e as Error).message;
       setStatus({ s: 'error', message });
     }
@@ -221,6 +153,7 @@ export function IdeaBox({ street, onClose }: { street: string | null; onClose():
             <p>
               {IDEA_THANKS_LATER}
               {email.trim() ? ` ${IDEA_THANKS_EMAIL}` : ''}
+              {email.trim() && joinList ? ` ${LETTER.ideaThanks}` : ''}
             </p>
             <div className="idea-actions">
               <button type="button" className="primary" onClick={onClose} autoFocus>
@@ -285,6 +218,12 @@ export function IdeaBox({ street, onClose }: { street: string | null; onClose():
                 }}
               />
               <span id="idea-email-hint" className="idea-name-hint">{IDEA_EMAIL_HINT}</span>
+              {email.trim() && (
+                <label className="idea-check">
+                  <input type="checkbox" checked={joinList} disabled={status.s === 'sending'} onChange={(e) => setJoinList(e.target.checked)} />
+                  <span>{CONSENT_NOW.text}</span>
+                </label>
+              )}
             </div>
             <div className="idea-captcha" ref={captcha} />
             {captchaFailed && (

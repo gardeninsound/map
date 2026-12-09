@@ -13,6 +13,13 @@
  *   GET    /admin/api/wishes                       → {waiting: [{issue, emails, since}]}
  *   DELETE /admin/api/wishes?email=…[&issue=12]    forget an address (on one wish, or all)
  *
+ * The newsletter list (letter.ts), until there's a newsletter to import it into: the idea box's
+ * "letter" box (with an email), or the title screen's form, which checks the same way as the idea box:
+ *
+ *   POST /join  {"email": "...", "consent": 1, "token": "<Turnstile token>"}  →  200 {"ok": true}
+ *   GET    /admin/api/letter                → {list: [{email, at, source, consent}]}
+ *   DELETE /admin/api/letter?email=…        forget an address
+ *
  * Checks the page's origin, the Turnstile token (a person filled this in) and a per-address
  * rate limit, then files the idea as a GitHub issue labelled `suggestion`, signed in as the
  * Garden in Sound Wishes GitHub App (so the author is `garden-in-sound-wishes[bot]`; the app can only touch
@@ -24,7 +31,9 @@ import { installationToken } from './githubApp';
 import { check, issueFor, previewOf } from './issue';
 import { decide, notifyMail, type GhIssueState } from './notify';
 import { Waiting } from './waiting';
-export { Waiting };
+import { checkJoin } from './letter';
+import { Letter } from './letterStore';
+export { Waiting, Letter };
 
 interface Env extends AccessEnv {
   ALLOWED_ORIGINS: string;
@@ -38,6 +47,7 @@ interface Env extends AccessEnv {
   GITHUB_API?: string;
   LIMIT?: { limit(o: { key: string }): Promise<{ success: boolean }> };
   WAITING: DurableObjectNamespace<Waiting>;
+  LETTER: DurableObjectNamespace<Letter>;
   /** Cloudflare's send_email binding (free plan: only to addresses verified in the account) */
   NOTIFY?: SendEmail;
   /** who hears when a wish is built: comma-separated, each verified in Cloudflare Email Routing (a secret: never in git) */
@@ -49,6 +59,16 @@ interface Env extends AccessEnv {
 }
 
 const waiting = (env: Env) => env.WAITING.get(env.WAITING.idFromName('idea-box'));
+const letter = (env: Env) => env.LETTER.get(env.LETTER.idFromName('list'));
+
+/** Turnstile: a person filled this in */
+async function human(env: Env, token: unknown, ip: string): Promise<boolean> {
+  const verify = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+    method: 'POST',
+    body: new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: typeof token === 'string' ? token : '', remoteip: ip }),
+  });
+  return !!((await verify.json().catch(() => ({}))) as { success?: boolean }).success;
+}
 const ghHeaders = (token: string) => ({ Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'User-Agent': 'garden-wish' });
 const appToken = (env: Env, api: string) => installationToken({ api, appId: env.GITHUB_APP_ID, installationId: env.GITHUB_INSTALLATION_ID, key: env.GITHUB_APP_KEY });
 
@@ -63,7 +83,7 @@ function originAllowed(origin: string | null, allowed: string): boolean {
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const path = new URL(req.url).pathname;
-    if (path.startsWith('/admin/api/wishes')) return adminRequest(req, env);
+    if (path.startsWith('/admin/api/wishes') || path.startsWith('/admin/api/letter')) return adminRequest(req, env, path);
     if (path === '/__check' && env.ACCESS_DEV === 'open') {
       await checkWaiting(env); // tests run the hourly check on demand
       return new Response('checked\n');
@@ -89,21 +109,34 @@ export default {
     } catch {
       return reply(400, { ok: false, error: 'Something went wrong sending that.' });
     }
+    const ip = req.headers.get('CF-Connecting-IP') ?? 'unknown';
+
+    // the title screen's "join the list"
+    if (path === '/join') {
+      const join = checkJoin(body);
+      if (!join.ok) return reply(400, { ok: false, error: join.error });
+      if (env.LIMIT && !(await env.LIMIT.limit({ key: ip })).success) return reply(429, { ok: false, error: 'That was a lot at once. Try again in a minute.' });
+      if (!(await human(env, body.token, ip))) return reply(403, { ok: false, error: "We couldn't check you're a person. Try again." });
+      // a PR preview (preview/) shares this Worker: its test sign-ups don't go on the real list
+      if (previewOf(origin)) return reply(200, { ok: true, preview: true });
+      try {
+        await letter(env).add(join.email, 'title', join.consent);
+      } catch (e) {
+        console.log('letter', (e as Error).message);
+        return reply(502, { ok: false, error: "The list is stuck right now. Try again later." });
+      }
+      return reply(200, { ok: true });
+    }
+
     const idea = check(body);
     if (!idea.ok) return reply(400, { ok: false, error: idea.error });
 
     // Only well-formed ideas count, so fixing a too-short one doesn't use up your tries.
-    const ip = req.headers.get('CF-Connecting-IP') ?? 'unknown';
     if (env.LIMIT && !(await env.LIMIT.limit({ key: ip })).success) {
       return reply(429, { ok: false, error: 'That was a lot of ideas at once. Try again in a minute.' });
     }
 
-    const verify = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
-      method: 'POST',
-      body: new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: typeof body.token === 'string' ? body.token : '', remoteip: ip }),
-    });
-    const human = (await verify.json().catch(() => ({}))) as { success?: boolean };
-    if (!human.success) return reply(403, { ok: false, error: "We couldn't check you're a person. Try again." });
+    if (!(await human(env, body.token, ip))) return reply(403, { ok: false, error: "We couldn't check you're a person. Try again." });
 
     const api = env.GITHUB_API ?? 'https://api.github.com';
     let token: string;
@@ -129,6 +162,13 @@ export default {
         await waiting(env).add(issue.number, idea.email);
       } catch (e) {
         console.log('waiting', (e as Error).message); // the idea is in; hearing back is a nicety
+      }
+      if (idea.letter && !previewOf(origin)) {
+        try {
+          await letter(env).add(idea.email, 'idea-box', idea.letter);
+        } catch (e) {
+          console.log('letter', (e as Error).message);
+        }
       }
     }
     return reply(200, { ok: true, issue: issue.number });
@@ -177,14 +217,23 @@ async function tellBuilt(env: Env, n: number, issue: GhIssueState, emails: strin
   }
 }
 
-/** /admin/api/wishes: who's waiting to hear back, for Mike and Jim only */
-async function adminRequest(req: Request, env: Env): Promise<Response> {
+/** /admin/api/wishes (who's waiting to hear back) and /admin/api/letter (the newsletter list), for Mike and Jim only */
+async function adminRequest(req: Request, env: Env, path: string): Promise<Response> {
   const dev = env.ACCESS_DEV === 'open';
   const headers: Record<string, string> = { 'Cache-Control': 'private, no-store', ...(dev ? { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, DELETE' } : {}) };
   if (dev && req.method === 'OPTIONS') return new Response(null, { status: 204, headers });
   if (!dev) {
     const who = await checkAccess(req, env);
     if (!who.ok) return Response.json({ error: who.why }, { status: 401, headers });
+  }
+  if (path.startsWith('/admin/api/letter')) {
+    const list = letter(env);
+    if (req.method === 'DELETE') {
+      const email = (new URL(req.url).searchParams.get('email') ?? '').trim().toLowerCase();
+      if (!email) return Response.json({ error: 'which email?' }, { status: 400, headers });
+      await list.forget(email);
+    } else if (req.method !== 'GET') return Response.json({ error: 'expected GET or DELETE' }, { status: 405, headers });
+    return Response.json({ list: await list.list() }, { headers });
   }
   const store = waiting(env);
   if (req.method === 'GET') return Response.json({ waiting: await store.list() }, { headers });

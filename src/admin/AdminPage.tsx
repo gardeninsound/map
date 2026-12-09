@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { arcadeGames } from '../content/duckArcade';
 import { BoardEditor } from './BoardEditor';
 import { useWaiting, Waiters } from './WaitingList';
+import { LetterList } from './LetterList';
 import { locations } from '../content/locations';
 import {
   ageLabel,
@@ -51,7 +52,7 @@ function useLoad<T>(load: () => Promise<T>, deps: unknown[]): Load<T> {
   return s;
 }
 
-export function AdminPage({ stats, traffic, board, wishes, github }: { stats: string; traffic: string; board: string; wishes: string; github: string }) {
+export function AdminPage({ stats, traffic, board, wishes, letter, github }: { stats: string; traffic: string; board: string; wishes: string; letter: string; github: string }) {
   const counts = useLoad(() => json<Stats>(stats), [stats]);
   const site = useLoad(() => json<Traffic>(traffic), [traffic]);
   const now = useMemo(() => Date.now(), []);
@@ -75,6 +76,14 @@ export function AdminPage({ stats, traffic, board, wishes, github }: { stats: st
         <h2 id="board">On the island now</h2>
         <p className="admin-quiet admin-why">The notice board: what's on, by date. It shows on the title screen and the crier calls it out on the map.</p>
         <BoardEditor url={board} />
+      </section>
+
+      <section className="admin-card" aria-labelledby="letter">
+        <h2 id="letter">The list</h2>
+        <p className="admin-quiet admin-why">
+          People who said "tell me when the next weird thing happens" (title screen, or the box in the idea box). Kept here until there's a newsletter: the CSV imports into Substack or Buttondown, with when and how each one said yes.
+        </p>
+        <LetterList url={letter} />
       </section>
 
       <section className="admin-card" aria-labelledby="visitors">
