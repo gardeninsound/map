@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { HUNTS, type Hunt } from '../content/hunts';
-import { foundLines, huntOn, progress } from './hunt';
+import { HUNTS, endsWords, type Hunt } from '../content/hunts';
+import { daysLeft, foundLines, huntOn, progress } from './hunt';
 import { mergePockets, readPocket, thingId } from './pocket';
 import landmarks from '../city/world/landmarksData.json';
 import { locations } from '../content/locations';
@@ -27,6 +27,15 @@ describe('a hunt', () => {
     expect(huntOn([{ ...hunt, starts: '2026-12-11' }], t)).toBeNull();
     expect(huntOn([{ ...hunt, ends: '2026-12-09' }], t)).toBeNull();
     expect(huntOn([{ ...hunt, ready: false }], t, '?hunt')).toMatchObject({ id: 'h' });
+  });
+
+  it('counts the days left once it has an end date', () => {
+    const t = Date.parse('2026-12-10T12:00:00Z');
+    expect(daysLeft(hunt, t)).toBeNull();
+    expect(daysLeft({ ...hunt, ends: '2026-12-20T00:00:00Z' }, t)).toBe(10);
+    expect(daysLeft({ ...hunt, ends: '2026-12-11T00:00:00Z' }, t)).toBe(1);
+    expect(endsWords(1)).toBe('LAST DAY!');
+    expect(endsWords(10)).toBe('ENDS IN 10 DAYS');
   });
 
   it('runs in order: the next find, and the hint to it', () => {

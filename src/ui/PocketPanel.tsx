@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
-import type { Hunt } from '../content/hunts';
-import { progress } from '../game/hunt';
+import { endsWords, type Hunt } from '../content/hunts';
+import { now } from '../city';
+import { daysLeft, progress } from '../game/hunt';
 import { myPocket, onPocket, thingId } from '../game/pocket';
 import { tokenUrl } from '../game/tokens';
 
@@ -18,9 +19,13 @@ export function usePocket() {
 export function PocketPanel({ hunt, onClose }: { hunt: Hunt; onClose(): void }) {
   const pocket = usePocket();
   const p = progress(hunt, pocket);
+  const left = daysLeft(hunt, now());
   return (
     <div className="rabbit-list pocket" role="group" aria-label="Your pocket">
-      <p className="pocket-title">{hunt.title.toUpperCase()}</p>
+      <p className="pocket-title">
+        {hunt.title.toUpperCase()}
+        {left !== null && <span className="pocket-ends">{endsWords(left)}</span>}
+      </p>
       <ul className="pocket-tokens">
         {hunt.finds.map((f) => {
           const got = !!pocket[thingId(hunt.id, f.id)];

@@ -52,6 +52,11 @@ export type Hunt = {
   medal: string;
 };
 
+/** the pocket's countdown once a hunt has an end date (`days` from daysLeft: 1 on the last day) */
+export function endsWords(days: number): string {
+  return days <= 1 ? 'LAST DAY!' : `ENDS IN ${days} DAYS`;
+}
+
 export const HUNTS: Hunt[] = [
   {
     id: 'spine',

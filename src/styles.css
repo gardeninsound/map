@@ -316,6 +316,7 @@
 .pocket-tokens li.is-found img { filter: none; }
 .pocket-medal { display: flex; gap: 8px; align-items: center; }
 .pocket-medal img { width: 48px; height: 48px; image-rendering: pixelated; }
+.pocket .pocket-ends { display: block; margin-top: 4px; color: #e3434f; }
 .pocket .pocket-hint { font-family: var(--body); font-size: 15px; line-height: 1.35; }
 .pocket .pocket-hint b { font-family: var(--pixel); font-size: 8px; color: #1a8f84; margin-right: 4px; }
 .rabbit-list p { margin: 0 0 10px; font-size: 8px; }

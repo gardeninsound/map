@@ -11,6 +11,12 @@ export function huntOn(hunts: Hunt[], now: number, search = ''): Hunt | null {
   return hunts.find((h) => h.ready && (!h.starts || Date.parse(h.starts) <= now) && (!h.ends || now < Date.parse(h.ends))) ?? null;
 }
 
+/** whole days until the hunt ends (1 on its last day), or null when it has no end date */
+export function daysLeft(hunt: Hunt, now: number): number | null {
+  if (!hunt.ends) return null;
+  return Math.max(0, Math.ceil((Date.parse(hunt.ends) - now) / 86_400_000));
+}
+
 export type Progress = { found: HuntFind[]; next: HuntFind | null; done: boolean; hint: string };
 
 /** where you are in a hunt: what you've found, what's next and the hint to it */
