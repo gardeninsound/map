@@ -37,3 +37,5 @@ first, then `src/styles.css` (title, scenes, spots).
   `garden` / `sundrop` (walks up and presses {A}: a plugin's id from `src/game/plugins/index.ts` → that plugin's own target, else
   any target by kind, key or name), `scene:<spot id>`, `arcade`,
   `arcade:<cabinet id>`, `ride:figure8|whirl`, `view:downtown`, `minigame:cone-catch`, `idea`, `spots`. The smoke test tries one of each kind.
+- **Your pocket**: POCKET in the rabbit corner while a hunt is on (`PocketPanel.tsx`): what you've found, the rest as ???, and the
+  hint to the next place (hunts: `src/game/CLAUDE.md`).

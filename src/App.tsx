@@ -560,6 +560,7 @@ export default function App() {
             panel={panel}
             onPanel={setPanel}
             free={overlay.kind === 'none'}
+            hunt={island?.hunt.hunt ?? null}
             onGoTo={(id) => {
               const p = visitors?.where(id);
               if (!game || !p) return;

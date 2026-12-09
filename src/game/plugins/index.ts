@@ -21,6 +21,7 @@ import { Flock } from './flock';
 import { ForestMaze } from './forestMaze';
 import { Garden } from './garden';
 import { Ham } from './ham';
+import { HuntPlugin } from './hunt';
 import { LunaPark } from './lunaPark';
 import { Mermaids } from './mermaids';
 import { MikeHello } from './mikeHello';
@@ -70,6 +71,8 @@ export function createIsland({ visitors }: IslandOptions) {
     ponies: new Ponies(),
     maze: new ForestMaze(),
     boxing: new ChickenBoxing(),
+    /** the hunt that's on, if any (src/content/hunts.ts): its next find glints at its place */
+    hunt: new HuntPlugin(),
     /** Mike's hello when you press start (App calls `mike.greet()`) */
     mike: new MikeHello(),
     visitors: visitors ? new Visitors(...visitors) : null,
