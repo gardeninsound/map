@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-09T01:02:59.660Z",
+  "generated_at": "2026-12-09T01:05:46.086Z",
   "changes": [
     {
       "pr": null,
@@ -5920,6 +5920,16 @@
       "text": "add more custimization for the bunny (and mayby also the bike) and alsomake it so that you can explore forests (no paths and make them more like a maze.)",
       "name": "YOUR SON!!!!!",
       "street": "35th Ave SW",
+      "state": "open",
+      "answered_by": []
+    },
+    {
+      "issue": 108,
+      "url": "https://github.com/gardeninsound/map/issues/108",
+      "asked_at": "2026-12-09T01:05:34Z",
+      "text": "To have a scavenger hunt in the map!",
+      "name": "Jim V",
+      "street": "California Ave SW",
       "state": "open",
       "answered_by": []
     }
