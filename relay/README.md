@@ -55,12 +55,18 @@ the notices Mike and Jim post on /admin/ ("On the island now"), each with a head
 West Seattle and when it runs.
 
 ```
-GET  /board/<appId>                 → {notices}: nothing that's over; allowed origins; cached a minute. What the site reads.
-GET  /admin/api/board/<appId>       → {notices, updated_at, by}   (Mike and Jim only, see "Admin access")
-PUT  /admin/api/board/<appId>       body {notices}: replaces the board; checked by normalizeBoard (400 + {error} in words)
+GET  /board/<appId>                 → {notices, switches}: no notice that's over; allowed origins; cached a minute. What the site reads.
+GET  /admin/api/board/<appId>       → {notices, switches, updated_at, by}   (Mike and Jim only, see "Admin access")
+PUT  /admin/api/board/<appId>       body {notices?, switches?}: replaces either or both, keeps what isn't sent; checked by
+                                    normalizeBoard / normalizeSwitches (400 + {error} in words)
 ```
 
 At most 30 notices. The admin copy records who saved it last (their Access email); the public copy never does.
+
+**Switches** live beside the notices (`src/switches.ts`, pure and tested): features turned on or off by date from
+/admin/ without a deploy. Each is `{key, on, starts, ends}`; `on` between its dates (either open), or off. Once a
+feature has a switch it decides instead of the feature's code; `?on=key` / `?off=key` on the site beat both. At most
+40. The site's side, and which features have one: `src/net/switches.ts`.
 
 ## Traffic
 

@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { arcadeGames } from '../content/duckArcade';
 import { BoardEditor } from './BoardEditor';
+import { SwitchesEditor } from './SwitchesEditor';
+import { AdminNav } from './AdminNav';
 import { useWaiting, Waiters } from './WaitingList';
 import { LetterList } from './LetterList';
 import { locations } from '../content/locations';
@@ -71,11 +73,18 @@ export function AdminPage({ stats, traffic, board, wishes, letter, github }: { s
         <p className="story-kicker">Garden in Sound · for Mike and Jim</p>
         <h1 className="story-title">The island today</h1>
       </header>
+      <AdminNav />
 
       <section className="admin-card" aria-labelledby="board">
         <h2 id="board">On the island now</h2>
         <p className="admin-quiet admin-why">The notice board: what's on, by date. It shows on the title screen and the crier calls it out on the map.</p>
         <BoardEditor url={board} />
+      </section>
+
+      <section className="admin-card" aria-labelledby="switches">
+        <h2 id="switches">Switches</h2>
+        <p className="admin-quiet admin-why">Turn features on and off by date, without a deploy: the treasure hunts, so far.</p>
+        <SwitchesEditor url={board} />
       </section>
 
       <section className="admin-card" aria-labelledby="letter">

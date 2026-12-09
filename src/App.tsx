@@ -41,6 +41,7 @@ import { count, countKey, overlayKey } from './net/counts';
 import type { Visitors } from './game/plugins/visitors';
 import { store, storedFlag } from './city/stored';
 import { boardHere, boardUrl, comingUp, heardIds, loadBoard, markHeard, onNow, toCall, type Notice } from './net/board';
+import type { Switch } from './net/switches';
 import { BoardCard, Crier, WishBuilt } from './ui/Crier';
 import { loadBuilt, lookForBuilt, markWishHeard, myWishes, type Built } from './net/myWishes';
 
@@ -139,6 +140,8 @@ export default function App() {
   const [island, setIsland] = useState<Island | null>(null);
   // the notice board (net/board.ts): what's on, from /admin/; the crier calls each notice once
   const [notices, setNotices] = useState<Notice[]>([]);
+  /** the switches from /admin/, read with the notice board (src/net/switches.ts) */
+  const [switches, setSwitches] = useState<Switch[]>([]);
   const [heard, setHeard] = useState(heardIds);
   // wishes this browser sent that have since been built (net/myWishes.ts): the map says so
   const [built, setBuilt] = useState<Built[]>([]);
@@ -154,11 +157,20 @@ export default function App() {
   useEffect(() => {
     if (!boardHere(location.search, navigator.webdriver)) return;
     let live = true;
-    void loadBoard(boardUrl(location.search)).then((n) => live && setNotices(n));
+    void loadBoard(boardUrl(location.search)).then((b) => {
+      if (!live) return;
+      setNotices(b.notices);
+      setSwitches(b.switches);
+    });
     return () => {
       live = false;
     };
   }, []);
+
+  // the switches can turn a hunt on or off (or give it an end date) once they arrive
+  useEffect(() => {
+    if (island && switches.length && island.hunt.useSwitches(switches)) setRabbitTick((n) => n + 1);
+  }, [island, switches]);
 
   useEffect(() => bindKeyboard(), []);
 

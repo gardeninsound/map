@@ -242,3 +242,50 @@ export function letterCsv(list: Subscriber[]): string {
   const rows = [['email', 'joined', 'where', 'consent_version', 'consent_words'], ...list.map((s) => [s.email, s.at, s.source, s.consent, words(s.consent)])];
   return rows.map((r) => r.map(cell).join(',')).join('\r\n') + '\r\n';
 }
+
+// --- switches (relay/src/switches.ts, src/net/switches.ts) ---------------------------------------
+
+export type { Switch } from '../../relay/src/switches';
+import { switchOn, type Switch } from '../../relay/src/switches';
+
+const shortDay = (iso: string) => new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+
+/** what a switch means right now, in words: "on now · until Feb 28 (14 days)", "starts Jan 10", "over (ended Feb 28)", "off", "no switch: the code says off" */
+export function switchWords(s: Switch | undefined, byDefault: string, now: number): { state: 'on' | 'later' | 'over' | 'off' | 'default'; words: string } {
+  if (!s) return { state: 'default', words: `no switch: the code says ${byDefault}` };
+  if (!s.on) return { state: 'off', words: 'off' };
+  if (switchOn(s, now)) {
+    if (!s.ends) return { state: 'on', words: 'on now, no end date' };
+    const days = Math.max(1, Math.ceil((Date.parse(s.ends) - now) / 86_400_000));
+    return { state: 'on', words: `on now · until ${shortDay(s.ends)} (${days} ${days === 1 ? 'day' : 'days'})` };
+  }
+  if (s.starts && Date.parse(s.starts) > now) return { state: 'later', words: `starts ${shortDay(s.starts)}${s.ends ? `, until ${shortDay(s.ends)}` : ''}` };
+  return { state: 'over', words: `over (ended ${shortDay(s.ends!)})` };
+}
+
+// --- the page's contents (AdminNav.tsx) -----------------------------------------------------------
+
+/** the cards, in page order: each card's h2 id and its short name in the contents */
+export const SECTIONS = [
+  { id: 'board', label: 'Notice board' },
+  { id: 'switches', label: 'Switches' },
+  { id: 'letter', label: 'The list' },
+  { id: 'visitors', label: 'Visitors' },
+  { id: 'traffic', label: 'Whole site' },
+  { id: 'prs', label: 'Pull requests' },
+  { id: 'open', label: 'Open items' },
+] as const;
+
+/**
+ * Which section you're in: the last one whose top has scrolled up past `line` (px from the window's
+ * top), else the first. At the very bottom, the last (a short last card never reaches the line).
+ */
+export function currentSection(tops: number[], line: number, atBottom: boolean): number {
+  if (!tops.length) return -1;
+  if (atBottom) return tops.length - 1;
+  let at = 0;
+  tops.forEach((t, i) => {
+    if (t <= line) at = i;
+  });
+  return at;
+}

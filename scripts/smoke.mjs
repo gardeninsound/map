@@ -227,6 +227,7 @@ try {
   await page.route((u) => u.pathname === '/__board', reply({
     notices: [{ id: 'low-tide', title: 'Low tide at Alki', body: 'Bring something yellow.', where: { label: 'Alki Beach', lat: 47.5793, lon: -122.4093 },
       starts: new Date(Date.now() - day).toISOString(), ends: new Date(Date.now() + day).toISOString() }],
+    switches: [{ key: 'hunt:spine', on: true, starts: null, ends: new Date(Date.now() + 9 * day).toISOString() }],
     updated_at: '2026-12-08T00:00:00Z', by: 'jim',
   }));
   await page.route((u) => u.pathname === '/__wishes', reply({ waiting: [{ issue: 40, emails: ['sam@example.com'], since: '2026-12-01T00:00:00Z' }] }));
@@ -235,6 +236,9 @@ try {
   await page.locator('.admin-letter-count', { hasText: '1 on the list' }).waitFor({ timeout: 10_000 });
   await page.locator('.admin-waiters', { hasText: 'sam@example.com' }).waitFor({ timeout: 10_000 });
   await page.locator('.board-notice legend', { hasText: 'Low tide at Alki' }).waitFor({ timeout: 10_000 });
+  await page.locator('.switches-editor legend', { hasText: 'on now · until' }).waitFor({ timeout: 10_000 });
+  await page.locator('.admin-nav a', { hasText: 'Open items' }).click();
+  await page.locator('.admin-nav a[aria-current]', { hasText: 'Open items' }).waitFor({ timeout: 5_000 });
   await page.locator('.admin-rank', { hasText: 'l.instagram.com' }).waitFor({ timeout: 10_000 });
   await page.locator('.admin-top th', { hasText: 'the snack crow' }).waitFor({ timeout: 10_000 });
   await page.locator('.admin-pulls', { hasText: 'Check passed' }).waitFor({ timeout: 10_000 });
@@ -250,6 +254,9 @@ try {
   if (await page.locator('.dialog').count()) await dismiss('.dialog'); // Mike's welcome, where it's still a dialog
   await page.locator('.crier button', { hasText: 'GO THERE' }).click({ timeout: 10_000 });
   if (await page.locator('.crier').count()) throw new Error('the crier is still up after GO THERE');
+  // the board's switches turned the hunt on, with an end date: the pocket counts down
+  await page.locator('.corner-pocket').click({ timeout: 10_000 });
+  await page.locator('.pocket-ends', { hasText: 'ENDS IN' }).waitFor({ timeout: 10_000 });
   assertClean();
 
   // a wish this browser sent, since built (net/myWishes.ts): the map says so; GO SEE IT hops there
@@ -290,7 +297,7 @@ try {
   await page.locator('.title-start').waitFor();
   assertClean();
 
-  console.log(`smoke ok: boots, arcade, ${titles.length} cabinets, the bear, ?open= links, a sign's ride, the snack crow, /story/, /admin/, the notice board, a built wish, joining the list`);
+  console.log(`smoke ok: boots, arcade, ${titles.length} cabinets, the bear, ?open= links, a sign's ride, the snack crow, /story/, /admin/, the notice board and a switch, a built wish, joining the list`);
 } catch (e) {
   mkdirSync('screenshots/smoke', { recursive: true });
   await page.screenshot({ path: 'screenshots/smoke/failure.png' }).catch(() => {});

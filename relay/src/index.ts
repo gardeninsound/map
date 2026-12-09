@@ -3,6 +3,7 @@ import { Stats, type StatsReply } from './stats';
 import { checkAccess, type AccessEnv } from './access';
 import { readTraffic, TRAFFIC_TTL, type TrafficEnv } from './traffic';
 import { normalizeBoard, publicNotices } from './board';
+import { normalizeSwitches } from './switches';
 import { NoticeBoard } from './noticeBoard';
 export { Stats, NoticeBoard };
 
@@ -24,7 +25,8 @@ export { Stats, NoticeBoard };
  * Counts (src/stats.ts, one Stats object per app), the only thing kept:
  *
  *   POST /count/<appId>            body: a key like `scene:gas-station-wall` (the game's beacon)
- *   GET  /board/<appId>            → {notices}: the notice board, nothing that's over (src/board.ts), cached a minute
+ *   GET  /board/<appId>            → {notices, switches}: the notice board, nothing that's over (src/board.ts), and
+ *                                    the switches (src/switches.ts), cached a minute
  *
  * and for the admin page only, at gardeninsound.website/admin/api/ (a route on the site's zone, behind
  * Cloudflare Access; every request's Access token is checked again here, src/access.ts):
@@ -32,7 +34,8 @@ export { Stats, NoticeBoard };
  *   GET  /admin/api/stats/<appId>/<roomId>   → {now, days: [{day, visits, peak, opened: {key: n}}]}, ?days=30
  *   GET  /admin/api/traffic                  → the site's traffic from Cloudflare (src/traffic.ts), cached 10 minutes
  *   GET  /admin/api/board/<appId>            → the whole notice board, {notices, updated_at, by}
- *   PUT  /admin/api/board/<appId>            body {notices}: replace it (checked by normalizeBoard; 400 with {error} if not)
+ *   PUT  /admin/api/board/<appId>            body {notices?, switches?}: replace either or both (checked by normalizeBoard
+ *                                            and normalizeSwitches; 400 with {error} if not); what isn't sent is kept
  *
  * A room tells its app's Stats about each rabbit that joins from COUNT_ORIGINS (the live site). Numbers per day only; see stats.ts.
  *
@@ -138,7 +141,7 @@ async function boardRequest(request: Request, env: Env, appId: string): Promise<
   const origin = request.headers.get('Origin');
   const cors: Record<string, string> = origin && originAllowed(origin, env.ALLOWED_ORIGINS) ? { 'Access-Control-Allow-Origin': origin, Vary: 'Origin' } : {};
   const board = await env.BOARD.get(env.BOARD.idFromName(appId)).read();
-  return Response.json({ notices: publicNotices(board.notices, Date.now()) }, { headers: { ...cors, 'Cache-Control': 'public, max-age=60' } });
+  return Response.json({ notices: publicNotices(board.notices, Date.now()), switches: board.switches }, { headers: { ...cors, 'Cache-Control': 'public, max-age=60' } });
 }
 
 /** /admin/api/board/<appId>: read the whole board, or replace it */
@@ -155,9 +158,15 @@ async function boardEdit(request: Request, env: Env, appId: string, email: strin
   } catch {
     return Response.json({ error: 'not JSON' }, { status: 400, headers });
   }
-  const checked = normalizeBoard(input);
+  // each editor on /admin/ sends its own part; what isn't sent stays as it was
+  const sent = (input ?? {}) as { notices?: unknown; switches?: unknown };
+  if (sent.notices === undefined && sent.switches === undefined) return Response.json({ error: 'expected { notices } or { switches }' }, { status: 400, headers });
+  const was = await store.read();
+  const checked = sent.notices === undefined ? { ok: true as const, notices: was.notices } : normalizeBoard(input);
   if (!checked.ok) return Response.json({ error: checked.why }, { status: 400, headers });
-  return Response.json(await store.write(checked.notices, email), { headers });
+  const switches = sent.switches === undefined ? { ok: true as const, switches: was.switches } : normalizeSwitches(sent.switches);
+  if (!switches.ok) return Response.json({ error: switches.why }, { status: 400, headers });
+  return Response.json(await store.write(checked.notices, switches.switches, email), { headers });
 }
 
 /** the game's beacon: one key, from an allowed page */

@@ -3,6 +3,7 @@ import { HUNTS, type Hunt, type HuntPlace } from '../../content/hunts';
 import { foundLines, huntOn, progress } from '../hunt';
 import { addToPocket, myPocket, thingId } from '../pocket';
 import { talk, type Action, type Actor } from '../actions';
+import { huntsWithSwitches, type Switch } from '../../net/switches';
 
 type Pt = { x: number; y: number };
 
@@ -23,9 +24,26 @@ export class HuntPlugin implements CityPlugin, Actor {
   constructor(private hunts: Hunt[] = HUNTS) {}
 
   attach(game: CityGame) {
-    this.hunt = huntOn(this.hunts, now(), location.search);
-    if (!this.hunt) return;
     this.game = game;
+    this.pick([]);
+  }
+
+  /**
+   * The switches from /admin/ have arrived (src/net/switches.ts, read with the notice board): pick the
+   * hunt again. Returns whether that changed anything, so the page can redraw the pocket button.
+   */
+  useSwitches(switches: Switch[]): boolean {
+    const before = this.hunt;
+    this.pick(switches);
+    return this.hunt?.id !== before?.id || this.hunt?.ends !== before?.ends;
+  }
+
+  private pick(switches: Switch[]) {
+    const game = this.game;
+    this.spots.clear();
+    this.pending = [];
+    this.hunt = huntOn(huntsWithSwitches(this.hunts, switches, location.search), now(), location.search);
+    if (!this.hunt || !game) return;
     for (const f of this.hunt.finds) {
       if ('beside' in f.place) this.pending.push(f.id);
       else {
