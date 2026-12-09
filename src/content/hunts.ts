@@ -5,6 +5,9 @@
  * you get the hunt's medal. Each token's pixel art is in src/game/tokens.ts, by key. Rules in src/game/hunt.ts (tested); the
  * pocket is src/game/pocket.ts.
  *
+ * Background for tokens and hints (Mike's words, his cast of characters, where "Bear Island" comes from):
+ * ../bearisland-manual/docs/research/06-mike-in-the-press.md.
+ *
  * DRAFTS, Mike's to rewrite: the things, the places, every word. A hunt goes live with `ready: true`
  * (and optional dates); until then only `?hunt` shows it (dev and previews).
  */
