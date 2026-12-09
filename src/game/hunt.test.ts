@@ -13,7 +13,7 @@ const hunt: Hunt = {
   start: 'look by the cup',
   finds: [
     { id: 'a', thing: 'a spoon', token: 'cone', place: { landmark: 'x' }, found: ['in the sand'], hint: 'now the pool' },
-    { id: 'b', thing: 'a hat', token: 'moon', place: { lat: 47.5, lon: -122.4 }, found: ['on the seal'] },
+    { id: 'b', thing: 'a hat', token: 'carousel', place: { lat: 47.5, lon: -122.4 }, found: ['on the seal'] },
   ],
   done: ['all done'],
   medal: 'Hat Finder',
