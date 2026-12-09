@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { normalizeBoard } from '../../relay/src/board';
-import { checkOf, daily, sumDays, lastDays, nameOf, otherIssues, pullOf, sourcesFrom, spotsTodo, totals, wishesOf, ageLabel, fromLocalInput, latLonOf, newNotice, noticeState, toLocalInput, type GhIssue, type Stats } from './model';
+import { checkOf, daily, sumDays, lastDays, nameOf, otherIssues, pullOf, sourcesFrom, spotsTodo, totals, wishesOf, ageLabel, fromLocalInput, latLonOf, newNotice, noticeState, toLocalInput, waitersFor, type GhIssue, type Stats } from './model';
 
 const stats: Stats = {
   generated_at: '2026-11-19T20:00:00Z',
@@ -152,5 +152,14 @@ describe('the notice board editor', () => {
     expect(noticeState(n('2026-12-10T00:00:00Z', '2026-12-11T00:00:00Z'), now)).toBe('coming up');
     expect(noticeState(n('2027-01-10T00:00:00Z', '2027-01-11T00:00:00Z'), now)).toBe('later');
     expect(noticeState(n('2026-11-01T00:00:00Z', '2026-11-02T00:00:00Z'), now)).toBe('over');
+  });
+});
+
+describe('waiting to hear back', () => {
+  it('sits under its open wish; a closed one is listed apart', () => {
+    const w = (issue: number) => ({ issue, emails: [`${issue}@example.com`], since: '2026-12-01T00:00:00Z' });
+    const r = waitersFor([{ number: 34 }, { number: 108 }], [w(108), w(77)]);
+    expect([...r.by.keys()]).toEqual([108]);
+    expect(r.closed.map((x) => x.issue)).toEqual([77]);
   });
 });

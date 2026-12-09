@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { arcadeGames } from '../content/duckArcade';
 import { BoardEditor } from './BoardEditor';
-import { WaitingList } from './WaitingList';
+import { useWaiting, Waiters } from './WaitingList';
 import { locations } from '../content/locations';
 import {
   ageLabel,
@@ -14,6 +14,7 @@ import {
   spotsTodo,
   sumDays,
   totals,
+  waitersFor,
   wishesOf,
   type GhCheckRuns,
   type GhIssue,
@@ -60,6 +61,7 @@ export function AdminPage({ stats, traffic, board, wishes, github }: { stats: st
     return open.map((p, i) => pullOf(p, checkOf(checks[i]!), now));
   }, [github]);
   const issues = useLoad(() => json<GhIssue[]>(`${github}/issues?state=open&per_page=100`), [github]);
+  const waiting = useWaiting(wishes);
   const todo = useMemo(() => spotsTodo(locations), []);
 
   return (
@@ -102,10 +104,9 @@ export function AdminPage({ stats, traffic, board, wishes, github }: { stats: st
         <h3>Wishes waiting in the idea box</h3>
         {issues.state === 'loading' && <p className="admin-quiet">Asking GitHub…</p>}
         {issues.state === 'error' && <p className="admin-quiet">Couldn't read them ({issues.message}).</p>}
-        {issues.state === 'ok' && <Items list={wishesOf(issues.data, now)} none="No wishes waiting." />}
-        <h3>Waiting to hear back</h3>
-        <p className="admin-quiet admin-why">People who asked "tell me when it's built". When a wish is closed as done, you both get an email with their addresses, and they're forgotten here.</p>
-        <WaitingList url={wishes} issues={issues.state === 'ok' ? issues.data : null} />
+        <p className="admin-quiet admin-why">✉ under a wish: who asked to hear when it's built. When it's closed as done, you both get an email with their addresses, and they're forgotten here.</p>
+        {issues.state === 'ok' && <WishItems wishes={wishesOf(issues.data, now)} waiting={waiting} />}
+        {waiting.error && <p className="admin-quiet">Couldn't read who's waiting to hear back ({waiting.error}).</p>}
         <h3>For Mike</h3>
         <ul className="admin-list">
           <li>
@@ -308,6 +309,28 @@ function Pulls({ list }: { list: Pull[] }) {
             {p.who} · {ageLabel(p.age)}
             {p.draft ? ' · draft' : ''} · <span className={`admin-check ${p.check}`}>{CHECK[p.check]}</span> · <a href={p.preview}>preview</a>
           </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** the open wishes, each with who's waiting to hear when it's built; then any waiting on a wish just closed */
+function WishItems({ wishes, waiting }: { wishes: { number: number; text: string; url: string; age: number }[]; waiting: ReturnType<typeof useWaiting> }) {
+  const { by, closed } = waitersFor(wishes, waiting.list ?? []);
+  if (!wishes.length && !closed.length) return <p className="admin-quiet">No wishes waiting.</p>;
+  return (
+    <ul className="admin-list">
+      {wishes.map((i) => (
+        <li key={i.number}>
+          <a href={i.url}>#{i.number}</a> {i.text} <span className="admin-meta">· waiting {ageLabel(i.age)}</span>
+          {by.get(i.number) && <Waiters w={by.get(i.number)!} forget={waiting.forget} />}
+        </li>
+      ))}
+      {closed.map((w) => (
+        <li key={w.issue}>
+          <a href={`https://github.com/gardeninsound/map/issues/${w.issue}`}>#{w.issue}</a> <span className="admin-meta">· closed; the email goes out within the hour</span>
+          <Waiters w={w} forget={waiting.forget} />
         </li>
       ))}
     </ul>

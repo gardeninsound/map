@@ -215,3 +215,9 @@ export function noticeState(n: Notice, now: number): 'on now' | 'coming up' | 'l
 // --- waiting to hear back ------------------------------------------------------------------------
 
 export type Waiter = { issue: number; emails: string[]; since: string };
+
+/** who's waiting on each open wish, and those waiting on a wish that's no longer open (it's closed; the email goes out within the hour) */
+export function waitersFor(wishes: { number: number }[], waiting: Waiter[]) {
+  const open = new Set(wishes.map((w) => w.number));
+  return { by: new Map(waiting.filter((w) => open.has(w.issue)).map((w) => [w.issue, w])), closed: waiting.filter((w) => !open.has(w.issue)) };
+}
