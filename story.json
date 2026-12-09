@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-09T01:06:02.858Z",
+  "generated_at": "2026-12-09T01:12:51.568Z",
   "changes": [
     {
       "pr": null,
@@ -5930,7 +5930,7 @@
       "text": "To have a scavenger hunt in the map!",
       "name": "Jim V",
       "street": "California Ave SW",
-      "state": "open",
+      "state": "closed:completed",
       "answered_by": []
     }
   ]

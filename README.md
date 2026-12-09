@@ -2,7 +2,7 @@
 
 Every change that went live on [gardeninsound.website](https://gardeninsound.website), newest first, with the wish that started it, what was made, who made it, and how the spot looked before and after. Written automatically by [`.github/workflows/story.yml`](https://github.com/gardeninsound/map/blob/main/.github/workflows/story.yml) when a change merges; the raw records are in `changes/` and `wishes/`, and `story.json` indexes them all.
 
-**111** changes · **14** wishes from visitors, **11** answered · **2** still waiting
+**111** changes · **14** wishes from visitors, **11** answered · **1** still waiting
 
 ---
 
@@ -1977,4 +1977,3 @@ Co-Authored-By: Claude Opus 5.5 &lt;noreply@anthropic.com&gt;
 ## Wishes still waiting
 
 - Nov 18, 2026: “add more custimization for the bunny (and mayby also the bike) and alsomake it so that you can explore forests (no paths and make them more like a maze.)” — YOUR SON!!!!! ([#90](https://github.com/gardeninsound/map/issues/90))
-- Dec 8, 2026: “To have a scavenger hunt in the map!” — Jim V ([#108](https://github.com/gardeninsound/map/issues/108))

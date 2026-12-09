@@ -18,9 +18,13 @@
     {
       "at": "2026-12-09T01:05:34Z",
       "state": "open"
+    },
+    {
+      "at": "2026-12-09T01:12:27Z",
+      "state": "closed:completed"
     }
   ],
-  "state": "open",
+  "state": "closed:completed",
   "answered_by": [],
   "current": {
     "title": "Idea: To have a scavenger hunt in the map!",
@@ -35,7 +39,7 @@
   "labels": [
     "suggestion"
   ],
-  "closed_at": null,
+  "closed_at": "2026-12-09T01:12:27Z",
   "comments": [],
-  "last_recorded_at": "2026-12-09T01:05:45.378Z"
+  "last_recorded_at": "2026-12-09T01:12:48.256Z"
 }
