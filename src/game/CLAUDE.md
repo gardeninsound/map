@@ -31,8 +31,10 @@ Don't use `do` to open a screen by reaching into React state. `do` is for side e
 - `src/game/tinyFont.ts` — the 3×5 pixel font for bubbles and name tags; `drawSpeech()` is the white speech bubble over a
   character's head (pegasus, mermaids). Use it rather than drawing another.
 - `src/game/sprites.ts` — Mike, the lemons (`src/game/lemon.ts`), the crow (same grid format as the city's sprites).
-- First visit: after Mike's welcome the city's hint arrow flashes 4× toward the nearest open
-  spot (remembered in localStorage). The city's `Compass` points at `ArtSpots.open`.
+- `src/game/plugins/mikeHello.ts` — **Mike's hello**: press start and he pops up beside your rabbit, says `welcome`
+  (`src/content/locations.ts`) in a tiny-font bubble for `HELLO_TIME` s, then blinks out; you can walk the whole time. App calls
+  `island.mike.greet()` from the title screen only (links that drop you somewhere skip him). Pure + tested in `src/game/mikeHello.ts`.
+  On a first visit the city's hint arrow flashes 4× toward the nearest open spot at the same time (remembered in localStorage). The city's `Compass` points at `ArtSpots.open`.
 - `src/game/busker.ts` — the keyboard busker outside Easy Street (Junction): five original
   chiptune songs — bouncy ones, a calm slow one ("Fog on the Sound") and a low funky groove
   ("Junction Strut") — as note strings with per-song tone/loudness/bass groove/hats (tested for

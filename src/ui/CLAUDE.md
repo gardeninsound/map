@@ -21,7 +21,11 @@ first, then `src/styles.css` (title, scenes, spots).
   remembered in localStorage), under the street sign, with GO THERE when it has a place. It never stops you walking. Read from
   the relay's public `/board` (cached a minute), never from a scripted browser unless `?board=<url>` (the smoke test feeds one).
   Nothing posted, nothing shows.
-- `LookPicker.tsx` — the ◆ LOOK panel: fur, scarf and hat for your rabbit (rules in `src/game/look.ts`), each hat previewed on your rabbit.
+- **The rabbit corner** (`RabbitCorner.tsx`, bottom left): your rabbit's own buttons, kept apart from the map's (SPOTS, MAP, IDEA and
+  sound stay in the top bar). LOOK (a picture of your rabbit as dressed), SAY and "N OTHER RABBITS HERE", one panel open at a time
+  above them (App's `panel`). On touch screens it sits above the D-pad and SAY is a round ♥ above the A button. Tapping your own
+  rabbit on the map opens LOOK (`hitsRabbit`, tested); tapping elsewhere puts the panel away.
+- `LookPicker.tsx` — the LOOK panel: fur, scarf and hat for your rabbit (rules in `src/game/look.ts`), each hat previewed on your rabbit.
 - **`?open=` links** (`openLink.ts`, pure + tested; App acts on them through the same paths {A} takes): `?open=crow` /
   `garden` / `sundrop` (walks up and presses {A}: a plugin's id from `src/game/plugins/index.ts` → that plugin's own target, else
   any target by kind, key or name), `scene:<spot id>`, `arcade`,

@@ -18,14 +18,13 @@ import {
   type PlacedLandmark,
   type Target,
 } from './city';
-import { START, welcome } from './content/locations';
+import { START } from './content/locations';
 import { neighborVoices } from './content/neighbors';
 import { experiences } from './experiences/registry';
 import type { ArtSpots, PlacedLocation } from './game/plugins/artSpots';
 import { raceResult } from './content/bikeRace';
-import { LookPicker } from './ui/LookPicker';
+import { hitsRabbit, RabbitCorner, type CornerPanel } from './ui/RabbitCorner';
 import { dress, loadLook, lookCode, LOOK_SCARVES, saveLook } from './game/look';
-import { EMOTES } from './content/emotes';
 import type { MiniGameResult } from './experiences/minigames/ConeCatch';
 import { DialogBox } from './ui/MikeDialog';
 import { SceneBoundary } from './ui/SceneBoundary';
@@ -51,7 +50,6 @@ type Overlay =
       lines: string[];
       speaker?: string;
       portrait?: string;
-      firstVisit?: boolean;
       choices?: { label: string; onPick(): void }[];
       /** runs when the last line is dismissed */
       then?: () => void;
@@ -114,11 +112,10 @@ export default function App() {
   const [visitors, setVisitors] = useState<Visitors | null>(null);
   /** bumped whenever other rabbits come, go, or are hidden: re-reads `visitors` */
   const [, setRabbitTick] = useState(0);
-  const [rabbitsOpen, setRabbitsOpen] = useState(false);
-  const [sayOpen, setSayOpen] = useState(false);
+  /** the rabbit corner's open panel: LOOK, SAY or the other rabbits (ui/RabbitCorner.tsx) */
+  const [panel, setPanel] = useState<CornerPanel>(null);
   // your rabbit's fur, scarf and hat (idea box #38, #34), remembered here and sent to everyone
   const [look, setLook] = useState(loadLook);
-  const [lookOpen, setLookOpen] = useState(false);
   const [started, setStarted] = useState(false);
   /** the pelican's visit, once a session, PELICAN_AFTER s after you join (ui/Pelican.tsx) */
   const [pelican, setPelican] = useState(false);
@@ -187,7 +184,7 @@ export default function App() {
       else if (a.kind === 'scene') {
         const loc = art.places.find((l) => l.id === a.spot);
         setOverlay(loc ? { kind: 'scene', loc } : { kind: 'none' });
-      } else if (a.kind === 'emotes') setSayOpen((o) => !o);
+      } else if (a.kind === 'emotes') setPanel((p) => (p === 'say' ? null : 'say'));
       else if (a.kind === 'close') setOverlay({ kind: 'none' });
       else {
         a.run();
@@ -274,8 +271,8 @@ export default function App() {
     if (started) visitors?.join();
   }, [started, visitors]);
 
-  // The pelican comes PELICAN_AFTER s after you join, as soon as nothing's open (Mike's
-  // welcome, a scene…); opening anything while it's here (the idea box it points at) ends its visit.
+  // The pelican comes PELICAN_AFTER s after you join, as soon as nothing's open (a dialog,
+  // a scene…); opening anything while it's here (the idea box it points at) ends its visit.
   useEffect(() => {
     if (!started) return;
     const t = setTimeout(() => setPelicanDue(true), PELICAN_AFTER * 1000);
@@ -316,7 +313,7 @@ export default function App() {
           sounds.confirm();
           setOverlay({ kind: 'spots' });
         } else if (b === 'b' && overlayKind.current === 'none') {
-          setSayOpen(false); // {B} puts the SAY picker away
+          setPanel((p) => (p === 'say' ? null : p)); // {B} puts the SAY picker away
         }
       }),
     [],
@@ -330,23 +327,30 @@ export default function App() {
       if (!n || e.repeat || !started || overlayKind.current !== 'none') return;
       if (e.target instanceof HTMLElement && e.target.closest('input, textarea')) return;
       if (visitors.emote(Number(n[1]) - 1)) sounds.pop();
-      setSayOpen(false);
+      setPanel((p) => (p === 'say' ? null : p));
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [visitors, started]);
   // The rabbit list shows streets, which change as they walk: refresh it while open.
   useEffect(() => {
-    if (!rabbitsOpen) return;
+    if (panel !== 'rabbits') return;
     const t = setInterval(() => setRabbitTick((n) => n + 1), 1000);
     return () => clearInterval(t);
-  }, [rabbitsOpen]);
+  }, [panel]);
   const others = visitors?.visitors.size ?? 0;
 
+  // Press start: Mike pops up beside you and says hello in a bubble while you walk off
+  // (game/plugins/mikeHello.ts); on a first visit the hint arrow points at the nearest open spot.
   const start = useCallback(() => {
     setStarted(true);
-    setOverlay({ kind: 'talk', lines: welcome, firstVisit: true });
-  }, []);
+    island?.mike.greet();
+    if (game && spots && !hintSeen()) {
+      markHintSeen();
+      const near = nearestSpot(spots.open, game.player.pos.x, game.player.pos.y);
+      if (near) game.showDirectionHint(near.loc);
+    }
+  }, [island, game, spots]);
 
   const closeOverlay = useCallback(() => {
     input.clear();
@@ -412,7 +416,20 @@ export default function App() {
 
   return (
     <main className="app">
-      <canvas ref={canvas} className="world" aria-label="A pixel map of West Seattle. Walk with the arrow keys." />
+      <canvas
+        ref={canvas}
+        className="world"
+        aria-label="A pixel map of West Seattle. Walk with the arrow keys."
+        onClick={(e) => {
+          // tap (or click) your own rabbit: the LOOK panel
+          if (!game || !started || overlay.kind !== 'none') return;
+          // tap anywhere else: put away whatever the corner has open
+          if (hitsRabbit({ x: e.clientX, y: e.clientY }, game.screenPoint(game.player.pos), game.scale)) {
+            sounds.confirm();
+            setPanel((p) => (p === 'look' ? null : 'look'));
+          } else setPanel(null);
+        }}
+      />
 
       {started && !FULL_SCREEN.includes(overlay.kind) && (
         <>
@@ -429,14 +446,6 @@ export default function App() {
               </button>
               <button onClick={() => setMapOpen((o) => !o)} aria-pressed={mapOpen}>
                 MAP {!touch && <kbd>M</kbd>}
-              </button>
-              {visitors && (
-                <button onClick={() => setSayOpen((o) => !o)} aria-pressed={sayOpen} aria-label="Say something to other rabbits">
-                  {touch ? '♥' : '♥ SAY'}
-                </button>
-              )}
-              <button onClick={() => setLookOpen((o) => !o)} aria-pressed={lookOpen} aria-label="Change how your rabbit looks">
-                {touch ? '◆' : '◆ LOOK'}
               </button>
               <button
                 className="hud-idea"
@@ -456,63 +465,6 @@ export default function App() {
                 {muted ? '♪ OFF' : '♪ ON'}
               </button>
             </div>
-            {lookOpen && overlay.kind === 'none' && <LookPicker look={look} onChange={setLook} onClose={() => setLookOpen(false)} />}
-            {visitors && sayOpen && overlay.kind === 'none' && (
-              <div className="say-picker" role="group" aria-label="Say something">
-                {EMOTES.map((e, i) => (
-                  <button
-                    key={e.label}
-                    aria-label={e.label}
-                    onClick={() => {
-                      if (visitors.emote(i)) sounds.pop();
-                      setSayOpen(false);
-                    }}
-                  >
-                    {!touch && <kbd>{i + 1}</kbd>}
-                    {e.text}
-                  </button>
-                ))}
-              </div>
-            )}
-            {visitors && others > 0 && (
-              <button className="hud-visitors" aria-live="polite" aria-expanded={rabbitsOpen} onClick={() => setRabbitsOpen((o) => !o)}>
-                {others === 1 ? '1 OTHER RABBIT HERE' : `${others} OTHER RABBITS HERE`}
-                {visitors.hidden && ' (HIDDEN)'}
-              </button>
-            )}
-            {visitors && rabbitsOpen && others > 0 && (
-              <div className="rabbit-list">
-                {visitors.myName && <p className="rabbit-me">YOU ARE <b>{visitors.myName.toUpperCase()}</b></p>}
-                <ul>
-                  {visitors.list().map((r) => (
-                    <li key={r.id}>
-                      <button
-                        className="rabbit-go"
-                        aria-label={`Go to ${r.name}`}
-                        onClick={() => {
-                          const p = visitors.where(r.id);
-                          if (!game || !p) return;
-                          sounds.confirm();
-                          game.teleport(p);
-                          input.clear();
-                          setMapOpen(false);
-                          setRabbitsOpen(false);
-                        }}
-                      >
-                        <i style={{ background: r.color }} aria-hidden="true" />
-                        <span>
-                          {r.name.toUpperCase()}
-                          <small>{r.away ? 'looking at something' : (r.street ?? 'off the street')}</small>
-                        </span>
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-                <button onClick={() => (visitors.hidden = !visitors.hidden)} aria-pressed={visitors.hidden}>
-                  {visitors.hidden ? 'SHOW OTHER RABBITS' : 'HIDE OTHER RABBITS'}
-                </button>
-              </div>
-            )}
             {game && spots && overlay.kind === 'none' && (
               <Compass game={game} spots={() => spots.open} onClick={() => { sounds.confirm(); setOverlay({ kind: 'spots' }); }} />
             )}
@@ -563,6 +515,25 @@ export default function App() {
               onDone={() => setHeard((h) => markHeard(calling.id, h))}
             />
           )}
+          <RabbitCorner
+            touch={touch}
+            visitors={visitors}
+            others={others}
+            look={look}
+            onLook={setLook}
+            panel={panel}
+            onPanel={setPanel}
+            free={overlay.kind === 'none'}
+            onGoTo={(id) => {
+              const p = visitors?.where(id);
+              if (!game || !p) return;
+              sounds.confirm();
+              game.teleport(p);
+              input.clear();
+              setMapOpen(false);
+              setPanel(null);
+            }}
+          />
           <p className="attribution">{world.attribution}</p>
         </>
       )}
@@ -577,11 +548,6 @@ export default function App() {
             speaker={overlay.speaker}
             portrait={overlay.portrait}
             onDone={() => {
-              if (overlay.firstVisit && game && spots && !hintSeen()) {
-                markHintSeen();
-                const near = nearestSpot(spots.open, game.player.pos.x, game.player.pos.y);
-                if (near) game.showDirectionHint(near.loc);
-              }
               closeOverlay();
               overlay.then?.();
             }}
