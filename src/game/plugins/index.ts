@@ -23,6 +23,7 @@ import { Garden } from './garden';
 import { Ham } from './ham';
 import { LunaPark } from './lunaPark';
 import { Mermaids } from './mermaids';
+import { MikeHello } from './mikeHello';
 import { Pegasus } from './pegasus';
 import { Ponies } from './ponies';
 import { Rowboat } from './rowboat';
@@ -69,6 +70,8 @@ export function createIsland({ visitors }: IslandOptions) {
     ponies: new Ponies(),
     maze: new ForestMaze(),
     boxing: new ChickenBoxing(),
+    /** Mike's hello when you press start (App calls `mike.greet()`) */
+    mike: new MikeHello(),
     visitors: visitors ? new Visitors(...visitors) : null,
   };
 }

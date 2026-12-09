@@ -17,7 +17,7 @@ import {
   type PlacedLandmark,
   type Target,
 } from './city';
-import { START, welcome } from './content/locations';
+import { START } from './content/locations';
 import { neighborVoices } from './content/neighbors';
 import { experiences } from './experiences/registry';
 import type { ArtSpots, PlacedLocation } from './game/plugins/artSpots';
@@ -47,7 +47,6 @@ type Overlay =
       lines: string[];
       speaker?: string;
       portrait?: string;
-      firstVisit?: boolean;
       choices?: { label: string; onPick(): void }[];
       /** runs when the last line is dismissed */
       then?: () => void;
@@ -258,8 +257,8 @@ export default function App() {
     if (started) visitors?.join();
   }, [started, visitors]);
 
-  // The pelican comes PELICAN_AFTER s after you join, as soon as nothing's open (Mike's
-  // welcome, a scene…); opening anything while it's here (the idea box it points at) ends its visit.
+  // The pelican comes PELICAN_AFTER s after you join, as soon as nothing's open (a dialog,
+  // a scene…); opening anything while it's here (the idea box it points at) ends its visit.
   useEffect(() => {
     if (!started) return;
     const t = setTimeout(() => setPelicanDue(true), PELICAN_AFTER * 1000);
@@ -327,10 +326,17 @@ export default function App() {
   }, [panel]);
   const others = visitors?.visitors.size ?? 0;
 
+  // Press start: Mike pops up beside you and says hello in a bubble while you walk off
+  // (game/plugins/mikeHello.ts); on a first visit the hint arrow points at the nearest open spot.
   const start = useCallback(() => {
     setStarted(true);
-    setOverlay({ kind: 'talk', lines: welcome, firstVisit: true });
-  }, []);
+    island?.mike.greet();
+    if (game && spots && !hintSeen()) {
+      markHintSeen();
+      const near = nearestSpot(spots.open, game.player.pos.x, game.player.pos.y);
+      if (near) game.showDirectionHint(near.loc);
+    }
+  }, [island, game, spots]);
 
   const closeOverlay = useCallback(() => {
     input.clear();
@@ -507,11 +513,6 @@ export default function App() {
             speaker={overlay.speaker}
             portrait={overlay.portrait}
             onDone={() => {
-              if (overlay.firstVisit && game && spots && !hintSeen()) {
-                markHintSeen();
-                const near = nearestSpot(spots.open, game.player.pos.x, game.player.pos.y);
-                if (near) game.showDirectionHint(near.loc);
-              }
               closeOverlay();
               overlay.then?.();
             }}
