@@ -227,7 +227,7 @@ try {
       starts: new Date(Date.now() - day).toISOString(), ends: new Date(Date.now() + day).toISOString() }],
     updated_at: '2026-12-08T00:00:00Z', by: 'jim',
   }));
-  await page.route((u) => u.pathname === '/__wishes', reply({ waiting: [{ issue: 41, emails: ['sam@example.com'], since: '2026-12-01T00:00:00Z' }] }));
+  await page.route((u) => u.pathname === '/__wishes', reply({ waiting: [{ issue: 40, emails: ['sam@example.com'], since: '2026-12-01T00:00:00Z' }] }));
   await page.goto(`${base}admin/?stats=/__stats&traffic=/__traffic&gh=/__gh&board=/__board&wishes=/__wishes`);
   await page.locator('.admin-waiters', { hasText: 'sam@example.com' }).waitFor({ timeout: 10_000 });
   await page.locator('.board-notice legend', { hasText: 'Low tide at Alki' }).waitFor({ timeout: 10_000 });

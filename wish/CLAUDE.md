@@ -19,7 +19,7 @@ and `test.mjs` check it): after the issue is filed, the Worker keeps `issue → 
 (`src/waiting.ts`). Every hour (cron `17 * * * *`) it asks GitHub about each wish someone's waiting on (`decide` in
 `src/notify.ts`): closed as **completed** → it emails Mike and Jim who asked (`notifyMail`) and deletes those addresses;
 closed any other way → deleted quietly; open → waits (at most `KEEP_DAYS`). Mike and Jim see the list, and can forget an
-address, on /admin/ ("Waiting to hear back"), served at `gardeninsound.website/admin/api/wishes` behind Cloudflare Access
+address, on /admin/ (under each wish in "Wishes waiting in the idea box"), served at `gardeninsound.website/admin/api/wishes` behind Cloudflare Access
 (checked again with `relay/src/access.ts`).
 
 Cloudflare's free plan sends email only to addresses verified in the account, so the email goes to Mike and Jim, who write
