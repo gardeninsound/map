@@ -318,6 +318,17 @@
 .pocket-medal img { width: 48px; height: 48px; image-rendering: pixelated; }
 .pocket .pocket-ends { display: block; margin-top: 4px; color: #e3434f; }
 .pocket .pocket-hint { font-family: var(--body); font-size: 15px; line-height: 1.35; }
+/* your burrow (BurrowPanel.tsx): a dirt room with a wooden shelf of badges */
+.rabbit-list.burrow { background: radial-gradient(circle at 20% 30%, #6b4a30 1.5px, transparent 2px) 0 0 / 14px 14px, radial-gradient(circle at 70% 80%, #4a3020 1.5px, transparent 2px) 0 0 / 18px 18px, #5a3c26; color: #f6ead2; border-color: #2b1c10; }
+.burrow .burrow-title { font-size: 9px; color: #ffc93c; }
+.burrow .burrow-intro { font-family: var(--body); font-size: 14px; line-height: 1.35; }
+.burrow-shelf { list-style: none; display: grid !important; grid-template-columns: repeat(3, 84px); gap: 10px 0 !important; padding: 0; }
+.burrow-shelf li { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 0 2px 4px; text-align: center; border-bottom: 6px solid #a8713f; box-shadow: 0 3px 0 #6d4422; }
+.burrow-shelf img { width: 48px; height: 48px; image-rendering: pixelated; }
+.burrow-shelf b { font-size: 6px; line-height: 1.4; color: #f6ead2 !important; }
+.burrow-shelf small { font-size: 5px; line-height: 1.4; color: #e6c79a; }
+.burrow-shelf li:not(.is-earned) img { filter: brightness(0) opacity(0.35); }
+.burrow-shelf li:not(.is-earned) b { opacity: 0.6; }
 .pocket .pocket-hint b { font-family: var(--pixel); font-size: 8px; color: #1a8f84; margin-right: 4px; }
 .rabbit-list p { margin: 0 0 10px; font-size: 8px; }
 .rabbit-list b { color: #1a8f84; }

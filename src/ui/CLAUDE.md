@@ -39,3 +39,7 @@ first, then `src/styles.css` (title, scenes, spots).
   `arcade:<cabinet id>`, `ride:figure8|whirl`, `view:downtown`, `minigame:cone-catch`, `idea`, `spots`. The smoke test tries one of each kind.
 - **Your pocket**: POCKET in the rabbit corner while a hunt is on (`PocketPanel.tsx`): what you've found, the rest as ???, and the
   hint to the next place (hunts: `src/game/CLAUDE.md`).
+- **Your burrow**: BURROW in the rabbit corner (`BurrowPanel.tsx`), a dirt room with a shelf: a badge for every hunt you
+  finished (each hunt's `badge`), kept after the hunt ends, with outlines for the one that's on and ones you missed. Worked out
+  from the pocket (`shelf`, `src/game/burrow.ts`, tested), so nothing new is saved; hidden while the shelf would be empty.
+  Words in `src/content/burrow.ts`.
