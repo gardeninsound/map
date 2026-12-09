@@ -309,6 +309,16 @@
 .say-picker kbd { font-family: inherit; font-size: 7px; opacity: 0.55; margin-right: 6px; }
 /* who else is here, and the hide toggle */
 .rabbit-list { padding: 10px 12px; max-width: 300px; }
+/* your pocket (PocketPanel.tsx): the hunt that's on */
+.pocket .pocket-title { font-size: 9px; color: #b0306a; }
+.pocket-tokens { display: grid !important; grid-template-columns: repeat(5, 40px); gap: 8px !important; }
+.pocket-tokens img { width: 40px; height: 40px; image-rendering: pixelated; display: block; filter: brightness(0) opacity(0.18); }
+.pocket-tokens li.is-found img { filter: none; }
+.pocket-medal { display: flex; gap: 8px; align-items: center; }
+.pocket-medal img { width: 48px; height: 48px; image-rendering: pixelated; }
+.pocket .pocket-ends { display: block; margin-top: 4px; color: #e3434f; }
+.pocket .pocket-hint { font-family: var(--body); font-size: 15px; line-height: 1.35; }
+.pocket .pocket-hint b { font-family: var(--pixel); font-size: 8px; color: #1a8f84; margin-right: 4px; }
 .rabbit-list p { margin: 0 0 10px; font-size: 8px; }
 .rabbit-list b { color: #1a8f84; }
 .rabbit-list ul { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 9px; max-height: 32vh; overflow: auto; }

@@ -171,3 +171,10 @@ showing the tab or any input rejoins as the same rabbit (`RelayRoom.pause/resume
 Dev: `?presence=N` shortens those to N / 2N / 4N s. The relay sweeps sockets silent > 90 s (no
 message, no ping) every 30 s via a Durable Object alarm, and the client replaces a socket that hears
 no pong for ~a minute.
+- `src/game/plugins/hunt.ts` — **hunts**: tokens hidden at real places (`src/content/hunts.ts`: each find sits `beside` another
+  plugin's target (`place:<art spot>`, `race:start`, `luna:gate`…, placed a step away once those targets exist), at a landmark,
+  or at a lat/lon, with its words and the hint to the next). One trail, in order: only the next find glints; {A} there puts it in
+  **your pocket** (`src/game/pocket.ts`, localStorage, a mergeable set) and shows the story and the hint. Finishing gives the
+  hunt's medal. Token and medal pixel art (16×16 grids) in `src/game/tokens.ts`, tested. Rules pure + tested in
+  `src/game/hunt.ts`. A hunt shows only with `ready: true` (and within its optional dates; with an `ends` date the pocket counts down, `endsWords`), or with `?hunt` in dev and previews.
+  The pocket panel is POCKET in the rabbit corner (`src/ui/PocketPanel.tsx`). `__hunt` in dev; `?hunt&open=hunt` finds the next token.

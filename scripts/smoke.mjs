@@ -134,6 +134,8 @@ try {
     ['open=minigame:cone-catch&seed=3', '.minigame-canvas'],
     ['open=ride:whirl', '.scene'],
     ['open=view:downtown', '.viewfinder-canvas'],
+    // the hunt (behind ?hunt until it's ready): {A} at its first place finds the first thing
+    ['hunt&open=hunt', '.dialog:has-text("You found")'],
   ]) {
     check(`?${link}`);
     await page.goto(`${base}?solo&${link}`);

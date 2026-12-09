@@ -4,9 +4,12 @@ import { EMOTES } from '../content/emotes';
 import { dress, LOOK_SCARVES, type Look } from '../game/look';
 import type { Visitors } from '../game/plugins/visitors';
 import { LookPicker } from './LookPicker';
+import { PocketPanel, usePocket } from './PocketPanel';
+import { progress } from '../game/hunt';
+import type { Hunt } from '../content/hunts';
 import { sounds } from './sounds';
 
-export type CornerPanel = 'say' | 'look' | 'rabbits' | null;
+export type CornerPanel = 'say' | 'look' | 'rabbits' | 'pocket' | null;
 
 type Pt = { x: number; y: number };
 
@@ -31,6 +34,8 @@ interface Props {
   free: boolean;
   /** hop beside another rabbit, from the list */
   onGoTo(id: string): void;
+  /** the hunt that's on (POCKET shows it), or null */
+  hunt: Hunt | null;
 }
 
 /**
@@ -39,14 +44,17 @@ interface Props {
  * On touch screens SAY is a round ♥ by the A button instead (TouchPad's corner), and the corner sits
  * above the D-pad.
  */
-export function RabbitCorner({ touch, visitors, others, look, onLook, panel, onPanel, free, onGoTo }: Props) {
+export function RabbitCorner({ touch, visitors, others, look, onLook, panel, onPanel, free, onGoTo, hunt }: Props) {
   const me = useMemo(() => dress(buildRabbit(LOOK_SCARVES[look.scarf]), look).down[0]!.toDataURL(), [look]);
   const toggle = (p: Exclude<CornerPanel, null>) => onPanel(panel === p ? null : p);
   const showOthers = !!visitors && others > 0;
+  const pocket = usePocket();
+  const found = hunt ? progress(hunt, pocket).found.length : 0;
 
   return (
     <>
       <div className={`rabbit-corner${touch ? ' is-touch' : ''}`}>
+        {free && panel === 'pocket' && hunt && <PocketPanel hunt={hunt} onClose={() => onPanel(null)} />}
         {free && panel === 'look' && <LookPicker look={look} onChange={onLook} onClose={() => onPanel(null)} />}
         {free && panel === 'say' && visitors && (
           <div className="say-picker" role="group" aria-label="Say something">
@@ -91,6 +99,12 @@ export function RabbitCorner({ touch, visitors, others, look, onLook, panel, onP
             <img src={me} alt="" />
             {!touch && 'LOOK'}
           </button>
+          {hunt && (
+            <button className="corner-pocket" onClick={() => toggle('pocket')} aria-pressed={panel === 'pocket'} aria-label={`Your pocket: ${found} of ${hunt.finds.length} found`}>
+              ✦ {touch ? '' : 'POCKET '}
+              {found}/{hunt.finds.length}
+            </button>
+          )}
           {visitors && !touch && (
             <button onClick={() => toggle('say')} aria-pressed={panel === 'say'} aria-label="Say something to other rabbits">
               ♥ SAY
