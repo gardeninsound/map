@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { HUNTS, endsWords, type Hunt } from '../content/hunts';
-import { daysLeft, foundLines, huntOn, progress } from './hunt';
+import { HUNT_FINDS, daysLeft, foundLines, huntOn, progress } from './hunt';
 import { mergePockets, readPocket, thingId } from './pocket';
 import landmarks from '../city/world/landmarksData.json';
 import { locations } from '../content/locations';
@@ -62,6 +62,10 @@ describe('a hunt', () => {
       for (const f of h.finds) if ('beside' in f.place && f.place.beside.startsWith('place:')) expect(locations.map((l) => `place:${l.id}`)).toContain(f.place.beside);
       for (const f of h.finds) expect(TOKENS).toHaveProperty(f.token);
     }
+  });
+
+  it('every hunt has the same number of finds, so the pocket always fills its two rows', () => {
+    for (const h of HUNTS) expect(h.finds.length, h.id).toBe(HUNT_FINDS);
   });
 });
 

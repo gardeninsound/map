@@ -2,7 +2,8 @@
  * Hunts: things hidden at real places on the island. Walk up to the place, press {A}, and you find the
  * token (it goes in your pocket) plus a hint to the next place. One trail, in order: only the next place
  * has something to find, marked by a glint beside something you can already press {A} on. Finish it and
- * you get the hunt's medal. Each token's pixel art is in src/game/tokens.ts, by key. Rules in src/game/hunt.ts (tested); the
+ * you get the hunt's medal. One hunt runs at a time, and each has exactly 9 finds plus its medal (HUNT_FINDS, tested), so
+ * the pocket's two rows of five always fill. Each token's pixel art is in src/game/tokens.ts, by key. Rules in src/game/hunt.ts (tested); the
  * pocket is src/game/pocket.ts.
  *
  * Background for tokens and hints (Mike's words, his cast of characters, where "Bear Island" comes from):

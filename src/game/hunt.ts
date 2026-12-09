@@ -1,9 +1,14 @@
 /**
  * A hunt's rules (the hunts themselves: src/content/hunts.ts). Pure, so they're tested (hunt.test.ts).
  * One trail, in order: only the next find can be found; each gives a hint to the one after.
+ * One hunt at a time (huntOn picks one), and every hunt is the same size: HUNT_FINDS finds plus its medal fill the
+ * pocket's two rows of five.
  */
 import type { Hunt, HuntFind } from '../content/hunts';
 import { thingId, type Pocket } from './pocket';
+
+/** how many finds every hunt has (with the medal: ten, the pocket's two rows of five) */
+export const HUNT_FINDS = 9;
 
 /** the hunt that's on now: a ready one within its dates, or with `?hunt` (dev, previews) the first one, ready or not */
 export function huntOn(hunts: Hunt[], now: number, search = ''): Hunt | null {
