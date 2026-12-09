@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "kind": "change",
+  "sha": "c0f8955d5a7b8a857dfdaccd9c7c849a6cd78971",
+  "parent": "35854224f3605aabcb31655e4731630795a0498b",
+  "pr": 110,
+  "title": "Idea box: the built-wish email has a \"Write to them\" link for each person",
+  "url": "https://github.com/gardeninsound/map/pull/110",
+  "merged_at": "2026-12-09T01:27:34Z",
+  "body": "When a wish is built, the email to Mike and Jim now has a \"Write to them\" link for each person who asked. The link opens a note to that person, already addressed and filled in: their wish in their own words, plus a link to the island. With several people there's also \"Write to all\", which puts everyone in Bcc. The email comes as plain text and HTML.\n\nThe wish Worker is already deployed with this change.\n\n## Story\nIdea:\nWhere: none\nTags: behind-the-scenes\nAsked vs made: Jim asked for a quicker way to write back to wishers, so each address in the email now has a link that opens the note to them, ready to send.\nMike:\nNote: The note's words are `replyFor` in `wish/src/notify.ts`.\n",
+  "authors": [
+    {
+      "login": "vlandham"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "332c6b17a7770cb941177dd1da7c30a7fb6e7c5a",
+      "message": "Idea box: the built-wish email has a \"Write to them\" link for each person\n\nEach address in the email to Mike and Jim gets a mailto: link that opens the note to them, addressed\nand filled in (their wish, a link to the island), plus \"Write to all\" with Bcc when there are several.\nPlain text and HTML.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-09T01:24:42Z"
+    }
+  ],
+  "files": [
+    {
+      "path": "wish/CLAUDE.md",
+      "status": "M",
+      "additions": 2,
+      "deletions": 1
+    },
+    {
+      "path": "wish/src/notify.test.ts",
+      "status": "M",
+      "additions": 14,
+      "deletions": 2
+    },
+    {
+      "path": "wish/src/notify.ts",
+      "status": "M",
+      "additions": 63,
+      "deletions": 7
+    }
+  ],
+  "additions": 79,
+  "deletions": 10,
+  "areas": [
+    "idea box"
+  ],
+  "branch": "wish-reply-link",
+  "opened_at": "2026-12-09T01:25:27Z",
+  "merged_by": "vlandham",
+  "summary": "When a wish is built, the email to Mike and Jim now has a \"Write to them\" link for each person who asked. The link opens a note to that person, already addressed and filled in: their wish in their own words, plus a link to the island. With several people there's also \"Write to all\", which puts everyone in Bcc. The email comes as plain text and HTML.\n\nThe wish Worker is already deployed with this change.",
+  "story": {
+    "ideas": [],
+    "where": [],
+    "askedVsMade": "Jim asked for a quicker way to write back to wishers, so each address in the email now has a link that opens the note to them, ready to send.",
+    "mike": null,
+    "note": "The note's words are `replyFor` in `wish/src/notify.ts`.",
+    "shots": true,
+    "tags": [
+      [
+        "+",
+        "behind-the-scenes"
+      ]
+    ],
+    "present": true,
+    "whereSaid": true
+  },
+  "ideas": [],
+  "requested_reviewers": [],
+  "reviews": [],
+  "labels": [],
+  "discussion": [
+    {
+      "at": "2026-12-09T01:25:39Z",
+      "by": "github-actions[bot]",
+      "body": "**Preview** · updated for 332c6b1 (ready when the Preview check is green)\nhttps://pr-110-garden-preview.gardeninsound.workers.dev\n\nidea-box · behind-the-scenes · 3 files, +79 −10\n\n> [!NOTE]\n> The title mentions a wish but `Idea:` names none (e.g. `Idea: #36`).\n\n<sub>A full copy of the site: the other rabbits are the real ones, and the idea box files real issues (marked `[preview pr-110]`). Edit the description and this comment follows.</sub>\n",
+      "bot": true
+    }
+  ],
+  "preview_url": null,
+  "days_open": 0,
+  "made_with": {
+    "coauthors": [
+      "Claude Opus 5.5"
+    ],
+    "tools": [
+      "Claude Code"
+    ]
+  },
+  "census": {
+    "spots": 15,
+    "plugins": 25,
+    "scenes": 13,
+    "content_files": 31,
+    "arcade_cabinets_ready": 4,
+    "source_lines": 30016,
+    "commits": 130
+  },
+  "tags": [
+    "idea-box",
+    "behind-the-scenes"
+  ],
+  "where_from": "guessed",
+  "shots": [],
+  "first_recorded_at": "2026-12-09T01:28:05.708Z",
+  "earlier": [],
+  "recorded_at": "2026-12-09T01:28:05.708Z",
+  "recorded_by": "https://github.com/gardeninsound/map/actions/runs/48205007249"
+}

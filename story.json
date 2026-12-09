@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-09T01:13:54.376Z",
+  "generated_at": "2026-12-09T01:28:08.414Z",
   "changes": [
     {
       "pr": null,
@@ -5763,6 +5763,44 @@
         "arcade_cabinets_ready": 4,
         "source_lines": 30016,
         "commits": 129
+      }
+    },
+    {
+      "pr": 110,
+      "sha": "c0f8955d5a7b8a857dfdaccd9c7c849a6cd78971",
+      "title": "Idea box: the built-wish email has a \"Write to them\" link for each person",
+      "url": "https://github.com/gardeninsound/map/pull/110",
+      "merged_at": "2026-12-09T01:27:34Z",
+      "dir": "changes/2026-12-08-pr110-idea-box-the-built-wish-email-has-a-writ",
+      "ideas": [],
+      "summary": "When a wish is built, the email to Mike and Jim now has a \"Write to them\" link for each person who asked. The link opens a note to that person, already addressed and filled in: their wish in their own words, plus a link to the island. With several people there's also \"Write to all\", which puts everyone in Bcc. The email comes as plain text and HTML.\n\nThe wish Worker is already deployed with this change.",
+      "story": {
+        "askedVsMade": "Jim asked for a quicker way to write back to wishers, so each address in the email now has a link that opens the note to them, ready to send.",
+        "mike": null,
+        "note": "The note's words are `replyFor` in `wish/src/notify.ts`."
+      },
+      "authors": [
+        "Jim"
+      ],
+      "files": 3,
+      "additions": 79,
+      "deletions": 10,
+      "areas": [
+        "idea box"
+      ],
+      "tags": [
+        "idea-box",
+        "behind-the-scenes"
+      ],
+      "shots": [],
+      "census": {
+        "spots": 15,
+        "plugins": 25,
+        "scenes": 13,
+        "content_files": 31,
+        "arcade_cabinets_ready": 4,
+        "source_lines": 30016,
+        "commits": 130
       }
     }
   ],

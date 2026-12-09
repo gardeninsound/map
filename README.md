@@ -2,7 +2,17 @@
 
 Every change that went live on [gardeninsound.website](https://gardeninsound.website), newest first, with the wish that started it, what was made, who made it, and how the spot looked before and after. Written automatically by [`.github/workflows/story.yml`](https://github.com/gardeninsound/map/blob/main/.github/workflows/story.yml) when a change merges; the raw records are in `changes/` and `wishes/`, and `story.json` indexes them all.
 
-**112** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+**113** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+
+---
+
+### Dec 8, 2026 · Idea box: the built-wish email has a "Write to them" link for each person ([#110](https://github.com/gardeninsound/map/pull/110))
+
+**Asked vs made:** Jim asked for a quicker way to write back to wishers, so each address in the email now has a link that opens the note to them, ready to send.
+
+The note's words are `replyFor` in `wish/src/notify.ts`.
+
+<sub>Jim · 3 files, +79 −10 · idea box · [record](changes/2026-12-08-pr110-idea-box-the-built-wish-email-has-a-writ/entry.json)</sub>
 
 ---
 
