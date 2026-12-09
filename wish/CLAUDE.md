@@ -17,7 +17,8 @@ test key is used for a local Worker).
 The idea box has an optional email field. The address **never goes into the issue** (the repo is public; `issue.test.ts`
 and `test.mjs` check it): after the issue is filed, the Worker keeps `issue → email` in the `Waiting` Durable Object
 (`src/waiting.ts`). Every hour (cron `17 * * * *`) it asks GitHub about each wish someone's waiting on (`decide` in
-`src/notify.ts`): closed as **completed** → it emails Mike and Jim who asked (`notifyMail`) and deletes those addresses;
+`src/notify.ts`): closed as **completed** → it emails Mike and Jim who asked (`notifyMail`), with a "Write to them" link for each that opens
+the note to them ready to send (`replyFor`, its words), and deletes those addresses;
 closed any other way → deleted quietly; open → waits (at most `KEEP_DAYS`). Mike and Jim see the list, and can forget an
 address, on /admin/ (under each wish in "Wishes waiting in the idea box"), served at `gardeninsound.website/admin/api/wishes` behind Cloudflare Access
 (checked again with `relay/src/access.ts`).
