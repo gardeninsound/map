@@ -1,0 +1,197 @@
+{
+  "schema": 1,
+  "kind": "change",
+  "sha": "a7af61c7e87aaced47bd02d58f72bfd2c2b33ea2",
+  "parent": "81026a26f9e5204b884c3e011dfb2716aabdab94",
+  "pr": 116,
+  "title": "Your burrow: a shelf that keeps a badge for every hunt you finish",
+  "url": "https://github.com/gardeninsound/map/pull/116",
+  "merged_at": "2026-12-09T22:37:33Z",
+  "body": "## Story\n\nIdea: The pocket is for the hunt that's on. Finished hunts deserve somewhere permanent: a burrow with a shelf of badges.\nWhere: /?hunt&at=47.5612,-122.3870\nAsked vs made: Jim asked for a permanent home for hunt badges, separate from the temporary pocket. Made: BURROW in the rabbit corner beside POCKET opens a dirt room with a wooden shelf. Each finished hunt's badge sits on it with the month you finished, and it stays after the hunt ends. The hunt that's on and any you missed show as dark outlines, while hunts not out yet stay hidden. It's worked out from what the pocket already remembers, so nothing new is saved. Each hunt now names its own badge art (Up the Spine keeps the current medal). The button only appears once the shelf has something on it, so it stays hidden on the live site until a hunt runs.\nMike:\nNote: Mike, the burrow's words are drafts in src/content/burrow.ts. Up the Spine's last line now says its badge is in your burrow.",
+  "authors": [
+    {
+      "login": "vlandham"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "bd30981340e770c237fc202249cb6c00423abbd0",
+      "message": "Your burrow: a shelf that keeps a badge for every hunt you finish\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-09T22:35:14Z"
+    }
+  ],
+  "files": [
+    {
+      "path": "scripts/smoke.mjs",
+      "status": "M",
+      "additions": 3,
+      "deletions": 0
+    },
+    {
+      "path": "src/content/burrow.ts",
+      "status": "A",
+      "additions": 14,
+      "deletions": 0
+    },
+    {
+      "path": "src/content/hunts.ts",
+      "status": "M",
+      "additions": 4,
+      "deletions": 1
+    },
+    {
+      "path": "src/game/CLAUDE.md",
+      "status": "M",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "path": "src/game/burrow.test.ts",
+      "status": "A",
+      "additions": 47,
+      "deletions": 0
+    },
+    {
+      "path": "src/game/burrow.ts",
+      "status": "A",
+      "additions": 39,
+      "deletions": 0
+    },
+    {
+      "path": "src/game/hunt.test.ts",
+      "status": "M",
+      "additions": 6,
+      "deletions": 0
+    },
+    {
+      "path": "src/styles.css",
+      "status": "M",
+      "additions": 11,
+      "deletions": 0
+    },
+    {
+      "path": "src/ui/BurrowPanel.tsx",
+      "status": "A",
+      "additions": 30,
+      "deletions": 0
+    },
+    {
+      "path": "src/ui/CLAUDE.md",
+      "status": "M",
+      "additions": 4,
+      "deletions": 0
+    },
+    {
+      "path": "src/ui/PocketPanel.tsx",
+      "status": "M",
+      "additions": 3,
+      "deletions": 2
+    },
+    {
+      "path": "src/ui/RabbitCorner.tsx",
+      "status": "M",
+      "additions": 13,
+      "deletions": 3
+    }
+  ],
+  "additions": 175,
+  "deletions": 7,
+  "areas": [
+    "characters & map life",
+    "ui",
+    "words & content",
+    "tools"
+  ],
+  "branch": "burrow",
+  "opened_at": "2026-12-09T22:35:18Z",
+  "merged_by": "vlandham",
+  "summary": null,
+  "story": {
+    "ideas": [],
+    "where": [],
+    "askedVsMade": "Jim asked for a permanent home for hunt badges, separate from the temporary pocket. Made: BURROW in the rabbit corner beside POCKET opens a dirt room with a wooden shelf. Each finished hunt's badge sits on it with the month you finished, and it stays after the hunt ends. The hunt that's on and any you missed show as dark outlines, while hunts not out yet stay hidden. It's worked out from what the pocket already remembers, so nothing new is saved. Each hunt now names its own badge art (Up the Spine keeps the current medal). The button only appears once the shelf has something on it, so it stays hidden on the live site until a hunt runs.",
+    "mike": null,
+    "note": "Mike, the burrow's words are drafts in src/content/burrow.ts. Up the Spine's last line now says its badge is in your burrow.",
+    "shots": true,
+    "tags": [],
+    "present": true,
+    "whereSaid": true
+  },
+  "ideas": [],
+  "requested_reviewers": [
+    "exit320-stack"
+  ],
+  "reviews": [],
+  "labels": [],
+  "discussion": [
+    {
+      "at": "2026-12-09T22:35:33Z",
+      "by": "github-actions[bot]",
+      "body": "**Preview** · updated for bd30981 (ready when the Preview check is green)\nhttps://pr-116-garden-preview.gardeninsound.workers.dev\n\ncharacter · words · ui · 12 files, +175 −7 · touches Mike's area (`src/content/burrow.ts`, `src/content/hunts.ts`)\n\n<sub>A full copy of the site: the other rabbits are the real ones, and the idea box files real issues (marked `[preview pr-116]`). Edit the description and this comment follows.</sub>\n",
+      "bot": true
+    }
+  ],
+  "preview_url": null,
+  "days_open": 0,
+  "made_with": {
+    "coauthors": [
+      "Claude Opus 5.5"
+    ],
+    "tools": [
+      "Claude Code"
+    ]
+  },
+  "census": {
+    "spots": 15,
+    "plugins": 26,
+    "scenes": 13,
+    "content_files": 34,
+    "arcade_cabinets_ready": 4,
+    "source_lines": 31576,
+    "commits": 136
+  },
+  "tags": [
+    "character",
+    "words",
+    "ui"
+  ],
+  "where_from": "guessed",
+  "shots": [
+    {
+      "query": "at=47.5612,-122.3868",
+      "lat": 47.5612,
+      "lon": -122.3868,
+      "label": "the Junction, where everyone starts",
+      "guessed": true,
+      "before": "before-1.webp",
+      "after": "after-1.webp",
+      "moving": "moving-1.webp",
+      "problems": {
+        "before": [],
+        "after": []
+      },
+      "via": {
+        "before": "link",
+        "after": "link"
+      }
+    }
+  ],
+  "camera": {
+    "viewport": {
+      "width": 1280,
+      "height": 768
+    },
+    "zoom": 3,
+    "build": {
+      "before": "production",
+      "after": "production"
+    },
+    "note": "stills lossless; moving loop half size. A development build only where that commit's ?at= hook worked nowhere else. via 'way': a build from before ?open= links, walked in by pressing {A} at the place's `way`."
+  },
+  "first_recorded_at": "2026-12-09T22:38:07.952Z",
+  "earlier": [],
+  "recorded_at": "2026-12-09T22:38:07.952Z",
+  "recorded_by": "https://github.com/gardeninsound/map/actions/runs/48422214215"
+}

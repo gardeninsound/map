@@ -2,7 +2,23 @@
 
 Every change that went live on [gardeninsound.website](https://gardeninsound.website), newest first, with the wish that started it, what was made, who made it, and how the spot looked before and after. Written automatically by [`.github/workflows/story.yml`](https://github.com/gardeninsound/map/blob/main/.github/workflows/story.yml) when a change merges; the raw records are in `changes/` and `wishes/`, and `story.json` indexes them all.
 
-**118** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+**119** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+
+---
+
+### Dec 9, 2026 · Your burrow: a shelf that keeps a badge for every hunt you finish ([#116](https://github.com/gardeninsound/map/pull/116))
+
+**Asked vs made:** Jim asked for a permanent home for hunt badges, separate from the temporary pocket. Made: BURROW in the rabbit corner beside POCKET opens a dirt room with a wooden shelf. Each finished hunt's badge sits on it with the month you finished, and it stays after the hunt ends. The hunt that's on and any you missed show as dark outlines, while hunts not out yet stay hidden. It's worked out from what the pocket already remembers, so nothing new is saved. Each hunt now names its own badge art (Up the Spine keeps the current medal). The button only appears once the shelf has something on it, so it stays hidden on the live site until a hunt runs.
+
+Mike, the burrow's words are drafts in src/content/burrow.ts. Up the Spine's last line now says its badge is in your burrow.
+
+| before · the Junction, where everyone starts | after |
+|---|---|
+| <img src="changes/2026-12-09-pr116-your-burrow-a-shelf-that-keeps-a-badge-f/before-1.webp" width="400"> | <img src="changes/2026-12-09-pr116-your-burrow-a-shelf-that-keeps-a-badge-f/after-1.webp" width="400"> |
+
+<img src="changes/2026-12-09-pr116-your-burrow-a-shelf-that-keeps-a-badge-f/moving-1.webp" width="400" alt="moving">
+
+<sub>Jim · 12 files, +175 −7 · characters & map life, ui, words & content, tools · [record](changes/2026-12-09-pr116-your-burrow-a-shelf-that-keeps-a-badge-f/entry.json)</sub>
 
 ---
 

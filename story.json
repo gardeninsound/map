@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-09T21:18:36.327Z",
+  "generated_at": "2026-12-09T22:38:32.215Z",
   "changes": [
     {
       "pr": null,
@@ -6050,6 +6050,58 @@
         "arcade_cabinets_ready": 4,
         "source_lines": 31426,
         "commits": 135
+      }
+    },
+    {
+      "pr": 116,
+      "sha": "a7af61c7e87aaced47bd02d58f72bfd2c2b33ea2",
+      "title": "Your burrow: a shelf that keeps a badge for every hunt you finish",
+      "url": "https://github.com/gardeninsound/map/pull/116",
+      "merged_at": "2026-12-09T22:37:33Z",
+      "dir": "changes/2026-12-09-pr116-your-burrow-a-shelf-that-keeps-a-badge-f",
+      "ideas": [],
+      "summary": null,
+      "story": {
+        "askedVsMade": "Jim asked for a permanent home for hunt badges, separate from the temporary pocket. Made: BURROW in the rabbit corner beside POCKET opens a dirt room with a wooden shelf. Each finished hunt's badge sits on it with the month you finished, and it stays after the hunt ends. The hunt that's on and any you missed show as dark outlines, while hunts not out yet stay hidden. It's worked out from what the pocket already remembers, so nothing new is saved. Each hunt now names its own badge art (Up the Spine keeps the current medal). The button only appears once the shelf has something on it, so it stays hidden on the live site until a hunt runs.",
+        "mike": null,
+        "note": "Mike, the burrow's words are drafts in src/content/burrow.ts. Up the Spine's last line now says its badge is in your burrow."
+      },
+      "authors": [
+        "Jim"
+      ],
+      "files": 12,
+      "additions": 175,
+      "deletions": 7,
+      "areas": [
+        "characters & map life",
+        "ui",
+        "words & content",
+        "tools"
+      ],
+      "tags": [
+        "character",
+        "words",
+        "ui"
+      ],
+      "shots": [
+        {
+          "query": "at=47.5612,-122.3868",
+          "lat": 47.5612,
+          "lon": -122.3868,
+          "label": "the Junction, where everyone starts",
+          "before": "changes/2026-12-09-pr116-your-burrow-a-shelf-that-keeps-a-badge-f/before-1.webp",
+          "after": "changes/2026-12-09-pr116-your-burrow-a-shelf-that-keeps-a-badge-f/after-1.webp",
+          "moving": "changes/2026-12-09-pr116-your-burrow-a-shelf-that-keeps-a-badge-f/moving-1.webp"
+        }
+      ],
+      "census": {
+        "spots": 15,
+        "plugins": 26,
+        "scenes": 13,
+        "content_files": 34,
+        "arcade_cabinets_ready": 4,
+        "source_lines": 31576,
+        "commits": 136
       }
     }
   ],
