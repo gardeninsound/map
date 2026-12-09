@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { decide, notifyMail } from './notify';
+import { decide, notifyMail, replyLink } from './notify';
 
 describe('tell me when it is built', () => {
   it('built = closed as completed; closed otherwise = let go; open = wait', () => {
@@ -27,6 +27,18 @@ describe('tell me when it is built', () => {
     expect(head).not.toMatch(/^Bcc:/m); // a line break in the title can't add a header
     expect(head).toMatch(/^To: mike@example\.com$/m);
     expect(body).toContain('2 people asked');
-    expect(body).toContain('  sam@example.com\r\n  kim@example.com');
+    expect(body).toContain('  sam@example.com\r\n  Write to them: mailto:sam%40example.com?subject=');
+    expect(body).toContain('Write to all 2 at once');
+  });
+
+  it('a "Write to them" link opens the note, addressed and filled in', () => {
+    const u = new URL(replyLink('A koi pond & a <seal>', ['sam@example.com']));
+    expect(u.protocol).toBe('mailto:');
+    expect(decodeURIComponent(u.pathname)).toBe('sam@example.com');
+    expect(u.searchParams.get('subject')).toBe('Your idea is on the island!');
+    expect(u.searchParams.get('body')).toContain('"A koi pond & a <seal>"');
+    expect(u.searchParams.get('body')).toContain('https://gardeninsound.website/');
+    const all = new URL(replyLink('x', ['a@b.co', 'c@d.co'], true));
+    expect(all.searchParams.get('bcc')).toBe('a@b.co,c@d.co');
   });
 });
