@@ -8,7 +8,11 @@ first, then `src/styles.css` (title, scenes, spots).
   `src/ui/IdeaBox.tsx` (words in `src/content/ideas.ts`; an optional name, credited in the issue; a real
   form whose Tab order wraps inside the box) posts to the `wish/` Worker (how it files issues:
   `wish/CLAUDE.md`). `?wish=http://127.0.0.1:8791` points the site at `npm run dev` in wish/ (Turnstile's
-  test key is used for a local Worker).
+  test key is used for a local Worker). Optional "tell me when it's built" email: kept privately by the Worker, never in the
+  issue (`wish/CLAUDE.md`). The browser also remembers the wishes it sent (`src/net/myWishes.ts`, tested): once the story log
+  says one is built (closed as completed), the map shows "YOUR IDEA IS ON THE ISLAND!" (`WishBuilt` in `Crier.tsx`, ahead
+  of the crier's notices) with GO SEE IT to the change's first photographed place (or its `?open=` link, or the story page).
+  Read from the story branch only when there's a wish not heard about yet; `?src=<base url>` feeds a log (the smoke test).
 - **The pelican** (`src/ui/Pelican.tsx`): once a session, 5 minutes after you join (`PELICAN_AFTER`, 300 s; it waits if a dialog or scene is open), it flies in over the map and lands
   beside your rabbit ("Anything you want to add, pumpkin?"), flies up onto the ✿ IDEA button ("Dream it out!"),
   then off the screen. Tap {A} (Space) while it's flying in or asking and it heads for the button right away

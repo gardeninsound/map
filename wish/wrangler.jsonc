@@ -6,7 +6,18 @@
   // The gardeninsound Cloudflare account (holds gardeninsound.website). Pinned so a deploy
   // can never land in someone's personal account by mistake.
   "account_id": "7de05f51e1fe91fd717fe174fcfba85d",
-  "routes": [{ "pattern": "wish.gardeninsound.website", "custom_domain": true }],
+  "routes": [
+    { "pattern": "wish.gardeninsound.website", "custom_domain": true },
+    // who's waiting to hear back, for the admin page: on the site so Cloudflare Access covers it (src/index.ts)
+    { "pattern": "gardeninsound.website/admin/api/wishes*", "zone_name": "gardeninsound.website" }
+  ],
+  // "tell me when it's built": the addresses, private (src/waiting.ts)
+  "durable_objects": { "bindings": [{ "name": "WAITING", "class_name": "Waiting" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Waiting"] }],
+  // every hour: has a wish someone's waiting on been built? (src/notify.ts)
+  "triggers": { "crons": ["17 * * * *"] },
+  // the email to Mike and Jim when one is (free plan: only to addresses verified in Email Routing; NOTIFY_TO is a secret)
+  "send_email": [{ "name": "NOTIFY" }],
   "dev": { "port": 8791 },
   // At most 3 ideas a minute from one address (Turnstile already stops bots).
   "ratelimits": [{ "name": "LIMIT", "namespace_id": "1001", "simple": { "limit": 3, "period": 60 } }],
@@ -17,8 +28,12 @@
     // The "Garden in Sound Wishes" GitHub App (github.com/apps/garden-in-sound-wishes, owned by the org,
     // Issues: write only) and its installation on the org. Ideas are filed as garden-in-sound-wishes[bot].
     "GITHUB_APP_ID": "5618995",
-    "GITHUB_INSTALLATION_ID": "178720338"
-    // Secrets (wrangler secret put): TURNSTILE_SECRET, GITHUB_APP_KEY (the app's private key,
+    "GITHUB_INSTALLATION_ID": "178720338",
+    "NOTIFY_FROM": "wishes@gardeninsound.website",
+    // Cloudflare Access in front of gardeninsound.website/admin/ (relay/README.md, "Admin access"): the same team and application
+    "ACCESS_TEAM": "withered-cake-be23.cloudflareaccess.com",
+    "ACCESS_AUD": "4f45679760a1976667b39fae43c949b0c3abe273a2abb8c3a227f815613327ca"
+    // Secrets (wrangler secret put): TURNSTILE_SECRET, NOTIFY_TO (Mike's and Jim's addresses), GITHUB_APP_KEY (the app's private key,
     // PKCS#8 PEM — convert GitHub's download with
     // `openssl pkcs8 -topk8 -nocrypt -in key.pem`).
   }

@@ -41,7 +41,8 @@ import { count, countKey, overlayKey } from './net/counts';
 import type { Visitors } from './game/plugins/visitors';
 import { store, storedFlag } from './city/stored';
 import { boardHere, boardUrl, comingUp, heardIds, loadBoard, markHeard, onNow, toCall, type Notice } from './net/board';
-import { BoardCard, Crier } from './ui/Crier';
+import { BoardCard, Crier, WishBuilt } from './ui/Crier';
+import { loadBuilt, lookForBuilt, markWishHeard, myWishes, type Built } from './net/myWishes';
 
 type Overlay =
   | { kind: 'none' }
@@ -139,6 +140,17 @@ export default function App() {
   // the notice board (net/board.ts): what's on, from /admin/; the crier calls each notice once
   const [notices, setNotices] = useState<Notice[]>([]);
   const [heard, setHeard] = useState(heardIds);
+  // wishes this browser sent that have since been built (net/myWishes.ts): the map says so
+  const [built, setBuilt] = useState<Built[]>([]);
+  useEffect(() => {
+    const mine = myWishes();
+    if (!lookForBuilt(mine, location.search, navigator.webdriver)) return;
+    let live = true;
+    void loadBuilt(mine, location.search).then((b) => live && setBuilt(b));
+    return () => {
+      live = false;
+    };
+  }, []);
   useEffect(() => {
     if (!boardHere(location.search, navigator.webdriver)) return;
     let live = true;
@@ -410,7 +422,9 @@ export default function App() {
   const landmarkPlaces = useMemo(() => (game ? mapLandmarks(game.world.landmarks) : []), [game]);
 
   const boardNow = clockNow();
-  const calling = started && overlay.kind === 'none' ? toCall(notices, heard, boardNow) : null;
+  // one card at a time: your built wish first, then the crier's notices
+  const wishBuilt = started && overlay.kind === 'none' ? (built[0] ?? null) : null;
+  const calling = started && overlay.kind === 'none' && !wishBuilt ? toCall(notices, heard, boardNow) : null;
 
   const Scene = overlay.kind === 'scene' && overlay.loc.experience ? experiences[overlay.loc.experience] : null;
 
@@ -497,6 +511,28 @@ export default function App() {
               />
             )}
           </div>
+          {wishBuilt && game && (
+            <WishBuilt
+              key={wishBuilt.issue}
+              wish={wishBuilt}
+              onGo={
+                wishBuilt.at
+                  ? () => {
+                      sounds.confirm();
+                      game.teleport(world.project(wishBuilt.at!.lat, wishBuilt.at!.lon));
+                      input.clear();
+                      setMapOpen(false);
+                    }
+                  : wishBuilt.open
+                    ? () => location.assign(`${import.meta.env.BASE_URL}?open=${encodeURIComponent(wishBuilt.open!)}`)
+                    : null
+              }
+              onDone={() => {
+                markWishHeard(wishBuilt.issue);
+                setBuilt((b) => b.filter((w) => w.issue !== wishBuilt.issue));
+              }}
+            />
+          )}
           {calling && game && (
             <Crier
               key={calling.id}

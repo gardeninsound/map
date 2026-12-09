@@ -515,7 +515,9 @@ body { font-variant-ligatures: none; }
   font-family: var(--pixel); font-size: 9px; border: 0; cursor: pointer; padding: 7px 10px;
   background: var(--paper); color: var(--ink); box-shadow: 0 0 0 2px var(--ink);
 }
-.crier-buttons button:first-child { background: var(--yellow); }
+.crier-buttons button:first-child, .crier-link { background: var(--yellow); }
+.crier-link { font-family: var(--pixel); font-size: 9px; color: var(--ink); text-decoration: none; padding: 7px 10px; box-shadow: 0 0 0 2px var(--ink); }
+.crier-wish { border-top: 6px solid var(--pink); }
 .crier-buttons button:active { transform: translate(2px, 2px); }
 @media (max-width: 640px) {
   .crier { left: 12px; right: 12px; top: 132px; max-width: none; padding: 9px 11px; }

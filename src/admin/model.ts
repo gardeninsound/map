@@ -10,16 +10,19 @@ export const STATS_URL = '/admin/api/stats/bearisland/island';
 export const TRAFFIC_URL = '/admin/api/traffic';
 /** the notice board, read and saved behind the same login (relay/src/board.ts) */
 export const BOARD_URL = '/admin/api/board/bearisland';
+/** who asked to hear when their wish is built (wish/src/waiting.ts), behind the same login */
+export const WISHES_URL = '/admin/api/wishes';
 export const REPO = 'gardeninsound/map';
 export const GITHUB = `https://api.github.com/repos/${REPO}`;
 
-/** `?stats=<url>` for a local relay (`wrangler dev --var ACCESS_DEV:open`: http://127.0.0.1:8790/admin/api/stats/bearisland/island) or a fixture; `?traffic=`, `?board=` and `?gh=` likewise */
+/** `?stats=<url>` for a local relay (`wrangler dev --var ACCESS_DEV:open`: http://127.0.0.1:8790/admin/api/stats/bearisland/island) or a fixture; `?traffic=`, `?board=`, `?wishes=` and `?gh=` likewise */
 export function sourcesFrom(search: string) {
   const q = new URLSearchParams(search);
   return {
     stats: q.get('stats') ?? STATS_URL,
     traffic: q.get('traffic') ?? TRAFFIC_URL,
     board: q.get('board') ?? BOARD_URL,
+    wishes: q.get('wishes') ?? WISHES_URL,
     github: (q.get('gh') ?? GITHUB).replace(/\/$/, ''),
   };
 }
@@ -208,3 +211,7 @@ export function noticeState(n: Notice, now: number): 'on now' | 'coming up' | 'l
   if (s <= now) return 'on now';
   return s - now <= 7 * 86_400_000 ? 'coming up' : 'later';
 }
+
+// --- waiting to hear back ------------------------------------------------------------------------
+
+export type Waiter = { issue: number; emails: string[]; since: string };

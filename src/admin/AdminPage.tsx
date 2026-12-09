@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { arcadeGames } from '../content/duckArcade';
 import { BoardEditor } from './BoardEditor';
+import { WaitingList } from './WaitingList';
 import { locations } from '../content/locations';
 import {
   ageLabel,
@@ -49,7 +50,7 @@ function useLoad<T>(load: () => Promise<T>, deps: unknown[]): Load<T> {
   return s;
 }
 
-export function AdminPage({ stats, traffic, board, github }: { stats: string; traffic: string; board: string; github: string }) {
+export function AdminPage({ stats, traffic, board, wishes, github }: { stats: string; traffic: string; board: string; wishes: string; github: string }) {
   const counts = useLoad(() => json<Stats>(stats), [stats]);
   const site = useLoad(() => json<Traffic>(traffic), [traffic]);
   const now = useMemo(() => Date.now(), []);
@@ -102,6 +103,9 @@ export function AdminPage({ stats, traffic, board, github }: { stats: string; tr
         {issues.state === 'loading' && <p className="admin-quiet">Asking GitHub…</p>}
         {issues.state === 'error' && <p className="admin-quiet">Couldn't read them ({issues.message}).</p>}
         {issues.state === 'ok' && <Items list={wishesOf(issues.data, now)} none="No wishes waiting." />}
+        <h3>Waiting to hear back</h3>
+        <p className="admin-quiet admin-why">People who asked "tell me when it's built". When a wish is closed as done, you both get an email with their addresses, and they're forgotten here.</p>
+        <WaitingList url={wishes} issues={issues.state === 'ok' ? issues.data : null} />
         <h3>For Mike</h3>
         <ul className="admin-list">
           <li>

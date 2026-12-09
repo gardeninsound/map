@@ -13,8 +13,26 @@ export const IDEA_NAME_LABEL = 'Your name (optional)';
 export const IDEA_NAME_HINT = 'Shown with your idea. Leave it blank to stay anonymous.';
 export const IDEA_NAME_PLACEHOLDER = 'e.g. Sam from Delridge';
 export const IDEA_PLACEHOLDER = 'I would love…';
+/** the optional "tell me when it's built" email: kept by the idea box's Worker, never posted (wish/src/waiting.ts) */
+export const IDEA_EMAIL_LABEL = "Tell me when it's built (optional)";
+export const IDEA_EMAIL_HINT = "Only Mike and Jim see this. It isn't posted with your idea.";
+export const IDEA_EMAIL_PLACEHOLDER = 'you@example.com';
+/** must match EMAIL_MAX in wish/src/issue.ts */
+export const IDEA_EMAIL_MAX = 120;
+/** on the map, when a wish this browser sent has been built (net/myWishes.ts) */
+export const WISH_BUILT = {
+  kicker: 'YOUR IDEA IS ON THE ISLAND!',
+  /** before the wish's first words */
+  intro: 'You asked for:',
+  go: 'GO SEE IT',
+  story: 'SEE THE STORY',
+  ok: 'YAY',
+};
 /** the first line becomes "Thank you, Sam!" when a name was given */
 export const IDEA_THANKS = ['Thank you!', 'Your idea is planted in the garden.'];
+/** added to the thanks: when it's built, the map says so next time (and Mike and Jim write, if an email was given) */
+export const IDEA_THANKS_LATER = "When it's built, the map will tell you next time you visit.";
+export const IDEA_THANKS_EMAIL = "We'll write to you too.";
 
 /** must match MIN_LENGTH / MAX_LENGTH in wish/src/issue.ts */
 export const IDEA_MIN = 5;

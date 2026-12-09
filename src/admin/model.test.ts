@@ -107,6 +107,7 @@ describe('GitHub', () => {
       stats: '/admin/api/stats/bearisland/island',
       traffic: '/admin/api/traffic',
       board: '/admin/api/board/bearisland',
+      wishes: '/admin/api/wishes',
       github: 'https://api.github.com/repos/gardeninsound/map',
     });
     expect(sourcesFrom('?stats=/x.json&gh=/gh/').github).toBe('/gh');
