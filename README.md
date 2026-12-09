@@ -2,7 +2,23 @@
 
 Every change that went live on [gardeninsound.website](https://gardeninsound.website), newest first, with the wish that started it, what was made, who made it, and how the spot looked before and after. Written automatically by [`.github/workflows/story.yml`](https://github.com/gardeninsound/map/blob/main/.github/workflows/story.yml) when a change merges; the raw records are in `changes/` and `wishes/`, and `story.json` indexes them all.
 
-**113** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+**114** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+
+---
+
+### Dec 8, 2026 · A newsletter list: join from the title screen or the idea box, kept privately until there's a newsletter ([#111](https://github.com/gardeninsound/map/pull/111))
+
+**Asked vs made:** Jim asked for a safe place to keep emails now, to seed a Substack or other newsletter later. Both sign-up spots went in: the title screen and the idea box.
+
+The wording is in `src/content/letter.ts`, Mike's to rewrite. Rewording the consent line means adding a new version, since people's records point at the old one.
+
+| before · the title screen | after |
+|---|---|
+| <img src="changes/2026-12-08-pr111-a-newsletter-list-join-from-the-title-sc/before-1.webp" width="400"> | <img src="changes/2026-12-08-pr111-a-newsletter-list-join-from-the-title-sc/after-1.webp" width="400"> |
+
+<img src="changes/2026-12-08-pr111-a-newsletter-list-join-from-the-title-sc/moving-1.webp" width="400" alt="moving">
+
+<sub>Jim · 24 files, +628 −105 · ui, words & content, idea box, docs, tools · [record](changes/2026-12-08-pr111-a-newsletter-list-join-from-the-title-sc/entry.json)</sub>
 
 ---
 

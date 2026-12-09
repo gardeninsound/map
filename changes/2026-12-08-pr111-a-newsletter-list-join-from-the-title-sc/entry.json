@@ -1,0 +1,280 @@
+{
+  "schema": 1,
+  "kind": "change",
+  "sha": "b718891a0f316edd40906896fb8f6c7747f82e1e",
+  "parent": "c0f8955d5a7b8a857dfdaccd9c7c849a6cd78971",
+  "pr": 111,
+  "title": "A newsletter list: join from the title screen or the idea box, kept privately until there's a newsletter",
+  "url": "https://github.com/gardeninsound/map/pull/111",
+  "merged_at": "2026-12-09T01:42:12Z",
+  "body": "A newsletter list, \"Tell me when the next weird thing happens\". The addresses are kept privately until there's a newsletter (Substack, Buttondown…) to import them into.\n\n- **Two ways to join:** a \"✉ JOIN THE LIST\" form on the title screen, and an unticked box under the idea box's email field.\n- **Kept privately:** each address goes into a Durable Object in the wish Worker, never into an issue or a log. With it goes the consent record: when they joined, where, and which wording they saw. The wording in `src/content/letter.ts` can't be edited once it's live; rewording it means adding a new version. Sign-ups from PR previews keep nothing.\n- **/admin/ \"The list\":** the count, the addresses with forget, and a CSV download for importing.\n\n**The wish Worker is already deployed** with this change.\n\n## Story\nIdea:\nWhere: title\nTags: ui\nAsked vs made: Jim asked for a safe place to keep emails now, to seed a Substack or other newsletter later. Both sign-up spots went in: the title screen and the idea box.\nMike:\nNote: The wording is in `src/content/letter.ts`, Mike's to rewrite. Rewording the consent line means adding a new version, since people's records point at the old one.\n",
+  "authors": [
+    {
+      "login": "vlandham"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "f2a7c376010485feb97c93f4ebd7eab76299bc57",
+      "message": "A newsletter list: join from the title screen or the idea box, kept privately until there's a newsletter\n\n\"Tell me when the next weird thing happens\": a JOIN THE LIST form on the title screen and a box under\nthe idea box's email. The wish Worker keeps each address in a private Durable Object with its consent\nrecord (when, where, which wording), never in an issue or a log; previews keep nothing. /admin/ shows\nthe count, the addresses with forget, and a CSV to import into Substack or Buttondown later.\n\nThe captcha moves into a shared hook (ui/turnstile.ts) for both forms.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-09T01:38:53Z"
+    }
+  ],
+  "files": [
+    {
+      "path": "CLAUDE.md",
+      "status": "M",
+      "additions": 2,
+      "deletions": 2
+    },
+    {
+      "path": "scripts/smoke.mjs",
+      "status": "M",
+      "additions": 24,
+      "deletions": 2
+    },
+    {
+      "path": "src/admin/AdminPage.tsx",
+      "status": "M",
+      "additions": 10,
+      "deletions": 1
+    },
+    {
+      "path": "src/admin/LetterList.tsx",
+      "status": "A",
+      "additions": 59,
+      "deletions": 0
+    },
+    {
+      "path": "src/admin/admin.css",
+      "status": "M",
+      "additions": 3,
+      "deletions": 0
+    },
+    {
+      "path": "src/admin/model.test.ts",
+      "status": "M",
+      "additions": 12,
+      "deletions": 1
+    },
+    {
+      "path": "src/admin/model.ts",
+      "status": "M",
+      "additions": 22,
+      "deletions": 1
+    },
+    {
+      "path": "src/content/letter.test.ts",
+      "status": "A",
+      "additions": 13,
+      "deletions": 0
+    },
+    {
+      "path": "src/content/letter.ts",
+      "status": "A",
+      "additions": 28,
+      "deletions": 0
+    },
+    {
+      "path": "src/styles.css",
+      "status": "M",
+      "additions": 10,
+      "deletions": 0
+    },
+    {
+      "path": "src/ui/CLAUDE.md",
+      "status": "M",
+      "additions": 3,
+      "deletions": 0
+    },
+    {
+      "path": "src/ui/IdeaBox.tsx",
+      "status": "M",
+      "additions": 14,
+      "deletions": 75
+    },
+    {
+      "path": "src/ui/JoinList.tsx",
+      "status": "A",
+      "additions": 126,
+      "deletions": 0
+    },
+    {
+      "path": "src/ui/TitleScreen.tsx",
+      "status": "M",
+      "additions": 11,
+      "deletions": 2
+    },
+    {
+      "path": "src/ui/turnstile.ts",
+      "status": "A",
+      "additions": 80,
+      "deletions": 0
+    },
+    {
+      "path": "wish/CLAUDE.md",
+      "status": "M",
+      "additions": 12,
+      "deletions": 0
+    },
+    {
+      "path": "wish/src/index.ts",
+      "status": "M",
+      "additions": 60,
+      "deletions": 11
+    },
+    {
+      "path": "wish/src/issue.test.ts",
+      "status": "M",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "path": "wish/src/issue.ts",
+      "status": "M",
+      "additions": 19,
+      "deletions": 5
+    },
+    {
+      "path": "wish/src/letter.test.ts",
+      "status": "A",
+      "additions": 21,
+      "deletions": 0
+    },
+    {
+      "path": "wish/src/letter.ts",
+      "status": "A",
+      "additions": 24,
+      "deletions": 0
+    },
+    {
+      "path": "wish/src/letterStore.ts",
+      "status": "A",
+      "additions": 38,
+      "deletions": 0
+    },
+    {
+      "path": "wish/test.mjs",
+      "status": "M",
+      "additions": 30,
+      "deletions": 0
+    },
+    {
+      "path": "wish/wrangler.jsonc",
+      "status": "M",
+      "additions": 6,
+      "deletions": 4
+    }
+  ],
+  "additions": 628,
+  "deletions": 105,
+  "areas": [
+    "ui",
+    "words & content",
+    "idea box",
+    "docs",
+    "tools"
+  ],
+  "branch": "newsletter",
+  "opened_at": "2026-12-09T01:39:45Z",
+  "merged_by": "vlandham",
+  "summary": "A newsletter list, \"Tell me when the next weird thing happens\". The addresses are kept privately until there's a newsletter (Substack, Buttondown…) to import them into.\n\n- **Two ways to join:** a \"✉ JOIN THE LIST\" form on the title screen, and an unticked box under the idea box's email field.\n- **Kept privately:** each address goes into a Durable Object in the wish Worker, never into an issue or a log. With it goes the consent record: when they joined, where, and which wording they saw. The wording in `src/content/letter.ts` can't be edited once it's live; rewording it means adding a new version. Sign-ups from PR previews keep nothing.\n- **/admin/ \"The list\":** the count, the addresses with forget, and a CSV download for importing.\n\n**The wish Worker is already deployed** with this change.",
+  "story": {
+    "ideas": [],
+    "where": [
+      {
+        "query": "title",
+        "label": "the title screen"
+      }
+    ],
+    "askedVsMade": "Jim asked for a safe place to keep emails now, to seed a Substack or other newsletter later. Both sign-up spots went in: the title screen and the idea box.",
+    "mike": null,
+    "note": "The wording is in `src/content/letter.ts`, Mike's to rewrite. Rewording the consent line means adding a new version, since people's records point at the old one.",
+    "shots": true,
+    "tags": [
+      [
+        "+",
+        "ui"
+      ]
+    ],
+    "present": true,
+    "whereSaid": true
+  },
+  "ideas": [],
+  "requested_reviewers": [
+    "exit320-stack"
+  ],
+  "reviews": [],
+  "labels": [],
+  "discussion": [
+    {
+      "at": "2026-12-09T01:39:58Z",
+      "by": "github-actions[bot]",
+      "body": "**Preview** · updated for f2a7c37 (ready when the Preview check is green)\nhttps://pr-111-garden-preview.gardeninsound.workers.dev\n\nwords · ui · idea-box · 24 files, +628 −105 · touches Mike's area (`src/content/letter.test.ts`, `src/content/letter.ts`)\n\n> [!NOTE]\n> The title mentions a wish but `Idea:` names none (e.g. `Idea: #36`).\n\n<sub>A full copy of the site: the other rabbits are the real ones, and the idea box files real issues (marked `[preview pr-111]`). Edit the description and this comment follows.</sub>\n",
+      "bot": true
+    }
+  ],
+  "preview_url": null,
+  "days_open": 0,
+  "made_with": {
+    "coauthors": [
+      "Claude Opus 5.5"
+    ],
+    "tools": [
+      "Claude Code"
+    ]
+  },
+  "census": {
+    "spots": 15,
+    "plugins": 25,
+    "scenes": 13,
+    "content_files": 32,
+    "arcade_cabinets_ready": 4,
+    "source_lines": 30311,
+    "commits": 131
+  },
+  "tags": [
+    "words",
+    "ui",
+    "idea-box"
+  ],
+  "where_from": "pr",
+  "shots": [
+    {
+      "query": "title",
+      "lat": null,
+      "lon": null,
+      "label": "the title screen",
+      "guessed": false,
+      "before": "before-1.webp",
+      "after": "after-1.webp",
+      "moving": "moving-1.webp",
+      "problems": {
+        "before": [],
+        "after": []
+      },
+      "via": {
+        "before": "link",
+        "after": "link"
+      }
+    }
+  ],
+  "camera": {
+    "viewport": {
+      "width": 1280,
+      "height": 768
+    },
+    "zoom": 3,
+    "build": {
+      "before": "production",
+      "after": "production"
+    },
+    "note": "stills lossless; moving loop half size. A development build only where that commit's ?at= hook worked nowhere else. via 'way': a build from before ?open= links, walked in by pressing {A} at the place's `way`."
+  },
+  "first_recorded_at": "2026-12-09T01:42:40.995Z",
+  "earlier": [],
+  "recorded_at": "2026-12-09T01:42:40.995Z",
+  "recorded_by": "https://github.com/gardeninsound/map/actions/runs/48207070138"
+}
