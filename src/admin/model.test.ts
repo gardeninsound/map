@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { normalizeBoard } from '../../relay/src/board';
-import { checkOf, daily, sumDays, lastDays, nameOf, otherIssues, pullOf, sourcesFrom, spotsTodo, totals, wishesOf, ageLabel, fromLocalInput, latLonOf, newNotice, noticeState, toLocalInput, waitersFor, type GhIssue, type Stats } from './model';
+import { checkOf, daily, sumDays, lastDays, nameOf, otherIssues, pullOf, sourcesFrom, spotsTodo, totals, wishesOf, ageLabel, fromLocalInput, latLonOf, newNotice, noticeState, toLocalInput, waitersFor, letterCsv, type GhIssue, type Stats } from './model';
 
 const stats: Stats = {
   generated_at: '2026-11-19T20:00:00Z',
@@ -108,6 +108,7 @@ describe('GitHub', () => {
       traffic: '/admin/api/traffic',
       board: '/admin/api/board/bearisland',
       wishes: '/admin/api/wishes',
+      letter: '/admin/api/letter',
       github: 'https://api.github.com/repos/gardeninsound/map',
     });
     expect(sourcesFrom('?stats=/x.json&gh=/gh/').github).toBe('/gh');
@@ -161,5 +162,15 @@ describe('waiting to hear back', () => {
     const r = waitersFor([{ number: 34 }, { number: 108 }], [w(108), w(77)]);
     expect([...r.by.keys()]).toEqual([108]);
     expect(r.closed.map((x) => x.issue)).toEqual([77]);
+  });
+});
+
+describe('the newsletter list as a CSV', () => {
+  it('has an email column and each one\'s consent, quoted where needed', () => {
+    const csv = letterCsv([{ email: 'sam@example.com', at: '2026-12-09T00:00:00Z', source: 'title', consent: 1 }]);
+    const [head, row] = csv.trim().split('\r\n');
+    expect(head).toBe('email,joined,where,consent_version,consent_words');
+    expect(row).toMatch(/^sam@example\.com,2026-12-09T00:00:00Z,title,1,Tell me when the next weird thing happens on the island\. \(An occasional email from Mike and Jim\. Leave any time\.\)$/);
+    expect(letterCsv([{ email: 'a"b@x.co', at: '', source: 'title', consent: 9 }])).toContain('"a""b@x.co"');
   });
 });

@@ -36,3 +36,15 @@ To set up the email (once; until then addresses wait and show on /admin/, and th
 
 `npm test` here runs the whole loop locally (`ACCESS_DEV=open`, a fake GitHub, wrangler's local email); `/__check` runs the
 hourly check on demand, only when `ACCESS_DEV=open`.
+
+## The newsletter list
+
+"Tell me when the next weird thing happens": addresses kept here until there's a newsletter (Substack, Buttondown…) to import
+them into. People join from the title screen (`src/ui/JoinList.tsx`, `POST /join`, Turnstile and the rate limit as for ideas) or
+with the box under the idea box's email (`letter` in the idea's POST). Kept in the `Letter` Durable Object (`src/letterStore.ts`;
+rules in `src/letter.ts`, tested), never in an issue or a log. Each address keeps its consent record: when, where (`title` /
+`idea-box`) and the version of the words they saw (`CONSENT` in `src/content/letter.ts`: a wording, once live, never changes; a
+new one is a new version). Sign-ups from a PR preview say ok and keep nothing. /admin/ ("The list", served at
+`gardeninsound.website/admin/api/letter`, behind Access) shows the count, the addresses with forget, and **download CSV**
+(email, joined, where, consent version and words) to import. After importing, forget them here so the list lives in one place.
+"Tell me when it's built" addresses are not on the list unless the box was ticked.

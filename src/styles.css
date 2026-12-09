@@ -35,6 +35,13 @@
 .title-caret { display: inline-block; animation: blink 1s steps(2) infinite; }
 .title-start:focus-visible { outline: 3px dashed var(--pink); outline-offset: 8px; }
 .title-keys { font-size: 15px; margin: 24px 0 0; opacity: 0.75; }
+/* "join the list" (JoinList.tsx): a quiet link under the keys */
+.title-join {
+  font-family: var(--pixel); font-size: 9px; margin-top: 14px; padding: 6px 10px; cursor: pointer;
+  background: transparent; color: inherit; border: 0; box-shadow: 0 0 0 2px currentColor; opacity: 0.85;
+}
+.title-join:hover, .title-join:focus-visible { opacity: 1; background: var(--yellow); color: var(--ink); }
+.join { max-width: 520px; }
 
 /* ── Scenes ──────────────────────────────────────── */
 .scene {
@@ -228,6 +235,9 @@
 .idea-name input:focus-visible { outline: 3px dashed var(--pink); outline-offset: 5px; }
 .idea-name input::placeholder { color: #8a7fa8; }
 .idea-name-hint { font-size: 14px; opacity: 0.8; }
+/* the newsletter box under the email (IdeaBox.tsx) */
+.idea-name .idea-check { font-family: var(--body); display: flex; gap: 8px; align-items: flex-start; font-size: 15px; line-height: 1.35; margin-top: 4px; cursor: pointer; }
+.idea-name .idea-check input { width: 18px; height: 18px; margin: 2px 0 0; flex: none; accent-color: var(--pink); }
 .idea-captcha { min-height: 65px; }
 .idea-error { margin: 0; font-size: 15px; color: #a3261c; }
 .idea-actions { display: flex; gap: 10px; flex-wrap: wrap; }

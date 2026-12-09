@@ -163,6 +163,36 @@ try {
   assert(w.waiting.length === 0, 'forgotten on request');
   console.log(' an address can be forgotten from the admin page ✓');
 
+  // the newsletter list: from the idea box's box (with an email) and from the title screen's form
+  const LETTER = `http://127.0.0.1:${PORT}/admin/api/letter`;
+  const join = (body, ip, origin = ORIGIN) => fetch(`http://127.0.0.1:${PORT}/join`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json', Origin: origin, 'CF-Connecting-IP': ip }, body: JSON.stringify(body),
+  }).then(async (res) => ({ status: res.status, data: await res.json().catch(() => null) }));
+  r = await sendFrom({ text: 'A tiny parade', token: DUMMY_TOKEN, email: 'Lee@Example.com', letter: 1 }, '10.0.0.4');
+  assert(r.status === 200, `idea + list → ${r.status}`);
+  assert(!JSON.stringify(issues[r.data.issue - 1].body).includes('example.com'), 'not in the issue either');
+  r = await join({ email: 'Ana@Example.com', consent: 1, token: DUMMY_TOKEN }, '10.0.0.5');
+  assert(r.status === 200 && r.data.ok, `join → ${r.status} ${JSON.stringify(r.data)}`);
+  r = await join({ email: 'ana@example.com', consent: 2, token: DUMMY_TOKEN }, '10.0.0.5');
+  assert(r.status === 200, 'joining twice is fine');
+  r = await join({ email: 'nope', consent: 1, token: DUMMY_TOKEN }, '10.0.0.5');
+  assert(r.status === 400, 'a bad email gets a 400');
+  r = await join({ email: 'ana@example.com', consent: 1 }, '10.0.0.6');
+  assert(r.status === 403, 'no Turnstile token, no joining');
+  r = await join({ email: 'ana@example.com', consent: 1, token: DUMMY_TOKEN }, '10.0.0.7', 'https://evil.example');
+  assert(r.status === 403, 'other sites may not');
+  r = await join({ email: 'tester@example.com', consent: 1, token: DUMMY_TOKEN }, '10.0.0.8', 'https://pr-12-garden-preview.gardeninsound.workers.dev');
+  assert(r.status === 200 && r.data.preview, 'a preview says ok but keeps nothing');
+  let l = await (await fetch(LETTER)).json();
+  assert(l.list.length === 2, `two on the list: ${JSON.stringify(l)}`);
+  assert(l.list[0].email === 'lee@example.com' && l.list[0].source === 'idea-box' && l.list[0].consent === 1, 'from the idea box, with its wording');
+  assert(l.list[1].email === 'ana@example.com' && l.list[1].source === 'title' && l.list[1].consent === 1, 'the first yes is kept');
+  console.log(' the newsletter list: joined from the idea box or the title screen, with the consent each saw ✓');
+  await fetch(`${LETTER}?email=ana@example.com`, { method: 'DELETE' });
+  l = await (await fetch(LETTER)).json();
+  assert(l.list.length === 1, 'forgotten on request');
+  console.log(' and forgotten on request ✓');
+
   console.log('Idea box OK');
 } finally {
   wrangler.kill();

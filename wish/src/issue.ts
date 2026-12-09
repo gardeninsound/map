@@ -16,6 +16,17 @@ export const LABEL = 'suggestion';
 export const EMAIL_MAX = 120;
 const EMAIL = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[a-z]{2,}$/i;
 
+/** an email as typed → tidied (trimmed, lowercase), '' for none, or null if it doesn't look right */
+export function tidyEmail(v: unknown): string | null {
+  const email = typeof v === 'string' ? v.trim().toLowerCase() : '';
+  if (!email) return '';
+  // no leading = + - (a spreadsheet would read the list's CSV as a formula)
+  return email.length <= EMAIL_MAX && EMAIL.test(email) && !/^[=+\-]/.test(email) ? email : null;
+}
+
+/** which wording of the newsletter's consent someone agreed to (src/content/letter.ts): a version number, or null */
+export const consentOf = (v: unknown) => (typeof v === 'number' && Number.isInteger(v) && v >= 1 && v < 1000 ? v : null);
+
 /** Strips control characters (keeping newlines), tidies blank lines, trims. */
 export function clean(text: string): string {
   return text
@@ -29,21 +40,24 @@ export function clean(text: string): string {
 /** A zero-width space after every @ so GitHub doesn't turn it into a mention. */
 export const noMentions = (s: string) => s.replace(/@/g, '@​');
 
-export type Checked = { ok: true; text: string; street: string | null; name: string | null; email: string | null } | { ok: false; error: string };
+export type Checked =
+  | { ok: true; text: string; street: string | null; name: string | null; email: string | null; letter: number | null }
+  | { ok: false; error: string };
 
 /** An optional one-line field: cleaned, newlines folded to spaces, cut to `max`; empty → null. */
 const line = (v: unknown, max: number) => (typeof v === 'string' ? clean(v).replace(/\s*\n\s*/g, ' ').slice(0, max).trim() || null : null);
 
 export function check(body: unknown): Checked {
-  const b = (body ?? {}) as { text?: unknown; street?: unknown; name?: unknown; email?: unknown };
+  const b = (body ?? {}) as { text?: unknown; street?: unknown; name?: unknown; email?: unknown; letter?: unknown };
   if (typeof b.text !== 'string') return { ok: false, error: 'Write your idea first.' };
   const text = clean(b.text);
   if (text.length < MIN_LENGTH) return { ok: false, error: 'Tell us a little more.' };
   if (text.length > MAX_LENGTH) return { ok: false, error: `Keep it under ${MAX_LENGTH} characters.` };
   if (typeof b.name === 'string' && clean(b.name).length > NAME_MAX) return { ok: false, error: `Keep your name under ${NAME_MAX} characters.` };
-  const email = typeof b.email === 'string' ? b.email.trim().toLowerCase() : '';
-  if (email && (email.length > EMAIL_MAX || !EMAIL.test(email))) return { ok: false, error: "That email doesn't look right." };
-  return { ok: true, text, street: line(b.street, 80), name: line(b.name, NAME_MAX), email: email || null };
+  const email = tidyEmail(b.email);
+  if (email === null) return { ok: false, error: "That email doesn't look right." };
+  // the newsletter box: only with an email, and only the wording they saw (its version)
+  return { ok: true, text, street: line(b.street, 80), name: line(b.name, NAME_MAX), email: email || null, letter: email ? consentOf(b.letter) : null };
 }
 
 /**

@@ -1,21 +1,26 @@
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { input } from '../city';
 import { sounds as sfx } from './sounds';
 import { FlyingRabbits } from './FlyingRabbits';
 import { TitleFerns } from './TitleFerns';
+import { JoinList } from './JoinList';
+import { LETTER } from '../content/letter';
 
 /** `board`: what's on the island now (ui/Crier.tsx `BoardCard`), between the words and PRESS START */
 export function TitleScreen({ onStart, board }: { onStart(): void; board?: ReactNode }) {
+  // "join the list" (JoinList): while it's open, {A} is for its buttons, not PRESS START
+  const [joining, setJoining] = useState(false);
   useEffect(
     () =>
       input.on((b) => {
+        if (joining) return;
         if (b === 'a' || b === 'start') {
           input.consume(b);
           sfx.confirm();
           onStart();
         }
       }),
-    [onStart],
+    [onStart, joining],
   );
 
   return (
@@ -41,11 +46,15 @@ export function TitleScreen({ onStart, board }: { onStart(): void; board?: React
         <p className="title-keys">
           Arrows / WASD walk · Shift runs · Space looks · M map · T art spots
         </p>
+        <button className="title-join" onClick={() => { sfx.confirm(); setJoining(true); }}>
+          {LETTER.open}
+        </button>
       </div>
       <div className="title-front" aria-hidden>
         <TitleFerns />
         <FlyingRabbits front />
       </div>
+      {joining && <JoinList onClose={() => setJoining(false)} />}
     </div>
   );
 }

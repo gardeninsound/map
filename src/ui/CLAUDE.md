@@ -13,6 +13,9 @@ first, then `src/styles.css` (title, scenes, spots).
   says one is built (closed as completed), the map shows "YOUR IDEA IS ON THE ISLAND!" (`WishBuilt` in `Crier.tsx`, ahead
   of the crier's notices) with GO SEE IT to the change's first photographed place (or its `?open=` link, or the story page).
   Read from the story branch only when there's a wish not heard about yet; `?src=<base url>` feeds a log (the smoke test).
+- **The newsletter list**: "✉ JOIN THE LIST" on the title screen (`JoinList.tsx`) and a box under the idea box's email; both post
+  to the idea box's Worker (`wish/CLAUDE.md`, "The newsletter list"). Words and the consent wording's versions in
+  `src/content/letter.ts`. The captcha for both: `useTurnstile` / `wishEndpoint` in `turnstile.ts` (`?wish=` points elsewhere).
 - **The pelican** (`src/ui/Pelican.tsx`): once a session, 5 minutes after you join (`PELICAN_AFTER`, 300 s; it waits if a dialog or scene is open), it flies in over the map and lands
   beside your rabbit ("Anything you want to add, pumpkin?"), flies up onto the ✿ IDEA button ("Dream it out!"),
   then off the screen. Tap {A} (Space) while it's flying in or asking and it heads for the button right away

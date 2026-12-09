@@ -11,7 +11,7 @@ describe('idea box → GitHub issue', () => {
     expect(check({ text: 42 }).ok).toBe(false);
     expect(check({ text: ' hi  ' }).ok).toBe(false);
     expect(check({ text: 'x'.repeat(MAX_LENGTH + 1) }).ok).toBe(false);
-    expect(check({ text: 'A bench by the seal' })).toEqual({ ok: true, text: 'A bench by the seal', street: null, name: null, email: null });
+    expect(check({ text: 'A bench by the seal' })).toEqual({ ok: true, text: 'A bench by the seal', street: null, name: null, email: null, letter: null });
   });
 
   it('keeps the street short and on one line', () => {
