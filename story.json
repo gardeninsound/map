@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-09T00:36:31.190Z",
+  "generated_at": "2026-12-09T01:02:59.660Z",
   "changes": [
     {
       "pr": null,
@@ -5665,6 +5665,64 @@
         "arcade_cabinets_ready": 4,
         "source_lines": 29683,
         "commits": 127
+      }
+    },
+    {
+      "pr": 107,
+      "sha": "83a2433f4e1a5ce3e80003e1545a35b9049d0171",
+      "title": "Idea box: \"tell me when it's built\", and the map says so when your wish is",
+      "url": "https://github.com/gardeninsound/map/pull/107",
+      "merged_at": "2026-12-09T01:01:44Z",
+      "dir": "changes/2026-12-08-pr107-idea-box-tell-me-when-its-built-and-the",
+      "ideas": [],
+      "summary": "The idea box gets an optional \"Tell me when it's built\" email, and the map tells you when your wish is built.\n\n- **The email stays private.** It never goes into the public GitHub issue. The wish Worker keeps `issue → email` in a Durable Object once the issue is filed (`wish/src/waiting.ts`). Every hour it asks GitHub about each wish someone's waiting on. Once one is closed as completed, it emails Mike and Jim who asked, then deletes the addresses. Cloudflare's free plan only sends to verified addresses, so Mike and Jim write to the wishers themselves. /admin/ has a \"Waiting to hear back\" list with a forget button.\n- **The map says so, no email needed.** The browser remembers the wishes it sent. On a later visit it reads the story log, and a built wish gets a card: \"YOUR IDEA IS ON THE ISLAND!\" with GO SEE IT, which goes to the change's photographed place.\n\n**The wish Worker is already deployed** with this change. To turn on the email to Mike and Jim: verify both addresses under Email Routing → Destination addresses, then set the `NOTIFY_TO` secret (`wish/CLAUDE.md`).",
+      "story": {
+        "askedVsMade": "Jim asked for a free \"tell me when it's built\" on Cloudflare. Free Cloudflare can't email visitors, so the email goes to Mike and Jim to pass on, and the map tells the wisher itself.",
+        "mike": null,
+        "note": "The idea box's new words are in `src/content/ideas.ts` (IDEA_EMAIL_*, WISH_BUILT), Mike's to rewrite."
+      },
+      "authors": [
+        "Jim"
+      ],
+      "files": 24,
+      "additions": 717,
+      "deletions": 29,
+      "areas": [
+        "ui",
+        "words & content",
+        "relay",
+        "idea box",
+        "docs",
+        "tools"
+      ],
+      "tags": [
+        "wish",
+        "words",
+        "ui",
+        "multiplayer",
+        "idea-box",
+        "agent",
+        "docs"
+      ],
+      "shots": [
+        {
+          "query": "title",
+          "lat": null,
+          "lon": null,
+          "label": "the title screen",
+          "before": "changes/2026-12-08-pr107-idea-box-tell-me-when-its-built-and-the/before-1.webp",
+          "after": "changes/2026-12-08-pr107-idea-box-tell-me-when-its-built-and-the/after-1.webp",
+          "moving": "changes/2026-12-08-pr107-idea-box-tell-me-when-its-built-and-the/moving-1.webp"
+        }
+      ],
+      "census": {
+        "spots": 15,
+        "plugins": 25,
+        "scenes": 13,
+        "content_files": 31,
+        "arcade_cabinets_ready": 4,
+        "source_lines": 29989,
+        "commits": 128
       }
     }
   ],

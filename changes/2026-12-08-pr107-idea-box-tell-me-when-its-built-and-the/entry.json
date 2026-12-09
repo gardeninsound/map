@@ -1,0 +1,289 @@
+{
+  "schema": 1,
+  "kind": "change",
+  "sha": "83a2433f4e1a5ce3e80003e1545a35b9049d0171",
+  "parent": "5663640b23e9978390d82123f9de867530f7b695",
+  "pr": 107,
+  "title": "Idea box: \"tell me when it's built\", and the map says so when your wish is",
+  "url": "https://github.com/gardeninsound/map/pull/107",
+  "merged_at": "2026-12-09T01:01:44Z",
+  "body": "The idea box gets an optional \"Tell me when it's built\" email, and the map tells you when your wish is built.\n\n- **The email stays private.** It never goes into the public GitHub issue. The wish Worker keeps `issue → email` in a Durable Object once the issue is filed (`wish/src/waiting.ts`). Every hour it asks GitHub about each wish someone's waiting on. Once one is closed as completed, it emails Mike and Jim who asked, then deletes the addresses. Cloudflare's free plan only sends to verified addresses, so Mike and Jim write to the wishers themselves. /admin/ has a \"Waiting to hear back\" list with a forget button.\n- **The map says so, no email needed.** The browser remembers the wishes it sent. On a later visit it reads the story log, and a built wish gets a card: \"YOUR IDEA IS ON THE ISLAND!\" with GO SEE IT, which goes to the change's photographed place.\n\n**The wish Worker is already deployed** with this change. To turn on the email to Mike and Jim: verify both addresses under Email Routing → Destination addresses, then set the `NOTIFY_TO` secret (`wish/CLAUDE.md`).\n\n## Story\nIdea:\nWhere: title\nTags: ui, wish\nAsked vs made: Jim asked for a free \"tell me when it's built\" on Cloudflare. Free Cloudflare can't email visitors, so the email goes to Mike and Jim to pass on, and the map tells the wisher itself.\nMike:\nNote: The idea box's new words are in `src/content/ideas.ts` (IDEA_EMAIL_*, WISH_BUILT), Mike's to rewrite.\n",
+  "authors": [
+    {
+      "login": "vlandham"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "322998605fb4693a40b6fb918aaf2a0654dd5fce",
+      "message": "Idea box: \"tell me when it's built\", and the map says so when your wish is\n\nAn optional email in the idea box. It never goes into the public issue: the wish Worker keeps\nissue → email in a Durable Object (wish/src/waiting.ts) after filing. Every hour it asks GitHub about\neach wish someone's waiting on; once one is closed as completed it emails Mike and Jim who asked\n(free plan: verified addresses only) and deletes the addresses. /admin/ lists who's waiting.\n\nWithout any email, the browser remembers the wishes it sent and reads the story log on the next\nvisit: a built one gets a card on the map, YOUR IDEA IS ON THE ISLAND!, with GO SEE IT.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-09T00:58:21Z"
+    }
+  ],
+  "files": [
+    {
+      "path": "CLAUDE.md",
+      "status": "M",
+      "additions": 2,
+      "deletions": 2
+    },
+    {
+      "path": "scripts/smoke.mjs",
+      "status": "M",
+      "additions": 22,
+      "deletions": 2
+    },
+    {
+      "path": "src/App.tsx",
+      "status": "M",
+      "additions": 38,
+      "deletions": 2
+    },
+    {
+      "path": "src/admin/AdminPage.tsx",
+      "status": "M",
+      "additions": 5,
+      "deletions": 1
+    },
+    {
+      "path": "src/admin/WaitingList.tsx",
+      "status": "A",
+      "additions": 52,
+      "deletions": 0
+    },
+    {
+      "path": "src/admin/admin.css",
+      "status": "M",
+      "additions": 4,
+      "deletions": 0
+    },
+    {
+      "path": "src/admin/model.test.ts",
+      "status": "M",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "src/admin/model.ts",
+      "status": "M",
+      "additions": 8,
+      "deletions": 1
+    },
+    {
+      "path": "src/content/ideas.ts",
+      "status": "M",
+      "additions": 18,
+      "deletions": 0
+    },
+    {
+      "path": "src/net/myWishes.test.ts",
+      "status": "A",
+      "additions": 36,
+      "deletions": 0
+    },
+    {
+      "path": "src/net/myWishes.ts",
+      "status": "A",
+      "additions": 83,
+      "deletions": 0
+    },
+    {
+      "path": "src/styles.css",
+      "status": "M",
+      "additions": 3,
+      "deletions": 1
+    },
+    {
+      "path": "src/ui/CLAUDE.md",
+      "status": "M",
+      "additions": 5,
+      "deletions": 1
+    },
+    {
+      "path": "src/ui/Crier.tsx",
+      "status": "M",
+      "additions": 36,
+      "deletions": 0
+    },
+    {
+      "path": "src/ui/IdeaBox.tsx",
+      "status": "M",
+      "additions": 37,
+      "deletions": 4
+    },
+    {
+      "path": "wish/CLAUDE.md",
+      "status": "M",
+      "additions": 24,
+      "deletions": 0
+    },
+    {
+      "path": "wish/src/index.ts",
+      "status": "M",
+      "additions": 108,
+      "deletions": 8
+    },
+    {
+      "path": "wish/src/issue.test.ts",
+      "status": "M",
+      "additions": 20,
+      "deletions": 1
+    },
+    {
+      "path": "wish/src/issue.ts",
+      "status": "M",
+      "additions": 8,
+      "deletions": 3
+    },
+    {
+      "path": "wish/src/notify.test.ts",
+      "status": "A",
+      "additions": 32,
+      "deletions": 0
+    },
+    {
+      "path": "wish/src/notify.ts",
+      "status": "A",
+      "additions": 67,
+      "deletions": 0
+    },
+    {
+      "path": "wish/src/waiting.ts",
+      "status": "A",
+      "additions": 52,
+      "deletions": 0
+    },
+    {
+      "path": "wish/test.mjs",
+      "status": "M",
+      "additions": 38,
+      "deletions": 0
+    },
+    {
+      "path": "wish/wrangler.jsonc",
+      "status": "M",
+      "additions": 18,
+      "deletions": 3
+    }
+  ],
+  "additions": 717,
+  "deletions": 29,
+  "areas": [
+    "ui",
+    "words & content",
+    "relay",
+    "idea box",
+    "docs",
+    "tools"
+  ],
+  "branch": "wish-built",
+  "opened_at": "2026-12-09T00:59:46Z",
+  "merged_by": "vlandham",
+  "summary": "The idea box gets an optional \"Tell me when it's built\" email, and the map tells you when your wish is built.\n\n- **The email stays private.** It never goes into the public GitHub issue. The wish Worker keeps `issue → email` in a Durable Object once the issue is filed (`wish/src/waiting.ts`). Every hour it asks GitHub about each wish someone's waiting on. Once one is closed as completed, it emails Mike and Jim who asked, then deletes the addresses. Cloudflare's free plan only sends to verified addresses, so Mike and Jim write to the wishers themselves. /admin/ has a \"Waiting to hear back\" list with a forget button.\n- **The map says so, no email needed.** The browser remembers the wishes it sent. On a later visit it reads the story log, and a built wish gets a card: \"YOUR IDEA IS ON THE ISLAND!\" with GO SEE IT, which goes to the change's photographed place.\n\n**The wish Worker is already deployed** with this change. To turn on the email to Mike and Jim: verify both addresses under Email Routing → Destination addresses, then set the `NOTIFY_TO` secret (`wish/CLAUDE.md`).",
+  "story": {
+    "ideas": [],
+    "where": [
+      {
+        "query": "title",
+        "label": "the title screen"
+      }
+    ],
+    "askedVsMade": "Jim asked for a free \"tell me when it's built\" on Cloudflare. Free Cloudflare can't email visitors, so the email goes to Mike and Jim to pass on, and the map tells the wisher itself.",
+    "mike": null,
+    "note": "The idea box's new words are in `src/content/ideas.ts` (IDEA_EMAIL_*, WISH_BUILT), Mike's to rewrite.",
+    "shots": true,
+    "tags": [
+      [
+        "+",
+        "ui"
+      ],
+      [
+        "+",
+        "wish"
+      ]
+    ],
+    "present": true,
+    "whereSaid": true
+  },
+  "ideas": [],
+  "requested_reviewers": [
+    "exit320-stack"
+  ],
+  "reviews": [],
+  "labels": [],
+  "discussion": [
+    {
+      "at": "2026-12-09T01:00:02Z",
+      "by": "github-actions[bot]",
+      "body": "**Preview** · updated for 3229986 (ready when the Preview check is green)\nhttps://pr-107-garden-preview.gardeninsound.workers.dev\n\nwish · words · ui · multiplayer · idea-box · agent · docs · 24 files, +717 −29 · touches Mike's area (`src/content/ideas.ts`)\n\n> [!NOTE]\n> The title mentions a wish but `Idea:` names none (e.g. `Idea: #36`).\n\n<sub>A full copy of the site: the other rabbits are the real ones, and the idea box files real issues (marked `[preview pr-107]`). Edit the description and this comment follows.</sub>\n",
+      "bot": true
+    }
+  ],
+  "preview_url": null,
+  "days_open": 0,
+  "made_with": {
+    "coauthors": [
+      "Claude Opus 5.5"
+    ],
+    "tools": [
+      "Claude Code"
+    ]
+  },
+  "census": {
+    "spots": 15,
+    "plugins": 25,
+    "scenes": 13,
+    "content_files": 31,
+    "arcade_cabinets_ready": 4,
+    "source_lines": 29989,
+    "commits": 128
+  },
+  "tags": [
+    "wish",
+    "words",
+    "ui",
+    "multiplayer",
+    "idea-box",
+    "agent",
+    "docs"
+  ],
+  "where_from": "pr",
+  "shots": [
+    {
+      "query": "title",
+      "lat": null,
+      "lon": null,
+      "label": "the title screen",
+      "guessed": false,
+      "before": "before-1.webp",
+      "after": "after-1.webp",
+      "moving": "moving-1.webp",
+      "problems": {
+        "before": [],
+        "after": []
+      },
+      "via": {
+        "before": "link",
+        "after": "link"
+      }
+    }
+  ],
+  "camera": {
+    "viewport": {
+      "width": 1280,
+      "height": 768
+    },
+    "zoom": 3,
+    "build": {
+      "before": "production",
+      "after": "production"
+    },
+    "note": "stills lossless; moving loop half size. A development build only where that commit's ?at= hook worked nowhere else. via 'way': a build from before ?open= links, walked in by pressing {A} at the place's `way`."
+  },
+  "first_recorded_at": "2026-12-09T01:02:32.637Z",
+  "earlier": [],
+  "recorded_at": "2026-12-09T01:02:32.637Z",
+  "recorded_by": "https://github.com/gardeninsound/map/actions/runs/48201255865"
+}

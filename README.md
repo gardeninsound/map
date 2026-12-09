@@ -2,7 +2,23 @@
 
 Every change that went live on [gardeninsound.website](https://gardeninsound.website), newest first, with the wish that started it, what was made, who made it, and how the spot looked before and after. Written automatically by [`.github/workflows/story.yml`](https://github.com/gardeninsound/map/blob/main/.github/workflows/story.yml) when a change merges; the raw records are in `changes/` and `wishes/`, and `story.json` indexes them all.
 
-**110** changes · **13** wishes from visitors, **11** answered · **1** still waiting
+**111** changes · **13** wishes from visitors, **11** answered · **1** still waiting
+
+---
+
+### Dec 8, 2026 · Idea box: "tell me when it's built", and the map says so when your wish is ([#107](https://github.com/gardeninsound/map/pull/107))
+
+**Asked vs made:** Jim asked for a free "tell me when it's built" on Cloudflare. Free Cloudflare can't email visitors, so the email goes to Mike and Jim to pass on, and the map tells the wisher itself.
+
+The idea box's new words are in `src/content/ideas.ts` (IDEA_EMAIL_*, WISH_BUILT), Mike's to rewrite.
+
+| before · the title screen | after |
+|---|---|
+| <img src="changes/2026-12-08-pr107-idea-box-tell-me-when-its-built-and-the/before-1.webp" width="400"> | <img src="changes/2026-12-08-pr107-idea-box-tell-me-when-its-built-and-the/after-1.webp" width="400"> |
+
+<img src="changes/2026-12-08-pr107-idea-box-tell-me-when-its-built-and-the/moving-1.webp" width="400" alt="moving">
+
+<sub>Jim · 24 files, +717 −29 · ui, words & content, relay, idea box, docs, tools · [record](changes/2026-12-08-pr107-idea-box-tell-me-when-its-built-and-the/entry.json)</sub>
 
 ---
 
