@@ -112,7 +112,8 @@ export const HUNTS: Hunt[] = [
         id: 'key',
         thing: 'the key to the City of West Seattle',
         token: 'key',
-        place: { beside: 'race:start' },
+        // the corner of California Ave SW and SW Admiral Way (Circa and Admiral Bird on its corners)
+        place: { lat: 47.58125, lon: -122.38690 },
         found: ['From 1902 to 1907, West Seattle was its own city, mostly right here in the Admiral District. It built the Admiral streetcar line, the first city-owned streetcar line in the country.'],
         hint: 'The key has a tag on it that says ADMIRAL. Look for the ship docked on California, and peek through its windows.',
       },
