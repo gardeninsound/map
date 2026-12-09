@@ -8,6 +8,31 @@ and loops through the Admiral District: 25 focus trees, 2 of them Heritage Trees
 Possible uses: trees you can walk up to and read (a tree-walk plugin), a hunt token (the acorn), leaves that
 change with the season, a side quest that follows the walk.
 
+## A tree hunt (parked, ready for later)
+
+Decided with Jim (Dec 2026): one hunt runs at a time, and every hunt has 9 finds plus a medal (`HUNT_FINDS` in
+`src/game/hunt.ts`, tested), so the pocket's two rows of five always fill. Nothing is built yet. When we want it,
+it's a second entry in `src/content/hunts.ts`, its tokens in `src/game/tokens.ts` and a switch on /admin/ to run it
+between Up the Spine's seasons (fall colors fit best).
+
+The shortlist follows the walk in order. It picks the trees with the best story and leaves out near-duplicates
+(three crabapples, two birches, four pines):
+
+| # | Tree (walk no.) | Token | Where |
+|---|---|---|---|
+| 1 | Northern red oak, Heritage (1) | red oak leaf | Hiawatha, north side of the community center |
+| 2 | Norway spruce (2) | spruce cone | Hiawatha, east of the oak |
+| 3 | Downy hawthorn (7) | red berries | Hiawatha, NE corner |
+| 4 | Littleleaf lindens (8) | heart-shaped leaf | California, west side of the park |
+| 5 | 'Zebrina' cedars (10) | gold-striped sprig | West Seattle Library, 2306 42nd Ave SW |
+| 6 | Japanese maples (13) | crimson maple leaf | NE corner of 45th & College |
+| 7 | Bigleaf maples (19) | giant maple leaf | NE corner of 45th & Holgate |
+| 8 | Copper beech (22) | bronze leaf | 1637 45th Ave SW |
+| 9 | White oak, Heritage (25) | acorn | 1925 42nd Ave SW |
+
+Medal: a ribbon with an oak leaf ("Heritage Keeper" or similar). Hints come from each tree's fact above. Check
+every tree on a recent street view before placing it, since the guide is undated.
+
 ## In and around Hiawatha Playfield (on California, by the high school)
 
 1. **Northern red oak, Heritage Tree**: north side of the community center. Measured in 2006 at 112 ft wide,
