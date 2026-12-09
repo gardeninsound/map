@@ -16,21 +16,47 @@ export class HuntPlugin implements CityPlugin, Actor {
   /** where each find of the hunt is, on walkable ground */
   spots = new Map<string, Pt>();
   private still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+  private game: CityGame | null = null;
+  /** finds placed beside another plugin's target wait until those targets exist (after every plugin's attach) */
+  private pending: string[] = [];
 
   constructor(private hunts: Hunt[] = HUNTS) {}
 
   attach(game: CityGame) {
     this.hunt = huntOn(this.hunts, now(), location.search);
     if (!this.hunt) return;
+    this.game = game;
     for (const f of this.hunt.finds) {
-      const p = this.place(game, f.place);
-      if (p) this.spots.set(f.id, p);
+      if ('beside' in f.place) this.pending.push(f.id);
+      else {
+        const p = this.place(game, f.place);
+        if (p) this.spots.set(f.id, p);
+      }
     }
+  }
+
+  /** place the finds that sit beside other targets: a step to the side of each, on walkable ground */
+  private placeBeside() {
+    const game = this.game;
+    if (!game || !this.hunt || !this.pending.length) return;
+    const others = game.plugins.filter((pl) => pl !== this).flatMap((pl) => pl.targets?.(game) ?? []);
+    this.pending = this.pending.filter((id) => {
+      const f = this.hunt!.finds.find((x) => x.id === id)!;
+      const t = 'beside' in f.place ? others.find((o) => o.key === (f.place as { beside: string }).beside) : undefined;
+      if (!t) return true; // not there yet (some appear only once their plugin has loaded)
+      const w = game.world;
+      const p = [w.nearestWalkable(t.x + 1.6, t.y), w.nearestWalkable(t.x - 1.6, t.y), w.nearestWalkable(t.x, t.y + 1.6)].find(
+        (q) => Math.hypot(q.x - t.x, q.y - t.y) > 1,
+      );
+      this.spots.set(id, p ?? w.nearestWalkable(t.x + 1.6, t.y));
+      return false;
+    });
   }
 
   /** a landmark's front door (on its street side, else below it), or a lat/lon, on the nearest walkable ground */
   private place(game: CityGame, at: HuntPlace): Pt | null {
     const w = game.world;
+    if ('beside' in at) return null;
     if ('lat' in at) {
       const p = w.project(at.lat, at.lon);
       return w.nearestWalkable(p.x, p.y);
@@ -46,6 +72,7 @@ export class HuntPlugin implements CityPlugin, Actor {
   /** the next find and where it is, if there's one to find */
   private nextSpot() {
     if (!this.hunt) return null;
+    this.placeBeside();
     const next = progress(this.hunt, myPocket()).next;
     const at = next && this.spots.get(next.id);
     return next && at ? { next, at } : null;

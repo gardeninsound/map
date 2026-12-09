@@ -3,6 +3,8 @@ import { HUNTS, type Hunt } from '../content/hunts';
 import { foundLines, huntOn, progress } from './hunt';
 import { mergePockets, readPocket, thingId } from './pocket';
 import landmarks from '../city/world/landmarksData.json';
+import { locations } from '../content/locations';
+import { TOKENS } from './tokens';
 
 const hunt: Hunt = {
   id: 'h',
@@ -10,11 +12,11 @@ const hunt: Hunt = {
   ready: true,
   start: 'look by the cup',
   finds: [
-    { id: 'a', thing: 'a spoon', place: { landmark: 'x' }, found: ['in the sand'], hint: 'now the pool' },
-    { id: 'b', thing: 'a hat', place: { lat: 47.5, lon: -122.4 }, found: ['on the seal'] },
+    { id: 'a', thing: 'a spoon', token: 'cone', place: { landmark: 'x' }, found: ['in the sand'], hint: 'now the pool' },
+    { id: 'b', thing: 'a hat', token: 'moon', place: { lat: 47.5, lon: -122.4 }, found: ['on the seal'] },
   ],
   done: ['all done'],
-  prize: 'the hat',
+  medal: 'Hat Finder',
 };
 
 describe('a hunt', () => {
@@ -47,6 +49,9 @@ describe('a hunt', () => {
       for (const f of h.finds) expect(f.id).toMatch(/^[\w-]+$/);
       // a landmark place is one on the map
       for (const f of h.finds) if ('landmark' in f.place) expect(landmarks.map((l) => l.id), `${h.id}:${f.id}`).toContain(f.place.landmark);
+      // an art spot it sits beside is one of ours (other plugins' keys: the smoke test places every find)
+      for (const f of h.finds) if ('beside' in f.place && f.place.beside.startsWith('place:')) expect(locations.map((l) => `place:${l.id}`)).toContain(f.place.beside);
+      for (const f of h.finds) expect(TOKENS).toHaveProperty(f.token);
     }
   });
 });

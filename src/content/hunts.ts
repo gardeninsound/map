@@ -1,13 +1,18 @@
 /**
  * Hunts: things hidden at real places on the island. Walk up to the place, press {A}, and you find the
- * thing (it goes in your pocket) plus a hint to the next place. One trail, in order: only the next place
- * has something to find. Finish it and you get the prize. Rules in src/game/hunt.ts (tested); the
+ * token (it goes in your pocket) plus a hint to the next place. One trail, in order: only the next place
+ * has something to find, marked by a glint beside something you can already press {A} on. Finish it and
+ * you get the hunt's medal. Each token's pixel art is in src/game/tokens.ts, by key. Rules in src/game/hunt.ts (tested); the
  * pocket is src/game/pocket.ts.
  *
  * DRAFTS, Mike's to rewrite: the things, the places, every word. A hunt goes live with `ready: true`
  * (and optional dates); until then only `?hunt` shows it (dev and previews).
  */
+import type { TokenKey } from '../game/tokens';
+
 export type HuntPlace =
+  /** beside another plugin's target, by its key (`place:cup` for an art spot, `race:start`, `luna:gate`…): the glint sits a step away */
+  | { beside: string }
   /** a landmark from content/landmarks.csv, by id: found at its front door */
   | { landmark: string }
   /** anywhere, by lat/lon (it's moved onto the nearest walkable ground) */
@@ -16,10 +21,12 @@ export type HuntPlace =
 export type HuntFind = {
   /** stable: it's what the pocket remembers (never rename one in a hunt that's live) */
   id: string;
-  /** the thing, as it's named in the pocket: "the Key to the Island" */
+  /** the token, as it's named in the pocket: "a 45 record" */
   thing: string;
+  /** its pixel art (src/game/tokens.ts) */
+  token: TokenKey;
   place: HuntPlace;
-  /** what you read when you find it (after "You found …!") */
+  /** what you read when you find it (after "You found …!"): the story behind it */
   found: string[];
   /** where to look next (not on the last one: the hunt's `done` instead) */
   hint?: string;
@@ -38,53 +45,91 @@ export type Hunt = {
   finds: HuntFind[];
   /** after the last find */
   done: string[];
-  /** what finishing gives you, as the pocket names it */
-  prize: string;
+  /** the medal for finishing, as the pocket names it */
+  medal: string;
 };
 
 export const HUNTS: Hunt[] = [
   {
-    id: 'mayor',
-    title: "The Mayor's Lost Things",
+    id: 'spine',
+    title: 'Up the Spine',
     ready: false,
-    start: 'The Mayor of Bear Island has lost his things! He last remembers a movie: a red wave, portholes, a marquee…',
+    start:
+      "West Seattle is a sleeping animal, and California Ave is its spine. Nine tokens are hidden up it, from the Junction to the tip. Start where the records spin: someone famous played a surprise show there.",
     finds: [
       {
-        id: 'key',
-        thing: 'the Key to the Island',
-        place: { landmark: 'admiral-theatre' },
-        found: ['It was stuck under a seat, sticky with popcorn butter.'],
-        hint: 'A library card is tied to the key. Overdue since 1987.',
-      },
-      {
-        id: 'sash',
-        thing: "the Mayor's sash",
-        place: { landmark: 'west-seattle-library' },
-        found: ['Someone was using it as a bookmark.'],
-        hint: 'The sash smells of sunscreen and an old bathhouse by the beach.',
-      },
-      {
-        id: 'spoon',
-        thing: 'the Ceremonial Spoon',
-        place: { landmark: 'alki-pavilion' },
-        found: ['Half buried in the sand. It is a very large spoon.'],
-        hint: 'A ticket stub is stuck to the spoon: "Easy listening, Junction."',
-      },
-      {
-        id: 'stamp',
-        thing: 'the Seal of Office',
+        id: 'record',
+        thing: 'a 45 record',
+        token: 'record',
         place: { landmark: 'easy-street-records' },
-        found: ['It was filed under S. A tiny rubber stamp of a seal.'],
-        hint: 'Wet flipper prints lead south, to the pool by the water.',
+        found: ['On April 29, 2005, a very famous Seattle band played a surprise set right here, sixteen songs, for whoever happened to be shopping.'],
+        hint: 'Scratched on the label: "Two lines crossed here in 1907. Look for the traffic that never moves."',
       },
       {
-        id: 'hat',
-        thing: "the Mayor's top hat",
-        place: { landmark: 'colman-pool' },
-        found: ['The seal was wearing it the whole time.'],
+        id: 'streetcar',
+        thing: 'a streetcar token',
+        token: 'streetcar',
+        place: { beside: 'place:rush-hour' },
+        found: ['The Junction got its name in 1907, where two streetcar lines crossed at Alaska Street.'],
+        hint: 'Stamped on the back: "Good for one scoop. Ask at the biggest cup in town."',
+      },
+      {
+        id: 'cone',
+        thing: 'a Husky cone',
+        token: 'cone',
+        place: { beside: 'place:cup' },
+        found: ['Up the street, Husky Deli has made ice cream in its front window since 1932. In the Depression, they took IOUs.'],
+        hint: 'The cone drips north, toward a wall that never sits still.',
+      },
+      {
+        id: 'roller',
+        thing: 'a paint roller',
+        token: 'roller',
+        place: { beside: 'place:gas-station-wall' },
+        found: ['This wall changed more than a hundred times. Over 200 people picked up a brush and took a turn.'],
+        hint: 'A drip of paint leads next door, where some graffiti grew wings.',
+      },
+      {
+        id: 'butterfly',
+        thing: 'a butterfly',
+        token: 'butterfly',
+        place: { beside: 'place:seven-eleven' },
+        found: ['Somebody tagged this wall. Then a lot of somebodies turned it into a butterfly.'],
+        hint: 'It flutters north and lands on an official-looking sign that nobody approved.',
+      },
+      {
+        id: 'sign',
+        thing: 'a tiny land-use sign',
+        token: 'sign',
+        place: { beside: 'place:land-use-signs' },
+        found: ['The project it announced was long over. Nobody took the sign down, so somebody painted it.'],
+        hint: 'Notice of proposed detour: see the starting line at Admiral Way.',
+      },
+      {
+        id: 'barricade',
+        thing: 'a ROAD CLOSED barricade',
+        token: 'barricade',
+        place: { beside: 'race:start' },
+        found: ['The high bridge closed on March 23, 2020 and opened again on September 17, 2022. For two and a half years, West Seattle really was an island.'],
+        hint: 'Painted on the back of the barricade: "Ahoy. Look through the windows of the ship on California."',
+      },
+      {
+        id: 'porthole',
+        thing: 'a porthole',
+        token: 'porthole',
+        place: { beside: 'place:admiral' },
+        found: ["The Admiral Theatre across the street is dressed like a ship, portholes and all. This one must have come loose."],
+        hint: 'Through the porthole: old pilings at the very tip of the island, where a moon once rose over the rides.',
+      },
+      {
+        id: 'moon',
+        thing: 'a Luna Park ticket',
+        token: 'moon',
+        place: { beside: 'luna:gate' },
+        found: ['Luna Park, 1907 to 1913: the Coney Island of the West, on pilings over the tide flats. At the lowest tides you can still see them.'],
       },
     ],
-    done: ['That\'s everything! The Mayor says you can keep the hat.', 'Wear it with pride. Other rabbits will know.'],
-    prize: 'a top hat (yours to keep)',
+    done: ["That's all nine. The animal is wide awake.", "You're an Honorary Islander. The medal is in your pocket."],
+    medal: 'Honorary Islander',
   },
 ];
