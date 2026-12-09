@@ -70,7 +70,8 @@ try {
   await page.locator('.title-start').click();
   await page.locator('.hud-spots').waitFor();
   await settle();
-  await dismiss('.dialog'); // Mike's welcome
+  // Mike's hello is a bubble on the map, not a dialog: nothing to dismiss, the rabbit can walk
+  if (await page.locator('.dialog').count()) throw new Error('a dialog is in the way after PRESS START');
   assertClean();
 
   check('?at=arcade → the Duck Arcade door');
