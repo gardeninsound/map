@@ -227,7 +227,9 @@ try {
       starts: new Date(Date.now() - day).toISOString(), ends: new Date(Date.now() + day).toISOString() }],
     updated_at: '2026-12-08T00:00:00Z', by: 'jim',
   }));
-  await page.goto(`${base}admin/?stats=/__stats&traffic=/__traffic&gh=/__gh&board=/__board`);
+  await page.route((u) => u.pathname === '/__wishes', reply({ waiting: [{ issue: 41, emails: ['sam@example.com'], since: '2026-12-01T00:00:00Z' }] }));
+  await page.goto(`${base}admin/?stats=/__stats&traffic=/__traffic&gh=/__gh&board=/__board&wishes=/__wishes`);
+  await page.locator('.admin-waiters', { hasText: 'sam@example.com' }).waitFor({ timeout: 10_000 });
   await page.locator('.board-notice legend', { hasText: 'Low tide at Alki' }).waitFor({ timeout: 10_000 });
   await page.locator('.admin-rank', { hasText: 'l.instagram.com' }).waitFor({ timeout: 10_000 });
   await page.locator('.admin-top th', { hasText: 'the snack crow' }).waitFor({ timeout: 10_000 });
@@ -246,7 +248,25 @@ try {
   if (await page.locator('.crier').count()) throw new Error('the crier is still up after GO THERE');
   assertClean();
 
-  console.log(`smoke ok: boots, arcade, ${titles.length} cabinets, the bear, ?open= links, a sign's ride, the snack crow, /story/, /admin/, the notice board`);
+  // a wish this browser sent, since built (net/myWishes.ts): the map says so; GO SEE IT hops there
+  check('your wish is built → the map says so');
+  await page.route((u) => u.pathname.startsWith('/__built/'), reply({
+    schema: 1,
+    changes: [{ pr: 64, sha: 'abc1234', title: 'Gulls', url: 'u', merged_at: '2026-11-15T00:24:24Z', dir: 'x', ideas: [], story: {}, authors: [], files: 1, additions: 1, deletions: 0, areas: [], tags: [],
+      shots: [{ query: 'at=47.5793,-122.4093', lat: 47.5793, lon: -122.4093, label: null, before: null, after: null, moving: null }], census: null }],
+    wishes: [{ issue: 40, url: 'u', asked_at: '2026-11-05T00:00:00Z', text: 'Gulls on the beach', name: null, street: null, state: 'closed:completed', answered_by: [{ pr: 64, sha: 'abc1234', merged_at: '2026-11-15T00:24:24Z' }] }],
+  }));
+  await page.evaluate(() => localStorage.setItem('bearisland-my-wishes', JSON.stringify([{ issue: 40, text: 'Gulls on the beach', at: '2026-11-05T00:00:00Z' }])));
+  await page.goto(`${base}?solo&src=/__built/`);
+  await page.locator('.title-start').click();
+  await page.locator('.hud-spots').waitFor();
+  await page.locator('.crier-wish', { hasText: 'Gulls on the beach' }).waitFor({ timeout: 10_000 });
+  await page.locator('.crier-wish button', { hasText: 'GO SEE IT' }).click();
+  if (await page.locator('.crier-wish').count()) throw new Error('the wish card is still up after GO SEE IT');
+  if (!(await page.evaluate(() => localStorage.getItem('bearisland-my-wishes') ?? '')).includes('"heard":true')) throw new Error('the wish should be marked heard');
+  assertClean();
+
+  console.log(`smoke ok: boots, arcade, ${titles.length} cabinets, the bear, ?open= links, a sign's ride, the snack crow, /story/, /admin/, the notice board, a built wish`);
 } catch (e) {
   mkdirSync('screenshots/smoke', { recursive: true });
   await page.screenshot({ path: 'screenshots/smoke/failure.png' }).catch(() => {});

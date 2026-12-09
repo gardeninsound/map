@@ -1,5 +1,7 @@
 import { whenLabel, type Notice } from '../net/board';
 import { crier } from '../content/board';
+import { WISH_BUILT } from '../content/ideas';
+import type { Built } from '../net/myWishes';
 
 /**
  * The crier: calls out a notice from the board once on the map (net/board.ts `toCall`), in a card
@@ -55,3 +57,37 @@ export function BoardCard({ on, soon, now }: { on: Notice[]; soon: Notice[]; now
   );
 }
 
+
+/**
+ * A wish this browser sent has been built (net/myWishes.ts): the crier's card, saying so. GO SEE IT goes
+ * there (a place, or the `?open=` link it was photographed with); else the story page shows the change.
+ */
+export function WishBuilt({ wish, onGo, onDone }: { wish: Built; onGo: (() => void) | null; onDone(): void }) {
+  return (
+    <aside className="crier crier-wish" aria-live="polite" aria-label={WISH_BUILT.kicker}>
+      <p className="crier-kicker">{WISH_BUILT.kicker}</p>
+      <p className="crier-body">
+        {WISH_BUILT.intro} <b>“{wish.text}”</b>
+      </p>
+      <div className="crier-buttons">
+        {onGo ? (
+          <button
+            onClick={() => {
+              onGo();
+              onDone();
+            }}
+          >
+            {WISH_BUILT.go}
+          </button>
+        ) : (
+          wish.story && (
+            <a className="crier-link" href={`${import.meta.env.BASE_URL}story/#${wish.story}`} onClick={onDone}>
+              {WISH_BUILT.story}
+            </a>
+          )
+        )}
+        <button onClick={onDone}>{WISH_BUILT.ok}</button>
+      </div>
+    </aside>
+  );
+}

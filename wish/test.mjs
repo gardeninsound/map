@@ -28,6 +28,8 @@ const { privateKey, publicKey } = generateKeyPairSync('rsa', { modulusLength: 20
 const APP_KEY = privateKey.export({ type: 'pkcs8', format: 'pem' }).toString();
 
 const issues = [];
+/** what the fake GitHub says about an issue when asked (GET), by number */
+const states = new Map();
 let tokenRequests = 0;
 const github = createServer((req, res) => {
   let data = '';
@@ -45,6 +47,11 @@ const github = createServer((req, res) => {
       return send(201, { token: 'ghs_installation', expires_at: new Date(Date.now() + 3600_000).toISOString() });
     }
     if (auth !== 'Bearer ghs_installation') return send(401, { message: 'Bad credentials' });
+    const asked = /^\/repos\/gardeninsound\/map\/issues\/(\d+)$/.exec(req.url ?? '');
+    if (req.method === 'GET' && asked) {
+      const n = Number(asked[1]);
+      return send(200, { number: n, title: issues[n - 1]?.body.title ?? 'Idea: ?', html_url: `https://github.com/gardeninsound/map/issues/${n}`, ...(states.get(n) ?? { state: 'open', state_reason: null }) });
+    }
     issues.push({ url: req.url, body: JSON.parse(data || '{}') });
     send(201, { number: issues.length });
   });
@@ -57,6 +64,7 @@ function startWrangler() {
     GITHUB_API: `http://127.0.0.1:${GH_PORT}`, TURNSTILE_SECRET: PASS_SECRET,
     GITHUB_APP_ID: APP_ID, GITHUB_INSTALLATION_ID: INSTALLATION,
     GITHUB_APP_KEY: APP_KEY.replace(/\n/g, '\\n'), // one line on the command line
+    ACCESS_DEV: 'open', NOTIFY_TO: 'mike@example.com,jim@example.com',
   };
   const child = spawn(bin, ['dev', '--port', String(PORT), '--ip', '127.0.0.1', '--show-interactive-dev-session=false', '--persist-to', STATE,
     ...Object.entries(vars).flatMap(([k, v]) => ['--var', `${k}:${v}`])], {
@@ -124,6 +132,36 @@ try {
   assert(r.status === 429 && issues.length === 2, `rate limit → ${r.status}, ${issues.length} issues`);
   assert(tokenRequests === 1, `installation token reused across ideas (asked ${tokenRequests}×)`);
   console.log(' more than 3 a minute from one address gets a 429 ✓');
+
+  // "tell me when it's built" (a fresh address: the rate limit above is spent)
+  const ADMIN = `http://127.0.0.1:${PORT}/admin/api/wishes`;
+  const sendFrom = (body, ip) => fetch(`http://127.0.0.1:${PORT}/`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json', Origin: ORIGIN, 'CF-Connecting-IP': ip }, body: JSON.stringify(body),
+  }).then(async (res) => ({ status: res.status, data: await res.json().catch(() => null) }));
+  r = await sendFrom({ text: 'A koi pond by the seal', token: DUMMY_TOKEN, email: 'Sam@Example.com', name: 'Sam' }, '10.0.0.2');
+  assert(r.status === 200, `idea with an email → ${r.status} ${JSON.stringify(r.data)}`);
+  const wish = r.data.issue;
+  assert(!JSON.stringify(issues[wish - 1].body).includes('example.com'), 'the email is not in the public issue');
+  r = await sendFrom({ text: 'Another koi', token: DUMMY_TOKEN, email: 'not an email' }, '10.0.0.2');
+  assert(r.status === 400 && /email/.test(r.data.error), 'a bad email gets a message');
+  let w = await (await fetch(ADMIN)).json();
+  assert(w.waiting.length === 1 && w.waiting[0].issue === wish && w.waiting[0].emails[0] === 'sam@example.com', `waiting list: ${JSON.stringify(w)}`);
+  console.log(' an email waits privately for its wish, never in the issue ✓');
+
+  await fetch(`http://127.0.0.1:${PORT}/__check`);
+  w = await (await fetch(ADMIN)).json();
+  assert(w.waiting.length === 1, 'still open: still waiting');
+  states.set(wish, { state: 'closed', state_reason: 'completed' });
+  await fetch(`http://127.0.0.1:${PORT}/__check`);
+  w = await (await fetch(ADMIN)).json();
+  assert(w.waiting.length === 0, `built: Mike and Jim told, addresses deleted (${JSON.stringify(w)})`);
+  console.log(' once the wish is closed as done, Mike and Jim get an email and the address is deleted ✓');
+
+  r = await sendFrom({ text: 'A third koi pond', token: DUMMY_TOKEN, email: 'kim@example.com' }, '10.0.0.3');
+  await fetch(`${ADMIN}?email=kim@example.com`, { method: 'DELETE' });
+  w = await (await fetch(ADMIN)).json();
+  assert(w.waiting.length === 0, 'forgotten on request');
+  console.log(' an address can be forgotten from the admin page ✓');
 
   console.log('Idea box OK');
 } finally {

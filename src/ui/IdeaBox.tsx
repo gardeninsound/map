@@ -1,6 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { input } from '../city';
+import { rememberWish } from '../net/myWishes';
 import {
+  IDEA_EMAIL_HINT,
+  IDEA_EMAIL_LABEL,
+  IDEA_EMAIL_MAX,
+  IDEA_EMAIL_PLACEHOLDER,
   IDEA_HINT,
   IDEA_MAX,
   IDEA_MIN,
@@ -12,6 +17,8 @@ import {
   IDEA_PROMPT,
   IDEA_PUBLIC,
   IDEA_THANKS,
+  IDEA_THANKS_EMAIL,
+  IDEA_THANKS_LATER,
   IDEA_URL,
   TURNSTILE_SITEKEY,
   TURNSTILE_TEST_SITEKEY,
@@ -63,13 +70,14 @@ type Status =
 /**
  * "What would you love to add in the Garden in Sound?" A text box over the map; the idea
  * goes to the `wish/` Worker, which files it as a GitHub issue, credited to the optional
- * name. A real form: Tab runs idea → name → captcha → SEND → CANCEL → ✕ and wraps round
- * (never onto the map behind); Enter in the name field sends, Cmd/Ctrl+Enter sends from
+ * name. A real form: Tab runs idea → name → email → captcha → SEND → CANCEL → ✕ and wraps round
+ * (never onto the map behind); Enter in the name or email field sends, Cmd/Ctrl+Enter sends from
  * anywhere; Esc / {B} closes.
  */
 export function IdeaBox({ street, onClose }: { street: string | null; onClose(): void }) {
   const [text, setText] = useState('');
   const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
   const [token, setToken] = useState<string | null>(null);
   const [captchaFailed, setCaptchaFailed] = useState(false);
   const [status, setStatus] = useState<Status>({ s: 'writing' });
@@ -135,10 +143,12 @@ export function IdeaBox({ street, onClose }: { street: string | null; onClose():
       const res = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text: trimmed, name: name.trim() || undefined, token, street }),
+        body: JSON.stringify({ text: trimmed, name: name.trim() || undefined, email: email.trim() || undefined, token, street }),
       });
-      const data = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
+      const data = (await res.json().catch(() => null)) as { ok?: boolean; error?: string; issue?: number } | null;
       if (!res.ok || !data?.ok) throw new Error(data?.error || 'The idea box is stuck right now. Try again later.');
+      // this browser remembers it, to say so on the map once it's built (net/myWishes.ts)
+      if (typeof data.issue === 'number') rememberWish(data.issue, trimmed);
       sounds.confirm();
       setStatus({ s: 'sent' });
     } catch (e) {
@@ -208,6 +218,10 @@ export function IdeaBox({ street, onClose }: { street: string | null; onClose():
           <div className="idea-thanks" role="status">
             <p className="idea-thanks-big">✿ {thanks}</p>
             <p>{IDEA_THANKS[1]}</p>
+            <p>
+              {IDEA_THANKS_LATER}
+              {email.trim() ? ` ${IDEA_THANKS_EMAIL}` : ''}
+            </p>
             <div className="idea-actions">
               <button type="button" className="primary" onClick={onClose} autoFocus>
                 BACK TO THE MAP
@@ -252,6 +266,25 @@ export function IdeaBox({ street, onClose }: { street: string | null; onClose():
                 onChange={(e) => setName(e.target.value)}
               />
               <span id="idea-name-hint" className="idea-name-hint">{IDEA_NAME_HINT}</span>
+            </div>
+            <div className="idea-name">
+              <label htmlFor="idea-email">{IDEA_EMAIL_LABEL}</label>
+              <input
+                id="idea-email"
+                type="email"
+                value={email}
+                maxLength={IDEA_EMAIL_MAX}
+                placeholder={IDEA_EMAIL_PLACEHOLDER}
+                autoComplete="email"
+                enterKeyHint="send"
+                aria-describedby="idea-email-hint"
+                disabled={status.s === 'sending'}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  if (status.s === 'error') setStatus({ s: 'writing' });
+                }}
+              />
+              <span id="idea-email-hint" className="idea-name-hint">{IDEA_EMAIL_HINT}</span>
             </div>
             <div className="idea-captcha" ref={captcha} />
             {captchaFailed && (

@@ -11,7 +11,7 @@ describe('idea box → GitHub issue', () => {
     expect(check({ text: 42 }).ok).toBe(false);
     expect(check({ text: ' hi  ' }).ok).toBe(false);
     expect(check({ text: 'x'.repeat(MAX_LENGTH + 1) }).ok).toBe(false);
-    expect(check({ text: 'A bench by the seal' })).toEqual({ ok: true, text: 'A bench by the seal', street: null, name: null });
+    expect(check({ text: 'A bench by the seal' })).toEqual({ ok: true, text: 'A bench by the seal', street: null, name: null, email: null });
   });
 
   it('keeps the street short and on one line', () => {
@@ -62,5 +62,24 @@ describe('idea box → GitHub issue', () => {
     expect(i.title).toBe('[preview pr-20] Idea: A koi pond');
     expect(i.body).toContain("Sent from the map's idea box on the pr-20 preview.");
     expect(issueFor('A koi pond', null).title).toBe('Idea: A koi pond');
+  });
+});
+
+describe('the "tell me when it\'s built" email', () => {
+  it('is optional, tidied, and checked', () => {
+    const ok = check({ text: 'A koi pond', email: '  Sam@Example.com ' });
+    expect(ok.ok && ok.email).toBe('sam@example.com');
+    const none = check({ text: 'A koi pond' });
+    expect(none.ok && none.email).toBeNull();
+    expect(check({ text: 'A koi pond', email: 'not an email' }).ok).toBe(false);
+    expect(check({ text: 'A koi pond', email: 'a@b.c\nBcc: x@y.z' }).ok).toBe(false);
+  });
+
+  it('never goes into the public issue', () => {
+    const c = check({ text: 'A koi pond', name: 'Sam', email: 'sam@example.com' });
+    if (!c.ok) throw new Error('should pass');
+    const issue = issueFor(c.text, c.street, c.name, null);
+    expect(JSON.stringify(issue)).not.toContain('sam@example.com');
+    expect(JSON.stringify(issue)).not.toContain('@example');
   });
 });

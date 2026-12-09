@@ -58,3 +58,7 @@
 .board-remove { align-self: flex-start; }
 .board-error { color: #b3261e; font-weight: 600; }
 .board-editor button:focus-visible, .board-notice input:focus-visible, .board-notice textarea:focus-visible, .board-notice select:focus-visible { outline: 3px dashed var(--pink); outline-offset: 2px; }
+
+/* waiting to hear back (WaitingList.tsx) */
+.admin-waiters { list-style: none; margin: 4px 0 0; padding: 0; font-size: 15px; display: flex; flex-direction: column; gap: 2px; }
+.admin-forget { font-family: var(--body); font-size: 13px; padding: 0 6px; background: transparent; color: var(--ink); border: 1px solid var(--ink); cursor: pointer; }

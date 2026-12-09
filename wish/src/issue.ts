@@ -12,6 +12,9 @@ export const MAX_LENGTH = 1000;
 /** the optional name ("Sam from Delridge") */
 export const NAME_MAX = 60;
 export const LABEL = 'suggestion';
+/** the optional "tell me when it's built" email: kept private by the Worker (waiting.ts), never in the issue */
+export const EMAIL_MAX = 120;
+const EMAIL = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[a-z]{2,}$/i;
 
 /** Strips control characters (keeping newlines), tidies blank lines, trims. */
 export function clean(text: string): string {
@@ -26,19 +29,21 @@ export function clean(text: string): string {
 /** A zero-width space after every @ so GitHub doesn't turn it into a mention. */
 export const noMentions = (s: string) => s.replace(/@/g, '@​');
 
-export type Checked = { ok: true; text: string; street: string | null; name: string | null } | { ok: false; error: string };
+export type Checked = { ok: true; text: string; street: string | null; name: string | null; email: string | null } | { ok: false; error: string };
 
 /** An optional one-line field: cleaned, newlines folded to spaces, cut to `max`; empty → null. */
 const line = (v: unknown, max: number) => (typeof v === 'string' ? clean(v).replace(/\s*\n\s*/g, ' ').slice(0, max).trim() || null : null);
 
 export function check(body: unknown): Checked {
-  const b = (body ?? {}) as { text?: unknown; street?: unknown; name?: unknown };
+  const b = (body ?? {}) as { text?: unknown; street?: unknown; name?: unknown; email?: unknown };
   if (typeof b.text !== 'string') return { ok: false, error: 'Write your idea first.' };
   const text = clean(b.text);
   if (text.length < MIN_LENGTH) return { ok: false, error: 'Tell us a little more.' };
   if (text.length > MAX_LENGTH) return { ok: false, error: `Keep it under ${MAX_LENGTH} characters.` };
   if (typeof b.name === 'string' && clean(b.name).length > NAME_MAX) return { ok: false, error: `Keep your name under ${NAME_MAX} characters.` };
-  return { ok: true, text, street: line(b.street, 80), name: line(b.name, NAME_MAX) };
+  const email = typeof b.email === 'string' ? b.email.trim().toLowerCase() : '';
+  if (email && (email.length > EMAIL_MAX || !EMAIL.test(email))) return { ok: false, error: "That email doesn't look right." };
+  return { ok: true, text, street: line(b.street, 80), name: line(b.name, NAME_MAX), email: email || null };
 }
 
 /**
