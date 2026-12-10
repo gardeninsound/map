@@ -19,7 +19,7 @@ work around it. That's allowed in App.tsx, since the guard only blocks branches 
 1. In `src/game/actions.ts`, add the new value or kind to `Action` (a mini game: its id in `minigame`'s `game`; a ride:
    `ride`'s union; else a new `{ kind: '…' }`).
 2. In App.tsx, have `runAction` show it: one case there, plus the overlay that renders it (a lazy-loaded component in
-   `src/experiences/`, like ConeCatch).
+   `src/experiences/`, like ConeCatch, inside `<FullScreen>` from `src/ui/FullScreen.tsx`).
 3. Have the plugin return it from `act()`, test it with `pick()`, and if it should be reachable by link, add it to
    `src/ui/openLink.ts` (`?open=minigame:<id>`). The smoke test opens a link of each kind.
 Don't use `do` to open a screen by reaching into React state. `do` is for side effects on the map (climbing into the boat).

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { findTarget, openFromSearch } from './openLink';
+import { findTarget, openFromSearch, startFromSearch } from './openLink';
 
 describe('?open= links', () => {
   it('reads each kind of link', () => {
@@ -35,5 +35,14 @@ describe('?open= links', () => {
     // several of a kind and no name match: the first of them
     expect(findTarget(targets, 'pony')?.key).toBe('pony:1');
     expect(findTarget(targets, 'ferry')).toBeNull();
+  });
+});
+
+describe('?at= starts you somewhere', () => {
+  it('the arcade door, a lat/lon (which wins), or a tile; nothing without one', () => {
+    expect(startFromSearch('?at=arcade')).toEqual({ kind: 'arcade' });
+    expect(startFromSearch('?at=47.56,-122.38&atTile=1,2')).toEqual({ kind: 'latlon', lat: 47.56, lon: -122.38 });
+    expect(startFromSearch('?atTile=231,173')).toEqual({ kind: 'tile', x: 231, y: 173 });
+    expect(startFromSearch('?solo')).toBeNull();
   });
 });

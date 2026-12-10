@@ -43,3 +43,6 @@ first, then `src/styles.css` (title, scenes, spots).
   finished (each hunt's `badge`), kept after the hunt ends, with outlines for the one that's on and ones you missed. Worked out
   from the pocket (`shelf`, `src/game/burrow.ts`, tested), so nothing new is saved; hidden while the shelf would be empty.
   Words in `src/content/burrow.ts`.
+- **App.tsx's helpers**: `FullScreen.tsx` (every screen that takes over the map: lazy, "Loading…", back to the map if it
+  breaks), `HudButtons.tsx` (SPOTS, MAP, IDEA, sound), `usePelican.ts`, `mapLandmarks.ts` (tested); the relay's data as
+  hooks in `src/net/useBoard.ts` (`useBoard`, `useBuiltWishes`); `?at=` is `startFromSearch` in `openLink.ts` (tested).

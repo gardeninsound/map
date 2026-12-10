@@ -1,4 +1,4 @@
-import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   bindKeyboard,
   buildBikeRabbit,
@@ -14,9 +14,8 @@ import {
   now as clockNow,
   StreetSign,
   TouchPad,
-  type MapPlace,
-  type PlacedLandmark,
   type Target,
+  type Vec,
 } from './city';
 import { START } from './content/locations';
 import { neighborVoices } from './content/neighbors';
@@ -27,23 +26,25 @@ import { hitsRabbit, RabbitCorner, type CornerPanel } from './ui/RabbitCorner';
 import { dress, loadLook, lookCode, LOOK_SCARVES, saveLook } from './game/look';
 import type { MiniGameResult } from './experiences/minigames/ConeCatch';
 import { DialogBox } from './ui/MikeDialog';
-import { SceneBoundary } from './ui/SceneBoundary';
+import { FullScreen } from './ui/FullScreen';
+import { HudButtons } from './ui/HudButtons';
+import { LANDMARK_COLOR, mapLandmarks } from './ui/mapLandmarks';
+import { usePelican } from './ui/usePelican';
 import { SpotsMenu } from './ui/SpotsMenu';
 import { IdeaBox } from './ui/IdeaBox';
 import { Pelican } from './ui/Pelican';
-import { PELICAN_AFTER } from './game/pelican';
 import { TitleScreen } from './ui/TitleScreen';
 import { sounds } from './ui/sounds';
-import { findTarget, openFromSearch } from './ui/openLink';
+import { findTarget, openFromSearch, startFromSearch } from './ui/openLink';
 import { isActor, talk, type Action } from './game/actions';
 import { createIsland, devHooks, pluginById, pluginIds, pluginList, targetsOf, type Island } from './game/plugins';
 import { count, countKey, overlayKey } from './net/counts';
 import type { Visitors } from './game/plugins/visitors';
 import { store, storedFlag } from './city/stored';
-import { boardHere, boardUrl, comingUp, heardIds, loadBoard, markHeard, onNow, toCall, type Notice } from './net/board';
-import type { Switch } from './net/switches';
+import { comingUp, heardIds, markHeard, onNow, toCall } from './net/board';
+import { useBoard, useBuiltWishes } from './net/useBoard';
+import type { Hunt } from './content/hunts';
 import { BoardCard, Crier, WishBuilt } from './ui/Crier';
-import { loadBuilt, lookForBuilt, markWishHeard, myWishes, type Built } from './net/myWishes';
 
 type Overlay =
   | { kind: 'none' }
@@ -78,29 +79,6 @@ const Viewfinder = lazy(() => import('./experiences/viewfinder/Viewfinder'));
 const FULL_SCREEN: Overlay['kind'][] = ['scene', 'minigame', 'arcade', 'ride', 'view'];
 
 
-const LANDMARK_COLOR = '#5fa8a0';
-
-/**
- * The landmarks, as named places for the map: the Junction's four block faces become one
- * "The Junction shops", other names lose their parenthetical. Most-visited first, so those
- * keep their name tags when the map gets crowded. A landmark with no name is a secret: drawn,
- * never listed.
- */
-function mapLandmarks(landmarks: PlacedLandmark[]): MapPlace[] {
-  const centre = (l: PlacedLandmark) => ({ x: l.x + l.w / 2, y: l.y + l.h / 2 });
-  const shops = landmarks.filter((l) => l.sprite === 'storefronts');
-  const out: MapPlace[] = [];
-  if (shops.length) {
-    const cs = shops.map(centre);
-    out.push({ name: 'The Junction shops', x: cs.reduce((a, c) => a + c.x, 0) / cs.length, y: cs.reduce((a, c) => a + c.y, 0) / cs.length, color: LANDMARK_COLOR });
-  }
-  for (const l of landmarks) {
-    if (l.sprite === 'storefronts' || !l.name) continue; // a nameless landmark is a hidden one
-    out.push({ name: l.name.replace(/\s*\(.*\)\s*$/, ''), ...centre(l), color: LANDMARK_COLOR });
-  }
-  return out;
-}
-
 /** Remember (per browser) that the first-visit direction arrow has been shown. */
 const HINT_KEY = 'bearisland-direction-hint';
 const hintSeen = () => storedFlag(HINT_KEY);
@@ -119,10 +97,6 @@ export default function App() {
   // your rabbit's fur, scarf and hat (idea box #38, #34), remembered here and sent to everyone
   const [look, setLook] = useState(loadLook);
   const [started, setStarted] = useState(false);
-  /** the pelican's visit, once a session, PELICAN_AFTER s after you join (ui/Pelican.tsx) */
-  const [pelican, setPelican] = useState(false);
-  const [pelicanDue, setPelicanDue] = useState(false);
-  const pelicanCame = useRef(false);
   const [street, setStreet] = useState<string | null>(null);
   const [storefront, setStorefront] = useState<string | null>(null);
   const [nearby, setNearby] = useState<Target | null>(null);
@@ -135,41 +109,18 @@ export default function App() {
   const overlayKind = useRef<Overlay['kind']>('none');
   overlayKind.current = overlay.kind;
   const [mapOpen, setMapOpen] = useState(false);
-  const [muted, setMuted] = useState(sounds.isMuted());
   const touch = isTouch();
   const [island, setIsland] = useState<Island | null>(null);
-  // the notice board (net/board.ts): what's on, from /admin/; the crier calls each notice once
-  const [notices, setNotices] = useState<Notice[]>([]);
-  /** the switches from /admin/, read with the notice board (src/net/switches.ts) */
-  const [switches, setSwitches] = useState<Switch[]>([]);
+  // the notice board and switches from /admin/ (the crier calls each notice once), and your wishes since built
+  const { notices, switches } = useBoard();
   const [heard, setHeard] = useState(heardIds);
-  // wishes this browser sent that have since been built (net/myWishes.ts): the map says so
-  const [built, setBuilt] = useState<Built[]>([]);
-  useEffect(() => {
-    const mine = myWishes();
-    if (!lookForBuilt(mine, location.search, navigator.webdriver)) return;
-    let live = true;
-    void loadBuilt(mine, location.search).then((b) => live && setBuilt(b));
-    return () => {
-      live = false;
-    };
-  }, []);
-  useEffect(() => {
-    if (!boardHere(location.search, navigator.webdriver)) return;
-    let live = true;
-    void loadBoard(boardUrl(location.search)).then((b) => {
-      if (!live) return;
-      setNotices(b.notices);
-      setSwitches(b.switches);
-    });
-    return () => {
-      live = false;
-    };
-  }, []);
+  const wishes = useBuiltWishes();
+  /** the hunt that's on (POCKET shows it): picked when the island starts, again once the switches arrive */
+  const [hunt, setHunt] = useState<Hunt | null>(null);
 
   // the switches can turn a hunt on or off (or give it an end date) once they arrive
   useEffect(() => {
-    if (island && switches.length && island.hunt.useSwitches(switches)) setRabbitTick((n) => n + 1);
+    if (island && switches.length && island.hunt.useSwitches(switches)) setHunt(island.hunt.hunt);
   }, [island, switches]);
 
   useEffect(() => bindKeyboard(), []);
@@ -246,20 +197,13 @@ export default function App() {
       runAction(talk(r.winnerKind === 'rabbit' ? 'The race marshal' : r.winner, raceResult(r.place, r.total, r.winner, r.seconds), { portrait: race.portraitOf(r.winnerKind) }));
     g.paused = true;
     if (import.meta.env.DEV) Object.assign(window, { __game: g, ...devHooks(isle) }); // test hooks: window.__<plugin id>
-    // Review hooks: ?at=lat,lon (or ?atTile=x,y, or ?at=arcade) skips the title and drops you there;
+    // ?at=lat,lon (or ?atTile=x,y, or ?at=arcade) skips the title and drops you there (ui/openLink.ts);
     // ?audit scans the whole map for road-drawing glitches (scripts/city/road-audit.mjs).
     const q = new URLSearchParams(location.search);
-    // (These two also work on the live site: a link that starts you somewhere, and how the
-    // smoke test walks straight into the Duck Arcade with ?at=arcade.)
-    const at = q.get('at');
-    const atTile = q.get('atTile');
-    if (at === 'arcade') {
-      const door = isle.arcadeDoor.door;
-      if (door) g.teleport(door);
-      setStarted(true);
-    } else if (at || atTile) {
-      const [a, b] = (at || atTile || '').split(',').map(Number);
-      g.teleport(at ? world.project(a, b) : { x: a, y: b });
+    const at = startFromSearch(location.search);
+    if (at) {
+      const p = at.kind === 'arcade' ? isle.arcadeDoor.door : at.kind === 'latlon' ? world.project(at.lat, at.lon) : at;
+      if (p) g.teleport(p);
       setStarted(true);
     }
     if (import.meta.env.DEV && q.has('audit')) {
@@ -274,6 +218,7 @@ export default function App() {
     setGame(g);
     setSpots(art);
     setIsland(isle);
+    setHunt(isle.hunt.hunt);
     setVisitors(live);
     return () => {
       g.stop();
@@ -295,20 +240,7 @@ export default function App() {
     if (started) visitors?.join();
   }, [started, visitors]);
 
-  // The pelican comes PELICAN_AFTER s after you join, as soon as nothing's open (a dialog,
-  // a scene…); opening anything while it's here (the idea box it points at) ends its visit.
-  useEffect(() => {
-    if (!started) return;
-    const t = setTimeout(() => setPelicanDue(true), PELICAN_AFTER * 1000);
-    return () => clearTimeout(t);
-  }, [started]);
-  useEffect(() => {
-    if (overlay.kind !== 'none') setPelican(false);
-    else if (pelicanDue && !pelicanCame.current) {
-      pelicanCame.current = true;
-      setPelican(true);
-    }
-  }, [overlay.kind, pelicanDue]);
+  const pelican = usePelican(started, overlay.kind === 'none');
 
   // The world only moves when nothing is on top of it.
   useEffect(() => {
@@ -364,6 +296,17 @@ export default function App() {
   }, [panel]);
   const others = visitors?.visitors.size ?? 0;
 
+  /** hop there on the map and get back to walking (a map pick, GO THERE, another rabbit, a spot) */
+  const hop = useCallback(
+    (p: Vec) => {
+      if (!game) return;
+      game.teleport(p);
+      input.clear();
+      setMapOpen(false);
+    },
+    [game],
+  );
+
   // Press start: Mike pops up beside you and says hello in a bubble while you walk off
   // (game/plugins/mikeHello.ts); on a first visit the hint arrow points at the nearest open spot.
   const start = useCallback(() => {
@@ -386,13 +329,11 @@ export default function App() {
   const travel = useCallback(
     (loc: PlacedLocation, open: boolean) => {
       if (!game || !spots) return;
-      game.teleport(loc);
+      hop(loc);
       spots.visited.add(loc.id);
-      input.clear();
-      setMapOpen(false);
       setOverlay(open && loc.experience ? { kind: 'scene', loc } : { kind: 'none' });
     },
-    [game, spots],
+    [game, spots, hop],
   );
   // ?open= (src/ui/openLink.ts): opens something through the same paths a visitor's {A} takes,
   // for review links and the story log's camera. A moment after the map starts, once everyone's placed.
@@ -435,7 +376,7 @@ export default function App() {
 
   const boardNow = clockNow();
   // one card at a time: your built wish first, then the crier's notices
-  const wishBuilt = started && overlay.kind === 'none' ? (built[0] ?? null) : null;
+  const wishBuilt = started && overlay.kind === 'none' ? (wishes.built[0] ?? null) : null;
   const calling = started && overlay.kind === 'none' && !wishBuilt ? toCall(notices, heard, boardNow) : null;
 
   const Scene = overlay.kind === 'scene' && overlay.loc.experience ? experiences[overlay.loc.experience] : null;
@@ -462,35 +403,14 @@ export default function App() {
           <StreetSign name={street} storefront={storefront} />
           {overlay.kind === 'none' && <NearbyCard target={nearby} />}
           <div className="hud-right">
-            <div className="hud-buttons">
-              <button
-                className="hud-spots"
-                onClick={() => { sounds.confirm(); setOverlay({ kind: 'spots' }); }}
-                aria-pressed={overlay.kind === 'spots'}
-              >
-                ★ SPOTS {!touch && <kbd>T</kbd>}
-              </button>
-              <button onClick={() => setMapOpen((o) => !o)} aria-pressed={mapOpen}>
-                MAP {!touch && <kbd>M</kbd>}
-              </button>
-              <button
-                className="hud-idea"
-                onClick={() => { sounds.confirm(); setOverlay({ kind: 'idea' }); }}
-                aria-pressed={overlay.kind === 'idea'}
-                aria-label="Suggest something to add to the Garden in Sound"
-              >
-                {touch ? '✿' : '✿ IDEA'}
-              </button>
-              <button
-                onClick={() => {
-                  sounds.setMuted(!muted);
-                  setMuted(!muted);
-                }}
-                aria-label={muted ? 'Unmute sound' : 'Mute sound'}
-              >
-                {muted ? '♪ OFF' : '♪ ON'}
-              </button>
-            </div>
+            <HudButtons
+              touch={touch}
+              open={overlay.kind === 'spots' || overlay.kind === 'idea' ? overlay.kind : null}
+              mapOpen={mapOpen}
+              onSpots={() => setOverlay({ kind: 'spots' })}
+              onMap={() => setMapOpen((o) => !o)}
+              onIdea={() => setOverlay({ kind: 'idea' })}
+            />
             {game && spots && overlay.kind === 'none' && (
               <Compass game={game} spots={() => spots.open} onClick={() => { sounds.confirm(); setOverlay({ kind: 'spots' }); }} />
             )}
@@ -510,9 +430,7 @@ export default function App() {
                 onPick={(p) => {
                   // jump to the nearest street there, and get back to walking
                   sounds.confirm();
-                  game.teleport(p);
-                  input.clear();
-                  setMapOpen(false);
+                  hop(p);
                 }}
                 legend={[
                   { color: '#ffe066', label: 'open' },
@@ -531,18 +449,13 @@ export default function App() {
                 wishBuilt.at
                   ? () => {
                       sounds.confirm();
-                      game.teleport(world.project(wishBuilt.at!.lat, wishBuilt.at!.lon));
-                      input.clear();
-                      setMapOpen(false);
+                      hop(world.project(wishBuilt.at!.lat, wishBuilt.at!.lon));
                     }
                   : wishBuilt.open
                     ? () => location.assign(`${import.meta.env.BASE_URL}?open=${encodeURIComponent(wishBuilt.open!)}`)
                     : null
               }
-              onDone={() => {
-                markWishHeard(wishBuilt.issue);
-                setBuilt((b) => b.filter((w) => w.issue !== wishBuilt.issue));
-              }}
+              onDone={() => wishes.heard(wishBuilt.issue)}
             />
           )}
           {calling && game && (
@@ -554,9 +467,7 @@ export default function App() {
                 calling.where
                   ? () => {
                       sounds.confirm();
-                      game.teleport(world.project(calling.where!.lat, calling.where!.lon));
-                      input.clear();
-                      setMapOpen(false);
+                      hop(world.project(calling.where!.lat, calling.where!.lon));
                     }
                   : null
               }
@@ -572,14 +483,12 @@ export default function App() {
             panel={panel}
             onPanel={setPanel}
             free={overlay.kind === 'none'}
-            hunt={island?.hunt.hunt ?? null}
+            hunt={hunt}
             onGoTo={(id) => {
               const p = visitors?.where(id);
-              if (!game || !p) return;
+              if (!p) return;
               sounds.confirm();
-              game.teleport(p);
-              input.clear();
-              setMapOpen(false);
+              hop(p);
               setPanel(null);
             }}
           />
@@ -618,51 +527,41 @@ export default function App() {
       {overlay.kind === 'idea' && <IdeaBox street={street} onClose={closeOverlay} />}
 
       {Scene && overlay.kind === 'scene' && (
-        <SceneBoundary onError={closeOverlay}>
-          <Suspense fallback={<div className="scene scene-loading">Loading…</div>}>
-            <Scene location={overlay.loc} onExit={closeOverlay} />
-          </Suspense>
-        </SceneBoundary>
+        <FullScreen onError={closeOverlay}>
+          <Scene location={overlay.loc} onExit={closeOverlay} />
+        </FullScreen>
       )}
 
       {overlay.kind === 'minigame' && (
-        <SceneBoundary onError={closeOverlay}>
-          <Suspense fallback={<div className="scene scene-loading">Loading…</div>}>
-            <ConeCatch
-              onExit={(result) => {
-                closeOverlay();
-                overlay.then(result);
-              }}
-            />
-          </Suspense>
-        </SceneBoundary>
+        <FullScreen onError={closeOverlay}>
+          <ConeCatch
+            onExit={(result) => {
+              closeOverlay();
+              overlay.then(result);
+            }}
+          />
+        </FullScreen>
       )}
 
       {overlay.kind === 'arcade' && (
-        <SceneBoundary onError={closeOverlay}>
-          <Suspense fallback={<div className="scene scene-loading">Loading…</div>}>
-            <DuckArcade onExit={closeOverlay} start={overlay.game} />
-          </Suspense>
-        </SceneBoundary>
+        <FullScreen onError={closeOverlay}>
+          <DuckArcade onExit={closeOverlay} start={overlay.game} />
+        </FullScreen>
       )}
 
       {overlay.kind === 'ride' && (
-        <SceneBoundary onError={closeOverlay}>
-          <Suspense fallback={<div className="scene scene-loading">Loading…</div>}>
-            {overlay.ride === 'whirl' ? <GiantWhirl onExit={closeOverlay} /> : <FigureEight onExit={closeOverlay} />}
-          </Suspense>
-        </SceneBoundary>
+        <FullScreen onError={closeOverlay}>
+          {overlay.ride === 'whirl' ? <GiantWhirl onExit={closeOverlay} /> : <FigureEight onExit={closeOverlay} />}
+        </FullScreen>
       )}
 
       {overlay.kind === 'view' && (
-        <SceneBoundary onError={closeOverlay}>
-          <Suspense fallback={<div className="scene scene-loading">Loading…</div>}>
-            <Viewfinder onExit={closeOverlay} />
-          </Suspense>
-        </SceneBoundary>
+        <FullScreen onError={closeOverlay}>
+          <Viewfinder onExit={closeOverlay} />
+        </FullScreen>
       )}
 
-      {pelican && game && overlay.kind === 'none' && <Pelican game={game} onDone={() => setPelican(false)} />}
+      {pelican.here && game && overlay.kind === 'none' && <Pelican game={game} onDone={pelican.gone} />}
 
       {!started && <TitleScreen onStart={start} board={<BoardCard on={onNow(notices, boardNow)} soon={comingUp(notices, boardNow)} now={boardNow} />} />}
     </main>
