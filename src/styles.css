@@ -676,3 +676,26 @@ body { font-variant-ligatures: none; }
 .corner-say[aria-pressed='true'] { background: var(--yellow); }
 /* touch: the "nearby" card moves up clear of the corner */
 .app:has(.rabbit-corner.is-touch) .nearby { bottom: 252px; }
+
+/* ── Phones ──────────────────────────────────────────
+   Narrow screens: the map's four buttons get the top row to themselves; the street and shop signs sit
+   under them on the left (cut short with … if they don't fit) and the compass, compact, on the right. */
+@media (max-width: 640px) {
+  .hud-right { top: 10px; right: 10px; gap: 10px; }
+  .hud-buttons { gap: 8px; }
+  .street-signs { top: 66px; left: 12px; gap: 10px; max-width: calc(100% - 172px); }
+  .street-sign, .storefront-sign { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .storefront-sign { font-size: 14px; padding: 3px 8px; }
+  .compass { max-width: 142px; padding: 4px 8px 4px 4px; gap: 6px; }
+  .compass-face { width: 36px; height: 36px; }
+  .compass-arrow { width: 24px; height: 24px; }
+  .compass-name { font-size: 7px; }
+  .compass-dist { font-size: 13px; }
+}
+/* Touch screens: every button at least 44 px, so a thumb hits it. */
+@media (pointer: coarse) {
+  .hud-buttons button, .scene-controls button, .dialog-choices button, .crier-buttons button,
+  .spots button, .spots-close, .rabbit-corner-buttons button, .look-done, .idea button, .box-speeds button {
+    min-height: 44px; min-width: 44px;
+  }
+}
