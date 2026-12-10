@@ -2,7 +2,29 @@
 
 Every change that went live on [gardeninsound.website](https://gardeninsound.website), newest first, with the wish that started it, what was made, who made it, and how the spot looked before and after. Written automatically by [`.github/workflows/story.yml`](https://github.com/gardeninsound/map/blob/main/.github/workflows/story.yml) when a change merges; the raw records are in `changes/` and `wishes/`, and `story.json` indexes them all.
 
-**149** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+**150** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+
+---
+
+### Dec 10, 2026 · Luna Park's rides on phones: a wider view held upright, RIDE AGAIN to tap, a bigger LEAVE, and a drag hint ([#147](https://github.com/gardeninsound/map/pull/147))
+
+**Asked vs made:** Asked to fix the five problems from the phone review of Luna Park. Made all five; the rides now share one screen, so a fix lands on both.
+
+Nothing changes on a laptop or a wide screen.
+
+| before | after |
+|---|---|
+| <img src="changes/2026-12-10-pr147-luna-parks-rides-on-phones-a-wider-view/before-1.webp" width="400"> | <img src="changes/2026-12-10-pr147-luna-parks-rides-on-phones-a-wider-view/after-1.webp" width="400"> |
+
+<img src="changes/2026-12-10-pr147-luna-parks-rides-on-phones-a-wider-view/moving-1.webp" width="400" alt="moving">
+
+| before | after |
+|---|---|
+| <img src="changes/2026-12-10-pr147-luna-parks-rides-on-phones-a-wider-view/before-2.webp" width="400"> | <img src="changes/2026-12-10-pr147-luna-parks-rides-on-phones-a-wider-view/after-2.webp" width="400"> |
+
+<img src="changes/2026-12-10-pr147-luna-parks-rides-on-phones-a-wider-view/moving-2.webp" width="400" alt="moving">
+
+<sub>Jim · 10 files, +194 −179 · scenes & games, words & content · [record](changes/2026-12-10-pr147-luna-parks-rides-on-phones-a-wider-view/entry.json)</sub>
 
 ---
 

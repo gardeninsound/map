@@ -1,0 +1,219 @@
+{
+  "schema": 1,
+  "kind": "change",
+  "sha": "dc6efacb993b606627acc160d66acb15d8d738a3",
+  "parent": "e34f489cd21fb436ff398a28fdc6279c3d81719d",
+  "pr": 147,
+  "title": "Luna Park's rides on phones: a wider view held upright, RIDE AGAIN to tap, a bigger LEAVE, and a drag hint",
+  "url": "https://github.com/gardeninsound/map/pull/147",
+  "merged_at": "2026-12-10T23:30:53Z",
+  "body": "Fixes from the phone review of Luna Park. The map and both rides already ran at 60 fps on a slowed phone; the problems were in how the rides looked and worked on a touch screen.\n\n**A wider view held upright**\n- The camera's view angle was set for the screen's height, so a phone held upright saw a narrow slice. On the Giant Whirl you lost your own seat and mostly saw boardwalk.\n- `PixelScene` gets a `portraitFov` option. On a tall screen it widens the view so it sees as far side to side as a square screen would, capped at 100° so it doesn't look like a fisheye (`fitFov`, tested). Wide screens are unchanged.\n- Both rides use it. Held upright, the Figure Eight now shows the lift hill, the loops and your car, and the Whirl shows your seat at the edge.\n\n**Touch controls**\n- On touch screens the end shows a big **RIDE AGAIN** button. It used to show \"A ride again · B back to the boardwalk\", but there are no A or B buttons during a ride.\n- LEAVE is 44 px tall on touch (it was 28–38 px), without the key label. This also covers the Seven+ Stories park scene, which shares the button.\n- \"drag to look around\" now shows on touch screens for the first 6 seconds. It was hidden there before, though dragging works with a finger.\n- At 640 px and under the title and \"Luna Park · Duwamish Head · 1907\" fit one line each.\n\n**Behind the scenes:** the two ride screens were nearly identical, so they now share `luna/LunaRide.tsx`, and each ride is a few lines. The hint and button words are in `lunaRideWords` in `src/content/lunaPark.ts`. Mike, those are yours to change.\n\n## Story\nIdea: Luna Park's rides should feel right on a phone: see the ride around you, and tap your way through it.\nWhere: ?open=ride:figure8\nWhere: ?open=ride:whirl\nTags: rides\nAsked vs made: Asked to fix the five problems from the phone review of Luna Park. Made all five; the rides now share one screen, so a fix lands on both.\nMike:\nNote: Nothing changes on a laptop or a wide screen.",
+  "authors": [
+    {
+      "login": "vlandham"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "d13bc39d66b8279026bf4414bba5f1142608b276",
+      "message": "Luna Park's rides on phones: a wider view held upright, RIDE AGAIN to tap, 44 px LEAVE, and a drag hint\n\nHeld upright, a phone saw a narrow slice of each ride (the Whirl lost your own seat). PixelScene's new\nportraitFov widens the camera on a tall screen so it sees as far side to side as a square one, capped at 100°\n(fitFov, tested). Both rides now share one screen, LunaRide: on touch the end offers a RIDE AGAIN button instead\nof \"A ride again · B back\", LEAVE is 44 px with no key label, \"drag to look around\" shows for the first\n6 seconds, and the title fits one line at 640 px and under.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-10T23:28:56Z"
+    }
+  ],
+  "files": [
+    {
+      "path": "src/content/lunaPark.ts",
+      "status": "M",
+      "additions": 7,
+      "deletions": 0
+    },
+    {
+      "path": "src/experiences/CLAUDE.md",
+      "status": "M",
+      "additions": 3,
+      "deletions": 1
+    },
+    {
+      "path": "src/experiences/luna/FigureEight.tsx",
+      "status": "M",
+      "additions": 12,
+      "deletions": 73
+    },
+    {
+      "path": "src/experiences/luna/FigureEightScene.ts",
+      "status": "M",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "path": "src/experiences/luna/GiantWhirl.tsx",
+      "status": "M",
+      "additions": 10,
+      "deletions": 72
+    },
+    {
+      "path": "src/experiences/luna/GiantWhirlScene.ts",
+      "status": "M",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "path": "src/experiences/luna/LunaRide.tsx",
+      "status": "A",
+      "additions": 110,
+      "deletions": 0
+    },
+    {
+      "path": "src/experiences/pixelScene.test.ts",
+      "status": "M",
+      "additions": 15,
+      "deletions": 30
+    },
+    {
+      "path": "src/experiences/pixelScene.ts",
+      "status": "M",
+      "additions": 22,
+      "deletions": 1
+    },
+    {
+      "path": "src/styles.css",
+      "status": "M",
+      "additions": 13,
+      "deletions": 0
+    }
+  ],
+  "additions": 194,
+  "deletions": 179,
+  "areas": [
+    "scenes & games",
+    "words & content"
+  ],
+  "branch": "luna-rides-phone",
+  "opened_at": "2026-12-10T23:28:59Z",
+  "merged_by": "vlandham",
+  "summary": "Fixes from the phone review of Luna Park. The map and both rides already ran at 60 fps on a slowed phone; the problems were in how the rides looked and worked on a touch screen.\n\n**A wider view held upright**\n- The camera's view angle was set for the screen's height, so a phone held upright saw a narrow slice. On the Giant Whirl you lost your own seat and mostly saw boardwalk.\n- `PixelScene` gets a `portraitFov` option. On a tall screen it widens the view so it sees as far side to side as a square screen would, capped at 100° so it doesn't look like a fisheye (`fitFov`, tested). Wide screens are unchanged.\n- Both rides use it. Held upright, the Figure Eight now shows the lift hill, the loops and your car, and the Whirl shows your seat at the edge.\n\n**Touch controls**\n- On touch screens the end shows a big **RIDE AGAIN** button. It used to show \"A ride again · B back to the boardwalk\", but there are no A or B buttons during a ride.\n- LEAVE is 44 px tall on touch (it was 28–38 px), without the key label. This also covers the Seven+ Stories park scene, which shares the button.\n- \"drag to look around\" now shows on touch screens for the first 6 seconds. It was hidden there before, though dragging works with a finger.\n- At 640 px and under the title and \"Luna Park · Duwamish Head · 1907\" fit one line each.\n\n**Behind the scenes:** the two ride screens were nearly identical, so they now share `luna/LunaRide.tsx`, and each ride is a few lines. The hint and button words are in `lunaRideWords` in `src/content/lunaPark.ts`. Mike, those are yours to change.",
+  "story": {
+    "ideas": [],
+    "where": [
+      {
+        "query": "open=ride:figure8",
+        "label": null,
+        "goal": ".luna-ride"
+      },
+      {
+        "query": "open=ride:whirl",
+        "label": null,
+        "goal": ".luna-ride"
+      }
+    ],
+    "askedVsMade": "Asked to fix the five problems from the phone review of Luna Park. Made all five; the rides now share one screen, so a fix lands on both.",
+    "mike": null,
+    "note": "Nothing changes on a laptop or a wide screen.",
+    "shots": true,
+    "tags": [
+      [
+        "+",
+        "rides"
+      ]
+    ],
+    "present": true,
+    "whereSaid": true
+  },
+  "ideas": [],
+  "requested_reviewers": [
+    "exit320-stack"
+  ],
+  "reviews": [],
+  "labels": [],
+  "discussion": [
+    {
+      "at": "2026-12-10T23:29:10Z",
+      "by": "github-actions[bot]",
+      "body": "**Preview** · updated for d13bc39 (ready when the Preview check is green)\nhttps://pr-147-garden-preview.gardeninsound.workers.dev\n\n**Go straight to it**\n- [open=ride:figure8](https://pr-147-garden-preview.gardeninsound.workers.dev/?solo&open=ride:figure8)\n- [open=ride:whirl](https://pr-147-garden-preview.gardeninsound.workers.dev/?solo&open=ride:whirl)\n\ncharacter · scene · words · ui · rides · 10 files, +194 −179 · touches Mike's area (`src/content/lunaPark.ts`)\n\n<sub>A full copy of the site: the other rabbits are the real ones, and the idea box files real issues (marked `[preview pr-147]`). Edit the description and this comment follows.</sub>\n",
+      "bot": true
+    }
+  ],
+  "preview_url": null,
+  "days_open": 0,
+  "made_with": {
+    "coauthors": [
+      "Claude Opus 5.5"
+    ],
+    "tools": [
+      "Claude Code"
+    ]
+  },
+  "census": {
+    "spots": 15,
+    "plugins": 27,
+    "scenes": 16,
+    "content_files": 36,
+    "arcade_cabinets_ready": 4,
+    "source_lines": 35003,
+    "commits": 167
+  },
+  "tags": [
+    "character",
+    "scene",
+    "words",
+    "ui",
+    "rides"
+  ],
+  "where_from": "pr",
+  "shots": [
+    {
+      "query": "open=ride:figure8",
+      "lat": null,
+      "lon": null,
+      "label": null,
+      "guessed": false,
+      "before": "before-1.webp",
+      "after": "after-1.webp",
+      "moving": "moving-1.webp",
+      "problems": {
+        "before": [],
+        "after": []
+      },
+      "via": {
+        "before": "link",
+        "after": "link"
+      }
+    },
+    {
+      "query": "open=ride:whirl",
+      "lat": null,
+      "lon": null,
+      "label": null,
+      "guessed": false,
+      "before": "before-2.webp",
+      "after": "after-2.webp",
+      "moving": "moving-2.webp",
+      "problems": {
+        "before": [],
+        "after": []
+      },
+      "via": {
+        "before": "link",
+        "after": "link"
+      }
+    }
+  ],
+  "camera": {
+    "viewport": {
+      "width": 1280,
+      "height": 768
+    },
+    "zoom": 3,
+    "build": {
+      "before": "production",
+      "after": "production"
+    },
+    "note": "stills lossless; moving loop half size. A development build only where that commit's ?at= hook worked nowhere else. via 'way': a build from before ?open= links, walked in by pressing {A} at the place's `way`."
+  },
+  "first_recorded_at": "2026-12-10T23:31:26.438Z",
+  "earlier": [],
+  "recorded_at": "2026-12-10T23:31:26.438Z",
+  "recorded_by": "https://github.com/gardeninsound/map/actions/runs/48673098012"
+}

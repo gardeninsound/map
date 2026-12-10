@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T23:17:13.539Z",
+  "generated_at": "2026-12-10T23:32:15.540Z",
   "changes": [
     {
       "pr": null,
@@ -7632,6 +7632,67 @@
         "arcade_cabinets_ready": 4,
         "source_lines": 35003,
         "commits": 166
+      }
+    },
+    {
+      "pr": 147,
+      "sha": "dc6efacb993b606627acc160d66acb15d8d738a3",
+      "title": "Luna Park's rides on phones: a wider view held upright, RIDE AGAIN to tap, a bigger LEAVE, and a drag hint",
+      "url": "https://github.com/gardeninsound/map/pull/147",
+      "merged_at": "2026-12-10T23:30:53Z",
+      "dir": "changes/2026-12-10-pr147-luna-parks-rides-on-phones-a-wider-view",
+      "ideas": [],
+      "summary": "Fixes from the phone review of Luna Park. The map and both rides already ran at 60 fps on a slowed phone; the problems were in how the rides looked and worked on a touch screen.\n\n**A wider view held upright**\n- The camera's view angle was set for the screen's height, so a phone held upright saw a narrow slice. On the Giant Whirl you lost your own seat and mostly saw boardwalk.\n- `PixelScene` gets a `portraitFov` option. On a tall screen it widens the view so it sees as far side to side as a square screen would, capped at 100° so it doesn't look like a fisheye (`fitFov`, tested). Wide screens are unchanged.\n- Both rides use it. Held upright, the Figure Eight now shows the lift hill, the loops and your car, and the Whirl shows your seat at the edge.\n\n**Touch controls**\n- On touch screens the end shows a big **RIDE AGAIN** button. It used to show \"A ride again · B back to the boardwalk\", but there are no A or B buttons during a ride.\n- LEAVE is 44 px tall on touch (it was 28–38 px), without the key label. This also covers the Seven+ Stories park scene, which shares the button.\n- \"drag to look around\" now shows on touch screens for the first 6 seconds. It was hidden there before, though dragging works with a finger.\n- At 640 px and under the title and \"Luna Park · Duwamish Head · 1907\" fit one line each.\n\n**Behind the scenes:** the two ride screens were nearly identical, so they now share `luna/LunaRide.tsx`, and each ride is a few lines. The hint and button words are in `lunaRideWords` in `src/content/lunaPark.ts`. Mike, those are yours to change.",
+      "story": {
+        "askedVsMade": "Asked to fix the five problems from the phone review of Luna Park. Made all five; the rides now share one screen, so a fix lands on both.",
+        "mike": null,
+        "note": "Nothing changes on a laptop or a wide screen."
+      },
+      "authors": [
+        "Jim"
+      ],
+      "files": 10,
+      "additions": 194,
+      "deletions": 179,
+      "areas": [
+        "scenes & games",
+        "words & content"
+      ],
+      "tags": [
+        "character",
+        "scene",
+        "words",
+        "ui",
+        "rides"
+      ],
+      "shots": [
+        {
+          "query": "open=ride:figure8",
+          "lat": null,
+          "lon": null,
+          "label": null,
+          "before": "changes/2026-12-10-pr147-luna-parks-rides-on-phones-a-wider-view/before-1.webp",
+          "after": "changes/2026-12-10-pr147-luna-parks-rides-on-phones-a-wider-view/after-1.webp",
+          "moving": "changes/2026-12-10-pr147-luna-parks-rides-on-phones-a-wider-view/moving-1.webp"
+        },
+        {
+          "query": "open=ride:whirl",
+          "lat": null,
+          "lon": null,
+          "label": null,
+          "before": "changes/2026-12-10-pr147-luna-parks-rides-on-phones-a-wider-view/before-2.webp",
+          "after": "changes/2026-12-10-pr147-luna-parks-rides-on-phones-a-wider-view/after-2.webp",
+          "moving": "changes/2026-12-10-pr147-luna-parks-rides-on-phones-a-wider-view/moving-2.webp"
+        }
+      ],
+      "census": {
+        "spots": 15,
+        "plugins": 27,
+        "scenes": 16,
+        "content_files": 36,
+        "arcade_cabinets_ready": 4,
+        "source_lines": 35003,
+        "commits": 167
       }
     }
   ],
