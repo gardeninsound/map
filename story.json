@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T15:29:25.480Z",
+  "generated_at": "2026-12-10T16:30:36.885Z",
   "changes": [
     {
       "pr": null,
@@ -6499,6 +6499,44 @@
         "arcade_cabinets_ready": 4,
         "source_lines": 32110,
         "commits": 144
+      }
+    },
+    {
+      "pr": 125,
+      "sha": "4a8d567f97eb6ab8c1641ce765ae51bf5b382c17",
+      "title": "Badges: a plan for places, doings and events beyond hunts",
+      "url": "https://github.com/gardeninsound/map/pull/125",
+      "merged_at": "2026-12-10T16:29:58Z",
+      "dir": "changes/2026-12-10-pr125-badges-a-plan-for-places-doings-and-even",
+      "ideas": [],
+      "summary": "A written plan for badges beyond hunts, for Mike and Jim to react to before anything is built: `docs/ideas/badges.md`.\n\n- Each badge is a thing in your pocket, listed as data in `src/content/badges.ts` and earned by the plugin that knows you did it (`earn(id)` in its own `act()`).\n- BURROW gets rows: Hunts, Places, Doings, Events. Unearned place and doing badges show as outlines with a hint and progress (\"7/12\").\n- Ideas taken from NYT Games: badges award themselves, unearned ones show progress, tiers instead of piles of badges, event badges.\n- No accounts: \"save my rabbit\" stores a pocket on the relay under a save code, so badges follow you to a new device.\n- First set: Explorer (3 tiers), Fairy Ring, Finisher, Mermaid Friend, Cat Person.\n\nMike: the open questions at the end are mostly yours (show outlines or keep it a surprise, \"badge\" or a Bear Island word, which badges and their art).",
+      "story": {
+        "askedVsMade": "asked for a write-up of the badges plan; wrote the doc (nothing built)",
+        "mike": null,
+        "note": null
+      },
+      "authors": [
+        "Jim"
+      ],
+      "files": 1,
+      "additions": 157,
+      "deletions": 0,
+      "areas": [
+        "docs"
+      ],
+      "tags": [
+        "docs",
+        "behind-the-scenes"
+      ],
+      "shots": [],
+      "census": {
+        "spots": 15,
+        "plugins": 26,
+        "scenes": 13,
+        "content_files": 34,
+        "arcade_cabinets_ready": 4,
+        "source_lines": 32110,
+        "commits": 145
       }
     }
   ],
