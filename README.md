@@ -2,7 +2,29 @@
 
 Every change that went live on [gardeninsound.website](https://gardeninsound.website), newest first, with the wish that started it, what was made, who made it, and how the spot looked before and after. Written automatically by [`.github/workflows/story.yml`](https://github.com/gardeninsound/map/blob/main/.github/workflows/story.yml) when a change merges; the raw records are in `changes/` and `wishes/`, and `story.json` indexes them all.
 
-**146** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+**147** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+
+---
+
+### Dec 10, 2026 · Phones: a lighter start, a top bar that fits, thumb-sized buttons, and a page-weight guide ([#144](https://github.com/gardeninsound/map/pull/144))
+
+**Asked vs made:** Asked to fix the phone review's findings and to add guidance for Claude and other agents about big images and lazy loading. Made that, plus two checks (an image size test and a startup budget in the smoke test) so it stays fixed.
+
+The seal looks the same on the map; its original art is kept in data/source/.
+
+| before | after |
+|---|---|
+| <img src="changes/2026-12-10-pr144-phones-a-lighter-start-a-top-bar-that-fi/before-1.webp" width="400"> | <img src="changes/2026-12-10-pr144-phones-a-lighter-start-a-top-bar-that-fi/after-1.webp" width="400"> |
+
+<img src="changes/2026-12-10-pr144-phones-a-lighter-start-a-top-bar-that-fi/moving-1.webp" width="400" alt="moving">
+
+| before | after |
+|---|---|
+| <img src="changes/2026-12-10-pr144-phones-a-lighter-start-a-top-bar-that-fi/before-2.webp" width="400"> | <img src="changes/2026-12-10-pr144-phones-a-lighter-start-a-top-bar-that-fi/after-2.webp" width="400"> |
+
+<img src="changes/2026-12-10-pr144-phones-a-lighter-start-a-top-bar-that-fi/moving-2.webp" width="400" alt="moving">
+
+<sub>Jim · 14 files, +185 −31 · characters & map life, ui, words & content, art & sound, ci, docs, tools · [record](changes/2026-12-10-pr144-phones-a-lighter-start-a-top-bar-that-fi/entry.json)</sub>
 
 ---
 

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T22:42:02.243Z",
+  "generated_at": "2026-12-10T22:56:59.341Z",
   "changes": [
     {
       "pr": null,
@@ -7462,6 +7462,73 @@
         "arcade_cabinets_ready": 4,
         "source_lines": 34931,
         "commits": 163
+      }
+    },
+    {
+      "pr": 144,
+      "sha": "f941d3237b3f7833cd9760dad5c6b20c5e224301",
+      "title": "Phones: a lighter start, a top bar that fits, thumb-sized buttons, and a page-weight guide",
+      "url": "https://github.com/gardeninsound/map/pull/144",
+      "merged_at": "2026-12-10T22:55:50Z",
+      "dir": "changes/2026-12-10-pr144-phones-a-lighter-start-a-top-bar-that-fi",
+      "ideas": [],
+      "summary": "From the phone review: the site was quick on a phone, but it downloaded a 2 MB seal on every visit, the top bar collided on narrow screens, and the buttons were too small for a thumb.\n\n**Lighter start**\n- The seal's 2 MB sprite sheet was the biggest thing a first visit loaded, though the map draws it at 42×27 pixels. The original moves to `data/source/` (not deployed). `node scripts/make-seal.mjs` bakes the frames at the size they're drawn: 17 KB.\n- The seal now loads only when Colman Pool comes near the screen. Images loaded before you're on the map: about 2 MB → **7 KB**.\n- The unused 860 KB seal GIF moves to `data/source/` too.\n\n**Phone layout**\n- At 640 px and under, the map's four buttons get the top row. The street and shop signs sit under them on the left, cut short with … if they don't fit. The compass is compact on the right. Checked at 360×640, 390×844 and sideways.\n- On touch screens every button is at least 44 px: the top bar, scene controls, dialogs, SPOTS, the corner, the idea box. My phone check now finds no smaller ones.\n- On touch, the title screen says \"The pad walks · A looks · SPOTS lists the art\" instead of naming keys.\n\n**Guide and checks**\n- `CLAUDE.md` and `docs/plugging-in.md` (the spec for other AIs) get **Phones and page weight**: ship art at the size it's drawn, keep big originals in `data/source/`, load files when they're needed, 44 px buttons, and how to check like a phone.\n- `src/content/weight.test.ts` fails on any image in `public/` over 300 KB, unless it's on a short list with a reason. The list has Duck Scroller's three sheets for now.\n- The smoke test fails if more than 400 KB of images and media load between the title and standing on the map, and names the heaviest files.\n\nStill to do: Duck Scroller on phones (a small strip, keyboard-style buttons, a 3 MB walk sheet). It's a separate game kit, so it gets its own pass.",
+      "story": {
+        "askedVsMade": "Asked to fix the phone review's findings and to add guidance for Claude and other agents about big images and lazy loading. Made that, plus two checks (an image size test and a startup budget in the smoke test) so it stays fixed.",
+        "mike": null,
+        "note": "The seal looks the same on the map; its original art is kept in data/source/."
+      },
+      "authors": [
+        "Jim"
+      ],
+      "files": 14,
+      "additions": 185,
+      "deletions": 31,
+      "areas": [
+        "characters & map life",
+        "ui",
+        "words & content",
+        "art & sound",
+        "ci",
+        "docs",
+        "tools"
+      ],
+      "tags": [
+        "character",
+        "art",
+        "ui",
+        "agent",
+        "infra",
+        "docs"
+      ],
+      "shots": [
+        {
+          "query": "at=47.5612,-122.3868",
+          "lat": null,
+          "lon": null,
+          "label": null,
+          "before": "changes/2026-12-10-pr144-phones-a-lighter-start-a-top-bar-that-fi/before-1.webp",
+          "after": "changes/2026-12-10-pr144-phones-a-lighter-start-a-top-bar-that-fi/after-1.webp",
+          "moving": "changes/2026-12-10-pr144-phones-a-lighter-start-a-top-bar-that-fi/moving-1.webp"
+        },
+        {
+          "query": "at=47.5300,-122.4010",
+          "lat": null,
+          "lon": null,
+          "label": null,
+          "before": "changes/2026-12-10-pr144-phones-a-lighter-start-a-top-bar-that-fi/before-2.webp",
+          "after": "changes/2026-12-10-pr144-phones-a-lighter-start-a-top-bar-that-fi/after-2.webp",
+          "moving": "changes/2026-12-10-pr144-phones-a-lighter-start-a-top-bar-that-fi/moving-2.webp"
+        }
+      ],
+      "census": {
+        "spots": 15,
+        "plugins": 27,
+        "scenes": 15,
+        "content_files": 36,
+        "arcade_cabinets_ready": 4,
+        "source_lines": 34962,
+        "commits": 164
       }
     }
   ],

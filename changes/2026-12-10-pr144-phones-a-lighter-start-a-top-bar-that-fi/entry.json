@@ -1,0 +1,240 @@
+{
+  "schema": 1,
+  "kind": "change",
+  "sha": "f941d3237b3f7833cd9760dad5c6b20c5e224301",
+  "parent": "ebb6114b473d25be30bf47ed6c3275941e22fdf0",
+  "pr": 144,
+  "title": "Phones: a lighter start, a top bar that fits, thumb-sized buttons, and a page-weight guide",
+  "url": "https://github.com/gardeninsound/map/pull/144",
+  "merged_at": "2026-12-10T22:55:50Z",
+  "body": "From the phone review: the site was quick on a phone, but it downloaded a 2 MB seal on every visit, the top bar collided on narrow screens, and the buttons were too small for a thumb.\n\n**Lighter start**\n- The seal's 2 MB sprite sheet was the biggest thing a first visit loaded, though the map draws it at 42×27 pixels. The original moves to `data/source/` (not deployed). `node scripts/make-seal.mjs` bakes the frames at the size they're drawn: 17 KB.\n- The seal now loads only when Colman Pool comes near the screen. Images loaded before you're on the map: about 2 MB → **7 KB**.\n- The unused 860 KB seal GIF moves to `data/source/` too.\n\n**Phone layout**\n- At 640 px and under, the map's four buttons get the top row. The street and shop signs sit under them on the left, cut short with … if they don't fit. The compass is compact on the right. Checked at 360×640, 390×844 and sideways.\n- On touch screens every button is at least 44 px: the top bar, scene controls, dialogs, SPOTS, the corner, the idea box. My phone check now finds no smaller ones.\n- On touch, the title screen says \"The pad walks · A looks · SPOTS lists the art\" instead of naming keys.\n\n**Guide and checks**\n- `CLAUDE.md` and `docs/plugging-in.md` (the spec for other AIs) get **Phones and page weight**: ship art at the size it's drawn, keep big originals in `data/source/`, load files when they're needed, 44 px buttons, and how to check like a phone.\n- `src/content/weight.test.ts` fails on any image in `public/` over 300 KB, unless it's on a short list with a reason. The list has Duck Scroller's three sheets for now.\n- The smoke test fails if more than 400 KB of images and media load between the title and standing on the map, and names the heaviest files.\n\nStill to do: Duck Scroller on phones (a small strip, keyboard-style buttons, a 3 MB walk sheet). It's a separate game kit, so it gets its own pass.\n\n## Story\nIdea: Most people will visit on a phone. Make the start light, the layout fit a thumb, and write down how to keep it that way.\nWhere: ?at=47.5612,-122.3868\nWhere: ?at=47.5300,-122.4010\nAsked vs made: Asked to fix the phone review's findings and to add guidance for Claude and other agents about big images and lazy loading. Made that, plus two checks (an image size test and a startup budget in the smoke test) so it stays fixed.\nMike:\nNote: The seal looks the same on the map; its original art is kept in data/source/.\n",
+  "authors": [
+    {
+      "login": "vlandham"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "748ec1dc28e6f53d1c82b610b065c78dbe62c61f",
+      "message": "Phones: startup drops from 2.6 MB to about 0.6 MB, the top bar stops colliding, 44 px buttons on touch, and a guide to page weight\n\nThe seal's 2 MB sprite sheet moves to data/source/ and is baked into the 42×27 frames the map draws (17 KB,\nscripts/make-seal.mjs), fetched only when Colman Pool nears the screen. At 640 px and under the map's buttons\nget the top row and the signs and compass sit below them; every button is at least 44 px on touch; the title\nnames the pad and A on touch screens. CLAUDE.md and docs/plugging-in.md get \"Phones and page weight\", held by\na 300 KB image test and a 400 KB startup budget in the smoke test.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-10T22:54:06Z"
+    }
+  ],
+  "files": [
+    {
+      "path": ".github/large-files.txt",
+      "status": "M",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "path": "CLAUDE.md",
+      "status": "M",
+      "additions": 25,
+      "deletions": 1
+    },
+    {
+      "path": "data/source/seal-swim-spritesheet.json",
+      "status": "R",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "path": "data/source/seal-swim-spritesheet.png",
+      "status": "R",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "data/source/seal-swim.gif",
+      "status": "R",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "docs/plugging-in.md",
+      "status": "M",
+      "additions": 12,
+      "deletions": 3
+    },
+    {
+      "path": "public/seal/seal-swim.json",
+      "status": "A",
+      "additions": 8,
+      "deletions": 0
+    },
+    {
+      "path": "public/seal/seal-swim.png",
+      "status": "A",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "scripts/make-seal.mjs",
+      "status": "A",
+      "additions": 38,
+      "deletions": 0
+    },
+    {
+      "path": "scripts/smoke.mjs",
+      "status": "M",
+      "additions": 21,
+      "deletions": 0
+    },
+    {
+      "path": "src/content/weight.test.ts",
+      "status": "A",
+      "additions": 35,
+      "deletions": 0
+    },
+    {
+      "path": "src/game/plugins/seal.ts",
+      "status": "M",
+      "additions": 18,
+      "deletions": 24
+    },
+    {
+      "path": "src/styles.css",
+      "status": "M",
+      "additions": 23,
+      "deletions": 0
+    },
+    {
+      "path": "src/ui/TitleScreen.tsx",
+      "status": "M",
+      "additions": 4,
+      "deletions": 2
+    }
+  ],
+  "additions": 185,
+  "deletions": 31,
+  "areas": [
+    "characters & map life",
+    "ui",
+    "words & content",
+    "art & sound",
+    "ci",
+    "docs",
+    "tools"
+  ],
+  "branch": "mobile-fixes",
+  "opened_at": "2026-12-10T22:54:10Z",
+  "merged_by": "vlandham",
+  "summary": "From the phone review: the site was quick on a phone, but it downloaded a 2 MB seal on every visit, the top bar collided on narrow screens, and the buttons were too small for a thumb.\n\n**Lighter start**\n- The seal's 2 MB sprite sheet was the biggest thing a first visit loaded, though the map draws it at 42×27 pixels. The original moves to `data/source/` (not deployed). `node scripts/make-seal.mjs` bakes the frames at the size they're drawn: 17 KB.\n- The seal now loads only when Colman Pool comes near the screen. Images loaded before you're on the map: about 2 MB → **7 KB**.\n- The unused 860 KB seal GIF moves to `data/source/` too.\n\n**Phone layout**\n- At 640 px and under, the map's four buttons get the top row. The street and shop signs sit under them on the left, cut short with … if they don't fit. The compass is compact on the right. Checked at 360×640, 390×844 and sideways.\n- On touch screens every button is at least 44 px: the top bar, scene controls, dialogs, SPOTS, the corner, the idea box. My phone check now finds no smaller ones.\n- On touch, the title screen says \"The pad walks · A looks · SPOTS lists the art\" instead of naming keys.\n\n**Guide and checks**\n- `CLAUDE.md` and `docs/plugging-in.md` (the spec for other AIs) get **Phones and page weight**: ship art at the size it's drawn, keep big originals in `data/source/`, load files when they're needed, 44 px buttons, and how to check like a phone.\n- `src/content/weight.test.ts` fails on any image in `public/` over 300 KB, unless it's on a short list with a reason. The list has Duck Scroller's three sheets for now.\n- The smoke test fails if more than 400 KB of images and media load between the title and standing on the map, and names the heaviest files.\n\nStill to do: Duck Scroller on phones (a small strip, keyboard-style buttons, a 3 MB walk sheet). It's a separate game kit, so it gets its own pass.",
+  "story": {
+    "ideas": [],
+    "where": [
+      {
+        "query": "at=47.5612,-122.3868",
+        "label": null
+      },
+      {
+        "query": "at=47.5300,-122.4010",
+        "label": null
+      }
+    ],
+    "askedVsMade": "Asked to fix the phone review's findings and to add guidance for Claude and other agents about big images and lazy loading. Made that, plus two checks (an image size test and a startup budget in the smoke test) so it stays fixed.",
+    "mike": null,
+    "note": "The seal looks the same on the map; its original art is kept in data/source/.",
+    "shots": true,
+    "tags": [],
+    "present": true,
+    "whereSaid": true
+  },
+  "ideas": [],
+  "requested_reviewers": [],
+  "reviews": [],
+  "labels": [],
+  "discussion": [
+    {
+      "at": "2026-12-10T22:54:22Z",
+      "by": "github-actions[bot]",
+      "body": "**Preview** · updated for 748ec1d (ready when the Preview check is green)\nhttps://pr-144-garden-preview.gardeninsound.workers.dev\n\n**Go straight to it**\n- [at=47.5612,-122.3868](https://pr-144-garden-preview.gardeninsound.workers.dev/?solo&at=47.5612,-122.3868)\n- [at=47.5300,-122.4010](https://pr-144-garden-preview.gardeninsound.workers.dev/?solo&at=47.5300,-122.4010)\n\ncharacter · art · ui · agent · infra · docs · 14 files, +185 −31 · touches Mike's area (`src/content/weight.test.ts`)\n\n<sub>A full copy of the site: the other rabbits are the real ones, and the idea box files real issues (marked `[preview pr-144]`). Edit the description and this comment follows.</sub>\n",
+      "bot": true
+    }
+  ],
+  "preview_url": null,
+  "days_open": 0,
+  "made_with": {
+    "coauthors": [
+      "Claude Opus 5.5"
+    ],
+    "tools": [
+      "Claude Code"
+    ]
+  },
+  "census": {
+    "spots": 15,
+    "plugins": 27,
+    "scenes": 15,
+    "content_files": 36,
+    "arcade_cabinets_ready": 4,
+    "source_lines": 34962,
+    "commits": 164
+  },
+  "tags": [
+    "character",
+    "art",
+    "ui",
+    "agent",
+    "infra",
+    "docs"
+  ],
+  "where_from": "pr",
+  "shots": [
+    {
+      "query": "at=47.5612,-122.3868",
+      "lat": null,
+      "lon": null,
+      "label": null,
+      "guessed": false,
+      "before": "before-1.webp",
+      "after": "after-1.webp",
+      "moving": "moving-1.webp",
+      "problems": {
+        "before": [],
+        "after": []
+      },
+      "via": {
+        "before": "link",
+        "after": "link"
+      }
+    },
+    {
+      "query": "at=47.5300,-122.4010",
+      "lat": null,
+      "lon": null,
+      "label": null,
+      "guessed": false,
+      "before": "before-2.webp",
+      "after": "after-2.webp",
+      "moving": "moving-2.webp",
+      "problems": {
+        "before": [],
+        "after": []
+      },
+      "via": {
+        "before": "link",
+        "after": "link"
+      }
+    }
+  ],
+  "camera": {
+    "viewport": {
+      "width": 1280,
+      "height": 768
+    },
+    "zoom": 3,
+    "build": {
+      "before": "production",
+      "after": "production"
+    },
+    "note": "stills lossless; moving loop half size. A development build only where that commit's ?at= hook worked nowhere else. via 'way': a build from before ?open= links, walked in by pressing {A} at the place's `way`."
+  },
+  "first_recorded_at": "2026-12-10T22:56:26.140Z",
+  "earlier": [],
+  "recorded_at": "2026-12-10T22:56:26.140Z",
+  "recorded_by": "https://github.com/gardeninsound/map/actions/runs/48667356681"
+}
