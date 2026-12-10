@@ -1,11 +1,12 @@
 // @vitest-environment jsdom
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { useState } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup } from '@testing-library/react';
 import { EMOTES } from '../content/emotes';
 import { DEFAULT_LOOK } from '../game/look';
 import type { Visitors } from '../game/plugins/visitors';
+import { earn } from '../game/badges';
 import { hitsRabbit, RabbitCorner, type CornerPanel } from './RabbitCorner';
 
 // jsdom has no canvas: your rabbit's picture is a stand-in, and sounds stay quiet
@@ -14,6 +15,7 @@ vi.mock('../game/look', async (orig) => ({
   dress: () => ({ down: [{ toDataURL: () => 'data:,' }] }),
 }));
 vi.mock('../city', async (orig) => ({ ...(await orig<typeof import('../city')>()), buildRabbit: () => ({}) }));
+vi.mock('../game/tokens', async (orig) => ({ ...(await orig<typeof import('../game/tokens')>()), tokenUrl: () => 'data:,' }));
 vi.mock('./sounds', () => ({ sounds: new Proxy({}, { get: () => () => {} }) }));
 
 afterEach(cleanup);
@@ -104,9 +106,28 @@ describe('the rabbit corner', () => {
     expect(v.hidden).toBe(true);
   });
 
-  it('walking alone: no SAY, no other rabbits, no pocket or burrow without a hunt', () => {
+  it('walking alone: no SAY, no other rabbits, no pocket without a hunt', () => {
     const { container } = render(<Corner visitors={null} />);
     expect(screen.queryByLabelText('Say something to other rabbits')).toBeNull();
-    expect(container.querySelector('.hud-visitors, .corner-pocket, .corner-burrow')).toBeNull();
+    expect(container.querySelector('.hud-visitors, .corner-pocket')).toBeNull();
+  });
+
+  it('BURROW shows the badges to earn, by kind, with a hint and progress', () => {
+    const { container } = render(<Corner visitors={null} />);
+    fireEvent.click(screen.getByLabelText('Your burrow: your badges'));
+    expect(screen.getByRole('region', { name: 'PLACES' })).toBeTruthy();
+    expect(screen.getByRole('region', { name: 'DOINGS' })).toBeTruthy();
+    expect(screen.queryByRole('region', { name: 'HUNTS' })).toBeNull(); // no hunt out
+    expect(screen.getByText(/Three voices call from the rocks off Alki\. 0\/3/)).toBeTruthy();
+    expect(container.querySelectorAll('.burrow-shelf li.is-earned').length).toBe(0);
+  });
+
+  it('earning a badge pops up "New badge!", and clicking it opens the burrow', () => {
+    render(<Corner visitors={null} />);
+    act(() => earn('cat-person'));
+    fireEvent.click(screen.getByRole('status'));
+    expect(screen.queryByRole('status')).toBeNull();
+    expect(screen.getByRole('group', { name: 'Your burrow' })).toBeTruthy();
+    expect(screen.getByText(/FOUND/)).toBeTruthy();
   });
 });

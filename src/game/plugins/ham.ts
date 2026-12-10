@@ -5,6 +5,7 @@ import { hamTick, newHam, type HamState } from '../ham';
 import { buildHam, type HamSprites } from '../sprites';
 import { sounds } from '../../ui/sounds';
 import { talk, type Action, type Actor } from '../actions';
+import { earn } from '../badges';
 
 /**
  * Ham the cat, around the hidden house on 45th Ave SW: saunters the street and the alley
@@ -61,10 +62,11 @@ export class Ham implements CityPlugin, Actor {
   /** seconds of hearts left over Ham, after pets */
   hearts = 0;
 
-  /** Pets: a purr and hearts floating up. */
+  /** Pets: a purr and hearts floating up (and the Cat Person badge, src/game/badges.ts). */
   pet() {
     this.hearts = 2.5;
     sounds.purr();
+    earn('cat-person');
   }
 
   update(dt: number, game: CityGame) {

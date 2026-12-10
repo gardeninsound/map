@@ -5,6 +5,7 @@ import { buildMermaid } from '../mermaidSprites';
 import { drawSpeech } from '../tinyFont';
 import type { Rowboat } from './rowboat';
 import { talk, type Action, type Actor } from '../actions';
+import { earnStep } from '../badges';
 
 
 export interface PlacedMermaid {
@@ -46,11 +47,12 @@ export class Mermaids implements CityPlugin, Actor {
     }
   }
 
-  /** {A} on a mermaid: her next catch phrase */
+  /** {A} on a mermaid: her next catch phrase (and a step toward the Mermaid Friend badge, src/game/badges.ts) */
   act(t: Target): Action | null {
     if (t.kind !== 'mermaid') return null;
     const p = t.data as PlacedMermaid;
-    return talk(p.m.name, mermaidChat(p.m, this.nextPhrase(p)), { portrait: this.portrait(p) });
+    const chat = talk(p.m.name, mermaidChat(p.m, this.nextPhrase(p)), { portrait: this.portrait(p) });
+    return { kind: 'do', run: () => earnStep('mermaid-friend', p.m.name.toLowerCase()), then: chat };
   }
 
   targets(): Target[] {

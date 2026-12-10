@@ -3,6 +3,7 @@ import { MAZE_CELLS, MAZE_NAME, MAZE_NW, MAZE_SEED, mazeHint, mazeMiddle } from 
 import { sounds } from '../../ui/sounds';
 import { makeMaze, type Maze } from '../maze';
 import { talk, type Action, type Actor } from '../actions';
+import { earn } from '../badges';
 
 
 
@@ -51,9 +52,9 @@ export class ForestMaze implements CityPlugin, Actor {
     });
   }
 
-  /** {A} at the fairy ring in the middle */
+  /** {A} at the fairy ring in the middle (and its badge, src/game/badges.ts) */
   act(t: Target): Action | null {
-    return t.kind === 'maze' ? talk(mazeMiddle.label.name, mazeMiddle.lines) : null;
+    return t.kind === 'maze' ? { kind: 'do', run: () => earn('fairy-ring'), then: talk(mazeMiddle.label.name, mazeMiddle.lines) } : null;
   }
 
   targets(): Target[] {

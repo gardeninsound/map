@@ -1,10 +1,11 @@
 /**
- * Words for your burrow (src/ui/BurrowPanel.tsx): the shelf where a badge for every finished hunt stays.
+ * Words for your burrow (src/ui/BurrowPanel.tsx): the shelves where your badges stay (hunts here; the other
+ * badges' words are in src/content/badges.ts).
  * DRAFTS, Mike's to rewrite.
  */
 export const BURROW = {
   title: 'YOUR BURROW',
-  intro: 'Finish a hunt and its badge goes on this shelf. It stays here after the hunt is over.',
+  intro: 'Your badges: for hunts you finish, places you find and things you do. They stay here for keeps.',
   /** under a badge you earned: "DEC 2026" goes after it */
   earned: 'FOUND',
   on: 'ON NOW: SEE YOUR POCKET',
