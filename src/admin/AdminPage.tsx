@@ -10,13 +10,11 @@ import { locations } from '../content/locations';
 import {
   ageLabel,
   checkOf,
-  daily,
   lastDays,
   nameOf,
   otherIssues,
   pullOf,
   spotsTodo,
-  sumDays,
   totals,
   waitersFor,
   wishesOf,
@@ -71,6 +69,40 @@ export function AdminPage({ stats, traffic, board, wishes, letter, github }: { s
       </header>
       <AdminNav />
 
+      <section className="admin-card" aria-labelledby="visitors">
+        <h2 id="visitors">Visitors</h2>
+        {counts.state === 'loading' && <p className="admin-quiet">Counting…</p>}
+        {counts.state === 'error' && <p className="admin-quiet">Couldn't read the counts ({counts.message}).</p>}
+        {counts.state === 'ok' && <Visitors s={counts.data} />}
+        {site.state === 'error' && <p className="admin-quiet">Couldn't read where they came from ({site.message}).</p>}
+        {site.state === 'ok' && <CameFrom t={site.data} />}
+      </section>
+
+      <section className="admin-card" aria-labelledby="open">
+        <h2 id="open">To do</h2>
+        <h3>For Mike</h3>
+        <ul className="admin-list">
+          <li>
+            <b>Pins to confirm:</b> {todo.unconfirmed.length ? todo.unconfirmed.join(', ') : 'none'}
+          </li>
+          <li>
+            <b>Spots still "coming soon":</b> {todo.comingSoon.length ? todo.comingSoon.join(', ') : 'none'}
+          </li>
+        </ul>
+        <h3>Wishes waiting in the idea box</h3>
+        {issues.state === 'loading' && <p className="admin-quiet">Asking GitHub…</p>}
+        {issues.state === 'error' && <p className="admin-quiet">Couldn't read them ({issues.message}).</p>}
+        <p className="admin-quiet admin-why">✉ under a wish: who asked to hear when it's built. When it's closed as done, you both get an email with their addresses, and they're forgotten here.</p>
+        {issues.state === 'ok' && <WishItems wishes={wishesOf(issues.data, now)} waiting={waiting} />}
+        {waiting.error && <p className="admin-quiet">Couldn't read who's waiting to hear back ({waiting.error}).</p>}
+        {issues.state === 'ok' && otherIssues(issues.data, now).length > 0 && (
+          <>
+            <h3>Other open issues</h3>
+            <Items list={otherIssues(issues.data, now)} none="" />
+          </>
+        )}
+      </section>
+
       <section className="admin-card" aria-labelledby="board">
         <h2 id="board">On the island now</h2>
         <p className="admin-quiet admin-why">The notice board: what's on, by date. It shows on the title screen and the crier calls it out on the map.</p>
@@ -91,21 +123,6 @@ export function AdminPage({ stats, traffic, board, wishes, letter, github }: { s
         <LetterList url={letter} />
       </section>
 
-      <section className="admin-card" aria-labelledby="visitors">
-        <h2 id="visitors">Visitors</h2>
-        {counts.state === 'loading' && <p className="admin-quiet">Counting…</p>}
-        {counts.state === 'error' && <p className="admin-quiet">Couldn't read the counts ({counts.message}).</p>}
-        {counts.state === 'ok' && <Visitors s={counts.data} />}
-      </section>
-
-      <section className="admin-card" aria-labelledby="traffic">
-        <h2 id="traffic">The whole site (Cloudflare)</h2>
-        <p className="admin-quiet admin-why">Everyone who loads gardeninsound.website, including those who never press start.</p>
-        {site.state === 'loading' && <p className="admin-quiet">Asking Cloudflare…</p>}
-        {site.state === 'error' && <p className="admin-quiet">Couldn't read it ({site.message}).</p>}
-        {site.state === 'ok' && <SiteTraffic t={site.data} today={counts.state === 'ok' ? counts.data.today : site.data.generated_at.slice(0, 10)} />}
-      </section>
-
       <section className="admin-card" aria-labelledby="prs">
         <h2 id="prs">Pull requests</h2>
         {pulls.state === 'loading' && <p className="admin-quiet">Asking GitHub…</p>}
@@ -113,30 +130,6 @@ export function AdminPage({ stats, traffic, board, wishes, letter, github }: { s
         {pulls.state === 'ok' && (pulls.data.length ? <Pulls list={pulls.data} /> : <p className="admin-quiet">None open. Everything's live.</p>)}
       </section>
 
-      <section className="admin-card" aria-labelledby="open">
-        <h2 id="open">Open items</h2>
-        <h3>Wishes waiting in the idea box</h3>
-        {issues.state === 'loading' && <p className="admin-quiet">Asking GitHub…</p>}
-        {issues.state === 'error' && <p className="admin-quiet">Couldn't read them ({issues.message}).</p>}
-        <p className="admin-quiet admin-why">✉ under a wish: who asked to hear when it's built. When it's closed as done, you both get an email with their addresses, and they're forgotten here.</p>
-        {issues.state === 'ok' && <WishItems wishes={wishesOf(issues.data, now)} waiting={waiting} />}
-        {waiting.error && <p className="admin-quiet">Couldn't read who's waiting to hear back ({waiting.error}).</p>}
-        <h3>For Mike</h3>
-        <ul className="admin-list">
-          <li>
-            <b>Pins to confirm:</b> {todo.unconfirmed.length ? todo.unconfirmed.join(', ') : 'none'}
-          </li>
-          <li>
-            <b>Spots still "coming soon":</b> {todo.comingSoon.length ? todo.comingSoon.join(', ') : 'none'}
-          </li>
-        </ul>
-        {issues.state === 'ok' && otherIssues(issues.data, now).length > 0 && (
-          <>
-            <h3>Other open issues</h3>
-            <Items list={otherIssues(issues.data, now)} none="" />
-          </>
-        )}
-      </section>
 
       <footer className="story-foot">
         Only Mike and Jim can open this page (Cloudflare Access). Counts are anonymous, per day, from the live site (relay/README.md). <a href={import.meta.env.BASE_URL}>Back to the map →</a> ·{' '}
@@ -250,43 +243,23 @@ function VisitBars({ s }: { s: Stats }) {
   return <Bars days={days.map((d) => ({ day: d.day, n: d.visits }))} say={(i) => `${days[i]!.day}: ${days[i]!.visits} visits, ${days[i]!.peak} at once`} />;
 }
 
-function SiteTraffic({ t, today }: { t: Traffic; today: string }) {
-  const zone = 'days' in t.zone ? t.zone.days : null;
-  const web = 'days' in t.web ? t.web : null;
+/**
+ * Where visitors came from, from Cloudflare Web Analytics (a script in real browsers, no cookies). Its visitor
+ * counts aren't shown: Cloudflare's whole-site numbers count bots and crawlers too, so they ran far above the
+ * relay's own (the tiles above).
+ */
+function CameFrom({ t }: { t: Traffic }) {
+  if (!('days' in t.web)) return <p className="admin-quiet">Where they came from: {t.web.error}</p>;
+  const web = t.web;
   return (
     <>
-      {zone ? (
-        <>
-          <div className="admin-tiles">
-            <Tile n={sumDays(zone, today, 7, (d) => d.visitors)} label="visitors, last 7 days" />
-            <Tile n={sumDays(zone, today, 7, (d) => d.pageViews)} label="page views, last 7 days" />
-            <Tile n={sumDays(zone, today, 30, (d) => d.visitors)} label="visitors, last 30 days" />
-          </div>
-          <h3>Visitors a day, last 30 days</h3>
-          <Bars
-            days={daily(zone, today, 30, (d) => d.visitors)}
-            say={(i) => {
-              const day = daily(zone, today, 30, (d) => d.visitors)[i]!.day;
-              const z = zone.find((d) => d.day === day);
-              return `${day}: ${z?.visitors ?? 0} visitors, ${z?.pageViews ?? 0} page views`;
-            }}
-          />
-          <p className="admin-quiet admin-why">Cloudflare counts a visitor once a day per device, and its days are UTC.</p>
-        </>
-      ) : (
-        <p className="admin-quiet">Visitors: {(t.zone as { error: string }).error}</p>
-      )}
-      {web ? (
-        <div className="admin-ranks">
-          <Rank title="Where they came from" list={web.referrers} />
-          <Rank title="Pages" list={web.pages} />
-          <Rank title="Countries" list={web.countries} />
-          <Rank title="Devices" list={web.devices} />
-        </div>
-      ) : (
-        <p className="admin-quiet">Where they came from: {(t.web as { error: string }).error}</p>
-      )}
-      {web && <p className="admin-quiet admin-why">Last 7 days, by visits, from Cloudflare Web Analytics (no cookies).</p>}
+      <div className="admin-ranks">
+        <Rank title="Where they came from" list={web.referrers} />
+        <Rank title="Pages" list={web.pages} />
+        <Rank title="Countries" list={web.countries} />
+        <Rank title="Devices" list={web.devices} />
+      </div>
+      <p className="admin-quiet admin-why">Last 7 days, by visits, from Cloudflare Web Analytics.</p>
     </>
   );
 }

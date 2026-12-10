@@ -104,15 +104,6 @@ export function nameOf(key: string, names: Names): string {
   return key.replace(/[:_-]/g, ' ');
 }
 
-/** one bar a day for the last `n` days up to `today`, oldest first, zero where a day has nothing */
-export function daily<T extends { day: string }>(rows: T[], today: string, n: number, value: (r: T) => number): { day: string; n: number }[] {
-  const by = new Map(rows.map((r) => [r.day, value(r)]));
-  return Array.from({ length: n }, (_, i) => addDays(today, i - n + 1)).map((day) => ({ day, n: by.get(day) ?? 0 }));
-}
-/** a sum over the last `n` days up to `today` */
-export const sumDays = <T extends { day: string }>(rows: T[], today: string, n: number, value: (r: T) => number) =>
-  daily(rows, today, n, value).reduce((a, d) => a + d.n, 0);
-
 // --- Cloudflare (relay/src/traffic.ts) -------------------------------------------------------
 
 export type { Traffic, TrafficDay, BeaconDay, Ranked } from '../../relay/src/traffic';
@@ -267,13 +258,12 @@ export function switchWords(s: Switch | undefined, byDefault: string, now: numbe
 
 /** the cards, in page order: each card's h2 id and its short name in the contents */
 export const SECTIONS = [
+  { id: 'visitors', label: 'Visitors' },
+  { id: 'open', label: 'To do' },
   { id: 'board', label: 'Notice board' },
   { id: 'switches', label: 'Switches' },
   { id: 'letter', label: 'The list' },
-  { id: 'visitors', label: 'Visitors' },
-  { id: 'traffic', label: 'Whole site' },
   { id: 'prs', label: 'Pull requests' },
-  { id: 'open', label: 'Open items' },
 ] as const;
 
 /**
