@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { HUNTS, endsWords, type Hunt } from '../content/hunts';
-import { HUNT_FINDS, daysLeft, foundLines, huntOn, progress } from './hunt';
+import { APART, CLEAR, HUNT_FINDS, around, clearSpot, daysLeft, foundLines, huntOn, progress } from './hunt';
 import { mergePockets, readPocket, thingId } from './pocket';
 import landmarks from '../city/world/landmarksData.json';
 import { locations } from '../content/locations';
@@ -84,5 +84,27 @@ describe('the pocket', () => {
 
   it('two pockets merge: everything in either, at its first finding', () => {
     expect(mergePockets({ 'h:a': '2026-12-02' }, { 'h:a': '2026-12-01', 'h:b': '2026-12-03' })).toEqual({ 'h:a': '2026-12-01', 'h:b': '2026-12-03' });
+  });
+});
+
+describe('where a find goes', () => {
+  it('around a point: the point, then a step further out each way; from a distance skips the point', () => {
+    expect(around({ x: 0, y: 0 })[0]).toEqual({ x: 0, y: 0 });
+    expect(around({ x: 0, y: 0 }, 1.6)[0]).toEqual({ x: 1.6, y: 0 });
+    expect(around({ x: 0, y: 0 }, 1.6)).toHaveLength(12);
+  });
+
+  it('keeps clear of other things to press {A} on and of the other finds; a crowded corner still gets one', () => {
+    const busker = { x: 0, y: 1 };
+    const spots = around({ x: 0, y: 0 });
+    const p = clearSpot(spots, [busker], [])!;
+    expect(Math.hypot(p.x - busker.x, p.y - busker.y)).toBeGreaterThanOrEqual(CLEAR);
+    const lastFind = { x: 1.6, y: 0 };
+    const q = clearSpot(spots, [busker], [lastFind])!;
+    expect(Math.hypot(q.x - lastFind.x, q.y - lastFind.y)).toBeGreaterThanOrEqual(APART);
+    expect(clearSpot([{ x: 0, y: 0 }], [{ x: 0, y: 0 }], [])).toEqual({ x: 0, y: 0 });
+    expect(clearSpot([], [], [])).toBeNull();
+    // walkable ground found from inside a building can be the next street over: never that far from home
+    expect(clearSpot([{ x: 9, y: 0 }, { x: 0, y: 3 }], [], [], { x: 0, y: 0 })).toEqual({ x: 0, y: 3 });
   });
 });

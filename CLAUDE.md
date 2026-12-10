@@ -53,6 +53,9 @@ Sibling projects: `../bearisland` (first attempt, scrollytelling) and `../bearis
 - `npm run audit [-- N]` — with `npm run dev` up (set `MAP_URL` if Vite isn't on 5173): renders
   every chunk at `?audit` and counts road-drawing glitches (slivers walled in by road, loose road
   fragments; detailed places skipped), writes `screenshots/audit/audit.json` + shots of the N biggest.
+- `npm run hunt:walk` — with `npm run dev` up: plays the hunt `?hunt` shows from start to finish in Chrome like a visitor
+  (stands at each glint, {A}, reads every line, checks the pocket), prints each find, the gap to the last and anything
+  else within reach; shots in `screenshots/hunt-walk/`. Run it before switching a hunt on (`scripts/hunt-walk.mjs`).
 - `node scripts/make-lemon.mjs` — traces the art-spot lemon + shadow from `data/source/lemon-photo.png`
   → `src/game/lemon.ts` (ASCII grid, ripe + unripe palettes)
 - `node scripts/make-portrait.mjs` — Mike's tintype → 40×40 pixel portrait
