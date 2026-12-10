@@ -1,0 +1,168 @@
+{
+  "schema": 1,
+  "kind": "change",
+  "sha": "064c278e61e7660d5b2261d7f982b1e72b7516c8",
+  "parent": "0f0f5fd49dbdeeec5173efe2ac9410ac28bce654",
+  "pr": 131,
+  "title": "The SAY fan (?fan): Q opens the emotes in a ring around your rabbit",
+  "url": "https://github.com/gardeninsound/map/pull/131",
+  "merged_at": "2026-12-10T19:22:22Z",
+  "body": "With `?fan` on the address, Q (or SAY, or the ♥ on touch) opens the emotes in a ring around your rabbit, on the map, instead of the panel in the corner. Each one is always in the same place: HI! on top, BYE! below, OVER HERE! up and right. Q then a direction says it, and two arrows at once pick a diagonal. {A} says the ♥ on the rabbit, and {B} or Q again puts it away. On touch you tap one. The rabbit doesn't walk while the ring is open on a keyboard.\n\nWithout `?fan` nothing changes, and Q does nothing. Try it at /?at=arcade&fan.\n\n- Layout and keys: `src/game/sayFan.ts`, with tests (every slot is a real emote, keys → direction, the ring grows with the zoom)\n- The ring: `src/ui/SayFan.tsx`, drawn from App next to the rabbit corner\n- Checked in Chrome on a laptop and a phone-sized touch screen\n\n## Story\n\nIdea: Make talking to other rabbits easier: a key for it, and the choices fanned out around your rabbit\nWhere: /?at=arcade&fan\nTags: behind-the-scenes\nAsked vs made: Jim asked for a talk key and for the say options to fan out around the rabbit, behind ?fan. Made Q and an 8-way ring plus the ♥ in the middle\nMike:\nNote: The emotes' words are unchanged. Quick replies and showing who's talking come next.",
+  "authors": [
+    {
+      "login": "vlandham"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "6171ac6cbad032219264164dd04ab31d02b956cf",
+      "message": "The SAY fan (?fan): Q opens the emotes in a ring around your rabbit; a direction says one\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-10T19:19:54Z"
+    }
+  ],
+  "files": [
+    {
+      "path": "src/App.tsx",
+      "status": "M",
+      "additions": 17,
+      "deletions": 2
+    },
+    {
+      "path": "src/game/sayFan.test.ts",
+      "status": "A",
+      "additions": 45,
+      "deletions": 0
+    },
+    {
+      "path": "src/game/sayFan.ts",
+      "status": "A",
+      "additions": 61,
+      "deletions": 0
+    },
+    {
+      "path": "src/styles.css",
+      "status": "M",
+      "additions": 16,
+      "deletions": 0
+    },
+    {
+      "path": "src/ui/CLAUDE.md",
+      "status": "M",
+      "additions": 4,
+      "deletions": 0
+    },
+    {
+      "path": "src/ui/RabbitCorner.tsx",
+      "status": "M",
+      "additions": 5,
+      "deletions": 3
+    },
+    {
+      "path": "src/ui/SayFan.tsx",
+      "status": "A",
+      "additions": 115,
+      "deletions": 0
+    }
+  ],
+  "additions": 263,
+  "deletions": 5,
+  "areas": [
+    "characters & map life",
+    "ui"
+  ],
+  "branch": "say-fan",
+  "opened_at": "2026-12-10T19:19:58Z",
+  "merged_by": "vlandham",
+  "summary": "With `?fan` on the address, Q (or SAY, or the ♥ on touch) opens the emotes in a ring around your rabbit, on the map, instead of the panel in the corner. Each one is always in the same place: HI! on top, BYE! below, OVER HERE! up and right. Q then a direction says it, and two arrows at once pick a diagonal. {A} says the ♥ on the rabbit, and {B} or Q again puts it away. On touch you tap one. The rabbit doesn't walk while the ring is open on a keyboard.\n\nWithout `?fan` nothing changes, and Q does nothing. Try it at /?at=arcade&fan.\n\n- Layout and keys: `src/game/sayFan.ts`, with tests (every slot is a real emote, keys → direction, the ring grows with the zoom)\n- The ring: `src/ui/SayFan.tsx`, drawn from App next to the rabbit corner\n- Checked in Chrome on a laptop and a phone-sized touch screen",
+  "story": {
+    "ideas": [],
+    "where": [],
+    "askedVsMade": "Jim asked for a talk key and for the say options to fan out around the rabbit, behind ?fan. Made Q and an 8-way ring plus the ♥ in the middle",
+    "mike": null,
+    "note": "The emotes' words are unchanged. Quick replies and showing who's talking come next.",
+    "shots": true,
+    "tags": [
+      [
+        "+",
+        "behind-the-scenes"
+      ]
+    ],
+    "present": true,
+    "whereSaid": true
+  },
+  "ideas": [],
+  "requested_reviewers": [],
+  "reviews": [],
+  "labels": [],
+  "discussion": [
+    {
+      "at": "2026-12-10T19:20:18Z",
+      "by": "github-actions[bot]",
+      "body": "**Preview** · updated for 6171ac6 (ready when the Preview check is green)\nhttps://pr-131-garden-preview.gardeninsound.workers.dev\n\ncharacter · ui · behind-the-scenes · 7 files, +263 −5\n\n<sub>A full copy of the site: the other rabbits are the real ones, and the idea box files real issues (marked `[preview pr-131]`). Edit the description and this comment follows.</sub>\n",
+      "bot": true
+    }
+  ],
+  "preview_url": null,
+  "days_open": 0,
+  "made_with": {
+    "coauthors": [
+      "Claude Opus 5.5"
+    ],
+    "tools": [
+      "Claude Code"
+    ]
+  },
+  "census": {
+    "spots": 15,
+    "plugins": 26,
+    "scenes": 13,
+    "content_files": 35,
+    "arcade_cabinets_ready": 4,
+    "source_lines": 33384,
+    "commits": 151
+  },
+  "tags": [
+    "character",
+    "ui",
+    "behind-the-scenes"
+  ],
+  "where_from": "guessed",
+  "shots": [
+    {
+      "query": "at=47.5612,-122.3868",
+      "lat": 47.5612,
+      "lon": -122.3868,
+      "label": "the Junction, where everyone starts",
+      "guessed": true,
+      "before": "before-1.webp",
+      "after": "after-1.webp",
+      "moving": "moving-1.webp",
+      "problems": {
+        "before": [],
+        "after": []
+      },
+      "via": {
+        "before": "link",
+        "after": "link"
+      }
+    }
+  ],
+  "camera": {
+    "viewport": {
+      "width": 1280,
+      "height": 768
+    },
+    "zoom": 3,
+    "build": {
+      "before": "production",
+      "after": "production"
+    },
+    "note": "stills lossless; moving loop half size. A development build only where that commit's ?at= hook worked nowhere else. via 'way': a build from before ?open= links, walked in by pressing {A} at the place's `way`."
+  },
+  "first_recorded_at": "2026-12-10T19:23:29.371Z",
+  "earlier": [],
+  "recorded_at": "2026-12-10T19:23:29.371Z",
+  "recorded_by": "https://github.com/gardeninsound/map/actions/runs/48627336030"
+}

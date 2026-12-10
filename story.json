@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T18:50:04.438Z",
+  "generated_at": "2026-12-10T19:23:52.690Z",
   "changes": [
     {
       "pr": null,
@@ -6783,6 +6783,56 @@
         "arcade_cabinets_ready": 4,
         "source_lines": 33146,
         "commits": 150
+      }
+    },
+    {
+      "pr": 131,
+      "sha": "064c278e61e7660d5b2261d7f982b1e72b7516c8",
+      "title": "The SAY fan (?fan): Q opens the emotes in a ring around your rabbit",
+      "url": "https://github.com/gardeninsound/map/pull/131",
+      "merged_at": "2026-12-10T19:22:22Z",
+      "dir": "changes/2026-12-10-pr131-the-say-fan-fan-q-opens-the-emotes-in-a",
+      "ideas": [],
+      "summary": "With `?fan` on the address, Q (or SAY, or the ♥ on touch) opens the emotes in a ring around your rabbit, on the map, instead of the panel in the corner. Each one is always in the same place: HI! on top, BYE! below, OVER HERE! up and right. Q then a direction says it, and two arrows at once pick a diagonal. {A} says the ♥ on the rabbit, and {B} or Q again puts it away. On touch you tap one. The rabbit doesn't walk while the ring is open on a keyboard.\n\nWithout `?fan` nothing changes, and Q does nothing. Try it at /?at=arcade&fan.\n\n- Layout and keys: `src/game/sayFan.ts`, with tests (every slot is a real emote, keys → direction, the ring grows with the zoom)\n- The ring: `src/ui/SayFan.tsx`, drawn from App next to the rabbit corner\n- Checked in Chrome on a laptop and a phone-sized touch screen",
+      "story": {
+        "askedVsMade": "Jim asked for a talk key and for the say options to fan out around the rabbit, behind ?fan. Made Q and an 8-way ring plus the ♥ in the middle",
+        "mike": null,
+        "note": "The emotes' words are unchanged. Quick replies and showing who's talking come next."
+      },
+      "authors": [
+        "Jim"
+      ],
+      "files": 7,
+      "additions": 263,
+      "deletions": 5,
+      "areas": [
+        "characters & map life",
+        "ui"
+      ],
+      "tags": [
+        "character",
+        "ui",
+        "behind-the-scenes"
+      ],
+      "shots": [
+        {
+          "query": "at=47.5612,-122.3868",
+          "lat": 47.5612,
+          "lon": -122.3868,
+          "label": "the Junction, where everyone starts",
+          "before": "changes/2026-12-10-pr131-the-say-fan-fan-q-opens-the-emotes-in-a/before-1.webp",
+          "after": "changes/2026-12-10-pr131-the-say-fan-fan-q-opens-the-emotes-in-a/after-1.webp",
+          "moving": "changes/2026-12-10-pr131-the-say-fan-fan-q-opens-the-emotes-in-a/moving-1.webp"
+        }
+      ],
+      "census": {
+        "spots": 15,
+        "plugins": 26,
+        "scenes": 13,
+        "content_files": 35,
+        "arcade_cabinets_ready": 4,
+        "source_lines": 33384,
+        "commits": 151
       }
     }
   ],
