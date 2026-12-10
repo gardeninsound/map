@@ -1,4 +1,4 @@
-import { rng, Tile, type CityGame, type CityPlugin, type DrawContext, type Target, type Vec } from '../../city';
+import { groundShadow, rng, Tile, type CityGame, type CityPlugin, type DrawContext, type Target, type Vec } from '../../city';
 import { ponies, PONY_MEADOW, ponyLabel, type Pony } from '../../content/ponies';
 import { newPony, ponyTick, type PonyState } from '../ponies';
 import { buildPony, type PonySprites } from '../ponySprites';
@@ -68,8 +68,7 @@ export class Ponies implements CityPlugin, Actor {
       d.push({
         y: h.s.pos.y,
         draw: () => {
-          ctx.fillStyle = 'rgba(0,0,0,0.2)';
-          ctx.fillRect(p.x - 8, p.y + 1, 16, 2);
+          groundShadow(ctx, p.x, p.y, 16);
           ctx.drawImage(img, p.x - 10, p.y - 15);
         },
       });

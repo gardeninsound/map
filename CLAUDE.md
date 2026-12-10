@@ -21,6 +21,7 @@ Sibling projects: `../bearisland` (first attempt, scrollytelling) and `../bearis
 
 - `npm run dev` → http://localhost:5173/
 - `npm test` · `npm run build` (tsc + vite) — both must be green before committing (and in CI on every PR, see Git workflow)
+  (tests run in Node, ~2 s; a test that needs a browser — DOM, localStorage, React — starts with `// @vitest-environment jsdom`)
 - `npm run smoke` (after `npm run build`) — the built site in a real browser via Playwright: title, `?at=arcade` to
   the Duck Arcade, opens + closes every playable cabinet; fails on any page error, console error or 404
   (`scripts/smoke.mjs`; failure shot in `screenshots/smoke/`). Uses your Chrome locally, Chromium in CI.
@@ -149,7 +150,7 @@ root file only for new commands, workflow, conventions or a new area.
   relay's counts (`relay/README.md`, "Counts"), open PRs with their Check and preview, wishes waiting, pins to confirm and
   spots still "coming soon", who's waiting to hear when their wish is built (under each wish; `wish/CLAUDE.md`), the newsletter list with its CSV download (`wish/CLAUDE.md`), the **notice board** editor ("On the island now": what's on, by date; shown on the title screen
   and called out by the crier on the map, `src/ui/CLAUDE.md`), and **switches** (features on or off by date without a deploy, kept beside the board; rules in `relay/src/switches.ts`, which features have one in `src/net/switches.ts`; `?on=key` / `?off=key` on the site beat them). Mike and Jim only (Cloudflare Access; its numbers at `/admin/api/`, `relay/README.md`, "Admin access"). `?stats=` / `?traffic=` / `?board=` / `?wishes=` / `?letter=` / `?gh=` point it elsewhere; words for count keys in
-  `nameOf` (`model.ts`, tested); covered by the smoke test on made-up data.
+  `nameOf` (`model.ts`, tested); every call goes through `adminFetch` (`src/admin/api.ts`, so errors read the same); covered by the smoke test on made-up data.
 
 ## Conventions
 

@@ -74,8 +74,9 @@ const GRID = ['....kk....', '...kwwk...', /* …every row the same width */];
 const img = gridToCanvas(GRID, { k: INK, w: '#ffffff' /* one char per colour */ }); // gridToCanvas(g, colors, true) mirrors it
 ```
 
-Outline in `INK`, two frames for a walk or flap, a small shadow (`rgba(0,0,0,0.2)`, 2 px tall)
-under the feet. A walking character is about 16×16 px (the rabbit), a big one 20–24 px. Text on
+Outline in `INK`, two frames for a walk or flap, a small shadow under the feet (`groundShadow(ctx, x, y, width)`, then
+`drawStanding(ctx, img, x, y)` for the sprite, both from `src/city`). Every grid's rows are the same width and every
+letter is in its palette: `src/game/pixelArt.test.ts` builds every sprite and checks (add your builder to it). A walking character is about 16×16 px (the rabbit), a big one 20–24 px. Text on
 the map uses the 3×5 pixel font: `drawSpeech(ctx, x, y, 'TEXT', INK)` for a speech bubble,
 `drawTiny` / `tinyWidth` for a label (letters, digits, space, `! ? : . -`), from `src/game/tinyFont.ts`.
 Dialog boxes and big text are the app's job (Press Start 2P).
@@ -106,7 +107,7 @@ export const HERON = { name: 'Gerald the heron', at: { lat: 47.5797, lon: -122.4
   lines: ['…', '(Gerald does not look at you. Gerald is fishing.)'] };
 
 // src/game/plugins/heron.ts
-import { gridToCanvas, INK, type CityGame, type CityPlugin, type DrawContext, type Target, type Vec } from '../../city';
+import { drawStanding, gridToCanvas, groundShadow, INK, type CityGame, type CityPlugin, type DrawContext, type Target, type Vec } from '../../city';
 import { HERON } from '../../content/heron';
 import { talk, type Action, type Actor } from '../actions';
 
@@ -123,7 +124,7 @@ export class Heron implements CityPlugin, Actor {
     const s = d.toScreen(this.at);
     if (!d.onScreen(s, 16)) return;
     const img = (this.img ??= gridToCanvas(GRID, { k: INK, g: '#8a96a8', w: '#f3efe4' }));
-    d.push({ y: this.at.y, draw: () => d.ctx.drawImage(img, Math.round(s.x) - 4, Math.round(s.y) - 8) });
+    d.push({ y: this.at.y, draw: () => { groundShadow(d.ctx, s.x, s.y, 6); drawStanding(d.ctx, img, Math.round(s.x), Math.round(s.y)); } });
   }
 }
 // src/game/plugins/index.ts, in createIsland:   heron: new Heron(),

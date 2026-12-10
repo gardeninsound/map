@@ -326,6 +326,18 @@ export function buildBikeRabbit(scarf?: string): Walker {
   };
 }
 
+/** how dark a ground shadow is: one value, so everyone on the map casts the same shadow */
+export const SHADOW = 'rgba(0,0,0,0.2)';
+
+/**
+ * The little shadow under someone standing at screen point (x, y): `w` px wide, 2 tall, just under their
+ * feet. Draw it first, then the sprite (`drawStanding`), inside the same `d.push`.
+ */
+export function groundShadow(ctx: CanvasRenderingContext2D, x: number, y: number, w: number) {
+  ctx.fillStyle = SHADOW;
+  ctx.fillRect(x - w / 2, y + 1, w, 2);
+}
+
 /** Draw a walker frame standing at screen point (x, y): centred, feet (or wheels) on the spot. */
 export function drawStanding(ctx: CanvasRenderingContext2D, img: HTMLCanvasElement, x: number, y: number) {
   ctx.drawImage(img, x - (img.width >> 1), y - img.height + 2);

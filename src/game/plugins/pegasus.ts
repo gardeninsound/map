@@ -1,4 +1,4 @@
-import type { CityGame, CityPlugin, DrawContext, Vec } from '../../city';
+import { groundShadow, type CityGame, type CityPlugin, type DrawContext, type Vec } from '../../city';
 import { INK } from '../../city';
 import { PEGASUS_HOME, pegasusHellos } from '../../content/pegasus';
 import { sounds } from '../../ui/sounds';
@@ -62,8 +62,7 @@ export class Pegasus implements CityPlugin {
       y: flying ? Infinity : s.pos.y,
       draw: () => {
         const w = alt > 30 ? 8 : 14;
-        ctx.fillStyle = 'rgba(0,0,0,0.2)';
-        ctx.fillRect(p.x - w / 2, p.y + 1, w, 2);
+        groundShadow(ctx, p.x, p.y, w);
         let img: HTMLCanvasElement;
         if (flying) img = sprites.fly[s.facing][Math.floor(time * 7) % 2];
         else if (s.phase === 'out') img = sprites.walk[s.facing][Math.floor(time * 6) % 2];

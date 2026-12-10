@@ -1,4 +1,4 @@
-import { buildPerson, hash, INK, noteCanvases, type CityGame, type CityPlugin, type DrawContext, type Npc, type Walker } from '../../city';
+import { groundShadow, buildPerson, hash, INK, noteCanvases, type CityGame, type CityPlugin, type DrawContext, type Npc, type Walker } from '../../city';
 import { buskerVoice } from '../../content/neighbors';
 import { BuskerMusic } from '../busker';
 
@@ -60,8 +60,7 @@ export class Busker implements CityPlugin {
     d.push({
       y: b.pos.y,
       draw: () => {
-        ctx.fillStyle = 'rgba(0,0,0,0.22)';
-        ctx.fillRect(s.x - 7, s.y + 1, 14, 2);
+        groundShadow(ctx, s.x, s.y, 14);
         ctx.drawImage(this.sprite[b.facing][b.talking ? 0 : frame], s.x - 8 + rock, s.y - 15);
         // keyboard on its stand, in front of them
         ctx.fillStyle = INK;
