@@ -40,6 +40,8 @@ first, then `src/styles.css` (title, scenes, spots).
   `REPLIES`, `src/content/emotes.ts`): a rabbit within `REPLY_RANGE` says something and a lavender chip under your rabbit offers the
   answer for `REPLY_TIME` s; tap it, or {A} when nothing but rabbits is nearby (a door or a lemon keeps {A}). No chip for an answer
   to what you just said, so two rabbits never get stuck saying HI! back and forth.
+  **Who's talking** (also `?fan`; `tagAlpha` in `src/game/visitors.ts`, tested; drawn by the Visitors plugin): a rabbit that says
+  something shows its name tag for `TALK_NAME_TIME` s wherever it is on screen, not just within `NAME_RANGE`, fading at the end.
 - `LookPicker.tsx` — the LOOK panel: fur, scarf and hat for your rabbit (rules in `src/game/look.ts`), each hat previewed on your rabbit.
 - **`?open=` links** (`openLink.ts`, pure + tested; App acts on them through the same paths {A} takes): `?open=crow` /
   `garden` / `sundrop` (walks up and presses {A}: a plugin's id from `src/game/plugins/index.ts` → that plugin's own target, else

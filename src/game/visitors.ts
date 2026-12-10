@@ -137,6 +137,24 @@ export function decodeEmote(d: unknown): number | null {
 /** How long an emote bubble stays up, seconds. */
 export const EMOTE_TIME = 2.5;
 
+/** Name tags show on rabbits within this many tiles of yours. */
+export const NAME_RANGE = 3.5;
+/** Who's talking (`?fan`): a rabbit that says something shows its name tag this long (s), wherever it is on screen. */
+export const TALK_NAME_TIME = EMOTE_TIME + 1.5;
+/** ...fading over its last part (s) */
+const TALK_NAME_FADE = 0.5;
+
+/**
+ * How strongly to draw a rabbit's name tag (0 = not at all): always when it's close to yours; with
+ * `talkNames`, also for a while after it says something (`sinceSaid` s ago; null if it hasn't), so you can
+ * tell who said what across a crowd.
+ */
+export function tagAlpha(dist: number, sinceSaid: number | null, talkNames: boolean): number {
+  if (dist < NAME_RANGE) return 1;
+  if (!talkNames || sinceSaid === null || sinceSaid < 0 || sinceSaid >= TALK_NAME_TIME) return 0;
+  return Math.min(1, (TALK_NAME_TIME - sinceSaid) / TALK_NAME_FADE);
+}
+
 /**
  * A token bucket: `burst` at once, then one more every `every` seconds. Used to cap the
  * emotes you send (the relay is metered) and the ones shown from each other rabbit (a

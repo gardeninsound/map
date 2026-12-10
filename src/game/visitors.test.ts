@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { EMOTES, SCARF_NAMES } from '../content/emotes';
-import { MY_SCARF, PRESENCE, RateLimit, SCARVES, SEND_INTERVAL, decode, decodeEmote, easeVisitor, encode, newVisitor, presence, rabbitName, scarfFor, sendLimit, shouldSend, stackBubbles, type RabbitState } from './visitors';
+import { MY_SCARF, PRESENCE, RateLimit, SCARVES, SEND_INTERVAL, decode, decodeEmote, easeVisitor, encode, newVisitor, presence, rabbitName, scarfFor, sendLimit, shouldSend, stackBubbles, tagAlpha, NAME_RANGE, TALK_NAME_TIME, type RabbitState } from './visitors';
 
 const at = (x: number, y: number, more: Partial<RabbitState> = {}): RabbitState => ({ pos: { x, y }, facing: 'down', moving: false, away: false, ...more });
 
@@ -138,5 +138,23 @@ describe('looks on the wire', () => {
     expect(decode(encode(s))?.look).toBe(0x123);
     expect(decode([3, 4, 1, 0, 0, 0])?.look).toBeUndefined();
     expect(decode([3, 4, 1, 0, 0, 0, 'hat'])?.look).toBeUndefined();
+  });
+});
+
+describe("who's talking: name tags", () => {
+  it('shows close rabbits always', () => {
+    expect(tagAlpha(NAME_RANGE - 1, null, false)).toBe(1);
+    expect(tagAlpha(NAME_RANGE - 1, null, true)).toBe(1);
+  });
+  it('shows a far rabbit only while it talks, with ?fan', () => {
+    expect(tagAlpha(10, 0.5, false)).toBe(0);
+    expect(tagAlpha(10, null, true)).toBe(0);
+    expect(tagAlpha(10, 0.5, true)).toBe(1);
+    expect(tagAlpha(10, TALK_NAME_TIME, true)).toBe(0);
+  });
+  it('fades out at the end', () => {
+    const a = tagAlpha(10, TALK_NAME_TIME - 0.25, true);
+    expect(a).toBeGreaterThan(0);
+    expect(a).toBeLessThan(1);
   });
 });
