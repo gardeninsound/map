@@ -28,6 +28,9 @@ Don't use `do` to open a screen by reaching into React state. `do` is for side e
 - `src/game/plugins/` — the app's `CityPlugin`s: `artSpots.ts` (spinning lemons with a beating heart above, from `src/game/lemonSpin.ts`;
   "unvisited" beacons; targets of kind `place` carrying the `PlacedLocation`), `busker.ts`,
   `crow.ts`. Listed by id in `plugins/index.ts`; each answers {A} on its own targets with `act()`.
+- `src/game/plugins/powerBox.ts` — **the little Power Box** on the corner beside its lemon (Fauntleroy, by LA Fitness): a utility box
+  whose front shows Mike's posters one after another (`faceAt` in `src/game/powerBox.ts`, tested; the newest only with motion turned down),
+  from a 3 KB sheet of tiny faces `npm run power-box` makes from the scene's frames (`MAP_FACE`, `src/content/powerBox.ts`). Just for looking.
 - `src/game/tinyFont.ts` — the 3×5 pixel font for bubbles and name tags; `drawSpeech()` is the white speech bubble over a
   character's head (pegasus, mermaids). Use it rather than drawing another.
 - `src/game/sprites.ts` — Mike, the lemons (`src/game/lemon.ts`), the crow (same grid format as the city's sprites).

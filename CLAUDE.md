@@ -54,7 +54,7 @@ Sibling projects: `../bearisland` (first attempt, scrollytelling) and `../bearis
   every chunk at `?audit` and counts road-drawing glitches (slivers walled in by road, loose road
   fragments; detailed places skipped), writes `screenshots/audit/audit.json` + shots of the N biggest.
 - `npm run power-box [-- <id> …] [--check]` — straightens each Power Box photo onto the same frame for its time-lapse (the box face's four
-  corners per photo in `src/content/powerBox.ts`) → `public/power-box/<id>.webp` (commit them). Needs the processed stills (`npm run images`) and ImageMagick.
+  corners per photo in `src/content/powerBox.ts`) → `public/power-box/<id>.avif`, plus the map box's tiny faces `map-faces.png` (commit them). Needs the processed stills (`npm run images`) and ImageMagick.
   A new photo of the box: add its id and corners there, rerun.
 - `npm run design:shots [-- <id> …]` — with `npm run dev` up: a still of every game and ride on /admin/design/, and of every art spot's
   scene (`spot-<id>`, shown under Mike's photo of the real thing), taken through its `?open=` link in Chrome, after reading through any intro (then Home, so a scene with versions shows its first) → `public/design/<id>.jpg` + `src/admin/design/shots.json` (commit both; `scripts/design-shots.mjs`). Rerun when one changes.

@@ -11,6 +11,7 @@ import { locations } from '../../content/locations';
 import { ArcadeDoor } from './arcadeDoor';
 import { ArtSpots } from './artSpots';
 import { BigCup } from './bigCup';
+import { PowerBox } from './powerBox';
 import { BikeRace } from './bikeRace';
 import { Busker } from './busker';
 import { Chicken } from './chicken';
@@ -53,6 +54,7 @@ export function createIsland({ visitors }: IslandOptions) {
     garden: new Garden(),
     art,
     cup: new BigCup(art),
+    powerBox: new PowerBox(art),
     dinos: new Dinos(),
     seal: new Seal(),
     arcadeDoor: new ArcadeDoor(),
