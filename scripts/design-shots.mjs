@@ -3,6 +3,8 @@
  * and ride on /admin/design/ ("Games & rides") and every installation's scene (`spot-<id>`), taken through its own
  * `?open=` link in Chrome, so the design page can show what each looks like in the game. Writes public/design/<id>.jpg
  * and src/admin/design/shots.json (id → date). Commit both. Give ids to retake just those (`-- spot-cup`).
+ * Before the shot it reads through any intro (presses {A} while a dialog is up), then Home, which takes a scene with
+ * versions back to its first, so the still shows the scene itself, the same each time.
  * A card that can be shot has `data-shot="<id>"` and its link `data-shoot` (DesignPage.tsx).
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -39,6 +41,13 @@ for (const g of games) {
   p.on('pageerror', (e) => errors.push(e.message));
   await p.goto(url.href);
   await p.waitForTimeout(SETTLE_MS);
+  // read through the intro: one press finishes typing a line, the next goes on
+  for (let i = 0; i < 16 && (await p.locator('.dialog').count()); i++) {
+    await p.keyboard.press('Space');
+    await p.waitForTimeout(250);
+  }
+  await p.keyboard.press('Home');
+  await p.waitForTimeout(800);
   await p.screenshot({ path: `public/design/${g.id}.jpg`, type: 'jpeg', quality: 72 });
   await p.close();
   taken[g.id] = today;

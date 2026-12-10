@@ -5,9 +5,10 @@ One scene per spot, lazy-loaded via `registry.ts`, wrapped in
 "coming soon" lines. Scenes get `{ location, onExit }`; their words live in `src/content/`.
 
 - `WallTurns` — gas-station wall photo flipbook with a paint-roller wipe.
+- `sceneParts.tsx` — the pieces the photo scenes share (SceneBar, Quip, StatChips, Filmstrip, Timeline, SpeedButtons), also shown on /admin/design/.
 - `PowerBoxLapse` — the Power Box on Fauntleroy as a time-lapse: every front-on photo straightened onto one frame (the box face's
   corners per photo in `src/content/powerBox.ts`, warped by `npm run power-box` → `public/power-box/`), stacked and flipped at
-  SLOW/FAST/BLUR; {A} plays, ← → step, ↑ ↓ speed, drag the timeline. Rules pure + tested in `boxLapse.ts`; words in `powerBox.ts`.
+  SLOW/FAST/BLUR; {A} plays, ← → step, Home / End first / newest, ↑ ↓ speed, drag the timeline. Rules pure + tested in `boxLapse.ts`; words in `powerBox.ts`.
 - `cup/` — **three.js**: the Lulu mug in 3D (`CupScene`), rendered at 1/3 res for the pixel look.
   You paint the next version over the current one (`CupPainter`: base + next-through-mask canvas
   → CanvasTexture). Versions are data in `src/content/cupVersions.ts`, reconstructed from the

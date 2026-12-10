@@ -88,3 +88,17 @@ body { overflow: auto; background: #f6ead2; }
 .specimen .badge-toast, .specimen .rabbit-corner, .specimen .rabbit-list, .specimen .dialog, .specimen .dialog-box { position: relative !important; inset: auto !important; transform: none !important; animation: none; }
 .specimen.is-dialog { width: min(100%, 720px); min-height: 200px; position: relative; }
 .design-buttons { display: flex; flex-direction: column; gap: 14px; }
+
+/* a box that holds a screen-wide overlay: transform makes it the containing block for position: fixed */
+.design-stage {
+  position: relative; transform: translateZ(0); overflow: hidden; min-width: 240px;
+  background: repeating-linear-gradient(45deg, #4a4a52 0 12px, #46464e 12px 24px);
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+.design-stage .spots-menu, .design-stage .title, .design-stage .idea-box { position: absolute; }
+.specimen.is-wide { flex: 1 1 100%; }
+.design-show { font-family: var(--pixel); font-size: 10px; padding: 12px 16px; border: 0; background: var(--yellow); color: var(--ink); box-shadow: 0 0 0 3px var(--ink); cursor: pointer; }
+.design-show:hover, .design-show:focus-visible { background: var(--pink); color: #fff; }
+.design-scene { position: relative; color: #fff; background: repeating-linear-gradient(0deg, #3b2f6b 0 8px, #35295f 8px 16px); padding: 4px 0; }
+.design-scene.is-quip { display: flex; flex-direction: column; gap: 14px; padding: 14px; align-items: flex-start; }
+.quip.is-still { position: static; }

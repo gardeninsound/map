@@ -57,7 +57,7 @@ Sibling projects: `../bearisland` (first attempt, scrollytelling) and `../bearis
   corners per photo in `src/content/powerBox.ts`) → `public/power-box/<id>.webp` (commit them). Needs the processed stills (`npm run images`) and ImageMagick.
   A new photo of the box: add its id and corners there, rerun.
 - `npm run design:shots [-- <id> …]` — with `npm run dev` up: a still of every game and ride on /admin/design/, and of every art spot's
-  scene (`spot-<id>`, shown under Mike's photo of the real thing), taken through its `?open=` link in Chrome → `public/design/<id>.jpg` + `src/admin/design/shots.json` (commit both; `scripts/design-shots.mjs`). Rerun when one changes.
+  scene (`spot-<id>`, shown under Mike's photo of the real thing), taken through its `?open=` link in Chrome, after reading through any intro (then Home, so a scene with versions shows its first) → `public/design/<id>.jpg` + `src/admin/design/shots.json` (commit both; `scripts/design-shots.mjs`). Rerun when one changes.
 - `npm run hunt:walk [-- <hunt id>]` — with `npm run dev` up: plays a hunt (`?hunt=<id>`; no id, the first) from start to finish in Chrome like a visitor
   (stands at each glint, {A}, reads every line, checks the pocket), prints each find, the gap to the last and anything
   else within reach; shots in `screenshots/hunt-walk/`. Run it before switching a hunt on (`scripts/hunt-walk.mjs`).
@@ -164,7 +164,8 @@ root file only for new commands, workflow, conventions or a new area.
   map's own code and CSS: Mike's installations (every art spot with its photo and, with a scene, a still of it in the game, open or coming soon, its scene, its hunts, a guessed pin or
   photos borrowed from a shared folder, and links into the map), games & rides (the arcade, each cabinet with its colours and `files`, Luna Park's
   rides, the viewfinder; a still of each and a Play link), colours, type, badges, every token and where it's used, every sprite builder's frames, the looks, and the real
-  UI components with made-up data. Worked out from the code (`sheet.ts`, tested), so a new token or badge shows up by itself; a new
+  UI components with made-up data (the newer ones in `Specimens.tsx`: on the map, talking, the scenes' shared pieces from `src/experiences/sceneParts.tsx`, and the
+  screens; a screen-wide overlay sits in a `Stage`, and one that takes the keys or loads the captcha waits behind SHOW). Worked out from the code (`sheet.ts`, tested), so a new token or badge shows up by itself; a new
   sprite builder → add it to `SPRITES` in `DesignPage.tsx` (beside `pixelArt.test.ts`).
 
 ## Conventions

@@ -22,6 +22,7 @@ import { raceAnimals } from '../../content/bikeRace';
 import { canvasesIn, installations, playables, spotShot, tokenUses, type Installation, type Playable } from './sheet';
 import { artUrl } from '../../content/art';
 import { PagesNav } from '../PagesNav';
+import { KeepSpecimens, MapSpecimens, SceneSpecimens, ScreenSpecimens, TalkSpecimens } from './Specimens';
 
 const isCanvas = (v: unknown): v is HTMLCanvasElement => v instanceof HTMLCanvasElement;
 const ZOOM = 3;
@@ -245,6 +246,10 @@ export function DesignPage() {
             ['sprites', 'Characters'],
             ['looks', 'Looks'],
             ['ui', 'UI'],
+            ['ui-map', 'On the map'],
+            ['ui-talk', 'Talking'],
+            ['ui-scenes', 'Scenes'],
+            ['ui-screens', 'Screens'],
           ].map(([id, label]) => (
             <a key={id} href={`#${id}`}>
               {label}
@@ -413,6 +418,31 @@ export function DesignPage() {
             <figcaption>The pocket (PocketPanel): {hunt.title}, with your own pocket</figcaption>
             <PocketPanel hunt={hunt} onClose={() => {}} />
           </figure>
+          <KeepSpecimens />
+        </div>
+      </Section>
+
+      <Section id="ui-map" title="On the map" why="What sits over the map while you walk: signs, the compass, the cards, the crier, the LOOK panel, the touch D-pad and SPOTS (src/ui/, src/city/ui/).">
+        <div className="design-ui">
+          <MapSpecimens />
+        </div>
+      </Section>
+
+      <Section id="ui-talk" title="Talking" why="The talking tools between rabbits, behind the talk switch on /admin/ (src/ui/CLAUDE.md).">
+        <div className="design-ui">
+          <TalkSpecimens />
+        </div>
+      </Section>
+
+      <Section id="ui-scenes" title="Scenes" why="The pieces the photo scenes share (src/experiences/sceneParts.tsx): the slideshows and the Power Box time-lapse.">
+        <div className="design-ui">
+          <SceneSpecimens />
+        </div>
+      </Section>
+
+      <Section id="ui-screens" title="Screens" why="The screens that take over the whole map. They take the keys or load the captcha, so each waits for SHOW.">
+        <div className="design-ui">
+          <ScreenSpecimens />
         </div>
       </Section>
     </div>
