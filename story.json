@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T17:45:32.034Z",
+  "generated_at": "2026-12-10T18:50:04.438Z",
   "changes": [
     {
       "pr": null,
@@ -6736,6 +6736,53 @@
         "arcade_cabinets_ready": 4,
         "source_lines": 33145,
         "commits": 149
+      }
+    },
+    {
+      "pr": 130,
+      "sha": "0f0f5fd49dbdeeec5173efe2ac9410ac28bce654",
+      "title": "The rabbit from behind: the scarf's tails blow out to one side",
+      "url": "https://github.com/gardeninsound/map/pull/130",
+      "merged_at": "2026-12-10T18:48:56Z",
+      "dir": "changes/2026-12-10-pr130-the-rabbit-from-behind-the-scarfs-tails",
+      "ideas": [],
+      "summary": "Walking away from you, the rabbit's scarf hung down the middle of its back, between its legs, and read as a thong. Now the scarf wraps round and its tails blow out past the right side. The front and side views are as they were, and fur colours, hats and the bike all still work.",
+      "story": {
+        "askedVsMade": "Jim asked for a few options for the back view. He picked \"tails blow aside\" out of 10 drawn side by side",
+        "mike": null,
+        "note": "One sprite grid changed (`RABBIT_UP` in `src/city/render/sprites.ts`). The bike's back view uses the same rabbit."
+      },
+      "authors": [
+        "Jim"
+      ],
+      "files": 1,
+      "additions": 4,
+      "deletions": 3,
+      "areas": [
+        "city"
+      ],
+      "tags": [
+        "map"
+      ],
+      "shots": [
+        {
+          "query": "at=47.5612,-122.3868",
+          "lat": 47.5612,
+          "lon": -122.3868,
+          "label": "the Junction, where everyone starts",
+          "before": "changes/2026-12-10-pr130-the-rabbit-from-behind-the-scarfs-tails/before-1.webp",
+          "after": "changes/2026-12-10-pr130-the-rabbit-from-behind-the-scarfs-tails/after-1.webp",
+          "moving": "changes/2026-12-10-pr130-the-rabbit-from-behind-the-scarfs-tails/moving-1.webp"
+        }
+      ],
+      "census": {
+        "spots": 15,
+        "plugins": 26,
+        "scenes": 13,
+        "content_files": 35,
+        "arcade_cabinets_ready": 4,
+        "source_lines": 33146,
+        "commits": 150
       }
     }
   ],

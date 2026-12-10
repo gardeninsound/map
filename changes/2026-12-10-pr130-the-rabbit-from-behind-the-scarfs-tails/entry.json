@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "kind": "change",
+  "sha": "0f0f5fd49dbdeeec5173efe2ac9410ac28bce654",
+  "parent": "653158668b6d5c25eca2d9577f6e28dfeeef5bba",
+  "pr": 130,
+  "title": "The rabbit from behind: the scarf's tails blow out to one side",
+  "url": "https://github.com/gardeninsound/map/pull/130",
+  "merged_at": "2026-12-10T18:48:56Z",
+  "body": "Walking away from you, the rabbit's scarf hung down the middle of its back, between its legs, and read as a thong. Now the scarf wraps round and its tails blow out past the right side. The front and side views are as they were, and fur colours, hats and the bike all still work.\n\n## Story\n\nIdea: From behind, the rabbit's scarf looked like a thong\nWhere: /?at=arcade\nTags:\nAsked vs made: Jim asked for a few options for the back view. He picked \"tails blow aside\" out of 10 drawn side by side\nMike:\nNote: One sprite grid changed (`RABBIT_UP` in `src/city/render/sprites.ts`). The bike's back view uses the same rabbit.",
+  "authors": [
+    {
+      "login": "vlandham"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "d2f143237ae6bf7cec82088a269e545649e321eb",
+      "message": "The rabbit from behind: the scarf's tails blow out to one side instead of hanging down the middle\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-10T18:46:47Z"
+    }
+  ],
+  "files": [
+    {
+      "path": "src/city/render/sprites.ts",
+      "status": "M",
+      "additions": 4,
+      "deletions": 3
+    }
+  ],
+  "additions": 4,
+  "deletions": 3,
+  "areas": [
+    "city"
+  ],
+  "branch": "rabbit-back",
+  "opened_at": "2026-12-10T18:46:50Z",
+  "merged_by": "vlandham",
+  "summary": "Walking away from you, the rabbit's scarf hung down the middle of its back, between its legs, and read as a thong. Now the scarf wraps round and its tails blow out past the right side. The front and side views are as they were, and fur colours, hats and the bike all still work.",
+  "story": {
+    "ideas": [],
+    "where": [],
+    "askedVsMade": "Jim asked for a few options for the back view. He picked \"tails blow aside\" out of 10 drawn side by side",
+    "mike": null,
+    "note": "One sprite grid changed (`RABBIT_UP` in `src/city/render/sprites.ts`). The bike's back view uses the same rabbit.",
+    "shots": true,
+    "tags": [],
+    "present": true,
+    "whereSaid": true
+  },
+  "ideas": [],
+  "requested_reviewers": [
+    "exit320-stack"
+  ],
+  "reviews": [],
+  "labels": [],
+  "discussion": [
+    {
+      "at": "2026-12-10T18:47:02Z",
+      "by": "github-actions[bot]",
+      "body": "**Preview** · updated for d2f1432 (ready when the Preview check is green)\nhttps://pr-130-garden-preview.gardeninsound.workers.dev\n\nmap · 1 file, +4 −3\n\n<sub>A full copy of the site: the other rabbits are the real ones, and the idea box files real issues (marked `[preview pr-130]`). Edit the description and this comment follows.</sub>\n",
+      "bot": true
+    }
+  ],
+  "preview_url": null,
+  "days_open": 0,
+  "made_with": {
+    "coauthors": [
+      "Claude Opus 5.5"
+    ],
+    "tools": [
+      "Claude Code"
+    ]
+  },
+  "census": {
+    "spots": 15,
+    "plugins": 26,
+    "scenes": 13,
+    "content_files": 35,
+    "arcade_cabinets_ready": 4,
+    "source_lines": 33146,
+    "commits": 150
+  },
+  "tags": [
+    "map"
+  ],
+  "where_from": "guessed",
+  "shots": [
+    {
+      "query": "at=47.5612,-122.3868",
+      "lat": 47.5612,
+      "lon": -122.3868,
+      "label": "the Junction, where everyone starts",
+      "guessed": true,
+      "before": "before-1.webp",
+      "after": "after-1.webp",
+      "moving": "moving-1.webp",
+      "problems": {
+        "before": [],
+        "after": []
+      },
+      "via": {
+        "before": "link",
+        "after": "link"
+      }
+    }
+  ],
+  "camera": {
+    "viewport": {
+      "width": 1280,
+      "height": 768
+    },
+    "zoom": 3,
+    "build": {
+      "before": "production",
+      "after": "production"
+    },
+    "note": "stills lossless; moving loop half size. A development build only where that commit's ?at= hook worked nowhere else. via 'way': a build from before ?open= links, walked in by pressing {A} at the place's `way`."
+  },
+  "first_recorded_at": "2026-12-10T18:49:38.451Z",
+  "earlier": [],
+  "recorded_at": "2026-12-10T18:49:38.451Z",
+  "recorded_by": "https://github.com/gardeninsound/map/actions/runs/48620673383"
+}
