@@ -192,7 +192,27 @@ export function buildPerson(colors: { h: string; s: string; c: string; j: string
   };
 }
 
+/**
+ * What's wrong with a grid, if anything: rows of different widths, or a letter its palette doesn't have
+ * ('.' and ' ' are clear). A typo here draws as a hole, so gridToCanvas notes every problem in
+ * `artProblems`, and src/game/pixelArt.test.ts builds every sprite and expects none.
+ */
+export function gridProblems(grid: Grid, colors: Record<string, string>): string[] {
+  const out: string[] = [];
+  const w = grid[0]?.length ?? 0;
+  grid.forEach((row, y) => {
+    if (row.length !== w) out.push(`row ${y} is ${row.length} wide, not ${w}: '${row}'`);
+    for (const ch of new Set(row)) if (ch !== '.' && ch !== ' ' && !(ch in colors)) out.push(`row ${y}: '${ch}' isn't in the palette (${Object.keys(colors).join('')})`);
+  });
+  return out;
+}
+
+/** every problem gridToCanvas has seen (the pixel art test reads it) */
+export const artProblems: string[] = [];
+
 export function gridToCanvas(grid: Grid, colors: Record<string, string>, mirror = false): HTMLCanvasElement {
+  const problems = gridProblems(grid, colors);
+  if (problems.length && artProblems.length < 200) artProblems.push(...problems.map((p) => `${p}\n  grid starts '${grid[0]}'`));
   const c = document.createElement('canvas');
   c.width = grid[0].length;
   c.height = grid.length;
