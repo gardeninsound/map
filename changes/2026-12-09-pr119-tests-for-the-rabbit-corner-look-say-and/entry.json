@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "kind": "change",
+  "sha": "b8b891b774602f97df3d4ed17b12a7ccfd51471b",
+  "parent": "fc752f8003cd3b525f6b364a04f1eca4b8458f48",
+  "pr": 119,
+  "title": "Tests for the rabbit corner: LOOK, SAY and the other rabbits",
+  "url": "https://github.com/gardeninsound/map/pull/119",
+  "merged_at": "2026-12-10T03:18:12Z",
+  "body": "## Story\n\nIdea: Before the rabbit corner is ever split up, give it a safety net. Until now only POCKET and BURROW were checked.\nWhere: /?solo&at=47.5612,-122.3870\nTags: behind-the-scenes\nAsked vs made: Jim agreed to step 1 of item 5 from the code review: tests first, and leave the split for when the corner gets its next panel. Made:\n- `RabbitCorner.test.tsx` renders the corner with made-up rabbits. LOOK opens and closes. SAY offers every emote, sends the one you pick and closes. On touch, SAY is the round ♥ outside the corner. The rabbit list shows names and streets (\"looking at something\" for one in a scene), a tap hops you there, and HIDE works. Walking alone shows none of these. A deliberately broken SAY fails the test.\n- The smoke test opens LOOK on the built site, puts on the crown, checks it's remembered and closes the picker.\nSAY and the rabbit list aren't in the smoke test because they need a live relay, and a fake one fails the run with a console error.\nMike:",
+  "authors": [
+    {
+      "login": "vlandham"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "1473958c7f1822840b6a557ae42d9b7046636895",
+      "message": "Tests for the rabbit corner: LOOK, SAY (keyboard and touch), the other rabbits; LOOK in the smoke test\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-10T03:16:03Z"
+    }
+  ],
+  "files": [
+    {
+      "path": "scripts/smoke.mjs",
+      "status": "M",
+      "additions": 12,
+      "deletions": 1
+    },
+    {
+      "path": "src/ui/RabbitCorner.test.tsx",
+      "status": "M",
+      "additions": 100,
+      "deletions": 2
+    }
+  ],
+  "additions": 112,
+  "deletions": 3,
+  "areas": [
+    "ui",
+    "tools"
+  ],
+  "branch": "corner-tests",
+  "opened_at": "2026-12-10T03:16:06Z",
+  "merged_by": "vlandham",
+  "summary": null,
+  "story": {
+    "ideas": [],
+    "where": [],
+    "askedVsMade": "Jim agreed to step 1 of item 5 from the code review: tests first, and leave the split for when the corner gets its next panel. Made:\n- `RabbitCorner.test.tsx` renders the corner with made-up rabbits. LOOK opens and closes. SAY offers every emote, sends the one you pick and closes. On touch, SAY is the round ♥ outside the corner. The rabbit list shows names and streets (\"looking at something\" for one in a scene), a tap hops you there, and HIDE works. Walking alone shows none of these. A deliberately broken SAY fails the test.\n- The smoke test opens LOOK on the built site, puts on the crown, checks it's remembered and closes the picker.\nSAY and the rabbit list aren't in the smoke test because they need a live relay, and a fake one fails the run with a console error.",
+    "mike": null,
+    "note": null,
+    "shots": true,
+    "tags": [
+      [
+        "+",
+        "behind-the-scenes"
+      ]
+    ],
+    "present": true,
+    "whereSaid": true
+  },
+  "ideas": [],
+  "requested_reviewers": [],
+  "reviews": [],
+  "labels": [],
+  "discussion": [
+    {
+      "at": "2026-12-10T03:16:18Z",
+      "by": "github-actions[bot]",
+      "body": "**Preview** · updated for 1473958 (ready when the Preview check is green)\nhttps://pr-119-garden-preview.gardeninsound.workers.dev\n\nbehind-the-scenes · 2 files, +112 −3\n\n<sub>A full copy of the site: the other rabbits are the real ones, and the idea box files real issues (marked `[preview pr-119]`). Edit the description and this comment follows.</sub>\n",
+      "bot": true
+    }
+  ],
+  "preview_url": null,
+  "days_open": 0,
+  "made_with": {
+    "coauthors": [
+      "Claude Opus 5.5"
+    ],
+    "tools": [
+      "Claude Code"
+    ]
+  },
+  "census": {
+    "spots": 15,
+    "plugins": 26,
+    "scenes": 13,
+    "content_files": 34,
+    "arcade_cabinets_ready": 4,
+    "source_lines": 31921,
+    "commits": 139
+  },
+  "tags": [
+    "behind-the-scenes"
+  ],
+  "where_from": "guessed",
+  "shots": [
+    {
+      "query": "at=47.5612,-122.3868",
+      "lat": 47.5612,
+      "lon": -122.3868,
+      "label": "the Junction, where everyone starts",
+      "guessed": true,
+      "before": "before-1.webp",
+      "after": "after-1.webp",
+      "moving": "moving-1.webp",
+      "problems": {
+        "before": [],
+        "after": []
+      },
+      "via": {
+        "before": "link",
+        "after": "link"
+      }
+    }
+  ],
+  "camera": {
+    "viewport": {
+      "width": 1280,
+      "height": 768
+    },
+    "zoom": 3,
+    "build": {
+      "before": "production",
+      "after": "production"
+    },
+    "note": "stills lossless; moving loop half size. A development build only where that commit's ?at= hook worked nowhere else. via 'way': a build from before ?open= links, walked in by pressing {A} at the place's `way`."
+  },
+  "first_recorded_at": "2026-12-10T03:18:44.248Z",
+  "earlier": [],
+  "recorded_at": "2026-12-10T03:18:44.248Z",
+  "recorded_by": "https://github.com/gardeninsound/map/actions/runs/48463306355"
+}

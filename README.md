@@ -2,7 +2,24 @@
 
 Every change that went live on [gardeninsound.website](https://gardeninsound.website), newest first, with the wish that started it, what was made, who made it, and how the spot looked before and after. Written automatically by [`.github/workflows/story.yml`](https://github.com/gardeninsound/map/blob/main/.github/workflows/story.yml) when a change merges; the raw records are in `changes/` and `wishes/`, and `story.json` indexes them all.
 
-**121** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+**122** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+
+---
+
+### Dec 9, 2026 · Tests for the rabbit corner: LOOK, SAY and the other rabbits ([#119](https://github.com/gardeninsound/map/pull/119))
+
+**Asked vs made:** Jim agreed to step 1 of item 5 from the code review: tests first, and leave the split for when the corner gets its next panel. Made:
+- `RabbitCorner.test.tsx` renders the corner with made-up rabbits. LOOK opens and closes. SAY offers every emote, sends the one you pick and closes. On touch, SAY is the round ♥ outside the corner. The rabbit list shows names and streets ("looking at something" for one in a scene), a tap hops you there, and HIDE works. Walking alone shows none of these. A deliberately broken SAY fails the test.
+- The smoke test opens LOOK on the built site, puts on the crown, checks it's remembered and closes the picker.
+SAY and the rabbit list aren't in the smoke test because they need a live relay, and a fake one fails the run with a console error.
+
+| before · the Junction, where everyone starts | after |
+|---|---|
+| <img src="changes/2026-12-09-pr119-tests-for-the-rabbit-corner-look-say-and/before-1.webp" width="400"> | <img src="changes/2026-12-09-pr119-tests-for-the-rabbit-corner-look-say-and/after-1.webp" width="400"> |
+
+<img src="changes/2026-12-09-pr119-tests-for-the-rabbit-corner-look-say-and/moving-1.webp" width="400" alt="moving">
+
+<sub>Jim · 2 files, +112 −3 · ui, tools · [record](changes/2026-12-09-pr119-tests-for-the-rabbit-corner-look-say-and/entry.json)</sub>
 
 ---
 

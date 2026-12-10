@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T03:07:51.495Z",
+  "generated_at": "2026-12-10T03:19:07.214Z",
   "changes": [
     {
       "pr": null,
@@ -6213,6 +6213,54 @@
         "arcade_cabinets_ready": 4,
         "source_lines": 31823,
         "commits": 138
+      }
+    },
+    {
+      "pr": 119,
+      "sha": "b8b891b774602f97df3d4ed17b12a7ccfd51471b",
+      "title": "Tests for the rabbit corner: LOOK, SAY and the other rabbits",
+      "url": "https://github.com/gardeninsound/map/pull/119",
+      "merged_at": "2026-12-10T03:18:12Z",
+      "dir": "changes/2026-12-09-pr119-tests-for-the-rabbit-corner-look-say-and",
+      "ideas": [],
+      "summary": null,
+      "story": {
+        "askedVsMade": "Jim agreed to step 1 of item 5 from the code review: tests first, and leave the split for when the corner gets its next panel. Made:\n- `RabbitCorner.test.tsx` renders the corner with made-up rabbits. LOOK opens and closes. SAY offers every emote, sends the one you pick and closes. On touch, SAY is the round ♥ outside the corner. The rabbit list shows names and streets (\"looking at something\" for one in a scene), a tap hops you there, and HIDE works. Walking alone shows none of these. A deliberately broken SAY fails the test.\n- The smoke test opens LOOK on the built site, puts on the crown, checks it's remembered and closes the picker.\nSAY and the rabbit list aren't in the smoke test because they need a live relay, and a fake one fails the run with a console error.",
+        "mike": null,
+        "note": null
+      },
+      "authors": [
+        "Jim"
+      ],
+      "files": 2,
+      "additions": 112,
+      "deletions": 3,
+      "areas": [
+        "ui",
+        "tools"
+      ],
+      "tags": [
+        "behind-the-scenes"
+      ],
+      "shots": [
+        {
+          "query": "at=47.5612,-122.3868",
+          "lat": 47.5612,
+          "lon": -122.3868,
+          "label": "the Junction, where everyone starts",
+          "before": "changes/2026-12-09-pr119-tests-for-the-rabbit-corner-look-say-and/before-1.webp",
+          "after": "changes/2026-12-09-pr119-tests-for-the-rabbit-corner-look-say-and/after-1.webp",
+          "moving": "changes/2026-12-09-pr119-tests-for-the-rabbit-corner-look-say-and/moving-1.webp"
+        }
+      ],
+      "census": {
+        "spots": 15,
+        "plugins": 26,
+        "scenes": 13,
+        "content_files": 34,
+        "arcade_cabinets_ready": 4,
+        "source_lines": 31921,
+        "commits": 139
       }
     }
   ],
