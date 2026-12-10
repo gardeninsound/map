@@ -1,0 +1,282 @@
+{
+  "schema": 1,
+  "kind": "change",
+  "sha": "40655a780922075671124375d32e1fda4e976602",
+  "parent": "8394f625713f731884cf1ab3740fa6840113df4f",
+  "pr": 141,
+  "title": "/admin/design/: the rest of the UI, and stills that skip the intro",
+  "url": "https://github.com/gardeninsound/map/pull/141",
+  "merged_at": "2026-12-10T22:26:41Z",
+  "body": "Stacked on #140 (the Power Box time-lapse). GitHub moves it onto main once that merges.\n\n**The rest of the UI on /admin/design/.** Four new sections, each showing the real component with made-up data:\n- **On the map:** the street sign, the compass, the card for what you're next to, the crier, \"your idea is built\", LOOK, the touch D-pad and SPOTS.\n- **Talking:** the SAY fan and a quick reply.\n- **Scenes:** the pieces the photo scenes share, including the time-lapse's timeline (you can drag it) and its SLOW / FAST / BLUR buttons.\n- **Screens:** the title screen with the notice board, the idea box and the join-the-list box.\n\nThe burrow's \"save my rabbit\" box joins the existing UI section.\n\nOverlays positioned against the whole screen sit in a small stage that holds them. The SAY fan and the title screen take over the keys, and the idea box and the list load the captcha, so those four wait behind a SHOW button. The smoke test never loads them.\n\nTo make this possible, the slideshow and time-lapse scenes now share their pieces through `src/experiences/sceneParts.tsx` (title bar, Mike's quip, stat chips, filmstrip, timeline, speed buttons). I checked both scenes in Chrome after the change.\n\n**Stills without the intro.** `npm run design:shots` now reads through any intro dialog, then presses Home, before the shot. All 14 stills are retaken and show the scenes themselves. The time-lapse gets Home and End keys (first and newest version).\n\n## Story\nIdea: The design page should show every piece of UI on the island, and the game stills should show the scenes rather than Mike's intro.\nWhere: /admin/design/#ui-map\nWhere: /admin/design/#ui-scenes\nWhere: /admin/design/#installations\nTags: behind-the-scenes\nAsked vs made: Asked to close the intro in the shots script, and to add the time-lapse controls and the other missing components to the design page. Made that, plus shared scene components so the page draws the real thing, and Home/End keys on the time-lapse for repeatable stills.\nMike:\nNote: The SAY fan, title screen, idea box and join-the-list box wait behind SHOW, because they take the keys or load the captcha.",
+  "authors": [
+    {
+      "login": "vlandham"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "1c561f05f658539a7aa33e8cbc4ce0655b6505c9",
+      "message": "/admin/design/: the rest of the UI (on the map, talking, the scenes' shared pieces, the screens), and stills that skip the intro\n\nThe photo scenes' pieces move into src/experiences/sceneParts.tsx (SceneBar, Quip, StatChips, Filmstrip,\nTimeline, SpeedButtons) so WallTurns, PowerBoxLapse and the design page draw the same thing. Screen-wide\noverlays sit in a Stage; the SAY fan, the title screen, the idea box and the list wait behind SHOW.\ndesign:shots reads through any intro and presses Home first; the time-lapse gets Home / End.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-10T22:03:03Z"
+    }
+  ],
+  "files": [
+    {
+      "path": "CLAUDE.md",
+      "status": "M",
+      "additions": 3,
+      "deletions": 2
+    },
+    {
+      "path": "public/design/cone-catch.jpg",
+      "status": "M",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "public/design/duck-arcade.jpg",
+      "status": "M",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "public/design/figure8.jpg",
+      "status": "M",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "public/design/rabbit-zapper.jpg",
+      "status": "M",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "public/design/spot-cup.jpg",
+      "status": "M",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "public/design/spot-gas-station-wall.jpg",
+      "status": "M",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "public/design/spot-power-box.jpg",
+      "status": "M",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "public/design/spot-puppy-park.jpg",
+      "status": "M",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "public/design/spot-rush-hour.jpg",
+      "status": "M",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "public/design/viewfinder.jpg",
+      "status": "M",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "public/design/whirl.jpg",
+      "status": "M",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "scripts/design-shots.mjs",
+      "status": "M",
+      "additions": 9,
+      "deletions": 0
+    },
+    {
+      "path": "src/admin/design/DesignPage.tsx",
+      "status": "M",
+      "additions": 30,
+      "deletions": 0
+    },
+    {
+      "path": "src/admin/design/Specimens.tsx",
+      "status": "A",
+      "additions": 215,
+      "deletions": 0
+    },
+    {
+      "path": "src/admin/design/design.css",
+      "status": "M",
+      "additions": 14,
+      "deletions": 0
+    },
+    {
+      "path": "src/experiences/CLAUDE.md",
+      "status": "M",
+      "additions": 2,
+      "deletions": 1
+    },
+    {
+      "path": "src/experiences/PowerBoxLapse.tsx",
+      "status": "M",
+      "additions": 20,
+      "deletions": 72
+    },
+    {
+      "path": "src/experiences/WallTurns.tsx",
+      "status": "M",
+      "additions": 11,
+      "deletions": 39
+    },
+    {
+      "path": "src/experiences/sceneParts.tsx",
+      "status": "A",
+      "additions": 131,
+      "deletions": 0
+    }
+  ],
+  "additions": 435,
+  "deletions": 114,
+  "areas": [
+    "scenes & games",
+    "docs",
+    "tools"
+  ],
+  "branch": "design-components",
+  "opened_at": "2026-12-10T22:03:26Z",
+  "merged_by": "vlandham",
+  "summary": "Stacked on #140 (the Power Box time-lapse). GitHub moves it onto main once that merges.\n\n**The rest of the UI on /admin/design/.** Four new sections, each showing the real component with made-up data:\n- **On the map:** the street sign, the compass, the card for what you're next to, the crier, \"your idea is built\", LOOK, the touch D-pad and SPOTS.\n- **Talking:** the SAY fan and a quick reply.\n- **Scenes:** the pieces the photo scenes share, including the time-lapse's timeline (you can drag it) and its SLOW / FAST / BLUR buttons.\n- **Screens:** the title screen with the notice board, the idea box and the join-the-list box.\n\nThe burrow's \"save my rabbit\" box joins the existing UI section.\n\nOverlays positioned against the whole screen sit in a small stage that holds them. The SAY fan and the title screen take over the keys, and the idea box and the list load the captcha, so those four wait behind a SHOW button. The smoke test never loads them.\n\nTo make this possible, the slideshow and time-lapse scenes now share their pieces through `src/experiences/sceneParts.tsx` (title bar, Mike's quip, stat chips, filmstrip, timeline, speed buttons). I checked both scenes in Chrome after the change.\n\n**Stills without the intro.** `npm run design:shots` now reads through any intro dialog, then presses Home, before the shot. All 14 stills are retaken and show the scenes themselves. The time-lapse gets Home and End keys (first and newest version).",
+  "story": {
+    "ideas": [],
+    "where": [],
+    "askedVsMade": "Asked to close the intro in the shots script, and to add the time-lapse controls and the other missing components to the design page. Made that, plus shared scene components so the page draws the real thing, and Home/End keys on the time-lapse for repeatable stills.",
+    "mike": null,
+    "note": "The SAY fan, title screen, idea box and join-the-list box wait behind SHOW, because they take the keys or load the captcha.",
+    "shots": true,
+    "tags": [
+      [
+        "+",
+        "behind-the-scenes"
+      ]
+    ],
+    "present": true,
+    "whereSaid": true
+  },
+  "ideas": [],
+  "requested_reviewers": [],
+  "reviews": [],
+  "labels": [],
+  "discussion": [
+    {
+      "at": "2026-12-10T22:24:53Z",
+      "by": "github-actions[bot]",
+      "body": "**Preview** · updated for 1c561f0 (ready when the Preview check is green)\nhttps://pr-141-garden-preview.gardeninsound.workers.dev\n\nscene · behind-the-scenes · 20 files, +435 −114\n\n<sub>A full copy of the site: the other rabbits are the real ones, and the idea box files real issues (marked `[preview pr-141]`). Edit the description and this comment follows.</sub>\n",
+      "bot": true
+    }
+  ],
+  "preview_url": null,
+  "days_open": 0,
+  "made_with": {
+    "coauthors": [
+      "Claude Opus 5.5"
+    ],
+    "tools": [
+      "Claude Code"
+    ]
+  },
+  "census": {
+    "spots": 15,
+    "plugins": 26,
+    "scenes": 15,
+    "content_files": 36,
+    "arcade_cabinets_ready": 4,
+    "source_lines": 34809,
+    "commits": 161
+  },
+  "tags": [
+    "scene",
+    "behind-the-scenes"
+  ],
+  "where_from": "guessed",
+  "shots": [
+    {
+      "query": "at=arcade",
+      "lat": null,
+      "lon": null,
+      "label": "the Duck Arcade",
+      "guessed": true,
+      "before": "before-1.webp",
+      "after": "after-1.webp",
+      "moving": "moving-1.webp",
+      "problems": {
+        "before": [],
+        "after": []
+      },
+      "via": {
+        "before": "link",
+        "after": "link"
+      }
+    },
+    {
+      "query": "at=47.5615,-122.3818",
+      "lat": 47.5615,
+      "lon": -122.3818,
+      "label": null,
+      "guessed": true,
+      "before": "before-2.webp",
+      "after": "after-2.webp",
+      "moving": "moving-2.webp",
+      "problems": {
+        "before": [],
+        "after": []
+      },
+      "via": {
+        "before": "link",
+        "after": "link"
+      }
+    },
+    {
+      "query": "at=47.5793,-122.4093",
+      "lat": 47.5793,
+      "lon": -122.4093,
+      "label": null,
+      "guessed": true,
+      "before": "before-3.webp",
+      "after": "after-3.webp",
+      "moving": "moving-3.webp",
+      "problems": {
+        "before": [],
+        "after": []
+      },
+      "via": {
+        "before": "link",
+        "after": "link"
+      }
+    }
+  ],
+  "camera": {
+    "viewport": {
+      "width": 1280,
+      "height": 768
+    },
+    "zoom": 3,
+    "build": {
+      "before": "production",
+      "after": "production"
+    },
+    "note": "stills lossless; moving loop half size. A development build only where that commit's ?at= hook worked nowhere else. via 'way': a build from before ?open= links, walked in by pressing {A} at the place's `way`."
+  },
+  "first_recorded_at": "2026-12-10T22:27:12.023Z",
+  "earlier": [],
+  "recorded_at": "2026-12-10T22:27:12.023Z",
+  "recorded_by": "https://github.com/gardeninsound/map/actions/runs/48662415630"
+}

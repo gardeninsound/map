@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T22:25:14.068Z",
+  "generated_at": "2026-12-10T22:27:56.869Z",
   "changes": [
     {
       "pr": null,
@@ -7292,6 +7292,74 @@
         "arcade_cabinets_ready": 4,
         "source_lines": 34513,
         "commits": 160
+      }
+    },
+    {
+      "pr": 141,
+      "sha": "40655a780922075671124375d32e1fda4e976602",
+      "title": "/admin/design/: the rest of the UI, and stills that skip the intro",
+      "url": "https://github.com/gardeninsound/map/pull/141",
+      "merged_at": "2026-12-10T22:26:41Z",
+      "dir": "changes/2026-12-10-pr141-admindesign-the-rest-of-the-ui-and-still",
+      "ideas": [],
+      "summary": "Stacked on #140 (the Power Box time-lapse). GitHub moves it onto main once that merges.\n\n**The rest of the UI on /admin/design/.** Four new sections, each showing the real component with made-up data:\n- **On the map:** the street sign, the compass, the card for what you're next to, the crier, \"your idea is built\", LOOK, the touch D-pad and SPOTS.\n- **Talking:** the SAY fan and a quick reply.\n- **Scenes:** the pieces the photo scenes share, including the time-lapse's timeline (you can drag it) and its SLOW / FAST / BLUR buttons.\n- **Screens:** the title screen with the notice board, the idea box and the join-the-list box.\n\nThe burrow's \"save my rabbit\" box joins the existing UI section.\n\nOverlays positioned against the whole screen sit in a small stage that holds them. The SAY fan and the title screen take over the keys, and the idea box and the list load the captcha, so those four wait behind a SHOW button. The smoke test never loads them.\n\nTo make this possible, the slideshow and time-lapse scenes now share their pieces through `src/experiences/sceneParts.tsx` (title bar, Mike's quip, stat chips, filmstrip, timeline, speed buttons). I checked both scenes in Chrome after the change.\n\n**Stills without the intro.** `npm run design:shots` now reads through any intro dialog, then presses Home, before the shot. All 14 stills are retaken and show the scenes themselves. The time-lapse gets Home and End keys (first and newest version).",
+      "story": {
+        "askedVsMade": "Asked to close the intro in the shots script, and to add the time-lapse controls and the other missing components to the design page. Made that, plus shared scene components so the page draws the real thing, and Home/End keys on the time-lapse for repeatable stills.",
+        "mike": null,
+        "note": "The SAY fan, title screen, idea box and join-the-list box wait behind SHOW, because they take the keys or load the captcha."
+      },
+      "authors": [
+        "Jim"
+      ],
+      "files": 20,
+      "additions": 435,
+      "deletions": 114,
+      "areas": [
+        "scenes & games",
+        "docs",
+        "tools"
+      ],
+      "tags": [
+        "scene",
+        "behind-the-scenes"
+      ],
+      "shots": [
+        {
+          "query": "at=arcade",
+          "lat": null,
+          "lon": null,
+          "label": "the Duck Arcade",
+          "before": "changes/2026-12-10-pr141-admindesign-the-rest-of-the-ui-and-still/before-1.webp",
+          "after": "changes/2026-12-10-pr141-admindesign-the-rest-of-the-ui-and-still/after-1.webp",
+          "moving": "changes/2026-12-10-pr141-admindesign-the-rest-of-the-ui-and-still/moving-1.webp"
+        },
+        {
+          "query": "at=47.5615,-122.3818",
+          "lat": 47.5615,
+          "lon": -122.3818,
+          "label": null,
+          "before": "changes/2026-12-10-pr141-admindesign-the-rest-of-the-ui-and-still/before-2.webp",
+          "after": "changes/2026-12-10-pr141-admindesign-the-rest-of-the-ui-and-still/after-2.webp",
+          "moving": "changes/2026-12-10-pr141-admindesign-the-rest-of-the-ui-and-still/moving-2.webp"
+        },
+        {
+          "query": "at=47.5793,-122.4093",
+          "lat": 47.5793,
+          "lon": -122.4093,
+          "label": null,
+          "before": "changes/2026-12-10-pr141-admindesign-the-rest-of-the-ui-and-still/before-3.webp",
+          "after": "changes/2026-12-10-pr141-admindesign-the-rest-of-the-ui-and-still/after-3.webp",
+          "moving": "changes/2026-12-10-pr141-admindesign-the-rest-of-the-ui-and-still/moving-3.webp"
+        }
+      ],
+      "census": {
+        "spots": 15,
+        "plugins": 26,
+        "scenes": 15,
+        "content_files": 36,
+        "arcade_cabinets_ready": 4,
+        "source_lines": 34809,
+        "commits": 161
       }
     }
   ],

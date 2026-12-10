@@ -2,7 +2,35 @@
 
 Every change that went live on [gardeninsound.website](https://gardeninsound.website), newest first, with the wish that started it, what was made, who made it, and how the spot looked before and after. Written automatically by [`.github/workflows/story.yml`](https://github.com/gardeninsound/map/blob/main/.github/workflows/story.yml) when a change merges; the raw records are in `changes/` and `wishes/`, and `story.json` indexes them all.
 
-**143** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+**144** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+
+---
+
+### Dec 10, 2026 · /admin/design/: the rest of the UI, and stills that skip the intro ([#141](https://github.com/gardeninsound/map/pull/141))
+
+**Asked vs made:** Asked to close the intro in the shots script, and to add the time-lapse controls and the other missing components to the design page. Made that, plus shared scene components so the page draws the real thing, and Home/End keys on the time-lapse for repeatable stills.
+
+The SAY fan, title screen, idea box and join-the-list box wait behind SHOW, because they take the keys or load the captcha.
+
+| before · the Duck Arcade | after |
+|---|---|
+| <img src="changes/2026-12-10-pr141-admindesign-the-rest-of-the-ui-and-still/before-1.webp" width="400"> | <img src="changes/2026-12-10-pr141-admindesign-the-rest-of-the-ui-and-still/after-1.webp" width="400"> |
+
+<img src="changes/2026-12-10-pr141-admindesign-the-rest-of-the-ui-and-still/moving-1.webp" width="400" alt="moving">
+
+| before | after |
+|---|---|
+| <img src="changes/2026-12-10-pr141-admindesign-the-rest-of-the-ui-and-still/before-2.webp" width="400"> | <img src="changes/2026-12-10-pr141-admindesign-the-rest-of-the-ui-and-still/after-2.webp" width="400"> |
+
+<img src="changes/2026-12-10-pr141-admindesign-the-rest-of-the-ui-and-still/moving-2.webp" width="400" alt="moving">
+
+| before | after |
+|---|---|
+| <img src="changes/2026-12-10-pr141-admindesign-the-rest-of-the-ui-and-still/before-3.webp" width="400"> | <img src="changes/2026-12-10-pr141-admindesign-the-rest-of-the-ui-and-still/after-3.webp" width="400"> |
+
+<img src="changes/2026-12-10-pr141-admindesign-the-rest-of-the-ui-and-still/moving-3.webp" width="400" alt="moving">
+
+<sub>Jim · 20 files, +435 −114 · scenes & games, docs, tools · [record](changes/2026-12-10-pr141-admindesign-the-rest-of-the-ui-and-still/entry.json)</sub>
 
 ---
 
