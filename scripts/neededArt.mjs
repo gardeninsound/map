@@ -4,7 +4,7 @@
  * src/content/published.test.ts (fails if one isn't in git, so it would 404 online).
  *   - slideshow spots: the stills `chooseTurns` picks (full + thumbnail)
  *   - Seven+ Stories: each sign's photo
- *   - SPOTS menu: the first still's thumbnail for every spot with a scene
+ *   - every spot's cover: the first still's thumbnail (the SPOTS menu for spots with a scene, /admin/design/'s Installations for all)
  *   - video spots: the poster still + the MP4
  */
 import { artFormat, artManifest } from '../src/content/artManifest.ts';
@@ -18,10 +18,10 @@ const file = (set, id, thumb = false) => `public/art/${set}/${id}${thumb ? '-t' 
 export function neededArt() {
   const need = new Set();
   for (const p of places) {
-    if (!p.experience) continue;
     const assets = artManifest[p.set] ?? [];
     const first = assets.find((a) => a.kind === 'image') ?? assets[0];
-    if (first) need.add(file(p.set, first.id, true)); // SPOTS menu thumbnail (a still, else a video poster)
+    if (first) need.add(file(p.set, first.id, true)); // its cover thumbnail (a still, else a video poster)
+    if (!p.experience) continue;
     const script = slideshows[p.experience];
     if (script) {
       for (const a of chooseTurns(assets, script.maxPhotos, script.picks)) {
