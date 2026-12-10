@@ -53,6 +53,12 @@ export const boxFrames: BoxFrame[] = [
   { id: 'img-8807', face: [[0.1, 0.09], [0.875, 0.09], [0.824, 0.861], [0.163, 0.845]] },
 ];
 
+/**
+ * The little box on the map shows each version's poster as a tiny pixel face, all of them side by side
+ * in one sheet, oldest first (made by `npm run power-box` from the frames).
+ */
+export const MAP_FACE = { w: 10, h: 13, sheet: 'power-box/map-faces.png' };
+
 /** Where a straightened frame is served from. */
 export const boxFramePath = (id: string) => `power-box/${id}.avif`;
 

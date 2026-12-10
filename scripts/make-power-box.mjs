@@ -4,12 +4,14 @@
  * BOX_OUT.face with a perspective warp, so every version stands in the same place.
  * Reads the processed stills in public/art/fauntleroy-power-box/ (run `npm run images` first),
  * writes public/power-box/<id>.avif (commit those). Needs ImageMagick (`magick`).
+ * Then the map's sheet of tiny faces (MAP_FACE): each frame's box face shrunk to a few pixels and cut to a
+ * dozen colours so it reads as pixel art, side by side → public/power-box/map-faces.png.
  * --check also writes screenshots/power-box/sheet.jpg: every frame side by side, to spot a corner that's off.
  */
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, existsSync } from 'node:fs';
 import { artFormat, artManifest } from '../src/content/artManifest.ts';
-import { BOX_OUT, BOX_SET, boxFrames, boxFramePath } from '../src/content/powerBox.ts';
+import { BOX_OUT, BOX_SET, MAP_FACE, boxFrames, boxFramePath } from '../src/content/powerBox.ts';
 
 const args = process.argv.slice(2);
 const check = args.includes('--check');
@@ -39,6 +41,16 @@ for (const f of boxFrames) {
     `public/${boxFramePath(f.id)}`,
   ]);
   console.log(`${f.id} → public/${boxFramePath(f.id)}`);
+}
+
+// the map's tiny faces, from every frame there is (even when only some were remade)
+const frames = boxFrames.map((f) => `public/${boxFramePath(f.id)}`);
+if (frames.every(existsSync)) {
+  execFileSync('magick', [
+    ...frames.flatMap((f) => ['(', f, '-crop', `${w}x${h}+${x}+${y}`, '+repage', '-modulate', '100,150', '-filter', 'Box', '-resize', `${MAP_FACE.w}x${MAP_FACE.h}!`, '+dither', '-colors', '12', ')']),
+    '+append', '-strip', `PNG8:public/${MAP_FACE.sheet}`,
+  ]);
+  console.log(`${frames.length} faces → public/${MAP_FACE.sheet}`);
 }
 
 if (check) {
