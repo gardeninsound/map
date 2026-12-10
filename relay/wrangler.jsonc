@@ -17,15 +17,18 @@
     "bindings": [
       { "name": "ROOMS", "class_name": "Room" },
       { "name": "STATS", "class_name": "Stats" },
-      { "name": "BOARD", "class_name": "NoticeBoard" }
+      { "name": "BOARD", "class_name": "NoticeBoard" },
+      { "name": "SAVES", "class_name": "SavedPocket" }
     ]
   },
   // Free accounts can only create SQLite-backed Durable Objects. Rooms store nothing;
-  // Stats keeps the day-by-day counts (src/stats.ts); NoticeBoard the notices from /admin/ (src/board.ts).
+  // Stats keeps the day-by-day counts (src/stats.ts); NoticeBoard the notices from /admin/ (src/board.ts);
+  // SavedPocket one saved pocket per save code (save my rabbit, src/saves.ts).
   "migrations": [
     { "tag": "v1", "new_sqlite_classes": ["Room"] },
     { "tag": "v2", "new_sqlite_classes": ["Stats"] },
-    { "tag": "v3", "new_sqlite_classes": ["NoticeBoard"] }
+    { "tag": "v3", "new_sqlite_classes": ["NoticeBoard"] },
+    { "tag": "v4", "new_sqlite_classes": ["SavedPocket"] }
   ],
   "vars": {
     // Comma-separated page origins allowed to connect; `*` is a wildcard.

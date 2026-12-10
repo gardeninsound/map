@@ -9,6 +9,7 @@ import { BurrowPanel } from './BurrowPanel';
 import { shelf } from '../game/burrow';
 import { badgeShelf } from '../game/badges';
 import { BadgeToast } from './BadgeToast';
+import { useSave } from './useSave';
 import { now } from '../city';
 import { progress } from '../game/hunt';
 import type { Hunt } from '../content/hunts';
@@ -43,6 +44,8 @@ interface Props {
   hunt: Hunt | null;
   /** every hunt, with its switch applied (BURROW's shelf) */
   hunts: Hunt[];
+  /** save my rabbit in the burrow (its switch, src/net/saves.ts) */
+  saveOn?: boolean;
 }
 
 /**
@@ -51,7 +54,7 @@ interface Props {
  * On touch screens SAY is a round ♥ by the A button instead (TouchPad's corner), and the corner sits
  * above the D-pad.
  */
-export function RabbitCorner({ touch, visitors, others, look, onLook, panel, onPanel, free, onGoTo, hunt, hunts }: Props) {
+export function RabbitCorner({ touch, visitors, others, look, onLook, panel, onPanel, free, onGoTo, hunt, hunts, saveOn = false }: Props) {
   const me = useMemo(() => dress(buildRabbit(LOOK_SCARVES[look.scarf]), look).down[0]!.toDataURL(), [look]);
   const toggle = (p: Exclude<CornerPanel, null>) => onPanel(panel === p ? null : p);
   const showOthers = !!visitors && others > 0;
@@ -60,12 +63,13 @@ export function RabbitCorner({ touch, visitors, others, look, onLook, panel, onP
   const huntBadges = shelf(hunts, pocket, now(), hunt?.id ?? null);
   const otherBadges = badgeShelf(pocket);
   const anyBadges = huntBadges.length + otherBadges.length > 0;
+  const save = useSave(saveOn);
 
   return (
     <>
       <div className={`rabbit-corner${touch ? ' is-touch' : ''}`}>
         {free && panel === 'pocket' && hunt && <PocketPanel hunt={hunt} onClose={() => onPanel(null)} />}
-        {free && panel === 'burrow' && anyBadges && <BurrowPanel hunts={huntBadges} others={otherBadges} onClose={() => onPanel(null)} />}
+        {free && panel === 'burrow' && anyBadges && <BurrowPanel hunts={huntBadges} others={otherBadges} save={saveOn ? save : undefined} onClose={() => onPanel(null)} />}
         {free && panel === 'look' && <LookPicker look={look} onChange={onLook} onClose={() => onPanel(null)} />}
         {free && panel === 'say' && visitors && (
           <div className="say-picker" role="group" aria-label="Say something">

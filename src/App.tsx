@@ -43,6 +43,8 @@ import type { Visitors } from './game/plugins/visitors';
 import { store, storedFlag } from './city/stored';
 import { comingUp, heardIds, markHeard, onNow, toCall } from './net/board';
 import { useBoard, useBuiltWishes } from './net/useBoard';
+import { decide } from './net/switches';
+import { SAVE_SWITCH } from './net/saves';
 import type { Hunt } from './content/hunts';
 import { BoardCard, Crier, WishBuilt } from './ui/Crier';
 
@@ -489,6 +491,7 @@ export default function App() {
             free={overlay.kind === 'none'}
             hunt={hunts.on}
             hunts={hunts.all}
+            saveOn={decide(SAVE_SWITCH, false, switches, clockNow(), location.search)}
             onGoTo={(id) => {
               const p = visitors?.where(id);
               if (!p) return;

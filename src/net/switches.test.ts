@@ -3,6 +3,7 @@ import { HUNTS, type Hunt } from '../content/hunts';
 import { huntOn } from '../game/hunt';
 import { shelf } from '../game/burrow';
 import { huntsWithSwitches, KNOWN_SWITCHES } from './switches';
+import { SAVE_SWITCH } from './saves';
 
 const hunt: Hunt = { ...HUNTS[0]!, id: 'spine', ready: false, starts: undefined, ends: undefined };
 const t = Date.parse('2027-01-15T12:00:00Z');
@@ -34,7 +35,7 @@ describe('switches and hunts', () => {
   });
 
   it('/admin/ offers a switch for every hunt, saying what its code does', () => {
-    expect(KNOWN_SWITCHES.map((k) => k.key)).toEqual(HUNTS.map((h) => `hunt:${h.id}`));
+    expect(KNOWN_SWITCHES.map((k) => k.key)).toEqual([...HUNTS.map((h) => `hunt:${h.id}`), SAVE_SWITCH]);
     for (const k of KNOWN_SWITCHES) expect(k.label && k.byDefault).toBeTruthy();
   });
 });

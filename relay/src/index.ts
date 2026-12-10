@@ -5,7 +5,9 @@ import { readTraffic, TRAFFIC_TTL, type TrafficEnv } from './traffic';
 import { normalizeBoard, publicNotices } from './board';
 import { normalizeSwitches } from './switches';
 import { NoticeBoard } from './noticeBoard';
-export { Stats, NoticeBoard };
+import { SavedPocket } from './savedPocket';
+import { cleanPocket, CODE, makeCode, POCKET_LIMIT } from './saves';
+export { Stats, NoticeBoard, SavedPocket };
 
 /**
  * The arcade's relay: one Durable Object per room, holding a WebSocket per
@@ -51,6 +53,7 @@ export interface Env extends TrafficEnv, AccessEnv {
   ROOMS: DurableObjectNamespace<Room>;
   STATS: DurableObjectNamespace<Stats>;
   BOARD: DurableObjectNamespace<NoticeBoard>;
+  SAVES: DurableObjectNamespace<SavedPocket>;
   /** Comma-separated allowed page origins, `*` as wildcard. Empty allows any. */
   ALLOWED_ORIGINS?: string;
   /** Comma-separated page origins whose rabbits count as visits (the live site; previews, dev and tests don't). Empty counts none. */
@@ -91,6 +94,8 @@ export default {
     if (counted) return countRequest(request, env, decodeURIComponent(counted[1]!));
     const board = /^\/board\/([^/]+)$/.exec(url.pathname);
     if (board) return boardRequest(request, env, decodeURIComponent(board[1]!));
+    const save = /^\/save\/([^/]+)(?:\/([^/]+))?$/.exec(url.pathname);
+    if (save) return saveRequest(request, env, decodeURIComponent(save[1]!), save[2] ? decodeURIComponent(save[2]) : null);
     if (url.pathname.startsWith('/admin/api/')) return adminRequest(request, env, ctx, url);
     const m = /^\/room\/([^/]+)\/([^/]+)$/.exec(url.pathname);
     const appId = m ? decodeURIComponent(m[1]!) : '';
@@ -167,6 +172,55 @@ async function boardEdit(request: Request, env: Env, appId: string, email: strin
   const switches = sent.switches === undefined ? { ok: true as const, switches: was.switches } : normalizeSwitches(sent.switches);
   if (!switches.ok) return Response.json({ error: switches.why }, { status: 400, headers });
   return Response.json(await store.write(checked.notices, switches.switches, email), { headers });
+}
+
+/**
+ * Save my rabbit (src/saves.ts): POST /save/<appId> {pocket} starts a save and answers {code, pocket};
+ * GET /save/<appId>/<code> reads one; PUT /save/<appId>/<code> {pocket} merges a pocket in and answers the whole one.
+ * From allowed pages only; never cached.
+ */
+async function saveRequest(request: Request, env: Env, appId: string, code: string | null): Promise<Response> {
+  const origin = request.headers.get('Origin');
+  const allowed = originAllowed(origin, env.ALLOWED_ORIGINS);
+  const headers: Record<string, string> = {
+    'Cache-Control': 'no-store',
+    ...(origin && allowed ? { 'Access-Control-Allow-Origin': origin, Vary: 'Origin', 'Access-Control-Allow-Methods': 'GET, POST, PUT', 'Access-Control-Allow-Headers': 'Content-Type' } : {}),
+  };
+  if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers });
+  if (!allowed) return Response.json({ error: 'origin not allowed' }, { status: 403, headers });
+  if (!NAME.test(appId) || (code !== null && !CODE.test(code))) return Response.json({ error: 'not found' }, { status: 404, headers });
+  const at = (c: string) => env.SAVES.get(env.SAVES.idFromName(`${appId}/${c}`));
+
+  if (request.method === 'GET' && code) {
+    const pocket = await at(code).read();
+    return pocket ? Response.json({ pocket }, { headers }) : Response.json({ error: 'no rabbit saved under that code' }, { status: 404, headers });
+  }
+  if (request.method !== (code ? 'PUT' : 'POST')) return Response.json({ error: code ? 'expected GET or PUT' : 'expected POST' }, { status: 405, headers });
+  const body = await request.text();
+  if (body.length > 64 * 1024) return Response.json({ error: 'too big' }, { status: 413, headers });
+  let sent: unknown;
+  try {
+    sent = JSON.parse(body);
+  } catch {
+    return Response.json({ error: 'not JSON' }, { status: 400, headers });
+  }
+  const pocket = cleanPocket((sent as { pocket?: unknown } | null)?.pocket);
+  const cap = (p: Record<string, string>) => Object.fromEntries(Object.entries(p).slice(0, POCKET_LIMIT));
+
+  if (code) {
+    const store = at(code);
+    if (!(await store.read())) return Response.json({ error: 'no rabbit saved under that code' }, { status: 404, headers });
+    return Response.json({ pocket: cap(await store.merge(pocket)) }, { headers });
+  }
+  // a new code nobody has yet (a few tries; there are 10 million)
+  const rand = () => crypto.getRandomValues(new Uint32Array(1))[0]! / 2 ** 32;
+  for (let i = 0; i < 5; i++) {
+    const fresh = makeCode(rand);
+    const store = at(fresh);
+    if (await store.read()) continue;
+    return Response.json({ code: fresh, pocket: cap(await store.merge(pocket)) }, { headers });
+  }
+  return Response.json({ error: 'try again' }, { status: 503, headers });
 }
 
 /** the game's beacon: one key, from an allowed page */

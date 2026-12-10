@@ -4,7 +4,9 @@ A plan for badges beyond hunts: for places you've been and things you've done on
 thing in your pocket, shown on your burrow's shelf, earned by the plugin that knows you did it.
 
 **Step 1 is built** (Dec 2026): `src/game/badges.ts`, `src/content/badges.ts`, the burrow's rows and "New badge!", with
-Fairy Ring, Finisher, Cat Person and Mermaid Friend. Explorer waits for tiers. The rest of this page is still the plan.
+Fairy Ring, Finisher, Cat Person and Mermaid Friend. Explorer waits for tiers. **Step 2, save my rabbit, is built**
+too, behind the `save` switch until the relay is deployed with `/save` (relay/README.md, "Save my rabbit"). The rest of
+this page is still the plan.
 
 We start with what exists, then look at what NYT Games does, the plan itself, the first badges, and what we still
 need to decide.
