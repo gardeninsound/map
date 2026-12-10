@@ -7,13 +7,12 @@ import { buttonLabel, input } from '../city';
 import { DialogBox } from '../ui/MikeDialog';
 import { sounds as sfx } from '../ui/sounds';
 import type { ExperienceProps } from './registry';
+import { Filmstrip, Quip, SceneBar, StatChips } from './sceneParts';
 
 const ROLL_MS = 750;
 const FLIP_MS = 260;
 const art = (set: string, a: ArtAsset, thumb = false) => artUrl(set, a.id, thumb);
 const video = (set: string, a: ArtAsset) => videoUrl(set, a.id);
-const monthYear = (d: string) =>
-  new Date(`${d}T12:00:00`).toLocaleDateString('en-US', { month: 'short', year: 'numeric' }).toUpperCase();
 
 const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 
@@ -173,18 +172,7 @@ export default function WallTurns({ location, onExit }: ExperienceProps) {
 
   return (
     <div className="scene wall-scene">
-      <header className="scene-bar">
-        <div>
-          <h2 className="scene-title">{script.title}</h2>
-          <p className="scene-where">{location.where}</p>
-        </div>
-        <div className="scene-counter" aria-live="polite">
-          <span className="scene-count">
-            № {String(shownIndex + 1).padStart(2, '0')}/{assets.length}
-          </span>
-          <span className="scene-date">{monthYear(shown.date)}</span>
-        </div>
-      </header>
+      <SceneBar title={script.title} where={location.where} at={shownIndex} total={assets.length} date={shown.date} />
 
       <div className="wall-stage">
         <div className="wall-frame" style={{ background: current.color }}>
@@ -204,12 +192,7 @@ export default function WallTurns({ location, onExit }: ExperienceProps) {
             </div>
           )}
         </div>
-        {quip && (
-          <div className="quip" role="status">
-            <img src={`${import.meta.env.BASE_URL}sprites/mike-portrait.png`} alt="" />
-            <p>{quip}</p>
-          </div>
-        )}
+        {quip && <Quip line={quip} />}
       </div>
 
       <div className="scene-controls">
@@ -223,28 +206,17 @@ export default function WallTurns({ location, onExit }: ExperienceProps) {
         <button onClick={() => { sfx.back(); onExit(); }}>LEAVE <kbd>{buttonLabel('b')}</kbd></button>
       </div>
 
-      <div className="filmstrip" ref={strip} role="listbox" aria-label={script.labels.strip}>
-        {assets.map((a, i) => (
-          <button
-            key={a.id}
-            role="option"
-            aria-selected={i === shownIndex}
-            className={i === shownIndex ? 'on' : i < shownIndex ? 'past' : ''}
-            style={{ background: a.color }}
-            onClick={() => goTo(i, Math.abs(i - index) === 1)}
-            aria-label={`Version ${i + 1}, ${monthYear(a.date)}`}
-          >
-            <img src={art(location.set, a, true)} alt="" loading="lazy" />
-            {a.kind === 'video' && <span className="film-badge">▶</span>}
-          </button>
-        ))}
-      </div>
+      <Filmstrip
+        frames={assets.map((a) => ({ id: a.id, thumb: art(location.set, a, true), color: a.color, date: a.date, video: a.kind === 'video' }))}
+        shown={shownIndex}
+        label={script.labels.strip}
+        stripRef={strip}
+        onPick={(i) => goTo(i, Math.abs(i - index) === 1)}
+      />
 
       {intro && (
         <div className="scene-dialog">
-          <div className="stat-chips">
-            {script.stats.map((s) => <span key={s}>{s}</span>)}
-          </div>
+          <StatChips items={script.stats} />
           <DialogBox lines={script.intro} onDone={() => setIntro(false)} />
         </div>
       )}
