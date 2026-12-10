@@ -23,7 +23,7 @@ Sibling projects: `../bearisland` (first attempt, scrollytelling) and `../bearis
 - `npm test` · `npm run build` (tsc + vite) — both must be green before committing (and in CI on every PR, see Git workflow)
   (tests run in Node, ~2 s; a test that needs a browser — DOM, localStorage, React — starts with `// @vitest-environment jsdom`)
 - `npm run smoke` (after `npm run build`) — the built site in a real browser via Playwright: title, `?at=arcade` to
-  the Duck Arcade, opens + closes every playable cabinet; fails on any page error, console error or 404
+  the Duck Arcade, opens + closes every playable cabinet; fails on any page error, console error or 404, or more than 400 KB of images and media at startup
   (`scripts/smoke.mjs`; failure shot in `screenshots/smoke/`). Uses your Chrome locally, Chromium in CI.
 - `npm run images [srcDir]` — raw photos/videos → `public/art/<set>/` (AVIF stills 1200 px +
   320 px thumbs, MP4 video; settings in `ENCODE` at the top of the script) + `artManifest.ts`.
@@ -64,6 +64,7 @@ Sibling projects: `../bearisland` (first attempt, scrollytelling) and `../bearis
 - `node scripts/make-lemon.mjs` — traces the art-spot lemon + shadow from `data/source/lemon-photo.png`
   → `src/game/lemon.ts` (ASCII grid, ripe + unripe palettes)
 - `node scripts/make-portrait.mjs` — Mike's tintype → 40×40 pixel portrait
+- `node scripts/make-seal.mjs` — bakes the Colman Pool seal's swim loop from `data/source/seal-swim-spritesheet.png` (2 MB) into the 42×27 frames the map draws → `public/seal/seal-swim.png` (17 KB) + `.json`
 - `node scripts/make-cup-rabbit.mjs` — traces the mug rabbit stencil from `data/source/cup-rabbit-photo.png` → `public/sprites/cup-rabbit.png`
 - Deploy: merge to `main` → GitHub Pages via `.github/workflows/deploy.yml`. Repo: github.com/gardeninsound/map,
   live at https://gardeninsound.website (custom domain from `public/CNAME`, served at the root, `base: '/'`).
@@ -184,6 +185,29 @@ root file only for new commands, workflow, conventions or a new area.
    `pick()`. Never add a branch to App.tsx's `onInteract`; `src/game/onInteract.test.ts` fails if you do.
    Every character already works this way: copy any of them (ponies: a dialog; chicken: questions, then a game).
    A new plugin is one line in `createIsland` (`src/game/plugins/index.ts`); App.tsx never imports one (the same test checks).
+
+## Phones and page weight
+
+Most people walk the island on a phone, often on a cellular connection. So everything has to work by thumb
+on a 360 px screen, and nothing big downloads until it's needed. Two checks hold the line:
+`src/content/weight.test.ts` fails on any image in `public/` over 300 KB (unless its `ALLOWED` list says why),
+and the smoke test fails if more than 400 KB of images and media load between the title and standing on the map.
+
+- **Ship art at the size it's drawn.** The map draws on 16 px tiles, so a sprite sheet should be a few KB. Keep a big
+  original in `data/source/` (never deployed) and bake the small one with a script: `scripts/make-seal.mjs` took the
+  seal from 2 MB to 17 KB, and `npm run power-box` makes the map box's 1.4 KB sheet of faces. Pixel art as PNG8 with
+  few colours; photos as AVIF (`npm run images` makes 1200 px stills and 320 px thumbnails, so lists use the thumbnail).
+- **Load it when it's needed.** Scenes are lazy (`src/experiences/registry.ts`), so a scene's files download only
+  when it opens. A plugin on the map fetches its art the first time its spot comes near the screen, not in
+  `attach()` (the seal, `src/game/plugins/seal.ts`). Images in a list get `loading="lazy"`. Anything imported into
+  code the map loads at start (JSON included) is in the startup bundle, so a big data file belongs in `public/`,
+  fetched when it's needed.
+- **Video and audio** load only inside the scene or game that plays them: MP4 / MP3, under 2 MB, never on the map.
+- **Touch**: buttons at least 44 px (`@media (pointer: coarse)` at the end of `src/styles.css`); at 640 px and under,
+  nothing overlaps the top bar or runs off the screen; no keyboard-only help on a touch screen (`isTouch()`).
+- **Check it like a phone**: `npm run build`, `npx vite preview`, then Chrome at 390×844 and 360×640 with touch, the CPU
+  slowed 4× and slow 4G. Walking the map should stay near 60 fps. 3D scenes render at a third of the screen's size
+  (`PixelScene`); keep new ones that way.
 
 Gotcha: fontsource packages with an `exports` map append `.css` themselves — import
 `@fontsource/big-shoulders-stencil-display/800`, not `…/800.css` (declared in `src/fonts.d.ts`).

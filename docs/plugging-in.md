@@ -164,12 +164,21 @@ it's in reach of a walkable street (`createWorld()` from `src/city` loads the re
   from `src/city`, named in `src/ui/sounds.ts`. They respect mute by themselves; on the map, stay
   quiet when `game.quiet` is true. No voices or recordings without Mike's say.
 - Honor `prefers-reduced-motion` (skip shakes and spins; show it still).
-- Everything must work by touch too: {A}/{B} are on-screen buttons, and drags work with pointer events.
+- Everything must work by touch too, on a 360 px wide screen: {A}/{B} are on-screen buttons, drags work with pointer
+  events, buttons are at least 44 px tall on touch, and no help text names keys on a touch screen (`isTouch()`).
 
 ## Files and sizes
 
-New images go in `public/` as PNG/WebP/AVIF, audio as MP3, video as MP4; **no file over 2 MB**.
-Anything the code points at must be committed (`src/content/published.test.ts` checks).
+Most visitors are on a phone, on a cellular connection, so keep everything small and load it only when it's needed.
+
+- New images go in `public/` as PNG (pixel art, few colours) or AVIF/WebP (photos), **made at the size they're
+  drawn**: a map sprite is a few KB. Over 300 KB fails `src/content/weight.test.ts`. Keep a big original in
+  `data/source/` and bake the small one with a script (see `scripts/make-seal.mjs`).
+- Audio as MP3, video as MP4, **no file over 2 MB**, and only inside the screen that plays them.
+- A plugin fetches its art the first time its spot comes near the screen (see `src/game/plugins/seal.ts`), never at
+  start: the smoke test fails if more than 400 KB of images load before you're standing on the map.
+- Don't import big JSON into code the map loads at start; put it in `public/` and fetch it when needed.
+- Anything the code points at must be committed (`src/content/published.test.ts` checks).
 
 ## Done means
 

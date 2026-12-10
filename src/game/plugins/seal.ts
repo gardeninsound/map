@@ -10,50 +10,41 @@ const STEP = Math.PI / 8;
 
 interface Sheet { frameWidth: number; frameHeight: number; frames: number; columns: number; frameDurationMs: number }
 
-/**
- * Cut the swim spritesheet into frames, each scaled down to SEAL_W × SEAL_H through a
- * half-size step (smoother than one big jump) with its alpha cut to on/off so the edge is crisp.
- */
+/** Cut the baked swim sheet (public/seal/, `node scripts/make-seal.mjs`: already SEAL_W × SEAL_H, crisp edges) into frames. */
 function cutFrames(img: HTMLImageElement, sheet: Sheet): HTMLCanvasElement[] {
-  const mid = document.createElement('canvas');
-  mid.width = SEAL_W * 3;
-  mid.height = SEAL_H * 3;
-  const m = mid.getContext('2d')!;
-  m.imageSmoothingQuality = 'high';
   return Array.from({ length: sheet.frames }, (_, i) => {
-    const sx = (i % sheet.columns) * sheet.frameWidth, sy = Math.floor(i / sheet.columns) * sheet.frameHeight;
-    m.clearRect(0, 0, mid.width, mid.height);
-    m.drawImage(img, sx, sy, sheet.frameWidth, sheet.frameHeight, 0, 0, mid.width, mid.height);
     const c = document.createElement('canvas');
     c.width = SEAL_W;
     c.height = SEAL_H;
-    const ctx = c.getContext('2d', { willReadFrequently: true })!;
-    ctx.imageSmoothingQuality = 'high';
-    ctx.drawImage(mid, 0, 0, SEAL_W, SEAL_H);
-    const px = ctx.getImageData(0, 0, SEAL_W, SEAL_H);
-    for (let k = 3; k < px.data.length; k += 4) px.data[k] = px.data[k] < 110 ? 0 : 255;
-    ctx.putImageData(px, 0, 0);
+    const sx = (i % sheet.columns) * sheet.frameWidth, sy = Math.floor(i / sheet.columns) * sheet.frameHeight;
+    c.getContext('2d')!.drawImage(img, sx, sy, SEAL_W, SEAL_H, 0, 0, SEAL_W, SEAL_H);
     return c;
   });
 }
 
 /**
- * A seal swimming laps in Colman Pool: the swim loop from public/seal/ (spritesheet + its
- * JSON), circling the pool counter-clockwise, turned to its heading, kept inside the water.
+ * A seal swimming laps in Colman Pool: the swim loop from public/seal/ (a 17 KB sheet + its JSON, fetched
+ * only once the pool comes near the screen), circling the pool counter-clockwise, turned to its heading,
+ * kept inside the water.
  * Honors prefers-reduced-motion (one frame, resting mid-pool).
  */
 export class Seal implements CityPlugin {
   private pool: PlacedLandmark | undefined;
   private frames: HTMLCanvasElement[] = [];
   private frameMs = 40;
+  private loading = false;
   private still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 
   constructor(private landmarkId = 'colman-pool') {}
 
   attach(game: CityGame) {
     this.pool = game.world.landmarks.find((l) => l.id === this.landmarkId);
-    if (!this.pool) return;
-    const base = `${import.meta.env.BASE_URL}seal/seal-swim-spritesheet_2`;
+  }
+
+  /** fetch the swim loop the first time the pool is near the screen */
+  private load() {
+    this.loading = true;
+    const base = `${import.meta.env.BASE_URL}seal/seal-swim`;
     const img = new Image();
     img.src = `${base}.png`;
     Promise.all([fetch(`${base}.json`).then((r) => r.json() as Promise<Sheet>), img.decode()])
@@ -66,10 +57,13 @@ export class Seal implements CityPlugin {
 
   draw(d: DrawContext) {
     const pool = this.pool;
-    if (!pool || !this.frames.length) return;
+    if (!pool) return;
     const o = d.toScreen(pool);
     const water = { x: o.x + WATER.x, y: o.y + WATER.y };
-    if (!d.onScreen({ x: water.x + WATER.w / 2, y: water.y + WATER.h / 2 }, WATER.w)) return;
+    const middle = { x: water.x + WATER.w / 2, y: water.y + WATER.h / 2 };
+    // start fetching a screen early, so it's swimming by the time the pool comes into view
+    if (!this.loading && d.onScreen(middle, Math.max(d.view.w, d.view.h))) this.load();
+    if (!this.frames.length || !d.onScreen(middle, WATER.w)) return;
     const { ctx, time } = d;
     // counter-clockwise around an ellipse sized so the seal stays in the water; the art
     // faces left, so it turns to the tangent

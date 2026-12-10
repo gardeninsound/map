@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { input } from '../city';
+import { input, isTouch } from '../city';
 import { sounds as sfx } from './sounds';
 import { FlyingRabbits } from './FlyingRabbits';
 import { TitleFerns } from './TitleFerns';
@@ -44,7 +44,9 @@ export function TitleScreen({ onStart, board }: { onStart(): void; board?: React
           <span className="title-caret">▶</span> PRESS START
         </button>
         <p className="title-keys">
-          Arrows / WASD walk · Shift runs · Space looks · M map · T art spots
+          {isTouch()
+            ? 'The pad walks · A looks · SPOTS lists the art'
+            : 'Arrows / WASD walk · Shift runs · Space looks · M map · T art spots'}
         </p>
         <button className="title-join" onClick={() => { sfx.confirm(); setJoining(true); }}>
           {LETTER.open}

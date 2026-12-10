@@ -1,0 +1,8 @@
+{
+ "frameWidth": 42,
+ "frameHeight": 27,
+ "frames": 125,
+ "columns": 12,
+ "frameDurationMs": 40,
+ "loop": true
+}

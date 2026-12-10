@@ -3,6 +3,9 @@
  * Arcade, does every playable cabinet open and close, does the bear hand you a licorice? Fails on any page error, console error
  * or failed request (a missing file is a 404). Also tries the ?open= links and opens /story/ and /admin/ on made-up data. Runs in CI on every PR after `npm run build`.
  *
+ * Also keeps a startup budget: the images and media loaded from the title until you're standing on the map must stay
+ * under STARTUP_MEDIA_KB, so a phone on a slow connection isn't downloading art it won't see (CLAUDE.md, "Phones and page weight").
+ *
  * Usage: npm run build && npm run smoke   (locally uses your installed Chrome; CI uses
  * Playwright's Chromium). Shots of a failure land in screenshots/smoke/.
  */
@@ -24,6 +27,15 @@ page.on('pageerror', (e) => problems.push(`page error: ${e.message}`));
 page.on('console', (m) => m.type() === 'error' && problems.push(`console: ${m.text()}`));
 page.on('requestfailed', (r) => problems.push(`request failed: ${r.url()} (${r.failure()?.errorText})`));
 page.on('response', (r) => r.status() >= 400 && problems.push(`HTTP ${r.status()}: ${r.url()}`));
+
+/** images + media (not code) loaded from the title until you're standing on the map, at most this many KB */
+const STARTUP_MEDIA_KB = 400;
+const startup = { on: true, files: [] };
+page.on('requestfinished', async (r) => {
+  if (!startup.on || !['image', 'media'].includes(r.resourceType())) return;
+  const size = (await r.sizes().catch(() => null))?.responseBodySize ?? 0;
+  startup.files.push({ url: r.url().replace(base, '/'), kb: size / 1024 });
+});
 
 let step = '';
 const check = (what) => {
@@ -73,6 +85,15 @@ try {
   // Mike's hello is a bubble on the map, not a dialog: nothing to dismiss, the rabbit can walk
   if (await page.locator('.dialog').count()) throw new Error('a dialog is in the way after PRESS START');
   assertClean();
+
+  check(`startup media under ${STARTUP_MEDIA_KB} KB`);
+  startup.on = false;
+  const startupKB = startup.files.reduce((n, f) => n + f.kb, 0);
+  const heaviest = [...startup.files].sort((a, b) => b.kb - a.kb).slice(0, 5).map((f) => `${f.url} ${Math.round(f.kb)} KB`);
+  console.log(`  ${Math.round(startupKB)} KB in ${startup.files.length} files (heaviest: ${heaviest.slice(0, 3).join(', ')})`);
+  if (startupKB > STARTUP_MEDIA_KB) {
+    throw new Error(`startup loads ${Math.round(startupKB)} KB of images and media (budget ${STARTUP_MEDIA_KB} KB): ${heaviest.join(', ')}. Shrink them or load them when they're needed (CLAUDE.md, "Phones and page weight").`);
+  }
 
   // LOOK: your rabbit's picker opens, a hat goes on (drawn on a real canvas here), and it's remembered
   check('LOOK → a hat');
