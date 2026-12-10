@@ -22,7 +22,23 @@ export type PixelSceneOptions = {
   smooth?: boolean;
   /** the canvas's CSS class */
   className?: string;
+  /**
+   * On a screen taller than wide (a phone held upright), widen the camera's vertical angle up to this many degrees
+   * so it still sees about as much side to side as on a square screen (`fitFov`). Off when left out.
+   */
+  portraitFov?: number;
 };
+
+/**
+ * The vertical field of view for a camera made with `fov` degrees, on a screen of this `aspect` (w / h): unchanged
+ * from square up, and on a taller screen widened so the side-to-side view matches a square one, but never past `max`.
+ */
+export function fitFov(fov: number, aspect: number, max: number): number {
+  if (aspect >= 1) return fov;
+  const rad = (d: number) => (d * Math.PI) / 180;
+  const wide = (2 * Math.atan(Math.tan(rad(fov) / 2) / aspect) * 180) / Math.PI;
+  return Math.min(Math.max(fov, max), wide);
+}
 
 /** frees a scene's geometries, materials and their textures */
 export function disposeTree(root: THREE.Object3D) {
@@ -46,15 +62,19 @@ export abstract class PixelScene {
   private last = 0;
   private readonly pixel: number;
   private readonly smooth: boolean;
+  private readonly baseFov: number;
+  private readonly portraitFov?: number;
   private readonly unlisten: (() => void)[] = [];
 
   constructor(
     protected readonly host: HTMLElement,
     protected readonly camera: THREE.PerspectiveCamera,
-    { pixel = 3, smooth = false, className = 'park-canvas' }: PixelSceneOptions = {},
+    { pixel = 3, smooth = false, className = 'park-canvas', portraitFov }: PixelSceneOptions = {},
   ) {
     this.pixel = pixel;
     this.smooth = smooth;
+    this.baseFov = camera.fov;
+    this.portraitFov = portraitFov;
     this.renderer = new THREE.WebGLRenderer({ antialias: smooth });
     this.renderer.setPixelRatio(smooth ? Math.min(devicePixelRatio, 2) : 1);
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -133,6 +153,7 @@ export abstract class PixelScene {
     if (this.smooth) this.renderer.setSize(w, h, false);
     else this.renderer.setSize(Math.ceil(w / this.pixel), Math.ceil(h / this.pixel), false);
     this.camera.aspect = w / h;
+    if (this.portraitFov) this.camera.fov = fitFov(this.baseFov, w / h, this.portraitFov);
     this.camera.updateProjectionMatrix();
   };
 

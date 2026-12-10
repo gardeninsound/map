@@ -289,6 +289,19 @@
   box-shadow: 0 0 0 3px var(--ink), 4px 4px 0 3px rgba(0,0,0,0.25);
 }
 .park-prompt { z-index: 2; bottom: 64px; color: var(--ink); }
+/* Luna Park's rides (luna/LunaRide.tsx): on a touch screen the end offers a big RIDE AGAIN */
+.luna-again-button {
+  display: block; width: 100%; margin-top: 10px; min-height: 52px; font-family: var(--pixel); font-size: 12px;
+  border: 0; background: var(--yellow); color: var(--ink); box-shadow: 0 0 0 3px var(--ink), 4px 4px 0 3px rgba(0,0,0,0.25);
+}
+.luna-again-button:active { transform: translate(2px, 2px); }
+@media (pointer: coarse) {
+  .park-leave { min-height: 44px; min-width: 64px; }
+}
+@media (max-width: 640px) {
+  .park-bar .scene-title { font-size: 11px; }
+  .park-bar .scene-where { font-size: 14px; margin-top: 4px; }
+}
 .park-read {
   position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: 18px; padding: 72px 16px 24px; background: rgba(43,35,80,0.72); animation: rise 200ms steps(5) both;
