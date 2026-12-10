@@ -46,6 +46,7 @@ export const SCENE_KINDS: Record<string, string> = {
   'cup-paint': '3D: the mug, you paint the next version',
   'park-walk': '3D: walk the lot, read the signs',
   video: 'a video',
+  'box-lapse': 'time-lapse: every version lined up in place, flipped fast',
 };
 
 /** One of Mike's pieces as /admin/design/ shows it. */

@@ -18,4 +18,6 @@ export const experiences: Record<string, LazyExoticComponent<ComponentType<Exper
   'park-walk': lazy(() => import('./park/ParkWalk')),
   // plays the first video in the spot's set; words in content/videos.ts
   video: lazy(() => import('./VideoScene')),
+  // the Power Box's versions lined up and flipped fast; frames + words in content/powerBox.ts
+  'box-lapse': lazy(() => import('./PowerBoxLapse')),
 };

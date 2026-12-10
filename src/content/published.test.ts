@@ -5,6 +5,7 @@ import { CEILING_VIDEO, POSTERS } from '../experiences/arcade/ArcadeScene';
 import { DINO_SHEET } from '../game/dinoSheet';
 import { arcadeGames, ARCADE_MUSIC } from './duckArcade';
 import { moonStories } from './duckOnTheMoon';
+import { boxFramePath, boxFrames } from './powerBox';
 import shots from '../admin/design/shots.json';
 import { shotPath } from '../admin/design/sheet';
 
@@ -32,6 +33,8 @@ describe('published files', () => {
       ...Object.values(moonStories).map((s) => `public/duck-on-the-moon/${s.file}`),
       // /admin/design/'s stills (npm run design:shots)
       ...Object.keys(shots).map((id) => `public/${shotPath(id)}`),
+      // the Power Box time-lapse's straightened frames (npm run power-box)
+      ...boxFrames.map((f) => `public/${boxFramePath(f.id)}`),
     ];
     expect(missing(files)).toEqual([]);
   });
