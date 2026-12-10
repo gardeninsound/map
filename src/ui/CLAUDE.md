@@ -39,10 +39,12 @@ first, then `src/styles.css` (title, scenes, spots).
   `arcade:<cabinet id>`, `ride:figure8|whirl`, `view:downtown`, `minigame:cone-catch`, `idea`, `spots`. The smoke test tries one of each kind.
 - **Your pocket**: POCKET in the rabbit corner while a hunt is on (`PocketPanel.tsx`): what you've found, the rest as ???, and the
   hint to the next place (hunts: `src/game/CLAUDE.md`).
-- **Your burrow**: BURROW in the rabbit corner (`BurrowPanel.tsx`), a dirt room with a shelf: a badge for every hunt you
-  finished (each hunt's `badge`), kept after the hunt ends, with outlines for the one that's on and ones you missed. Worked out
-  from the pocket (`shelf`, `src/game/burrow.ts`, tested), so nothing new is saved; hidden while the shelf would be empty.
-  Words in `src/content/burrow.ts`.
+- **Your burrow**: BURROW in the rabbit corner (`BurrowPanel.tsx`), a dirt room with a shelf per kind. HUNTS: a badge for every
+  hunt you finished (each hunt's `badge`), kept after the hunt ends, with outlines for the one that's on and ones you missed
+  (`shelf`, `src/game/burrow.ts`). PLACES and DOINGS: every other badge, an outline with its hint and progress ("0/3") until
+  earned (`badgeShelf`, `src/game/badges.ts`). All worked out from the pocket. Words in `src/content/burrow.ts` and
+  `src/content/badges.ts`. **"New badge!"** (`BadgeToast.tsx`) pops up under the top bar for `TOAST_FOR` when a plugin calls
+  `earn()`; clicking it opens the burrow.
 - **App.tsx's helpers**: `FullScreen.tsx` (every screen that takes over the map: lazy, "Loading…", back to the map if it
   breaks), `HudButtons.tsx` (SPOTS, MAP, IDEA, sound), `usePelican.ts`, `mapLandmarks.ts` (tested); the relay's data as
   hooks in `src/net/useBoard.ts` (`useBoard`, `useBuiltWishes`); `?at=` is `startFromSearch` in `openLink.ts` (tested).

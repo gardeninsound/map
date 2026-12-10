@@ -1,6 +1,6 @@
 /**
- * The hunt's tokens and medals as 16×16 pixel art (the pocket shows them; hunts name theirs by key in
- * src/content/hunts.ts). One grid per token, '.' is clear, each letter a colour from its palette
+ * The hunt's tokens and medals, and the burrow's badges, as 16×16 pixel art (the pocket and the burrow show them;
+ * hunts and badges name theirs by key in src/content/hunts.ts and src/content/badges.ts). One grid per token, '.' is clear, each letter a colour from its palette
  * (`k` is the ink outline on all of them). tokens.test.ts checks every grid is 16×16 with known colours.
  */
 import { gridToCanvas } from '../city';
@@ -231,6 +231,94 @@ export const TOKENS = {
       '...kgwgggwgok...',
       '....kooooook....',
       '.....kkkkkk.....',
+      '................',
+    ],
+  },
+  /** a fairy ring: toadstools round a clearing (the forest maze badge) */
+  fairyRing: {
+    colors: { k: INK, r: '#e3434f', w: '#ffffff', s: '#f6ead2', g: '#5fb49c', d: '#3f7f6a', y: '#ffe066' },
+    grid: [
+      '................',
+      '.....krrrrk.....',
+      '....krwrrwrk....',
+      '....kkkkkkkk....',
+      '..krk..ksk.krk..',
+      '.krwrk.kk.krwrk.',
+      '.kkkkk....kkkkk.',
+      '..ksk.dddd.ksk..',
+      '..kskdggggdksk..',
+      '...kdggyyggdk...',
+      '....dggyyggd....',
+      '.krkdggggggdkrk.',
+      'krwrkddddddkrwrk',
+      'kkkkk......kkkkk',
+      '.ksk........ksk.',
+      '.kkk........kkk.',
+    ],
+  },
+  /** a checkered flag (the bike race badge) */
+  checkerFlag: {
+    colors: { k: INK, p: '#c98a14', w: '#ffffff', b: '#1d1a2a' },
+    grid: [
+      '.kk.............',
+      '.kpkkkkkkkkkkkk.',
+      '.kpkwwbbwwbbwwk.',
+      '.kpkwwbbwwbbwwk.',
+      '.kpkbbwwbbwwbbk.',
+      '.kpkbbwwbbwwbbk.',
+      '.kpkwwbbwwbbwwk.',
+      '.kpkwwbbwwbbwwk.',
+      '.kpkbbwwbbwwbbk.',
+      '.kpkbbwwbbwwbbk.',
+      '.kpkkkkkkkkkkkk.',
+      '.kpk............',
+      '.kpk............',
+      '.kpk............',
+      'kkkkk...........',
+      'kpppk...........',
+    ],
+  },
+  /** Ham, a Scottish Fold: ears folded down (the cat badge) */
+  catFace: {
+    colors: { k: INK, g: '#a8a8b8', l: '#d6d6e0', p: '#ff7eb6', y: '#ffe066', w: '#ffffff' },
+    grid: [
+      '................',
+      '................',
+      '...kkk....kkk...',
+      '..kgggkkkkgggk..',
+      '..kggggggggggk..',
+      '.kggggggggggggk.',
+      '.kggkkggggkkggk.',
+      '.kgkywkggkywkgk.',
+      '.kgkyykggkyykgk.',
+      '.kggkkggggkkggk.',
+      '.kglllgppglllgk.',
+      '.kgllllkkllllgk.',
+      '..kglllllllllk..',
+      '...kgggggggggk..',
+      '....kkkkkkkkk...',
+      '................',
+    ],
+  },
+  /** a scallop shell (the mermaids badge) */
+  shell: {
+    colors: { k: INK, p: '#ff9a8b', l: '#ffd0c0', w: '#ffffff', d: '#d9675a' },
+    grid: [
+      '................',
+      '.......kk.......',
+      '.....kkllkk.....',
+      '....klpllplk....',
+      '...klpdlldplk...',
+      '..klpdllwldplk..',
+      '..kpdlpllpldpk..',
+      '.klpdlpllpldplk.',
+      '.kpdlpdllpdldpk.',
+      '.kpdlpdllpdldpk.',
+      '.klpdlpllpldplk.',
+      '..kkpdlllldpkk..',
+      '....kkkppkkk....',
+      '.....kppppk.....',
+      '......kkkk......',
       '................',
     ],
   },

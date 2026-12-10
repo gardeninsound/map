@@ -1,8 +1,10 @@
 # Badges
 
 A plan for badges beyond hunts: for places you've been and things you've done on the island. Each badge is a
-thing in your pocket, shown on your burrow's shelf, earned by the plugin that knows you did it. Nothing is built
-yet. This is for Mike and Jim to react to before we start.
+thing in your pocket, shown on your burrow's shelf, earned by the plugin that knows you did it.
+
+**Step 1 is built** (Dec 2026): `src/game/badges.ts`, `src/content/badges.ts`, the burrow's rows and "New badge!", with
+Fairy Ring, Finisher, Cat Person and Mermaid Friend. Explorer waits for tiers. The rest of this page is still the plan.
 
 We start with what exists, then look at what NYT Games does, the plan itself, the first badges, and what we still
 need to decide.
@@ -79,8 +81,9 @@ This is an API inside the code, not a server. Plugins, the shelf and the tests a
 
 ### The moment
 
-Earning a badge shows a short card with its art, its name and the `earned` line. It's a `talk` action, so it needs
-no new screen, and the next time you open BURROW the badge is on the shelf.
+Earning a badge shows a short card under the top bar with its art, its name and the `earned` line, for a few
+seconds (`BadgeToast.tsx`). It doesn't stop play, so it works the same whether the badge came with a dialog (the
+maze) or mid-ride (the race). Clicking it opens BURROW.
 
 ### The shelf
 

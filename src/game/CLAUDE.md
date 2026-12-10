@@ -147,6 +147,13 @@ Don't use `do` to open a screen by reaching into React state. `do` is for side e
   `src/content/tidesData.json` (2026–2028; the test fails once they run short). Next tide, countdown, height between turns and the
   day's table are pure + tested in `src/game/tides.ts` (Seattle time). At the door, {A} (target `tides`) reads today's tide table.
 
+**Badges** (`src/game/badges.ts`, tested; the list and words in `src/content/badges.ts`, art in `tokens.ts`; the plan in
+`docs/ideas/badges.md`): a plugin awards one from its own action with `earn('<id>')`, or `earnStep('<id>', '<step>')` for one
+earned a piece at a time (the mermaids). It goes in the pocket as `badge:<id>`, "New badge!" pops up, and it's on the burrow's
+shelf. A new badge: its entry in `src/content/badges.ts`, its art in `tokens.ts`, one `earn` call in the plugin that knows.
+`badges.test.ts` reads the plugins' source and fails if a badge is awarded nowhere, or a plugin awards one that isn't listed.
+So far: Fairy Ring (forest maze), Finisher (bike race), Cat Person (petting Ham), Mermaid Friend (all three mermaids).
+
 **Switches in a plugin** (features on or off by date from /admin/): the plugin is `Switched` (`src/net/switches.ts`):
 `setSwitches(switches)` decides again with `decide(key, itsDefault, switches, now(), location.search)` and says whether anything
 the page shows changed. App hands every plugin the switches when they arrive and once a minute after (`applySwitches`,

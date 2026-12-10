@@ -4,6 +4,7 @@ import { sounds } from '../../ui/sounds';
 import { buildCourse, COUNTDOWN, courseAt, lineUp, OFF_COURSE, placeOf, progressOf, RACE_SPEED, ride, type Course, type Racer } from '../bikeRace';
 import { buildAnimalBike } from '../sprites';
 import type { Action, Actor } from '../actions';
+import { earn } from '../badges';
 
 type Phase = 'idle' | 'countdown' | 'racing' | 'after';
 
@@ -126,6 +127,7 @@ export class BikeRace implements CityPlugin, Actor {
         this.you.finished = this.clock;
         this.leave(game);
         sounds.raceFinish();
+        earn('finisher'); // the Finisher badge (src/game/badges.ts)
         const place = placeOf(this.you, this.racers);
         const first = [...this.racers].filter((r) => r.finished !== null).sort((a, b) => a.finished! - b.finished!)[0];
         const winner = place === 1 || !first ? null : raceAnimals[this.racers.indexOf(first)]!;

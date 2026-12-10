@@ -329,6 +329,26 @@
 .burrow-shelf small { font-size: 5px; line-height: 1.4; color: #e6c79a; }
 .burrow-shelf li:not(.is-earned) img { filter: brightness(0) opacity(0.35); }
 .burrow-shelf li:not(.is-earned) b { opacity: 0.6; }
+.rabbit-list.burrow { max-height: min(70vh, 520px); overflow-y: auto; }
+.burrow .burrow-row-title { font-size: 7px; color: #ffc93c; margin: 4px 0 6px; letter-spacing: 1px; }
+.burrow-row + .burrow-row { margin-top: 10px; }
+.burrow-shelf li.is-not small { font-family: var(--body); font-size: 11px; line-height: 1.2; color: #e6c79a; }
+
+/* "New badge!" (BadgeToast.tsx): a card at the top of the screen for a few seconds */
+.badge-toast {
+  position: fixed; top: 60px; left: 50%; transform: translateX(-50%); z-index: 40;
+  display: flex; gap: 10px; align-items: center; max-width: min(92vw, 360px); padding: 8px 12px; text-align: left;
+  background: #5a3c26; color: #f6ead2; border: 3px solid #2b1c10; box-shadow: 0 4px 0 #2b1c10; cursor: pointer;
+  font-family: var(--pixel); animation: badge-drop 0.35s ease-out;
+}
+.badge-toast img { width: 48px; height: 48px; image-rendering: pixelated; flex: none; }
+.badge-toast > span { display: flex; flex-direction: column; gap: 4px; }
+.badge-toast small { font-size: 7px; color: #ffc93c; }
+.badge-toast b { font-size: 10px; }
+.badge-toast .badge-toast-line { font-family: var(--body); font-size: 14px; line-height: 1.3; }
+.badge-toast .badge-toast-more { color: #e6c79a; font-size: 6px; }
+@keyframes badge-drop { from { transform: translate(-50%, -120%); } to { transform: translate(-50%, 0); } }
+@media (prefers-reduced-motion: reduce) { .badge-toast { animation: none; } }
 .pocket .pocket-hint b { font-family: var(--pixel); font-size: 8px; color: #1a8f84; margin-right: 4px; }
 .rabbit-list p { margin: 0 0 10px; font-size: 8px; }
 .rabbit-list b { color: #1a8f84; }
