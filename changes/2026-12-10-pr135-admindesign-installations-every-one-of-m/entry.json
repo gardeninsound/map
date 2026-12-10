@@ -1,0 +1,219 @@
+{
+  "schema": 1,
+  "kind": "change",
+  "sha": "2bca62aca8a35a6b1a9c0408bf0467dcbb7508b4",
+  "parent": "0bc346f5fd5d0488cd7de019204b3c220e362f76",
+  "pr": 135,
+  "title": "/admin/design/: Installations, every one of Mike's pieces in one place",
+  "url": "https://github.com/gardeninsound/map/pull/135",
+  "merged_at": "2026-12-10T19:56:11Z",
+  "body": "A new first section on /admin/design/: a card for each of the 15 art spots. Each card shows:\n\n- its photo\n- OPEN or COMING SOON\n- what its scene is (photo flipbook, the 3D mug, the park walk, a video), or that it has none yet\n- how many photos and videos it has, and the years they span\n- the hunts that pass by it\n- Mike's first line\n- links straight to it on the map, and into its scene when it has one\n\nIt also flags two things for Mike. Three pins are still guesses. Four spots (Land Use Takeover, Undersea Aviary, 7-Eleven, PROM) borrow photos from the shared `other` folder instead of having their own.\n\nEverything comes from `content/places.csv` and the art manifest (`installations()` in `src/admin/design/sheet.ts`, tested), so a new spot shows up by itself. A test checks every kind of scene has a description.\n\n## Story\n\nIdea: Show the installations on the design page, next to the island's art and UI\nWhere: /admin/design/#installations\nTags: behind-the-scenes\nAsked vs made: Jim asked how the design page could include games and installations, then asked for installations first. Made a card per spot, worked out from the spots and their photos\nMike:\nNote: Games and scenes (posters, sprite sheets, Play links) come next.",
+  "authors": [
+    {
+      "login": "vlandham"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "b0a8ec985fdf886506d312d260dc6cbf035f638e",
+      "message": "/admin/design/: Installations, every one of Mike's pieces with its photo, scene, hunts and links into the map\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-10T19:47:53Z"
+    },
+    {
+      "sha": "9d42856b2f940abeb845285a2e3e53b58023b4f0",
+      "message": "Publish every spot's cover thumbnail: Installations on /admin/design/ shows the coming-soon spots too\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-10T19:54:10Z"
+    }
+  ],
+  "files": [
+    {
+      "path": "CLAUDE.md",
+      "status": "M",
+      "additions": 2,
+      "deletions": 1
+    },
+    {
+      "path": "public/art/admiral/img-3445-t.avif",
+      "status": "A",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "public/art/bear/img-5324-t.avif",
+      "status": "A",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "public/art/fauntleroy-power-box/img-3985-t.avif",
+      "status": "A",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "public/art/nail-salon/img-2966-t.avif",
+      "status": "A",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "public/art/other/img-3227-t.avif",
+      "status": "A",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "public/art/posters/img-4151-t.avif",
+      "status": "A",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "public/art/swedish/img-3274-t.avif",
+      "status": "A",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "scripts/neededArt.mjs",
+      "status": "M",
+      "additions": 3,
+      "deletions": 3
+    },
+    {
+      "path": "scripts/smoke.mjs",
+      "status": "M",
+      "additions": 2,
+      "deletions": 1
+    },
+    {
+      "path": "src/admin/design/DesignPage.tsx",
+      "status": "M",
+      "additions": 53,
+      "deletions": 1
+    },
+    {
+      "path": "src/admin/design/design.css",
+      "status": "M",
+      "additions": 15,
+      "deletions": 0
+    },
+    {
+      "path": "src/admin/design/sheet.test.ts",
+      "status": "M",
+      "additions": 33,
+      "deletions": 1
+    },
+    {
+      "path": "src/admin/design/sheet.ts",
+      "status": "M",
+      "additions": 53,
+      "deletions": 0
+    }
+  ],
+  "additions": 161,
+  "deletions": 7,
+  "areas": [
+    "art & sound",
+    "docs",
+    "tools"
+  ],
+  "branch": "design-installations",
+  "opened_at": "2026-12-10T19:47:56Z",
+  "merged_by": "vlandham",
+  "summary": "A new first section on /admin/design/: a card for each of the 15 art spots. Each card shows:\n\n- its photo\n- OPEN or COMING SOON\n- what its scene is (photo flipbook, the 3D mug, the park walk, a video), or that it has none yet\n- how many photos and videos it has, and the years they span\n- the hunts that pass by it\n- Mike's first line\n- links straight to it on the map, and into its scene when it has one\n\nIt also flags two things for Mike. Three pins are still guesses. Four spots (Land Use Takeover, Undersea Aviary, 7-Eleven, PROM) borrow photos from the shared `other` folder instead of having their own.\n\nEverything comes from `content/places.csv` and the art manifest (`installations()` in `src/admin/design/sheet.ts`, tested), so a new spot shows up by itself. A test checks every kind of scene has a description.",
+  "story": {
+    "ideas": [],
+    "where": [],
+    "askedVsMade": "Jim asked how the design page could include games and installations, then asked for installations first. Made a card per spot, worked out from the spots and their photos",
+    "mike": null,
+    "note": "Games and scenes (posters, sprite sheets, Play links) come next.",
+    "shots": true,
+    "tags": [
+      [
+        "+",
+        "behind-the-scenes"
+      ]
+    ],
+    "present": true,
+    "whereSaid": true
+  },
+  "ideas": [],
+  "requested_reviewers": [
+    "exit320-stack"
+  ],
+  "reviews": [],
+  "labels": [],
+  "discussion": [
+    {
+      "at": "2026-12-10T19:48:11Z",
+      "by": "github-actions[bot]",
+      "body": "**Preview** · updated for 9d42856 (ready when the Preview check is green)\nhttps://pr-135-garden-preview.gardeninsound.workers.dev\n\nart · behind-the-scenes · 14 files, +161 −7 · touches Mike's area (`public/art/admiral/img-3445-t.avif`, `public/art/bear/img-5324-t.avif`, `public/art/fauntleroy-power-box/img-3985-t.avif` and 4 more)\n\n<sub>A full copy of the site: the other rabbits are the real ones, and the idea box files real issues (marked `[preview pr-135]`). Edit the description and this comment follows.</sub>\n",
+      "bot": true
+    }
+  ],
+  "preview_url": null,
+  "days_open": 0,
+  "made_with": {
+    "coauthors": [
+      "Claude Opus 5.5"
+    ],
+    "tools": [
+      "Claude Code"
+    ]
+  },
+  "census": {
+    "spots": 15,
+    "plugins": 26,
+    "scenes": 13,
+    "content_files": 35,
+    "arcade_cabinets_ready": 4,
+    "source_lines": 33866,
+    "commits": 155
+  },
+  "tags": [
+    "art",
+    "behind-the-scenes"
+  ],
+  "where_from": "guessed",
+  "shots": [
+    {
+      "query": "at=47.5612,-122.3868",
+      "lat": 47.5612,
+      "lon": -122.3868,
+      "label": "the Junction, where everyone starts",
+      "guessed": true,
+      "before": "before-1.webp",
+      "after": "after-1.webp",
+      "moving": "moving-1.webp",
+      "problems": {
+        "before": [],
+        "after": []
+      },
+      "via": {
+        "before": "link",
+        "after": "link"
+      }
+    }
+  ],
+  "camera": {
+    "viewport": {
+      "width": 1280,
+      "height": 768
+    },
+    "zoom": 3,
+    "build": {
+      "before": "production",
+      "after": "production"
+    },
+    "note": "stills lossless; moving loop half size. A development build only where that commit's ?at= hook worked nowhere else. via 'way': a build from before ?open= links, walked in by pressing {A} at the place's `way`."
+  },
+  "first_recorded_at": "2026-12-10T19:56:45.065Z",
+  "earlier": [],
+  "recorded_at": "2026-12-10T19:56:45.065Z",
+  "recorded_by": "https://github.com/gardeninsound/map/actions/runs/48634009643"
+}

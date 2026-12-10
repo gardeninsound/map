@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T19:45:26.983Z",
+  "generated_at": "2026-12-10T19:57:09.002Z",
   "changes": [
     {
       "pr": null,
@@ -6988,6 +6988,56 @@
         "arcade_cabinets_ready": 4,
         "source_lines": 33729,
         "commits": 154
+      }
+    },
+    {
+      "pr": 135,
+      "sha": "2bca62aca8a35a6b1a9c0408bf0467dcbb7508b4",
+      "title": "/admin/design/: Installations, every one of Mike's pieces in one place",
+      "url": "https://github.com/gardeninsound/map/pull/135",
+      "merged_at": "2026-12-10T19:56:11Z",
+      "dir": "changes/2026-12-10-pr135-admindesign-installations-every-one-of-m",
+      "ideas": [],
+      "summary": "A new first section on /admin/design/: a card for each of the 15 art spots. Each card shows:\n\n- its photo\n- OPEN or COMING SOON\n- what its scene is (photo flipbook, the 3D mug, the park walk, a video), or that it has none yet\n- how many photos and videos it has, and the years they span\n- the hunts that pass by it\n- Mike's first line\n- links straight to it on the map, and into its scene when it has one\n\nIt also flags two things for Mike. Three pins are still guesses. Four spots (Land Use Takeover, Undersea Aviary, 7-Eleven, PROM) borrow photos from the shared `other` folder instead of having their own.\n\nEverything comes from `content/places.csv` and the art manifest (`installations()` in `src/admin/design/sheet.ts`, tested), so a new spot shows up by itself. A test checks every kind of scene has a description.",
+      "story": {
+        "askedVsMade": "Jim asked how the design page could include games and installations, then asked for installations first. Made a card per spot, worked out from the spots and their photos",
+        "mike": null,
+        "note": "Games and scenes (posters, sprite sheets, Play links) come next."
+      },
+      "authors": [
+        "Jim"
+      ],
+      "files": 14,
+      "additions": 161,
+      "deletions": 7,
+      "areas": [
+        "art & sound",
+        "docs",
+        "tools"
+      ],
+      "tags": [
+        "art",
+        "behind-the-scenes"
+      ],
+      "shots": [
+        {
+          "query": "at=47.5612,-122.3868",
+          "lat": 47.5612,
+          "lon": -122.3868,
+          "label": "the Junction, where everyone starts",
+          "before": "changes/2026-12-10-pr135-admindesign-installations-every-one-of-m/before-1.webp",
+          "after": "changes/2026-12-10-pr135-admindesign-installations-every-one-of-m/after-1.webp",
+          "moving": "changes/2026-12-10-pr135-admindesign-installations-every-one-of-m/moving-1.webp"
+        }
+      ],
+      "census": {
+        "spots": 15,
+        "plugins": 26,
+        "scenes": 13,
+        "content_files": 35,
+        "arcade_cabinets_ready": 4,
+        "source_lines": 33866,
+        "commits": 155
       }
     }
   ],
