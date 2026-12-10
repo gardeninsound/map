@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "kind": "change",
+  "sha": "ebb6114b473d25be30bf47ed6c3275941e22fdf0",
+  "parent": "dd44b1ac61a845376fd627b29e193a956af80acf",
+  "pr": 143,
+  "title": "The little Power Box's posters, simpler",
+  "url": "https://github.com/gardeninsound/map/pull/143",
+  "merged_at": "2026-12-10T22:41:02Z",
+  "body": "The posters on the little Power Box beside its lemon looked muddy: each was a whole photo squeezed into 10×13 pixels in 12 colours. Now each is softened first and cut to 3 colours, so it reads as its main colour plus one or two bold shapes (the yellow oval, the blue rabbit, the pink sloth, the zebra). The sheet of all 25 drops from 3 KB to 1.4 KB.\n\n## Story\nIdea: The little Power Box's posters should read at a glance, not as muddy pixels.\nWhere: ?at=47.5614,-122.3818\nTags: art\nAsked vs made: Asked for simpler images on the map's power box. Compared four ways to shrink them and used 3 colours, softened first.\nMike:\nNote:",
+  "authors": [
+    {
+      "login": "vlandham"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "34548efdbf9c21b73a8ccc84b83d85eeb1a62b48",
+      "message": "The little Power Box's posters, simpler: 3 colours each, softened first, so each reads as its main colour and a bold shape\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-10T22:39:17Z"
+    }
+  ],
+  "files": [
+    {
+      "path": "public/power-box/map-faces.png",
+      "status": "M",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "scripts/make-power-box.mjs",
+      "status": "M",
+      "additions": 4,
+      "deletions": 3
+    }
+  ],
+  "additions": 4,
+  "deletions": 3,
+  "areas": [
+    "art & sound",
+    "tools"
+  ],
+  "branch": "power-box-faces",
+  "opened_at": "2026-12-10T22:39:21Z",
+  "merged_by": "vlandham",
+  "summary": "The posters on the little Power Box beside its lemon looked muddy: each was a whole photo squeezed into 10×13 pixels in 12 colours. Now each is softened first and cut to 3 colours, so it reads as its main colour plus one or two bold shapes (the yellow oval, the blue rabbit, the pink sloth, the zebra). The sheet of all 25 drops from 3 KB to 1.4 KB.",
+  "story": {
+    "ideas": [],
+    "where": [
+      {
+        "query": "at=47.5614,-122.3818",
+        "label": null
+      }
+    ],
+    "askedVsMade": "Asked for simpler images on the map's power box. Compared four ways to shrink them and used 3 colours, softened first.",
+    "mike": null,
+    "note": null,
+    "shots": true,
+    "tags": [
+      [
+        "+",
+        "art"
+      ]
+    ],
+    "present": true,
+    "whereSaid": true
+  },
+  "ideas": [],
+  "requested_reviewers": [
+    "exit320-stack"
+  ],
+  "reviews": [],
+  "labels": [],
+  "discussion": [
+    {
+      "at": "2026-12-10T22:39:32Z",
+      "by": "github-actions[bot]",
+      "body": "**Preview** · updated for 34548ef (ready when the Preview check is green)\nhttps://pr-143-garden-preview.gardeninsound.workers.dev\n\n**Go straight to it**\n- [at=47.5614,-122.3818](https://pr-143-garden-preview.gardeninsound.workers.dev/?solo&at=47.5614,-122.3818)\n\nart · 2 files, +4 −3\n\n<sub>A full copy of the site: the other rabbits are the real ones, and the idea box files real issues (marked `[preview pr-143]`). Edit the description and this comment follows.</sub>\n",
+      "bot": true
+    }
+  ],
+  "preview_url": null,
+  "days_open": 0,
+  "made_with": {
+    "coauthors": [
+      "Claude Opus 5.5"
+    ],
+    "tools": [
+      "Claude Code"
+    ]
+  },
+  "census": {
+    "spots": 15,
+    "plugins": 27,
+    "scenes": 15,
+    "content_files": 36,
+    "arcade_cabinets_ready": 4,
+    "source_lines": 34931,
+    "commits": 163
+  },
+  "tags": [
+    "art"
+  ],
+  "where_from": "pr",
+  "shots": [
+    {
+      "query": "at=47.5614,-122.3818",
+      "lat": null,
+      "lon": null,
+      "label": null,
+      "guessed": false,
+      "before": "before-1.webp",
+      "after": "after-1.webp",
+      "moving": "moving-1.webp",
+      "problems": {
+        "before": [],
+        "after": []
+      },
+      "via": {
+        "before": "link",
+        "after": "link"
+      }
+    }
+  ],
+  "camera": {
+    "viewport": {
+      "width": 1280,
+      "height": 768
+    },
+    "zoom": 3,
+    "build": {
+      "before": "production",
+      "after": "production"
+    },
+    "note": "stills lossless; moving loop half size. A development build only where that commit's ?at= hook worked nowhere else. via 'way': a build from before ?open= links, walked in by pressing {A} at the place's `way`."
+  },
+  "first_recorded_at": "2026-12-10T22:41:35.049Z",
+  "earlier": [],
+  "recorded_at": "2026-12-10T22:41:35.049Z",
+  "recorded_by": "https://github.com/gardeninsound/map/actions/runs/48664898071"
+}

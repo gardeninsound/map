@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T22:34:40.791Z",
+  "generated_at": "2026-12-10T22:42:02.243Z",
   "changes": [
     {
       "pr": null,
@@ -7414,6 +7414,54 @@
         "arcade_cabinets_ready": 4,
         "source_lines": 34931,
         "commits": 162
+      }
+    },
+    {
+      "pr": 143,
+      "sha": "ebb6114b473d25be30bf47ed6c3275941e22fdf0",
+      "title": "The little Power Box's posters, simpler",
+      "url": "https://github.com/gardeninsound/map/pull/143",
+      "merged_at": "2026-12-10T22:41:02Z",
+      "dir": "changes/2026-12-10-pr143-the-little-power-boxs-posters-simpler",
+      "ideas": [],
+      "summary": "The posters on the little Power Box beside its lemon looked muddy: each was a whole photo squeezed into 10×13 pixels in 12 colours. Now each is softened first and cut to 3 colours, so it reads as its main colour plus one or two bold shapes (the yellow oval, the blue rabbit, the pink sloth, the zebra). The sheet of all 25 drops from 3 KB to 1.4 KB.",
+      "story": {
+        "askedVsMade": "Asked for simpler images on the map's power box. Compared four ways to shrink them and used 3 colours, softened first.",
+        "mike": null,
+        "note": null
+      },
+      "authors": [
+        "Jim"
+      ],
+      "files": 2,
+      "additions": 4,
+      "deletions": 3,
+      "areas": [
+        "art & sound",
+        "tools"
+      ],
+      "tags": [
+        "art"
+      ],
+      "shots": [
+        {
+          "query": "at=47.5614,-122.3818",
+          "lat": null,
+          "lon": null,
+          "label": null,
+          "before": "changes/2026-12-10-pr143-the-little-power-boxs-posters-simpler/before-1.webp",
+          "after": "changes/2026-12-10-pr143-the-little-power-boxs-posters-simpler/after-1.webp",
+          "moving": "changes/2026-12-10-pr143-the-little-power-boxs-posters-simpler/moving-1.webp"
+        }
+      ],
+      "census": {
+        "spots": 15,
+        "plugins": 27,
+        "scenes": 15,
+        "content_files": 36,
+        "arcade_cabinets_ready": 4,
+        "source_lines": 34931,
+        "commits": 163
       }
     }
   ],

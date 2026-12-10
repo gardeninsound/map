@@ -2,7 +2,21 @@
 
 Every change that went live on [gardeninsound.website](https://gardeninsound.website), newest first, with the wish that started it, what was made, who made it, and how the spot looked before and after. Written automatically by [`.github/workflows/story.yml`](https://github.com/gardeninsound/map/blob/main/.github/workflows/story.yml) when a change merges; the raw records are in `changes/` and `wishes/`, and `story.json` indexes them all.
 
-**145** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+**146** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+
+---
+
+### Dec 10, 2026 · The little Power Box's posters, simpler ([#143](https://github.com/gardeninsound/map/pull/143))
+
+**Asked vs made:** Asked for simpler images on the map's power box. Compared four ways to shrink them and used 3 colours, softened first.
+
+| before | after |
+|---|---|
+| <img src="changes/2026-12-10-pr143-the-little-power-boxs-posters-simpler/before-1.webp" width="400"> | <img src="changes/2026-12-10-pr143-the-little-power-boxs-posters-simpler/after-1.webp" width="400"> |
+
+<img src="changes/2026-12-10-pr143-the-little-power-boxs-posters-simpler/moving-1.webp" width="400" alt="moving">
+
+<sub>Jim · 2 files, +4 −3 · art & sound, tools · [record](changes/2026-12-10-pr143-the-little-power-boxs-posters-simpler/entry.json)</sub>
 
 ---
 
