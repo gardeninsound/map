@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T23:32:15.540Z",
+  "generated_at": "2026-12-10T23:35:08.866Z",
   "changes": [
     {
       "pr": null,
@@ -7693,6 +7693,51 @@
         "arcade_cabinets_ready": 4,
         "source_lines": 35003,
         "commits": 167
+      }
+    },
+    {
+      "pr": 148,
+      "sha": "ee8aaaf8a9461f3308ec69202f6647e97c22885c",
+      "title": "The other-rabbits panel widens for a long name instead of wrapping it",
+      "url": "https://github.com/gardeninsound/map/pull/148",
+      "merged_at": "2026-12-10T23:34:19Z",
+      "dir": "changes/2026-12-10-pr148-the-other-rabbits-panel-widens-for-a-lon",
+      "ideas": [],
+      "summary": "In the \"N OTHER RABBITS HERE\" panel, a longer name like \"YELLOW LINCOLN\" broke over two lines, and \"looking at something\" wrapped under it, so the panel looked cut off.\n\nEach rabbit in the list is a button with `width: 100%`. In a panel that sizes itself to its contents, a percentage width doesn't count toward the panel's width. So the panel stayed as wide as HIDE OTHER RABBITS, and longer names wrapped. Swapping it for `flex: 1` lets the panel grow to fit the name, up to its 300 px max-width. The button's side padding now stays inside the panel too, so the name doesn't touch the edge.\n\nChecked with \"YELLOW LINCOLN\" and \"LAVENDER DELRIDGE\": each fits on one line with its street under it.",
+      "story": {
+        "askedVsMade": "Asked to fix the cut-off look of the other-rabbits list. Made the panel grow to fit the longest name.",
+        "mike": null,
+        "note": "You only see the list when other rabbits are on the island."
+      },
+      "authors": [
+        "Jim"
+      ],
+      "files": 1,
+      "additions": 5,
+      "deletions": 4,
+      "areas": [],
+      "tags": [
+        "ui"
+      ],
+      "shots": [
+        {
+          "query": "at=47.5612,-122.3868",
+          "lat": null,
+          "lon": null,
+          "label": null,
+          "before": "changes/2026-12-10-pr148-the-other-rabbits-panel-widens-for-a-lon/before-1.webp",
+          "after": "changes/2026-12-10-pr148-the-other-rabbits-panel-widens-for-a-lon/after-1.webp",
+          "moving": "changes/2026-12-10-pr148-the-other-rabbits-panel-widens-for-a-lon/moving-1.webp"
+        }
+      ],
+      "census": {
+        "spots": 15,
+        "plugins": 27,
+        "scenes": 16,
+        "content_files": 36,
+        "arcade_cabinets_ready": 4,
+        "source_lines": 35003,
+        "commits": 168
       }
     }
   ],

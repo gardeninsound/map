@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "kind": "change",
+  "sha": "ee8aaaf8a9461f3308ec69202f6647e97c22885c",
+  "parent": "dc6efacb993b606627acc160d66acb15d8d738a3",
+  "pr": 148,
+  "title": "The other-rabbits panel widens for a long name instead of wrapping it",
+  "url": "https://github.com/gardeninsound/map/pull/148",
+  "merged_at": "2026-12-10T23:34:19Z",
+  "body": "In the \"N OTHER RABBITS HERE\" panel, a longer name like \"YELLOW LINCOLN\" broke over two lines, and \"looking at something\" wrapped under it, so the panel looked cut off.\n\nEach rabbit in the list is a button with `width: 100%`. In a panel that sizes itself to its contents, a percentage width doesn't count toward the panel's width. So the panel stayed as wide as HIDE OTHER RABBITS, and longer names wrapped. Swapping it for `flex: 1` lets the panel grow to fit the name, up to its 300 px max-width. The button's side padding now stays inside the panel too, so the name doesn't touch the edge.\n\nChecked with \"YELLOW LINCOLN\" and \"LAVENDER DELRIDGE\": each fits on one line with its street under it.\n\n## Story\nIdea: The other-rabbits panel looked cut off when a rabbit had a longer name.\nWhere: ?at=47.5612,-122.3868\nAsked vs made: Asked to fix the cut-off look of the other-rabbits list. Made the panel grow to fit the longest name.\nMike:\nNote: You only see the list when other rabbits are on the island.",
+  "authors": [
+    {
+      "login": "vlandham"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "75bb995f7e5a16699a6938893c12797342b9dc4a",
+      "message": "The other-rabbits panel widens for a long name instead of wrapping it\n\nEach rabbit in the list was a button at width: 100%, which doesn't count toward a shrink-to-fit panel's width,\nso the panel stayed as wide as HIDE OTHER RABBITS and a longer name (\"YELLOW LINCOLN\") broke over two lines with\nits street under it. flex: 1 lets the panel grow to the name (up to its 300 px max-width).\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-10T23:32:34Z"
+    }
+  ],
+  "files": [
+    {
+      "path": "src/styles.css",
+      "status": "M",
+      "additions": 5,
+      "deletions": 4
+    }
+  ],
+  "additions": 5,
+  "deletions": 4,
+  "areas": [],
+  "branch": "rabbit-list-fit",
+  "opened_at": "2026-12-10T23:32:37Z",
+  "merged_by": "vlandham",
+  "summary": "In the \"N OTHER RABBITS HERE\" panel, a longer name like \"YELLOW LINCOLN\" broke over two lines, and \"looking at something\" wrapped under it, so the panel looked cut off.\n\nEach rabbit in the list is a button with `width: 100%`. In a panel that sizes itself to its contents, a percentage width doesn't count toward the panel's width. So the panel stayed as wide as HIDE OTHER RABBITS, and longer names wrapped. Swapping it for `flex: 1` lets the panel grow to fit the name, up to its 300 px max-width. The button's side padding now stays inside the panel too, so the name doesn't touch the edge.\n\nChecked with \"YELLOW LINCOLN\" and \"LAVENDER DELRIDGE\": each fits on one line with its street under it.",
+  "story": {
+    "ideas": [],
+    "where": [
+      {
+        "query": "at=47.5612,-122.3868",
+        "label": null
+      }
+    ],
+    "askedVsMade": "Asked to fix the cut-off look of the other-rabbits list. Made the panel grow to fit the longest name.",
+    "mike": null,
+    "note": "You only see the list when other rabbits are on the island.",
+    "shots": true,
+    "tags": [],
+    "present": true,
+    "whereSaid": true
+  },
+  "ideas": [],
+  "requested_reviewers": [],
+  "reviews": [],
+  "labels": [],
+  "discussion": [
+    {
+      "at": "2026-12-10T23:32:49Z",
+      "by": "github-actions[bot]",
+      "body": "**Preview** · updated for 75bb995 (ready when the Preview check is green)\nhttps://pr-148-garden-preview.gardeninsound.workers.dev\n\n**Go straight to it**\n- [at=47.5612,-122.3868](https://pr-148-garden-preview.gardeninsound.workers.dev/?solo&at=47.5612,-122.3868)\n\nui · 1 file, +5 −4\n\n<sub>A full copy of the site: the other rabbits are the real ones, and the idea box files real issues (marked `[preview pr-148]`). Edit the description and this comment follows.</sub>\n",
+      "bot": true
+    }
+  ],
+  "preview_url": null,
+  "days_open": 0,
+  "made_with": {
+    "coauthors": [
+      "Claude Opus 5.5"
+    ],
+    "tools": [
+      "Claude Code"
+    ]
+  },
+  "census": {
+    "spots": 15,
+    "plugins": 27,
+    "scenes": 16,
+    "content_files": 36,
+    "arcade_cabinets_ready": 4,
+    "source_lines": 35003,
+    "commits": 168
+  },
+  "tags": [
+    "ui"
+  ],
+  "where_from": "pr",
+  "shots": [
+    {
+      "query": "at=47.5612,-122.3868",
+      "lat": null,
+      "lon": null,
+      "label": null,
+      "guessed": false,
+      "before": "before-1.webp",
+      "after": "after-1.webp",
+      "moving": "moving-1.webp",
+      "problems": {
+        "before": [],
+        "after": []
+      },
+      "via": {
+        "before": "link",
+        "after": "link"
+      }
+    }
+  ],
+  "camera": {
+    "viewport": {
+      "width": 1280,
+      "height": 768
+    },
+    "zoom": 3,
+    "build": {
+      "before": "production",
+      "after": "production"
+    },
+    "note": "stills lossless; moving loop half size. A development build only where that commit's ?at= hook worked nowhere else. via 'way': a build from before ?open= links, walked in by pressing {A} at the place's `way`."
+  },
+  "first_recorded_at": "2026-12-10T23:34:49.119Z",
+  "earlier": [],
+  "recorded_at": "2026-12-10T23:34:49.119Z",
+  "recorded_by": "https://github.com/gardeninsound/map/actions/runs/48673653896"
+}
