@@ -4,6 +4,7 @@ import { arcadeGames } from '../content/duckArcade';
 import { BoardEditor } from './BoardEditor';
 import { SwitchesEditor } from './SwitchesEditor';
 import { AdminNav } from './AdminNav';
+import { PagesNav } from './PagesNav';
 import { useWaiting, Waiters } from './WaitingList';
 import { LetterList } from './LetterList';
 import { locations } from '../content/locations';
@@ -64,13 +65,9 @@ export function AdminPage({ stats, traffic, board, wishes, letter, github }: { s
   return (
     <div className="story admin">
       <header className="story-head">
+        <PagesNav current="admin" />
         <p className="story-kicker">Garden in Sound · for Mike and Jim</p>
         <h1 className="story-title">The island today</h1>
-        <p className="admin-quiet">
-          <a className="admin-design-link" href="design/">
-            The island's design: every token, character and piece of UI →
-          </a>
-        </p>
       </header>
       <AdminNav />
 
