@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { createWorld, type CityGame, type Target } from '../../city';
 import { isActor } from '../actions';

@@ -1,3 +1,4 @@
+import { adminFetch } from './api';
 import { useEffect, useMemo, useState } from 'react';
 import { KNOWN_SWITCHES } from '../net/switches';
 import { fromLocalInput, switchWords, toLocalInput, type Board, type Switch } from './model';
@@ -18,10 +19,8 @@ export function SwitchesEditor({ url }: { url: string }) {
   const now = useMemo(() => Date.now(), [switches]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
-    fetch(url, { cache: 'no-cache' })
-      .then(async (r) => {
-        const body = (await r.json().catch(() => null)) as (Board & { error?: string }) | null;
-        if (!r.ok || !body) throw new Error(body?.error ?? `HTTP ${r.status}`);
+    adminFetch<Board>(url)
+      .then((body) => {
         setSwitches(body.switches ?? []);
         setSaved(JSON.stringify(body.switches ?? []));
       })
@@ -36,9 +35,7 @@ export function SwitchesEditor({ url }: { url: string }) {
   const save = async () => {
     setStatus({ kind: 'saving' });
     try {
-      const r = await fetch(url, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ switches }) });
-      const body = (await r.json().catch(() => null)) as (Board & { error?: string }) | null;
-      if (!r.ok || !body) throw new Error(body?.error ?? `HTTP ${r.status}`);
+      const body = await adminFetch<Board>(url, { method: 'PUT', send: { switches } });
       setSwitches(body.switches);
       setSaved(JSON.stringify(body.switches));
       setStatus({ kind: 'saved' });

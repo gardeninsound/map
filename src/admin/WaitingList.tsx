@@ -1,3 +1,4 @@
+import { adminFetch, type AdminInit } from './api';
 import { useEffect, useState } from 'react';
 import type { Waiter } from './model';
 
@@ -9,11 +10,10 @@ import type { Waiter } from './model';
 export function useWaiting(url: string) {
   const [list, setList] = useState<Waiter[] | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const call = (init?: RequestInit, q = '') =>
-    fetch(`${url}${q}`, { cache: 'no-cache', ...init })
-      .then(async (r) => {
-        const body = (await r.json().catch(() => null)) as { waiting?: Waiter[]; error?: string } | null;
-        if (!r.ok || !body?.waiting) throw new Error(body?.error ?? `HTTP ${r.status}`);
+  const call = (init?: AdminInit, q = '') =>
+    adminFetch<{ waiting?: Waiter[] }>(`${url}${q}`, init)
+      .then((body) => {
+        if (!body.waiting) throw new Error('nothing came back');
         setList(body.waiting);
         setError(null);
       })

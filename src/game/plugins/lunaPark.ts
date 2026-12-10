@@ -1,4 +1,4 @@
-import { cellsIn, INK, PAL, solid, TS, pixelText, walkway, type CityGame, type CityPlugin, type DrawContext, type Target, type Vec } from '../../city';
+import { SHADOW, cellsIn, INK, PAL, solid, TS, pixelText, walkway, type CityGame, type CityPlugin, type DrawContext, type Target, type Vec } from '../../city';
 import { LUNA_BRIDGE, LUNA_ORIGIN, LUNA_PIER, lunaRideInvite, lunaRides, lunaWagon, type LunaRide, type LunaSign, type TileRect } from '../../content/lunaPark';
 import { close, talk, type Action, type Actor } from '../actions';
 
@@ -302,7 +302,7 @@ function drawGate(ctx: Ctx, x: number, y: number, w: number, t: number) {
   const towerW = 24;
   const towerH = 48;
   for (const tx of [x + 4, x + w - 4 - towerW]) {
-    px(ctx, 'rgba(0,0,0,0.2)', tx + 2, base - 2, towerW, 3);
+    px(ctx, SHADOW, tx + 2, base - 2, towerW, 3);
     px(ctx, INK, tx - 1, base - towerH - 1, towerW + 2, towerH + 1);
     px(ctx, WHITE, tx, base - towerH, towerW, towerH);
     px(ctx, WHITE_SHADE, tx + towerW - 6, base - towerH, 6, towerH);
@@ -729,7 +729,7 @@ function drawWagon(ctx: Ctx, at: Vec, pig: Vec, dir: number, t: number) {
     ctx.stroke();
   }
   // Betsy: a big pink pig with a curly tail, trotting
-  px(ctx, 'rgba(0,0,0,0.2)', bx - 8, by - 1, 17, 3);
+  px(ctx, SHADOW, bx - 8, by - 1, 17, 3);
   px(ctx, INK, g(-8, 15), by - 13, 15, 10);
   px(ctx, INK, g(7, 4), by - 11, 4, 6); // snout outline
   px(ctx, '#f0a8a8', g(-7, 13), by - 12, 13, 8);
@@ -751,7 +751,7 @@ function drawWagon(ctx: Ctx, at: Vec, pig: Vec, dir: number, t: number) {
   }
   // the wagon box, on its tongue
   const spin = Math.floor(t * 5) % 2;
-  px(ctx, 'rgba(0,0,0,0.2)', wx - 15, wy - 1, 31, 3);
+  px(ctx, SHADOW, wx - 15, wy - 1, 31, 3);
   px(ctx, '#4a2e1a', f(13, 4), wy - 8, 4, 1); // tongue
   px(ctx, INK, wx - 15, wy - 18, 31, 11);
   px(ctx, '#3f7a4a', wx - 14, wy - 17, 29, 9);

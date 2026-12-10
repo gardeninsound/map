@@ -1,3 +1,4 @@
+import { adminFetch } from './api';
 import { useEffect, useMemo, useState } from 'react';
 import { arcadeGames } from '../content/duckArcade';
 import { BoardEditor } from './BoardEditor';
@@ -32,12 +33,7 @@ import {
 type Load<T> = { state: 'loading' } | { state: 'error'; message: string } | { state: 'ok'; data: T };
 const names: Names = { places: locations, games: arcadeGames };
 
-async function json<T>(url: string): Promise<T> {
-  const r = await fetch(url, { cache: 'no-cache' });
-  if (r.status === 401) throw new Error(((await r.json().catch(() => null)) as { error?: string } | null)?.error ?? 'not signed in');
-  if (!r.ok) throw new Error(r.status === 403 ? 'GitHub says to slow down; try again in a while' : `HTTP ${r.status}`);
-  return (await r.json()) as T;
-}
+const json = <T,>(url: string) => adminFetch<T>(url, { statusWords: { 403: 'GitHub says to slow down; try again in a while' } });
 
 function useLoad<T>(load: () => Promise<T>, deps: unknown[]): Load<T> {
   const [s, set] = useState<Load<T>>({ state: 'loading' });

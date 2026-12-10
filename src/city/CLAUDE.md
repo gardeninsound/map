@@ -51,5 +51,7 @@ see it through a sixth field on the visitors wire). A plugin can put the player 
   sign, the name added once), `solid(world, cells, { only })`, `cellsIn(x, y, w, h)`, `oncePerWorld(world, key, make)` for work
   that must happen once per map (React's dev double start makes two games on one map). All skip cells off the map. Used by the
   rowboat's dock, the forest maze, Luna Park, the garden and the boxing ring; never write `world.tiles` by hand.
+- **render/sprites.ts**: `gridToCanvas` (notes any malformed grid in `artProblems`, checked by `src/game/pixelArt.test.ts`),
+  `drawStanding` and `groundShadow` (the one shadow under everyone, `SHADOW`).
 - **stored.ts**: what the browser remembers (`stored`, `storedNumber`, `storedFlag`, `store`), never throwing in a private
   window. Best scores, the mute switch, your look all use it; don't call `localStorage` directly.

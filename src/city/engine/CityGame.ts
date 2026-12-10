@@ -2,7 +2,7 @@ import { Tile, markerSpot, type World } from '../world/world';
 import { input } from './input';
 import { facingFor, step, type Facing, type Vec } from './movement';
 import { INK, PAL } from '../render/palette';
-import { buildArrows, buildSprites, drawStanding, type SpriteSet, type Walker } from '../render/sprites';
+import { buildArrows, buildSprites, drawStanding, groundShadow, type SpriteSet, type Walker } from '../render/sprites';
 import { CHUNK, ChunkCache, RES, TS, hash } from '../render/tileArt';
 import { rng, spawnNpcs, wander, type Npc, type NeighborVoice } from './npcs';
 
@@ -421,8 +421,7 @@ export class CityGame {
       items.push({
         y: npc.pos.y,
         draw: () => {
-          ctx.fillStyle = 'rgba(0,0,0,0.2)';
-          ctx.fillRect(s.x - 5, s.y + 1, 10, 2);
+          groundShadow(ctx, s.x, s.y, 10);
           ctx.drawImage(npc.sprite[npc.facing][f], s.x - 8, s.y - 15);
         },
       });
@@ -436,9 +435,7 @@ export class CityGame {
       draw: () => {
         const s = toScreen(p.pos);
         if (!v) {
-          ctx.fillStyle = 'rgba(0,0,0,0.22)';
-          const w = p.riding && (p.facing === 'left' || p.facing === 'right') ? 18 : 10;
-          ctx.fillRect(s.x - w / 2, s.y + 1, w, 2);
+          groundShadow(ctx, s.x, s.y, p.riding && (p.facing === 'left' || p.facing === 'right') ? 18 : 10);
         }
         drawStanding(ctx, frames[frame], s.x, s.y);
       },

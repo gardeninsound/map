@@ -1,4 +1,4 @@
-import { buildBikeRabbit, dice, type CityGame, type CityPlugin, type DrawContext, type Target, type Vec, type Vehicle } from '../../city';
+import { groundShadow, buildBikeRabbit, dice, type CityGame, type CityPlugin, type DrawContext, type Target, type Vec, type Vehicle } from '../../city';
 import { ordinal, RACE_FINISH, RACE_START, RACE_STREET, raceAnimals, raceBanners, raceJoin, type AnimalKind } from '../../content/bikeRace';
 import { sounds } from '../../ui/sounds';
 import { buildCourse, COUNTDOWN, courseAt, lineUp, OFF_COURSE, placeOf, progressOf, RACE_SPEED, ride, type Course, type Racer } from '../bikeRace';
@@ -168,8 +168,7 @@ export class BikeRace implements CityPlugin, Actor {
       d.push({
         y: at.y,
         draw: () => {
-          ctx.fillStyle = 'rgba(0,0,0,0.22)';
-          ctx.fillRect(s.x - 5, s.y + 1, 10, 2);
+          groundShadow(ctx, s.x, s.y, 10);
           ctx.drawImage(img, s.x - 8, s.y - img.height + 2 + bob);
         },
       });

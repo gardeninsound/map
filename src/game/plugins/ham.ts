@@ -1,4 +1,4 @@
-import type { CityGame, CityPlugin, DrawContext, Npc, Target, Vec } from '../../city';
+import { groundShadow, type CityGame, type CityPlugin, type DrawContext, type Npc, type Target, type Vec } from '../../city';
 import { rng } from '../../city';
 import { HAM_NAME, hamHome, hamLines, hamPets } from '../../content/ham';
 import { hamTick, newHam, type HamState } from '../ham';
@@ -93,8 +93,7 @@ export class Ham implements CityPlugin, Actor {
     d.push({
       y: s.pos.y,
       draw: () => {
-        ctx.fillStyle = 'rgba(0,0,0,0.2)';
-        ctx.fillRect(p.x - 6, p.y + 1, 12, 2);
+        groundShadow(ctx, p.x, p.y, 12);
         if (s.mode === 'walk') {
           ctx.drawImage(sprites.walk[s.side][Math.floor(s.walkT * 6) % 2], p.x - 8, p.y - 12);
         } else {

@@ -1,4 +1,4 @@
-import type { CityGame, CityPlugin, DrawContext, Npc, Target } from '../../city';
+import { groundShadow, type CityGame, type CityPlugin, type DrawContext, type Npc, type Target } from '../../city';
 import { CHICKEN_NAME, chickenAfter, chickenHome, chickenInvite, chickenQuestions } from '../../content/chicken';
 import { buildChicken } from '../sprites';
 import { sounds } from '../../ui/sounds';
@@ -69,8 +69,7 @@ export class Chicken implements CityPlugin, Actor {
     d.push({
       y: c.pos.y,
       draw: () => {
-        ctx.fillStyle = 'rgba(0,0,0,0.2)';
-        ctx.fillRect(s.x - 5, s.y + 1, 10, 2);
+        groundShadow(ctx, s.x, s.y, 10);
         // a peck or two every couple of seconds (not mid-conversation)
         const peck = !c.talking && (time % 2.3 < 0.18 || (time % 2.3 > 0.35 && time % 2.3 < 0.5)) ? 1 : 0;
         ctx.drawImage(c.sprite[c.facing][peck], s.x - 8, s.y - 15);

@@ -1,4 +1,4 @@
-import type { CityGame, CityPlugin, DrawContext, Npc, Target, Vec } from '../../city';
+import { groundShadow, type CityGame, type CityPlugin, type DrawContext, type Npc, type Target, type Vec } from '../../city';
 import { CROW_NAME, crowChoices, crowGreeting, crowReply, crowStops } from '../../content/crow';
 import { sounds } from '../../ui/sounds';
 import { altitude, flyTick, newCrow, takeOff, type CrowState } from '../crow';
@@ -84,8 +84,7 @@ export class Crow implements CityPlugin, Actor {
       y: f ? Infinity : c.pos.y,
       draw: () => {
         const w = alt > 20 ? 4 : 6;
-        ctx.fillStyle = 'rgba(0,0,0,0.2)';
-        ctx.fillRect(s.x - w / 2, s.y + 1, w, 2);
+        groundShadow(ctx, s.x, s.y, w);
         if (f) {
           const img = this.sprites.fly[f.to.x >= f.from.x ? 'right' : 'left'][Math.floor(time * 8) % 2];
           ctx.drawImage(img, s.x - 8, s.y - 12 - alt);

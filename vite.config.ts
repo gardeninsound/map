@@ -18,5 +18,6 @@ export default defineConfig({
       },
     },
   },
-  test: { environment: 'jsdom', globals: true },
+  // Node by default (fast); a test that needs a browser (DOM, localStorage, canvas) starts with `// @vitest-environment jsdom`
+  test: { environment: 'node', globals: true },
 });

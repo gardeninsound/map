@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { createWorld, setClock, type CityGame, type Target } from '../city';
 import { lunaRideInvite, lunaRides } from '../content/lunaPark';

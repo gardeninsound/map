@@ -1,4 +1,4 @@
-import { gridToCanvas, INK, Tile, type CityGame, type CityPlugin, type DrawContext, type Target, type Vec } from '../../city';
+import { SHADOW, gridToCanvas, INK, Tile, type CityGame, type CityPlugin, type DrawContext, type Target, type Vec } from '../../city';
 import { PROMENADE, viewfinderAsk, viewfinders, type Viewfinder } from '../../content/viewfinders';
 import { close, talk, type Action, type Actor } from '../actions';
 
@@ -95,7 +95,7 @@ export class Viewfinders implements CityPlugin, Actor {
         y: p.at.y,
         draw: () => {
           const green = '#3e6a52', light = '#5a8a6a', dark = '#2a4a3a';
-          ctx.fillStyle = 'rgba(0,0,0,0.22)';
+          ctx.fillStyle = SHADOW;
           ctx.fillRect(x - 4, y, 9, 2);
           // the foot and the post
           ctx.fillStyle = INK;

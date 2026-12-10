@@ -31,6 +31,8 @@ Don't use `do` to open a screen by reaching into React state. `do` is for side e
 - `src/game/tinyFont.ts` — the 3×5 pixel font for bubbles and name tags; `drawSpeech()` is the white speech bubble over a
   character's head (pegasus, mermaids). Use it rather than drawing another.
 - `src/game/sprites.ts` — Mike, the lemons (`src/game/lemon.ts`), the crow (same grid format as the city's sprites).
+  Draw someone standing with the city's `groundShadow` + `drawStanding`. **Every sprite builder is called in
+  `src/game/pixelArt.test.ts`**, which fails on a ragged grid or a letter missing from its palette: add a new builder there.
 - `src/game/plugins/mikeHello.ts` — **Mike's hello**: press start and he pops up beside your rabbit, says `welcome`
   (`src/content/locations.ts`) in a tiny-font bubble for `HELLO_TIME` s, then blinks out; you can walk the whole time. App calls
   `island.mike.greet()` from the title screen only (links that drop you somewhere skip him). Pure + tested in `src/game/mikeHello.ts`.

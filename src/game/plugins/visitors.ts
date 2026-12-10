@@ -1,4 +1,4 @@
-import { buildBikeRabbit, buildRabbit, drawStanding, facingFor, gridToCanvas, INK, tone, type CityGame, type CityPlugin, type DrawContext, type Grid, type Target, type Walker } from '../../city';
+import { groundShadow, buildBikeRabbit, buildRabbit, drawStanding, facingFor, gridToCanvas, INK, tone, type CityGame, type CityPlugin, type DrawContext, type Grid, type Target, type Walker } from '../../city';
 import { dress, lookFrom, LOOK_SCARVES } from '../look';
 import type { MapMarker } from '../../city';
 import { EMOTES } from '../../content/emotes';
@@ -371,8 +371,7 @@ export class Visitors implements CityPlugin, Actor {
           ctx.save();
           // Someone inside an art scene or a conversation: here, but not really.
           if (v.target.away) ctx.globalAlpha = 0.45;
-          ctx.fillStyle = 'rgba(0,0,0,0.22)';
-          ctx.fillRect(s.x - 5, s.y + 1, 10, 2);
+          groundShadow(ctx, s.x, s.y, 10);
           drawStanding(ctx, frames[frame]!, s.x, s.y);
           ctx.restore();
         },

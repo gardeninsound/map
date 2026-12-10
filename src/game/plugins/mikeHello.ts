@@ -1,4 +1,4 @@
-import type { CityGame, CityPlugin, DrawContext } from '../../city';
+import { groundShadow, type CityGame, type CityPlugin, type DrawContext } from '../../city';
 import { INK } from '../../city';
 import { welcome } from '../../content/locations';
 import { sounds } from '../../ui/sounds';
@@ -45,8 +45,7 @@ export class MikeHello implements CityPlugin {
     d.push({
       y: s.pos.y,
       draw: () => {
-        ctx.fillStyle = 'rgba(0,0,0,0.2)';
-        ctx.fillRect(p.x - 5, p.y + 1, 10, 2);
+        groundShadow(ctx, p.x, p.y, 10);
         ctx.drawImage(frames[Math.floor(time * 2) % 2]!, p.x - 8, p.y - 15);
       },
     });
