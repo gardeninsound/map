@@ -1,6 +1,6 @@
 import { now, type CityGame, type CityPlugin, type DrawContext, type Target } from '../../city';
 import { HUNTS, type Hunt, type HuntPlace } from '../../content/hunts';
-import { foundLines, huntOn, progress } from '../hunt';
+import { around, clearSpot, foundLines, huntOn, progress } from '../hunt';
 import { addToPocket, myPocket, thingId } from '../pocket';
 import { talk, type Action, type Actor } from '../actions';
 import { huntsWithSwitches, type Switch } from '../../net/switches';
@@ -57,34 +57,43 @@ export class HuntPlugin implements CityPlugin, Actor {
   private placeBeside() {
     const game = this.game;
     if (!game || !this.hunt || !this.pending.length) return;
-    const others = game.plugins.filter((pl) => pl !== this).flatMap((pl) => pl.targets?.(game) ?? []);
+    const others = this.othersTargets(game);
     this.pending = this.pending.filter((id) => {
       const f = this.hunt!.finds.find((x) => x.id === id)!;
       const t = 'beside' in f.place ? others.find((o) => o.key === (f.place as { beside: string }).beside) : undefined;
       if (!t) return true; // not there yet (some appear only once their plugin has loaded)
       const w = game.world;
-      const p = [w.nearestWalkable(t.x + 1.6, t.y), w.nearestWalkable(t.x - 1.6, t.y), w.nearestWalkable(t.x, t.y + 1.6)].find(
-        (q) => Math.hypot(q.x - t.x, q.y - t.y) > 1,
-      );
+      // a step to the side of it (not on it), clear of everything else and of the other finds
+      const candidates = around(t, 1.6).map((q) => w.nearestWalkable(q.x, q.y)).filter((q) => Math.hypot(q.x - t.x, q.y - t.y) > 1);
+      const p = clearSpot(candidates, this.fixed(game).filter((o) => o !== t), [...this.spots.values()], t);
       this.spots.set(id, p ?? w.nearestWalkable(t.x + 1.6, t.y));
       return false;
     });
   }
 
-  /** a landmark's front door (on its street side, else below it), or a lat/lon, on the nearest walkable ground */
+  /** every other plugin's targets (not ours: asking for those would ask us again) */
+  private othersTargets(game: CityGame): Target[] {
+    return game.plugins.filter((pl) => pl !== this).flatMap((pl) => pl.targets?.(game) ?? []);
+  }
+
+  /** what a glint keeps clear of: other plugins' targets and the neighbors who stay put (the busker); wanderers move on */
+  private fixed(game: CityGame): (Target | { x: number; y: number })[] {
+    return [...this.othersTargets(game), ...game.npcs.filter((n) => n.still).map((n) => n.pos)];
+  }
+
+  /** a landmark's front door (on its street side, else below it), or a lat/lon: on walkable ground, clear of what's there */
   private place(game: CityGame, at: HuntPlace): Pt | null {
     const w = game.world;
     if ('beside' in at) return null;
-    if ('lat' in at) {
-      const p = w.project(at.lat, at.lon);
-      return w.nearestWalkable(p.x, p.y);
+    let p: Pt;
+    if ('lat' in at) p = w.project(at.lat, at.lon);
+    else {
+      const lm = w.landmarks.find((l) => l.id === at.landmark);
+      if (!lm) return null;
+      const mid = lm.y + lm.h / 2;
+      p = lm.street === 'E' ? { x: lm.x + lm.w + 0.3, y: mid } : lm.street === 'W' ? { x: lm.x - 0.3, y: mid } : { x: lm.x + lm.w / 2, y: lm.y + lm.h + 0.5 };
     }
-    const lm = w.landmarks.find((l) => l.id === at.landmark);
-    if (!lm) return null;
-    const mid = lm.y + lm.h / 2;
-    if (lm.street === 'E') return w.nearestWalkable(lm.x + lm.w + 0.3, mid);
-    if (lm.street === 'W') return w.nearestWalkable(lm.x - 0.3, mid);
-    return w.nearestWalkable(lm.x + lm.w / 2, lm.y + lm.h + 0.5);
+    return clearSpot(around(p).map((q) => w.nearestWalkable(q.x, q.y)), this.fixed(game), [...this.spots.values()], p) ?? w.nearestWalkable(p.x, p.y);
   }
 
   /** the next find and where it is, if there's one to find */

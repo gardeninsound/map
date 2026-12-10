@@ -10,6 +10,32 @@ import { thingId, type Pocket } from './pocket';
 /** how many finds every hunt has (with the medal: ten, the pocket's two rows of five) */
 export const HUNT_FINDS = 9;
 
+type Pt = { x: number; y: number };
+
+/** a glint keeps this far (tiles) from anything else you can press {A} on, so walking up from any side finds it (the city's reach is 1.9) */
+export const CLEAR = 2.2;
+/** and this far from the hunt's other finds, so each one is its own stop */
+export const APART = 4;
+/** but never further than this from its place: walkable ground found from inside a building can be the next street over */
+export const NEAR = 4;
+
+/** where a find could go around `p`: `p` itself, then a step further out each way (start at `from` tiles to skip `p`) */
+export function around(p: Pt, from = 0): Pt[] {
+  const out: Pt[] = from ? [] : [p];
+  for (const r of [1.6, 2.6, 3.6].filter((r) => r >= from)) out.push({ x: p.x + r, y: p.y }, { x: p.x - r, y: p.y }, { x: p.x, y: p.y + r }, { x: p.x, y: p.y - r });
+  return out;
+}
+
+/**
+ * Where a find goes: the first candidate clear of the things to `avoid` (CLEAR) and of the finds placed so far
+ * (APART), else the first candidate (a crowded corner still gets its find). With `home`, only candidates within NEAR of it.
+ */
+export function clearSpot<P extends Pt>(candidates: P[], avoid: Pt[], finds: Pt[], home?: Pt): P | null {
+  const far = (p: Pt, q: Pt, d: number) => Math.hypot(p.x - q.x, p.y - q.y) >= d;
+  if (home) candidates = candidates.filter((c) => !far(c, home, NEAR + 1e-9));
+  return candidates.find((c) => avoid.every((a) => far(c, a, CLEAR)) && finds.every((f) => far(c, f, APART))) ?? candidates[0] ?? null;
+}
+
 /** the hunt that's on now: a ready one within its dates, or with `?hunt` (dev, previews) the first one, ready or not */
 export function huntOn(hunts: Hunt[], now: number, search = ''): Hunt | null {
   if (new URLSearchParams(search).has('hunt')) return hunts[0] ?? null;
