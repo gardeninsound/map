@@ -156,7 +156,8 @@ root file only for new commands, workflow, conventions or a new area.
   `nameOf` (`model.ts`, tested); every call goes through `adminFetch` (`src/admin/api.ts`, so errors read the same); covered by the smoke test on made-up data.
   Both admin pages open with the same bar of big links (`PagesNav.tsx`, its list in `PAGES`): the island today, design, the story log, the map.
   **/admin/design/** (a fourth Vite entry, `admin/design/index.html`, `src/admin/design/`; same login): the island's design sheet, drawn by the
-  map's own code and CSS: colours, type, badges, every token and where it's used, every sprite builder's frames, the looks, and the real
+  map's own code and CSS: Mike's installations (every art spot with its photo, open or coming soon, its scene, its hunts, a guessed pin or
+  photos borrowed from a shared folder, and links into the map), colours, type, badges, every token and where it's used, every sprite builder's frames, the looks, and the real
   UI components with made-up data. Worked out from the code (`sheet.ts`, tested), so a new token or badge shows up by itself; a new
   sprite builder → add it to `SPRITES` in `DesignPage.tsx` (beside `pixelArt.test.ts`).
 
