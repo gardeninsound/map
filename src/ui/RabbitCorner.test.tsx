@@ -1,5 +1,22 @@
-import { describe, expect, it } from 'vitest';
-import { hitsRabbit } from './RabbitCorner';
+// @vitest-environment jsdom
+import { fireEvent, render, screen } from '@testing-library/react';
+import { useState } from 'react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { cleanup } from '@testing-library/react';
+import { EMOTES } from '../content/emotes';
+import { DEFAULT_LOOK } from '../game/look';
+import type { Visitors } from '../game/plugins/visitors';
+import { hitsRabbit, RabbitCorner, type CornerPanel } from './RabbitCorner';
+
+// jsdom has no canvas: your rabbit's picture is a stand-in, and sounds stay quiet
+vi.mock('../game/look', async (orig) => ({
+  ...(await orig<typeof import('../game/look')>()),
+  dress: () => ({ down: [{ toDataURL: () => 'data:,' }] }),
+}));
+vi.mock('../city', async (orig) => ({ ...(await orig<typeof import('../city')>()), buildRabbit: () => ({}) }));
+vi.mock('./sounds', () => ({ sounds: new Proxy({}, { get: () => () => {} }) }));
+
+afterEach(cleanup);
 
 describe('hitsRabbit', () => {
   const feet = { x: 100, y: 200 };
@@ -9,5 +26,86 @@ describe('hitsRabbit', () => {
     expect(hitsRabbit({ x: 100, y: 160 }, feet, 1)).toBe(false); // above it
     expect(hitsRabbit({ x: 125, y: 195 }, feet, 2)).toBe(false); // beside it
     expect(hitsRabbit({ x: 100, y: 230 }, feet, 3)).toBe(false); // below its feet
+  });
+});
+
+/** other rabbits, made up: two on the island, one of them inside a scene */
+function fakeVisitors() {
+  return {
+    myName: 'Teal Alki',
+    hidden: false,
+    emote: vi.fn(() => true),
+    list: () => [
+      { id: 'a', name: 'Pink Admiral', color: '#f0f', street: 'California Ave SW', away: false },
+      { id: 'b', name: 'Gold Delridge', color: '#fc0', street: null, away: true },
+    ],
+  };
+}
+
+/** the corner as App holds it: one panel open at a time */
+function Corner({ visitors, touch = false, onGoTo = () => {} }: { visitors: ReturnType<typeof fakeVisitors> | null; touch?: boolean; onGoTo?(id: string): void }) {
+  const [panel, setPanel] = useState<CornerPanel>(null);
+  const [look, setLook] = useState(DEFAULT_LOOK);
+  return (
+    <RabbitCorner
+      touch={touch}
+      visitors={visitors as unknown as Visitors | null}
+      others={visitors ? visitors.list().length : 0}
+      look={look}
+      onLook={setLook}
+      panel={panel}
+      onPanel={setPanel}
+      free
+      onGoTo={onGoTo}
+      hunt={null}
+    />
+  );
+}
+
+describe('the rabbit corner', () => {
+  it('LOOK opens the picker, and a second press puts it away', () => {
+    render(<Corner visitors={null} />);
+    fireEvent.click(screen.getByLabelText('Change how your rabbit looks'));
+    expect(screen.getByRole('group', { name: 'How your rabbit looks' })).toBeTruthy();
+    fireEvent.click(screen.getByLabelText('Change how your rabbit looks'));
+    expect(screen.queryByRole('group', { name: 'How your rabbit looks' })).toBeNull();
+  });
+
+  it('SAY offers every emote; picking one says it and closes the picker', () => {
+    const v = fakeVisitors();
+    render(<Corner visitors={v} />);
+    fireEvent.click(screen.getByLabelText('Say something to other rabbits'));
+    const picker = screen.getByRole('group', { name: 'Say something' });
+    expect(picker.querySelectorAll('button')).toHaveLength(EMOTES.length);
+    fireEvent.click(screen.getByLabelText(EMOTES[1]!.label));
+    expect(v.emote).toHaveBeenCalledWith(1);
+    expect(screen.queryByRole('group', { name: 'Say something' })).toBeNull();
+  });
+
+  it('on a touch screen SAY is the round ♥ by the A button, not in the corner', () => {
+    const { container } = render(<Corner visitors={fakeVisitors()} touch />);
+    expect(container.querySelector('.rabbit-corner')!.textContent).not.toContain('SAY');
+    fireEvent.click(container.querySelector('.corner-say')!);
+    expect(screen.getByRole('group', { name: 'Say something' })).toBeTruthy();
+  });
+
+  it('the other rabbits: who and where, a tap hops you to one, and they can be hidden', () => {
+    const v = fakeVisitors();
+    const onGoTo = vi.fn();
+    render(<Corner visitors={v} onGoTo={onGoTo} />);
+    fireEvent.click(screen.getByText('2 OTHER RABBITS HERE'));
+    expect(screen.getByText('TEAL ALKI')).toBeTruthy();
+    expect(screen.getByText('California Ave SW')).toBeTruthy();
+    expect(screen.getByText('looking at something')).toBeTruthy();
+    fireEvent.click(screen.getByLabelText('Go to Gold Delridge'));
+    expect(onGoTo).toHaveBeenCalledWith('b');
+    fireEvent.click(screen.getByText('HIDE OTHER RABBITS'));
+    expect(v.hidden).toBe(true);
+  });
+
+  it('walking alone: no SAY, no other rabbits, no pocket or burrow without a hunt', () => {
+    const { container } = render(<Corner visitors={null} />);
+    expect(screen.queryByLabelText('Say something to other rabbits')).toBeNull();
+    expect(container.querySelector('.hud-visitors, .corner-pocket, .corner-burrow')).toBeNull();
   });
 });
