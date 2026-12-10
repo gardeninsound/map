@@ -2,7 +2,15 @@
 
 Every change that went live on [gardeninsound.website](https://gardeninsound.website), newest first, with the wish that started it, what was made, who made it, and how the spot looked before and after. Written automatically by [`.github/workflows/story.yml`](https://github.com/gardeninsound/map/blob/main/.github/workflows/story.yml) when a change merges; the raw records are in `changes/` and `wishes/`, and `story.json` indexes them all.
 
-**131** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+**132** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+
+---
+
+### Dec 10, 2026 · Admin pages: big links at the top to move between admin, design, the story and the map ([#129](https://github.com/gardeninsound/map/pull/129))
+
+**Asked vs made:** asked for larger links to the design and story pages at the top of admin, and a nav to move through them; made one bar of four pages on both admin pages
+
+<sub>Jim · 6 files, +54 −7 · docs, tools · [record](changes/2026-12-10-pr129-admin-pages-big-links-at-the-top-to-move/entry.json)</sub>
 
 ---
 

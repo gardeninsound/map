@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "kind": "change",
+  "sha": "653158668b6d5c25eca2d9577f6e28dfeeef5bba",
+  "parent": "fae2c0b2ccde478116812219d09fbdc1795eb990",
+  "pr": 129,
+  "title": "Admin pages: big links at the top to move between admin, design, the story and the map",
+  "url": "https://github.com/gardeninsound/map/pull/129",
+  "merged_at": "2026-12-10T17:44:54Z",
+  "body": "A bar of four big links at the top of /admin/ and /admin/design/: **The island today**, **Design**, **The story** and **The map**. Each has a line saying what's there, and the page you're on is highlighted. On a phone they sit two by two, titles only.\n\n- One list (`PAGES` in `src/admin/PagesNav.tsx`), so a new admin page is one line and shows up on every page's bar.\n- It has its own CSS, so it looks the same on both pages, even though their styles differ.\n- It replaces the small \"design\" link on /admin/ and the \"back\" link on /admin/design/.\n\nChecked: tests (512), build, smoke (now clicks Design in the bar and checks it's marked). Screenshots at desktop and phone widths looked over in Chrome.\n\n## Story\nIdea: move between the admin pages, the design page and the story log from big links at the top\nWhere: /admin/\nTags: behind-the-scenes\nAsked vs made: asked for larger links to the design and story pages at the top of admin, and a nav to move through them; made one bar of four pages on both admin pages\nMike:\nNote:",
+  "authors": [
+    {
+      "login": "vlandham"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "8f30b9fc89b70c7757cc4b5c918c7ef1383f92db",
+      "message": "Admin pages: a bar of big links at the top (the island today, design, the story, the map)\n\nPagesNav on /admin/ and /admin/design/, the page you're on marked; replaces the small design link. Smoke clicks it.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-10T17:42:02Z"
+    }
+  ],
+  "files": [
+    {
+      "path": "CLAUDE.md",
+      "status": "M",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "scripts/smoke.mjs",
+      "status": "M",
+      "additions": 2,
+      "deletions": 1
+    },
+    {
+      "path": "src/admin/AdminPage.tsx",
+      "status": "M",
+      "additions": 2,
+      "deletions": 5
+    },
+    {
+      "path": "src/admin/PagesNav.tsx",
+      "status": "A",
+      "additions": 30,
+      "deletions": 0
+    },
+    {
+      "path": "src/admin/design/DesignPage.tsx",
+      "status": "M",
+      "additions": 3,
+      "deletions": 1
+    },
+    {
+      "path": "src/admin/pagesNav.css",
+      "status": "A",
+      "additions": 16,
+      "deletions": 0
+    }
+  ],
+  "additions": 54,
+  "deletions": 7,
+  "areas": [
+    "docs",
+    "tools"
+  ],
+  "branch": "admin-pages",
+  "opened_at": "2026-12-10T17:42:06Z",
+  "merged_by": "vlandham",
+  "summary": "A bar of four big links at the top of /admin/ and /admin/design/: **The island today**, **Design**, **The story** and **The map**. Each has a line saying what's there, and the page you're on is highlighted. On a phone they sit two by two, titles only.\n\n- One list (`PAGES` in `src/admin/PagesNav.tsx`), so a new admin page is one line and shows up on every page's bar.\n- It has its own CSS, so it looks the same on both pages, even though their styles differ.\n- It replaces the small \"design\" link on /admin/ and the \"back\" link on /admin/design/.\n\nChecked: tests (512), build, smoke (now clicks Design in the bar and checks it's marked). Screenshots at desktop and phone widths looked over in Chrome.",
+  "story": {
+    "ideas": [],
+    "where": [],
+    "askedVsMade": "asked for larger links to the design and story pages at the top of admin, and a nav to move through them; made one bar of four pages on both admin pages",
+    "mike": null,
+    "note": null,
+    "shots": true,
+    "tags": [
+      [
+        "+",
+        "behind-the-scenes"
+      ]
+    ],
+    "present": true,
+    "whereSaid": true
+  },
+  "ideas": [],
+  "requested_reviewers": [],
+  "reviews": [],
+  "labels": [],
+  "discussion": [
+    {
+      "at": "2026-12-10T17:42:21Z",
+      "by": "github-actions[bot]",
+      "body": "**Preview** · updated for 8f30b9f (ready when the Preview check is green)\nhttps://pr-129-garden-preview.gardeninsound.workers.dev\n\nbehind-the-scenes · 6 files, +54 −7\n\n<sub>A full copy of the site: the other rabbits are the real ones, and the idea box files real issues (marked `[preview pr-129]`). Edit the description and this comment follows.</sub>\n",
+      "bot": true
+    }
+  ],
+  "preview_url": null,
+  "days_open": 0,
+  "made_with": {
+    "coauthors": [
+      "Claude Opus 5.5"
+    ],
+    "tools": [
+      "Claude Code"
+    ]
+  },
+  "census": {
+    "spots": 15,
+    "plugins": 26,
+    "scenes": 13,
+    "content_files": 35,
+    "arcade_cabinets_ready": 4,
+    "source_lines": 33145,
+    "commits": 149
+  },
+  "tags": [
+    "behind-the-scenes"
+  ],
+  "where_from": "guessed",
+  "shots": [],
+  "first_recorded_at": "2026-12-10T17:45:29.540Z",
+  "earlier": [],
+  "recorded_at": "2026-12-10T17:45:29.540Z",
+  "recorded_by": "https://github.com/gardeninsound/map/actions/runs/48607920592"
+}

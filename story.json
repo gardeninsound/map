@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T17:22:53.605Z",
+  "generated_at": "2026-12-10T17:45:32.034Z",
   "changes": [
     {
       "pr": null,
@@ -6698,6 +6698,44 @@
         "arcade_cabinets_ready": 4,
         "source_lines": 33116,
         "commits": 148
+      }
+    },
+    {
+      "pr": 129,
+      "sha": "653158668b6d5c25eca2d9577f6e28dfeeef5bba",
+      "title": "Admin pages: big links at the top to move between admin, design, the story and the map",
+      "url": "https://github.com/gardeninsound/map/pull/129",
+      "merged_at": "2026-12-10T17:44:54Z",
+      "dir": "changes/2026-12-10-pr129-admin-pages-big-links-at-the-top-to-move",
+      "ideas": [],
+      "summary": "A bar of four big links at the top of /admin/ and /admin/design/: **The island today**, **Design**, **The story** and **The map**. Each has a line saying what's there, and the page you're on is highlighted. On a phone they sit two by two, titles only.\n\n- One list (`PAGES` in `src/admin/PagesNav.tsx`), so a new admin page is one line and shows up on every page's bar.\n- It has its own CSS, so it looks the same on both pages, even though their styles differ.\n- It replaces the small \"design\" link on /admin/ and the \"back\" link on /admin/design/.\n\nChecked: tests (512), build, smoke (now clicks Design in the bar and checks it's marked). Screenshots at desktop and phone widths looked over in Chrome.",
+      "story": {
+        "askedVsMade": "asked for larger links to the design and story pages at the top of admin, and a nav to move through them; made one bar of four pages on both admin pages",
+        "mike": null,
+        "note": null
+      },
+      "authors": [
+        "Jim"
+      ],
+      "files": 6,
+      "additions": 54,
+      "deletions": 7,
+      "areas": [
+        "docs",
+        "tools"
+      ],
+      "tags": [
+        "behind-the-scenes"
+      ],
+      "shots": [],
+      "census": {
+        "spots": 15,
+        "plugins": 26,
+        "scenes": 13,
+        "content_files": 35,
+        "arcade_cabinets_ready": 4,
+        "source_lines": 33145,
+        "commits": 149
       }
     }
   ],
