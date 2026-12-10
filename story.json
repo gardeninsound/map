@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T20:15:30.570Z",
+  "generated_at": "2026-12-10T20:39:47.846Z",
   "changes": [
     {
       "pr": null,
@@ -7189,6 +7189,55 @@
         "arcade_cabinets_ready": 4,
         "source_lines": 34132,
         "commits": 158
+      }
+    },
+    {
+      "pr": 139,
+      "sha": "2ebe2a4f938bd506edde78069b8958c16d69dcc7",
+      "title": "/admin/design/: installations show the game beside the real thing",
+      "url": "https://github.com/gardeninsound/map/pull/139",
+      "merged_at": "2026-12-10T20:38:48Z",
+      "dir": "changes/2026-12-10-pr139-admindesign-installations-show-the-game",
+      "ideas": [],
+      "summary": "Each of the 5 art spots with a scene now shows two pictures on its Installations card: Mike's photo of the real piece (\"the real thing\") and a still of its scene in the game (\"in the game\"). Any mismatch shows at a glance. The upside-down cup is how this came up.\n\n- `npm run design:shots` now shoots any card on the page with `data-shot`, through its link marked `data-shoot`: the games and rides as before, and each open spot as `spot-<id>`. Retake one with `npm run design:shots -- spot-cup`.\n- 5 new stills in `public/design/` (370 KB), taken with the cup fix from #138 in, so it's the right way up\n- `installations()` gets each spot's still (`spot-<id>` in `shots.json`; only for a spot with a scene), with a test. `published.test.ts` checks every still is in git.",
+      "story": {
+        "askedVsMade": "Jim asked to add stills for the installations. Made design:shots take each open spot's scene, shown under Mike's photo on its card",
+        "mike": null,
+        "note": "Spots without a scene have nothing to shoot yet. They get a still once they have one."
+      },
+      "authors": [
+        "Jim"
+      ],
+      "files": 13,
+      "additions": 59,
+      "deletions": 18,
+      "areas": [
+        "words & content",
+        "docs",
+        "tools"
+      ],
+      "tags": [
+        "behind-the-scenes"
+      ],
+      "shots": [
+        {
+          "query": "at=47.5612,-122.3868",
+          "lat": 47.5612,
+          "lon": -122.3868,
+          "label": "the Junction, where everyone starts",
+          "before": "changes/2026-12-10-pr139-admindesign-installations-show-the-game/before-1.webp",
+          "after": "changes/2026-12-10-pr139-admindesign-installations-show-the-game/after-1.webp",
+          "moving": "changes/2026-12-10-pr139-admindesign-installations-show-the-game/moving-1.webp"
+        }
+      ],
+      "census": {
+        "spots": 15,
+        "plugins": 26,
+        "scenes": 13,
+        "content_files": 35,
+        "arcade_cabinets_ready": 4,
+        "source_lines": 34165,
+        "commits": 159
       }
     }
   ],

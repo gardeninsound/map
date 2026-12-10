@@ -1,0 +1,205 @@
+{
+  "schema": 1,
+  "kind": "change",
+  "sha": "2ebe2a4f938bd506edde78069b8958c16d69dcc7",
+  "parent": "a06d237a4bf3a80e2588267d37d52c70674cc36e",
+  "pr": 139,
+  "title": "/admin/design/: installations show the game beside the real thing",
+  "url": "https://github.com/gardeninsound/map/pull/139",
+  "merged_at": "2026-12-10T20:38:48Z",
+  "body": "Each of the 5 art spots with a scene now shows two pictures on its Installations card: Mike's photo of the real piece (\"the real thing\") and a still of its scene in the game (\"in the game\"). Any mismatch shows at a glance. The upside-down cup is how this came up.\n\n- `npm run design:shots` now shoots any card on the page with `data-shot`, through its link marked `data-shoot`: the games and rides as before, and each open spot as `spot-<id>`. Retake one with `npm run design:shots -- spot-cup`.\n- 5 new stills in `public/design/` (370 KB), taken with the cup fix from #138 in, so it's the right way up\n- `installations()` gets each spot's still (`spot-<id>` in `shots.json`; only for a spot with a scene), with a test. `published.test.ts` checks every still is in git.\n\n## Story\n\nIdea: Show each installation in the game next to the real thing, so mismatches like the upside-down cup are easy to spot\nWhere: /admin/design/#installations\nTags: behind-the-scenes\nAsked vs made: Jim asked to add stills for the installations. Made design:shots take each open spot's scene, shown under Mike's photo on its card\nMike:\nNote: Spots without a scene have nothing to shoot yet. They get a still once they have one.",
+  "authors": [
+    {
+      "login": "vlandham"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "e237e9891bb6aa53a94b528a1b0a1d3cdd55fa31",
+      "message": "/admin/design/: each installation with a scene shows it in the game under Mike's photo of the real thing (design:shots takes spot-<id> too)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-10T20:36:41Z"
+    }
+  ],
+  "files": [
+    {
+      "path": "CLAUDE.md",
+      "status": "M",
+      "additions": 3,
+      "deletions": 3
+    },
+    {
+      "path": "public/design/spot-cup.jpg",
+      "status": "A",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "public/design/spot-gas-station-wall.jpg",
+      "status": "A",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "public/design/spot-puppy-park.jpg",
+      "status": "A",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "public/design/spot-rush-hour.jpg",
+      "status": "A",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "public/design/spot-snuggle.jpg",
+      "status": "A",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "scripts/design-shots.mjs",
+      "status": "M",
+      "additions": 8,
+      "deletions": 7
+    },
+    {
+      "path": "src/admin/design/DesignPage.tsx",
+      "status": "M",
+      "additions": 18,
+      "deletions": 5
+    },
+    {
+      "path": "src/admin/design/design.css",
+      "status": "M",
+      "additions": 2,
+      "deletions": 0
+    },
+    {
+      "path": "src/admin/design/sheet.test.ts",
+      "status": "M",
+      "additions": 10,
+      "deletions": 1
+    },
+    {
+      "path": "src/admin/design/sheet.ts",
+      "status": "M",
+      "additions": 11,
+      "deletions": 1
+    },
+    {
+      "path": "src/admin/design/shots.json",
+      "status": "M",
+      "additions": 5,
+      "deletions": 0
+    },
+    {
+      "path": "src/content/published.test.ts",
+      "status": "M",
+      "additions": 2,
+      "deletions": 1
+    }
+  ],
+  "additions": 59,
+  "deletions": 18,
+  "areas": [
+    "words & content",
+    "docs",
+    "tools"
+  ],
+  "branch": "design-install-shots",
+  "opened_at": "2026-12-10T20:36:45Z",
+  "merged_by": "vlandham",
+  "summary": "Each of the 5 art spots with a scene now shows two pictures on its Installations card: Mike's photo of the real piece (\"the real thing\") and a still of its scene in the game (\"in the game\"). Any mismatch shows at a glance. The upside-down cup is how this came up.\n\n- `npm run design:shots` now shoots any card on the page with `data-shot`, through its link marked `data-shoot`: the games and rides as before, and each open spot as `spot-<id>`. Retake one with `npm run design:shots -- spot-cup`.\n- 5 new stills in `public/design/` (370 KB), taken with the cup fix from #138 in, so it's the right way up\n- `installations()` gets each spot's still (`spot-<id>` in `shots.json`; only for a spot with a scene), with a test. `published.test.ts` checks every still is in git.",
+  "story": {
+    "ideas": [],
+    "where": [],
+    "askedVsMade": "Jim asked to add stills for the installations. Made design:shots take each open spot's scene, shown under Mike's photo on its card",
+    "mike": null,
+    "note": "Spots without a scene have nothing to shoot yet. They get a still once they have one.",
+    "shots": true,
+    "tags": [
+      [
+        "+",
+        "behind-the-scenes"
+      ]
+    ],
+    "present": true,
+    "whereSaid": true
+  },
+  "ideas": [],
+  "requested_reviewers": [
+    "exit320-stack"
+  ],
+  "reviews": [],
+  "labels": [],
+  "discussion": [
+    {
+      "at": "2026-12-10T20:36:57Z",
+      "by": "github-actions[bot]",
+      "body": "**Preview** · updated for e237e98 (ready when the Preview check is green)\nhttps://pr-139-garden-preview.gardeninsound.workers.dev\n\nbehind-the-scenes · 13 files, +59 −18 · touches Mike's area (`src/content/published.test.ts`)\n\n<sub>A full copy of the site: the other rabbits are the real ones, and the idea box files real issues (marked `[preview pr-139]`). Edit the description and this comment follows.</sub>\n",
+      "bot": true
+    }
+  ],
+  "preview_url": null,
+  "days_open": 0,
+  "made_with": {
+    "coauthors": [
+      "Claude Opus 5.5"
+    ],
+    "tools": [
+      "Claude Code"
+    ]
+  },
+  "census": {
+    "spots": 15,
+    "plugins": 26,
+    "scenes": 13,
+    "content_files": 35,
+    "arcade_cabinets_ready": 4,
+    "source_lines": 34165,
+    "commits": 159
+  },
+  "tags": [
+    "behind-the-scenes"
+  ],
+  "where_from": "guessed",
+  "shots": [
+    {
+      "query": "at=47.5612,-122.3868",
+      "lat": 47.5612,
+      "lon": -122.3868,
+      "label": "the Junction, where everyone starts",
+      "guessed": true,
+      "before": "before-1.webp",
+      "after": "after-1.webp",
+      "moving": "moving-1.webp",
+      "problems": {
+        "before": [],
+        "after": []
+      },
+      "via": {
+        "before": "link",
+        "after": "link"
+      }
+    }
+  ],
+  "camera": {
+    "viewport": {
+      "width": 1280,
+      "height": 768
+    },
+    "zoom": 3,
+    "build": {
+      "before": "production",
+      "after": "production"
+    },
+    "note": "stills lossless; moving loop half size. A development build only where that commit's ?at= hook worked nowhere else. via 'way': a build from before ?open= links, walked in by pressing {A} at the place's `way`."
+  },
+  "first_recorded_at": "2026-12-10T20:39:25.338Z",
+  "earlier": [],
+  "recorded_at": "2026-12-10T20:39:25.338Z",
+  "recorded_by": "https://github.com/gardeninsound/map/actions/runs/48642345870"
+}

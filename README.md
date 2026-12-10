@@ -2,7 +2,23 @@
 
 Every change that went live on [gardeninsound.website](https://gardeninsound.website), newest first, with the wish that started it, what was made, who made it, and how the spot looked before and after. Written automatically by [`.github/workflows/story.yml`](https://github.com/gardeninsound/map/blob/main/.github/workflows/story.yml) when a change merges; the raw records are in `changes/` and `wishes/`, and `story.json` indexes them all.
 
-**141** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+**142** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+
+---
+
+### Dec 10, 2026 · /admin/design/: installations show the game beside the real thing ([#139](https://github.com/gardeninsound/map/pull/139))
+
+**Asked vs made:** Jim asked to add stills for the installations. Made design:shots take each open spot's scene, shown under Mike's photo on its card
+
+Spots without a scene have nothing to shoot yet. They get a still once they have one.
+
+| before · the Junction, where everyone starts | after |
+|---|---|
+| <img src="changes/2026-12-10-pr139-admindesign-installations-show-the-game/before-1.webp" width="400"> | <img src="changes/2026-12-10-pr139-admindesign-installations-show-the-game/after-1.webp" width="400"> |
+
+<img src="changes/2026-12-10-pr139-admindesign-installations-show-the-game/moving-1.webp" width="400" alt="moving">
+
+<sub>Jim · 13 files, +59 −18 · words & content, docs, tools · [record](changes/2026-12-10-pr139-admindesign-installations-show-the-game/entry.json)</sub>
 
 ---
 
