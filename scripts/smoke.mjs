@@ -258,7 +258,8 @@ try {
 
   // /admin/design/: every token, sprite and piece of UI, drawn by the map's own code
   check('/admin/design/ page');
-  await page.locator('.admin-design-link').click();
+  await page.locator('.pages-nav a', { hasText: 'Design' }).click();
+  await page.locator('.pages-nav a[aria-current="page"]', { hasText: 'Design' }).waitFor({ timeout: 10_000 });
   await page.locator('section[aria-labelledby="ui"] .burrow').waitFor({ timeout: 10_000 });
   await page.locator('.design-cards.is-tokens .design-card', { hasText: 'catFace' }).waitFor({ timeout: 10_000 });
   await page.locator('.design-sprite', { hasText: 'The snack crow' }).waitFor({ timeout: 10_000 });

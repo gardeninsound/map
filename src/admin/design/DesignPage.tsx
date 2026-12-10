@@ -20,6 +20,7 @@ import { ponies } from '../../content/ponies';
 import { mermaids } from '../../content/mermaids';
 import { raceAnimals } from '../../content/bikeRace';
 import { canvasesIn, tokenUses } from './sheet';
+import { PagesNav } from '../PagesNav';
 
 const isCanvas = (v: unknown): v is HTMLCanvasElement => v instanceof HTMLCanvasElement;
 const ZOOM = 3;
@@ -102,11 +103,12 @@ export function DesignPage() {
   return (
     <div className="design-page">
       <header className="design-head">
+        <PagesNav current="design" />
         <p className="design-kicker">Garden in Sound · for Mike and Jim</p>
         <h1>The island's design</h1>
         <p className="design-why">
           Every piece of art and UI on the map, drawn by the map's own code: change a sprite or a style and it changes here too. Pixel art is drawn at 1 px per pixel and shown here {ZOOM}× (the map
-          scales it the same way). <a href="../">← Back to the admin page</a>
+          scales it the same way).
         </p>
         <nav className="design-nav">
           {[

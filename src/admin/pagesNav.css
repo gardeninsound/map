@@ -1,0 +1,16 @@
+/* PagesNav.tsx: the bar of pages at the top of /admin/ and /admin/design/ (literal colours: it sits on both pages' styles) */
+.pages-nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0 0 22px; text-align: left; }
+.pages-nav a {
+  display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; text-decoration: none;
+  background: #fff1e0; color: #3b1f2b; border: 3px solid #3b1f2b; box-shadow: 4px 4px 0 #3b1f2b;
+}
+.pages-nav a:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 #3b1f2b; }
+.pages-nav a:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #3b1f2b; }
+.pages-nav a:focus-visible { outline: 3px dashed #ff2e93; outline-offset: 3px; }
+.pages-nav b { font-family: 'Press Start 2P', monospace; font-size: 10px; line-height: 1.4; font-weight: 400; }
+.pages-nav span { font-family: 'Pixelify Sans', system-ui, sans-serif; font-size: 14px; line-height: 1.3; opacity: 0.8; }
+.pages-nav a[aria-current='page'] { background: #ffb627; }
+@media (max-width: 720px) {
+  .pages-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pages-nav span { display: none; }
+}
