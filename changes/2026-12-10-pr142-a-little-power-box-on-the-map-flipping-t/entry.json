@@ -1,0 +1,197 @@
+{
+  "schema": 1,
+  "kind": "change",
+  "sha": "dd44b1ac61a845376fd627b29e193a956af80acf",
+  "parent": "40655a780922075671124375d32e1fda4e976602",
+  "pr": 142,
+  "title": "A little Power Box on the map, flipping through its posters",
+  "url": "https://github.com/gardeninsound/map/pull/142",
+  "merged_at": "2026-12-10T22:33:36Z",
+  "body": "The Power Box now stands on the map, on the corner beside its lemon (Fauntleroy Way SW, by LA Fitness). It's a little utility box with a grey lid and a concrete base. Its front shows Mike's posters one after another, oldest to newest, a new one every 2.2 seconds, so it changes while you watch, like a tiny time-lapse.\n\n- The posters are the scene's own straightened frames, shrunk to 10×13 pixels and cut to a dozen colours. All 25 are in one 3 KB sheet that `npm run power-box` makes.\n- With motion turned down, it stays on the newest poster.\n- It's just for looking: {A} still belongs to the lemon.\n\n## Story\nIdea: A little Power Box on the map where it stands, so you can see it from the street before you open the scene.\nWhere: ?at=47.5614,-122.3818\nTags: art\nAsked vs made: Asked for a little power box on the map there. Made a pixel utility box beside the lemon whose front flips through all 25 real posters.\nMike:\nNote: Mike, the box stands a tile east of the lemon, on the corner's grass. Say if it should sit somewhere else.",
+  "authors": [
+    {
+      "login": "vlandham"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "cda4a1c79fd47076f9d7ea24ea90f192bf6cd3e8",
+      "message": "A little Power Box on the map beside its lemon, its front flipping through Mike's posters\n\nA utility box on the corner by LA Fitness; its front shows each version's poster in turn (faceAt, tested),\nfrom a 3 KB sheet of tiny faces npm run power-box now makes from the scene's frames. The newest only with\nmotion turned down.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-10T22:31:27Z"
+    }
+  ],
+  "files": [
+    {
+      "path": "CLAUDE.md",
+      "status": "M",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "path": "public/power-box/map-faces.png",
+      "status": "A",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "scripts/make-power-box.mjs",
+      "status": "M",
+      "additions": 13,
+      "deletions": 1
+    },
+    {
+      "path": "src/content/powerBox.ts",
+      "status": "M",
+      "additions": 6,
+      "deletions": 0
+    },
+    {
+      "path": "src/content/published.test.ts",
+      "status": "M",
+      "additions": 2,
+      "deletions": 1
+    },
+    {
+      "path": "src/game/CLAUDE.md",
+      "status": "M",
+      "additions": 3,
+      "deletions": 0
+    },
+    {
+      "path": "src/game/plugins/index.ts",
+      "status": "M",
+      "additions": 2,
+      "deletions": 0
+    },
+    {
+      "path": "src/game/plugins/powerBox.ts",
+      "status": "A",
+      "additions": 82,
+      "deletions": 0
+    },
+    {
+      "path": "src/game/powerBox.test.ts",
+      "status": "A",
+      "additions": 19,
+      "deletions": 0
+    },
+    {
+      "path": "src/game/powerBox.ts",
+      "status": "A",
+      "additions": 12,
+      "deletions": 0
+    }
+  ],
+  "additions": 140,
+  "deletions": 3,
+  "areas": [
+    "characters & map life",
+    "words & content",
+    "art & sound",
+    "docs",
+    "tools"
+  ],
+  "branch": "power-box-map",
+  "opened_at": "2026-12-10T22:31:31Z",
+  "merged_by": "vlandham",
+  "summary": "The Power Box now stands on the map, on the corner beside its lemon (Fauntleroy Way SW, by LA Fitness). It's a little utility box with a grey lid and a concrete base. Its front shows Mike's posters one after another, oldest to newest, a new one every 2.2 seconds, so it changes while you watch, like a tiny time-lapse.\n\n- The posters are the scene's own straightened frames, shrunk to 10×13 pixels and cut to a dozen colours. All 25 are in one 3 KB sheet that `npm run power-box` makes.\n- With motion turned down, it stays on the newest poster.\n- It's just for looking: {A} still belongs to the lemon.",
+  "story": {
+    "ideas": [],
+    "where": [
+      {
+        "query": "at=47.5614,-122.3818",
+        "label": null
+      }
+    ],
+    "askedVsMade": "Asked for a little power box on the map there. Made a pixel utility box beside the lemon whose front flips through all 25 real posters.",
+    "mike": null,
+    "note": "Mike, the box stands a tile east of the lemon, on the corner's grass. Say if it should sit somewhere else.",
+    "shots": true,
+    "tags": [
+      [
+        "+",
+        "art"
+      ]
+    ],
+    "present": true,
+    "whereSaid": true
+  },
+  "ideas": [],
+  "requested_reviewers": [
+    "exit320-stack"
+  ],
+  "reviews": [],
+  "labels": [],
+  "discussion": [
+    {
+      "at": "2026-12-10T22:31:42Z",
+      "by": "github-actions[bot]",
+      "body": "**Preview** · updated for cda4a1c (ready when the Preview check is green)\nhttps://pr-142-garden-preview.gardeninsound.workers.dev\n\n**Go straight to it**\n- [at=47.5614,-122.3818](https://pr-142-garden-preview.gardeninsound.workers.dev/?solo&at=47.5614,-122.3818)\n\ncharacter · art · words · code · 10 files, +140 −3 · touches Mike's area (`src/content/powerBox.ts`, `src/content/published.test.ts`)\n\n<sub>A full copy of the site: the other rabbits are the real ones, and the idea box files real issues (marked `[preview pr-142]`). Edit the description and this comment follows.</sub>\n",
+      "bot": true
+    }
+  ],
+  "preview_url": null,
+  "days_open": 0,
+  "made_with": {
+    "coauthors": [
+      "Claude Opus 5.5"
+    ],
+    "tools": [
+      "Claude Code"
+    ]
+  },
+  "census": {
+    "spots": 15,
+    "plugins": 27,
+    "scenes": 15,
+    "content_files": 36,
+    "arcade_cabinets_ready": 4,
+    "source_lines": 34931,
+    "commits": 162
+  },
+  "tags": [
+    "character",
+    "art",
+    "words",
+    "code"
+  ],
+  "where_from": "pr",
+  "shots": [
+    {
+      "query": "at=47.5614,-122.3818",
+      "lat": null,
+      "lon": null,
+      "label": null,
+      "guessed": false,
+      "before": "before-1.webp",
+      "after": "after-1.webp",
+      "moving": "moving-1.webp",
+      "problems": {
+        "before": [],
+        "after": []
+      },
+      "via": {
+        "before": "link",
+        "after": "link"
+      }
+    }
+  ],
+  "camera": {
+    "viewport": {
+      "width": 1280,
+      "height": 768
+    },
+    "zoom": 3,
+    "build": {
+      "before": "production",
+      "after": "production"
+    },
+    "note": "stills lossless; moving loop half size. A development build only where that commit's ?at= hook worked nowhere else. via 'way': a build from before ?open= links, walked in by pressing {A} at the place's `way`."
+  },
+  "first_recorded_at": "2026-12-10T22:34:15.603Z",
+  "earlier": [],
+  "recorded_at": "2026-12-10T22:34:15.603Z",
+  "recorded_by": "https://github.com/gardeninsound/map/actions/runs/48663613870"
+}
