@@ -6,6 +6,7 @@ import { DINO_SHEET } from '../game/dinoSheet';
 import { arcadeGames, ARCADE_MUSIC } from './duckArcade';
 import { moonStories } from './duckOnTheMoon';
 import shots from '../admin/design/shots.json';
+import { shotPath } from '../admin/design/sheet';
 
 /**
  * Every file the content points at must be in git: the deploy builds from a fresh checkout, so
@@ -30,7 +31,7 @@ describe('published files', () => {
       `public/${ARCADE_MUSIC.file}`,
       ...Object.values(moonStories).map((s) => `public/duck-on-the-moon/${s.file}`),
       // /admin/design/'s stills (npm run design:shots)
-      ...Object.keys(shots).map((id) => `public/design/${id}.jpg`),
+      ...Object.keys(shots).map((id) => `public/${shotPath(id)}`),
     ];
     expect(missing(files)).toEqual([]);
   });

@@ -66,10 +66,19 @@ export interface Installation {
   hunts: string[];
   /** other spots drawing on the same photo folder (so these photos aren't really its own yet) */
   sharesWith: string[];
+  /** its scene in the game, beside the photo of the real thing (npm run design:shots), or null */
+  shot: string | null;
 }
 
+/** an art spot's key in shots.json (games and rides use their own ids) */
+export const spotShot = (id: string) => `spot-${id}`;
+
 /** Every art spot (content/locations.ts, from places.csv) with its photos, its scene and the hunts that pass by. */
-export function installations(locs: ArtLocation[] = locations, manifest: Record<string, ArtAsset[]> = artManifest): Installation[] {
+export function installations(
+  locs: ArtLocation[] = locations,
+  manifest: Record<string, ArtAsset[]> = artManifest,
+  taken: Record<string, string> = shots,
+): Installation[] {
   return locs.map((loc) => {
     const assets = manifest[loc.set] ?? [];
     const dates = assets.map((a) => a.date).filter(Boolean).sort();
@@ -85,6 +94,7 @@ export function installations(locs: ArtLocation[] = locations, manifest: Record<
       cover: assets.find((a) => a.kind === 'image') ?? assets[0] ?? null,
       hunts,
       sharesWith: locs.filter((o) => o !== loc && o.set === loc.set).map((o) => o.name),
+      shot: loc.experience && taken[spotShot(loc.id)] ? shotPath(spotShot(loc.id)) : null,
     };
   });
 }

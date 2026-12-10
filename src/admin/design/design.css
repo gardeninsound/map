@@ -45,6 +45,8 @@ body { overflow: auto; background: #f6ead2; }
 .design-install { margin: 0; background: var(--paper); border: 3px solid var(--ink); display: flex; flex-direction: column; }
 .design-install-cover { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-bottom: 3px solid var(--ink); }
 .design-section .design-install-cover img { width: 100%; height: 100%; object-fit: cover; display: block; image-rendering: auto; }
+.design-install-cover.is-game { background: #2b2350; }
+.design-install-tag { position: absolute; right: 6px; bottom: 6px; font-size: 11px; padding: 2px 6px; background: rgba(43,35,80,0.8); color: #f6ead2; }
 .design-install-status { position: absolute; left: 8px; top: 8px; font-family: var(--pixel); font-size: 7px; padding: 4px 6px; background: #c8e66b; color: var(--ink); border: 2px solid var(--ink); }
 .design-install.is-open .design-install-status { background: var(--yellow); }
 .design-install figcaption { display: flex; flex-direction: column; gap: 4px; padding: 10px; font-size: 13px; line-height: 1.35; }

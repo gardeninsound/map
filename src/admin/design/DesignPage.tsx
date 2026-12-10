@@ -19,7 +19,7 @@ import { drawTiny, TINY_H, tinyWidth } from '../../game/tinyFont';
 import { ponies } from '../../content/ponies';
 import { mermaids } from '../../content/mermaids';
 import { raceAnimals } from '../../content/bikeRace';
-import { canvasesIn, installations, playables, tokenUses, type Installation, type Playable } from './sheet';
+import { canvasesIn, installations, playables, spotShot, tokenUses, type Installation, type Playable } from './sheet';
 import { artUrl } from '../../content/art';
 import { PagesNav } from '../PagesNav';
 
@@ -92,11 +92,18 @@ function InstallationCard({ it }: { it: Installation }) {
   const span = it.from && year(it.from) !== year(it.to) ? `${year(it.from)}–${year(it.to)}` : year(it.from);
   const media = [it.stills && `${it.stills} photo${it.stills === 1 ? '' : 's'}`, it.videos && `${it.videos} video${it.videos === 1 ? '' : 's'}`].filter(Boolean).join(' · ');
   return (
-    <figure className={`design-install${it.open ? ' is-open' : ''}`}>
+    <figure className={`design-install${it.open ? ' is-open' : ''}`} data-shot={it.open ? spotShot(loc.id) : undefined}>
       <div className="design-install-cover" style={{ background: it.cover?.color ?? `linear-gradient(135deg, ${loc.colors.p}, ${loc.colors.t})` }}>
         {it.cover && <img src={artUrl(loc.set, it.cover.id, true)} alt="" loading="lazy" />}
         <span className="design-install-status">{it.open ? 'OPEN' : 'COMING SOON'}</span>
+        {it.cover && it.shot && <span className="design-install-tag">the real thing</span>}
       </div>
+      {it.shot && (
+        <div className="design-install-cover is-game">
+          <img src={SITE + it.shot} alt="" loading="lazy" />
+          <span className="design-install-tag">in the game</span>
+        </div>
+      )}
       <figcaption>
         <b>{loc.name}</b>
         <small>{loc.where}</small>
@@ -112,7 +119,11 @@ function InstallationCard({ it }: { it: Installation }) {
         {loc.greeting[0] && <q>{loc.greeting[0]}</q>}
         <span className="design-install-links">
           <a href={`${SITE}?at=${loc.lat},${loc.lon}`}>On the map</a>
-          {it.open && <a href={`${SITE}?open=scene:${loc.id}`}>Open the scene</a>}
+          {it.open && (
+            <a href={`${SITE}?open=scene:${loc.id}`} data-shoot>
+              Open the scene
+            </a>
+          )}
         </span>
       </figcaption>
     </figure>
@@ -145,7 +156,7 @@ function ShippedFile({ path }: { path: string }) {
 /** A game or ride: a still of it running (or its cabinet, drawn in its colours), what it is, its files, and a link to play. */
 function PlayableCard({ p }: { p: Playable }) {
   return (
-    <figure className={`design-play${p.ready ? ' is-ready' : ''}`} data-id={p.id}>
+    <figure className={`design-play${p.ready ? ' is-ready' : ''}`} data-shot={p.open ? p.id : undefined}>
       <div className="design-play-cover">
         {p.shot ? (
           <img src={SITE + p.shot} alt="" loading="lazy" />
@@ -182,7 +193,9 @@ function PlayableCard({ p }: { p: Playable }) {
         )}
         {p.open && (
           <span className="design-install-links">
-            <a href={SITE + p.open}>Play</a>
+            <a href={SITE + p.open} data-shoot>
+              Play
+            </a>
           </span>
         )}
       </figcaption>
