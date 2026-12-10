@@ -45,7 +45,7 @@ function fakeVisitors() {
 }
 
 /** the corner as App holds it: one panel open at a time */
-function Corner({ visitors, touch = false, onGoTo = () => {} }: { visitors: ReturnType<typeof fakeVisitors> | null; touch?: boolean; onGoTo?(id: string): void }) {
+function Corner({ visitors, touch = false, onGoTo = () => {}, saveOn = false }: { visitors: ReturnType<typeof fakeVisitors> | null; touch?: boolean; onGoTo?(id: string): void; saveOn?: boolean }) {
   const [panel, setPanel] = useState<CornerPanel>(null);
   const [look, setLook] = useState(DEFAULT_LOOK);
   return (
@@ -61,6 +61,7 @@ function Corner({ visitors, touch = false, onGoTo = () => {} }: { visitors: Retu
       onGoTo={onGoTo}
       hunt={null}
       hunts={[]}
+      saveOn={saveOn}
     />
   );
 }
@@ -129,5 +130,44 @@ describe('the rabbit corner', () => {
     expect(screen.queryByRole('status')).toBeNull();
     expect(screen.getByRole('group', { name: 'Your burrow' })).toBeTruthy();
     expect(screen.getByText(/FOUND/)).toBeTruthy();
+  });
+
+  it('save my rabbit is off without its switch', () => {
+    render(<Corner visitors={null} />);
+    fireEvent.click(screen.getByLabelText('Your burrow: your badges'));
+    expect(screen.queryByText('SAVE MY RABBIT')).toBeNull();
+  });
+
+  it('save my rabbit: get a code, then bring another device\'s badges in by its code', async () => {
+    const calls: { method: string; url: string; body: unknown }[] = [];
+    vi.stubGlobal('fetch', async (url: string, init: RequestInit) => {
+      calls.push({ method: init.method!, url, body: JSON.parse(String(init.body)) });
+      if (init.method === 'POST') return Response.json({ code: 'FERN-ALKI-4821', pocket: {} });
+      if (url.endsWith('/NOPE-NOPE-0000')) return Response.json({ error: 'no rabbit saved under that code' }, { status: 404 });
+      return Response.json({ pocket: { 'badge:finisher': '2026-12-01T00:00:00Z' } });
+    });
+    render(<Corner visitors={null} saveOn />);
+    fireEvent.click(screen.getByLabelText('Your burrow: your badges'));
+    fireEvent.click(screen.getByText('GET A SAVE CODE'));
+    await screen.findByText('FERN-ALKI-4821');
+    expect(calls[0]).toMatchObject({ method: 'POST' });
+    expect(localStorage.getItem('bearisland-save-code')).toBe('FERN-ALKI-4821');
+
+    const box = screen.getByPlaceholderText('FERN-ALKI-4821');
+    fireEvent.change(box, { target: { value: 'not a code' } });
+    fireEvent.click(screen.getByText('USE IT'));
+    expect(screen.getByRole('alert').textContent).toMatch(/doesn't look like a save code/);
+
+    fireEvent.change(box, { target: { value: 'nope nope 0000' } });
+    fireEvent.click(screen.getByText('USE IT'));
+    expect((await screen.findByRole('alert')).textContent).toMatch(/no rabbit saved/);
+
+    fireEvent.change(box, { target: { value: 'moss alki 1234' } });
+    fireEvent.click(screen.getByText('USE IT'));
+    await screen.findByText('MOSS-ALKI-1234');
+    expect(calls.at(-1)).toMatchObject({ method: 'PUT', url: expect.stringMatching(/\/MOSS-ALKI-1234$/) });
+    // the other device's Finisher badge is on this shelf now
+    expect(screen.getByText('FINISHER').closest('li')!.className).toBe('is-earned');
+    vi.unstubAllGlobals();
   });
 });

@@ -90,6 +90,20 @@ hour at most. Until it's set up, each half says what's missing. To set it up:
    `npx wrangler secret put CF_API_TOKEN` and paste it. It lives in Cloudflare only, never in git.
 4. `npm run deploy`, then open https://gardeninsound.website/admin/.
 
+## Save my rabbit
+
+A visitor's pocket (hunt finds, badges) kept under a **save code** like `FERN-ALKI-4821`, so it follows them to another
+device. No accounts: the code is the key, and anyone with it can read and add to that pocket (finds and badges only,
+nothing personal). Rules in `src/saves.ts` (pure, tested, shared with the site); one `SavedPocket` Durable Object per
+code (`src/savedPocket.ts`, migration v4).
+
+    POST /save/<appId>          body {pocket}  → {code, pocket}: a new save
+    GET  /save/<appId>/<code>                  → {pocket}, or 404
+    PUT  /save/<appId>/<code>   body {pocket}  → {pocket}: merged in (everything in either, each at its first finding)
+
+From `ALLOWED_ORIGINS` only, never cached, at most 1000 things and 64 KB. The site shows it behind the `save` switch on
+/admin/: deploy this first (`npm run deploy`), then switch it on. `npm test` here covers it end to end.
+
 ## Admin access
 
 The admin page and its numbers are for Mike and Jim only. **Cloudflare Access** (Zero Trust, free for up to

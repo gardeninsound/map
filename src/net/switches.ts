@@ -42,8 +42,12 @@ function huntDefault(h: Hunt): string {
   return `on${h.starts ? ` from ${day(h.starts)}` : ''}${h.ends ? ` until ${day(h.ends)}` : ''}`;
 }
 
-/** what /admin/ offers: every hunt so far; a new feature's switch is a line here */
-export const KNOWN_SWITCHES: KnownSwitch[] = HUNTS.map((h) => ({ key: huntKey(h), label: `${h.title} (treasure hunt)`, byDefault: huntDefault(h) }));
+/** what /admin/ offers: every hunt, then the other features; a new feature's switch is a line here */
+export const KNOWN_SWITCHES: KnownSwitch[] = [
+  ...HUNTS.map((h) => ({ key: huntKey(h), label: `${h.title} (treasure hunt)`, byDefault: huntDefault(h) })),
+  // 'save' is SAVE_SWITCH in src/net/saves.ts (not imported here: that file needs the relay's address)
+  { key: 'save', label: 'Save my rabbit (a save code in the burrow; needs the relay deployed with /save)', byDefault: 'off' },
+];
 
 /**
  * The hunts as the switches have them: the URL (`?on=hunt:spine`), else a switch, else as written. A

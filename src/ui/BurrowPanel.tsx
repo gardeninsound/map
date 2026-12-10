@@ -3,6 +3,8 @@ import { BADGE_WORDS, type BadgeKind } from '../content/badges';
 import { monthYear, type Badge } from '../game/burrow';
 import type { ShelfBadge } from '../game/badges';
 import { tokenUrl, type TokenKey } from '../game/tokens';
+import { SaveBox } from './SaveBox';
+import type { SaveState } from './useSave';
 
 /** one badge on a shelf; `state` is its class: earned, on (the hunt that's on), missed, or not (not earned yet) */
 type Spot = { key: string; token: TokenKey; name: string; state: string; alt: string; under: string };
@@ -12,7 +14,7 @@ type Spot = { key: string; token: TokenKey; name: string; state: string; alt: st
  * finished, outlines for the one that's on and the ones you missed (`shelf`, src/game/burrow.ts). Places and
  * doings: every badge, an outline with its hint and progress until you earn it (`badgeShelf`, src/game/badges.ts).
  */
-export function BurrowPanel({ hunts, others, onClose }: { hunts: Badge[]; others: ShelfBadge[]; onClose(): void }) {
+export function BurrowPanel({ hunts, others, save, onClose }: { hunts: Badge[]; others: ShelfBadge[]; /** save my rabbit, when its switch is on */ save?: SaveState; onClose(): void }) {
   const huntSpots: Spot[] = hunts.map((b) => ({
     key: `hunt-${b.hunt.id}`,
     token: b.hunt.badge,
@@ -62,6 +64,7 @@ export function BurrowPanel({ hunts, others, onClose }: { hunts: Badge[]; others
             </ul>
           </section>
         ))}
+      {save && <SaveBox save={save} />}
       <button onClick={onClose}>CLOSE</button>
     </div>
   );

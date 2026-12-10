@@ -294,12 +294,37 @@ async function board() {
   console.log(' switches: saved beside the notices, each saved without touching the other, public, bad ones refused ✓');
 }
 
+/** save my rabbit (src/saves.ts): a pocket kept under a save code, merged from every device */
+async function saves() {
+  const HTTP = `http://127.0.0.1:${PORT}`;
+  const app = `save${Date.now()}`;
+  const send = (method, path, body, origin = ORIGIN) =>
+    fetch(`${HTTP}/save/${app}${path}`, { method, headers: { 'Content-Type': 'application/json', ...(origin ? { Origin: origin } : {}) }, body: body && JSON.stringify(body) });
+  const made = await send('POST', '', { pocket: { 'spine:record': '2026-12-10T00:00:00Z', junk: 'x' } });
+  assert(made.ok, `starting a save: HTTP ${made.status}`);
+  const { code, pocket } = await made.json();
+  assert(/^[A-Z]+-[A-Z]+-\d{4}$/.test(code), `a save code like FERN-ALKI-4821, got ${code}`);
+  assert(JSON.stringify(pocket) === '{"spine:record":"2026-12-10T00:00:00Z"}', `odd things left out, got ${JSON.stringify(pocket)}`);
+  assert(made.headers.get('access-control-allow-origin') === ORIGIN, 'the site may read the answer');
+  // another device: merges in, gets both back
+  const merged = await (await send('PUT', `/${code}`, { pocket: { 'badge:fairy-ring': '2026-12-11T00:00:00Z', 'spine:record': '2026-12-12T00:00:00Z' } })).json();
+  assert(merged.pocket['badge:fairy-ring'] && merged.pocket['spine:record'] === '2026-12-10T00:00:00Z', `merged, each at its first finding, got ${JSON.stringify(merged)}`);
+  const read = await (await send('GET', `/${code}`)).json();
+  assert(Object.keys(read.pocket).length === 2, 'reading it back has both');
+  assert((await send('PUT', '/FERN-ALKI-0001', { pocket: {} })).status === 404, 'a code nobody saved is not found');
+  assert((await send('GET', '/not-a-code')).status === 404, 'a malformed code is not found');
+  assert((await send('POST', '', { pocket: {} }, 'https://elsewhere.example')).status === 403, 'other sites are refused');
+  assert((await send('OPTIONS', `/${code}`)).status === 204, 'the browser may ask first (CORS)');
+  console.log(' save my rabbit: a code, merged from two devices, unknown codes and other sites refused ✓');
+}
+
 let failed = false;
 let wrangler = await startWrangler(PORT, { ACCESS_DEV: 'open' });
 try {
   await run();
   await counts();
   await board();
+  await saves();
   wrangler.kill();
   wrangler = await startWrangler(PORT + 1, { STALE_MS: 2000, SWEEP_MS: 1000 });
   await sweep();

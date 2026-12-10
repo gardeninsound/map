@@ -13,3 +13,15 @@ export const BURROW = {
   /** in the pocket once a hunt is done */
   inPocket: "Its badge is on the shelf in your burrow, for keeps.",
 };
+
+/** save my rabbit, at the bottom of the burrow (src/ui/SaveBox.tsx) */
+export const SAVE = {
+  title: 'SAVE MY RABBIT',
+  none: 'Your badges live in this browser. Get a save code to keep them safe and bring them to another phone or computer.',
+  get: 'GET A SAVE CODE',
+  have: 'Your save code. Type it on another device to bring your rabbit along. Every new find and badge is saved under it.',
+  other: 'Got a code from another device?',
+  use: 'USE IT',
+  example: 'FERN-ALKI-4821',
+  busy: 'One moment…',
+};
