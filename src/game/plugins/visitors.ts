@@ -14,6 +14,8 @@ import {
   EMOTE_TIME,
   TALK_NAME_TIME,
   tagAlpha,
+  edgeSpot,
+  EDGE_RANGE,
   encode,
   MY_SCARF,
   newVisitor,
@@ -94,8 +96,8 @@ export class Visitors implements CityPlugin, Actor {
   private offer: ReplyOffer | null = null;
   /** who's talking (`?fan`): a rabbit's name tag shows for a while after it says something, near or not */
   talkNames = false;
-  /** when each rabbit last said something (clock time) */
-  private spoke = new Map<string, number>();
+  /** what each rabbit last said and when (clock time): its name tag and, off screen, an arrow at the edge stay this long */
+  private spoke = new Map<string, { at: number; emote: number }>();
   private lastSaid: { emote: number; at: number } | null = null;
   private icons = { heart: gridToCanvas(HEART, { '#': '#e84a5f' }), note: gridToCanvas(NOTE, { '#': INK }) };
   private state: Presence = 'here';
@@ -267,7 +269,7 @@ export class Visitors implements CityPlugin, Actor {
     if (!limit) this.shown.set(from, (limit = showLimit()));
     if (!limit.take(this.clock)) return;
     this.said.set(from, { emote, until: this.clock + EMOTE_TIME });
-    this.spoke.set(from, this.clock);
+    this.spoke.set(from, { at: this.clock, emote });
     const g = this.game;
     if (this.replies && !this._hidden && g) {
       const dist = Math.hypot(v.shown.x - g.player.pos.x, v.shown.y - g.player.pos.y);
@@ -355,7 +357,7 @@ export class Visitors implements CityPlugin, Actor {
     if (this.offer && (this.clock >= this.offer.until || !this.visitors.has(this.offer.from))) this.setOffer(null);
     for (const v of this.visitors.values()) easeVisitor(v, dt);
     for (const [id, s] of this.said) if (s.until <= this.clock) this.said.delete(id);
-    for (const [id, at] of this.spoke) if (this.clock - at > TALK_NAME_TIME) this.spoke.delete(id);
+    for (const [id, sp] of this.spoke) if (this.clock - sp.at > TALK_NAME_TIME) this.spoke.delete(id);
     if (!this.room) return;
     this.sinceSend += dt;
     const me = this.mine();
@@ -393,14 +395,21 @@ export class Visitors implements CityPlugin, Actor {
     /** name tags of the rabbits near yours, drawn on top so buildings never hide them */
     const tags: { x: number; y: number; id: string; alpha: number }[] = [];
     const me = game.player.pos;
+    /** off-screen arrows (`?fan`): rabbits out of view that just said something, pointed at from the edge */
+    const edges: { s: { x: number; y: number }; id: string; emote: number; left: number }[] = [];
     for (const v of this._hidden ? [] : this.visitors.values()) {
       const s = d.toScreen(v.shown);
+      if (!d.onScreen(s, -4)) {
+        const sp = this.spoke.get(v.id);
+        const dist = Math.hypot(v.shown.x - me.x, v.shown.y - me.y);
+        if (this.talkNames && sp && !v.target.away && dist < EDGE_RANGE) edges.push({ s, id: v.id, emote: sp.emote, left: sp.at + TALK_NAME_TIME - this.clock });
+      }
       if (!d.onScreen(s, 40)) continue;
       const frames = this.spriteFor(v.id, v.target.riding, v.target.look)[v.target.facing];
       const frame = v.walkT ? Math.floor(v.walkT * 8) % 2 : 0;
       const said = this.said.get(v.id);
       const spoke = this.spoke.get(v.id);
-      const tag = tagAlpha(Math.hypot(v.shown.x - me.x, v.shown.y - me.y), spoke === undefined ? null : this.clock - spoke, this.talkNames);
+      const tag = tagAlpha(Math.hypot(v.shown.x - me.x, v.shown.y - me.y), spoke === undefined ? null : this.clock - spoke.at, this.talkNames);
       if (said) talking.push({ x: s.x, y: s.y - 18, emote: said.emote, left: said.until - this.clock });
       if (tag > 0) tags.push({ x: s.x, y: s.y, id: v.id, alpha: tag * (v.target.away ? 0.6 : 1) });
       d.push({
@@ -415,12 +424,13 @@ export class Visitors implements CityPlugin, Actor {
         },
       });
     }
-    if (!talking.length && !tags.length) return;
+    if (!talking.length && !tags.length && !edges.length) return;
     // Name tags and bubbles go over everything; bubbles are lifted apart where rabbits stand together.
     d.push({
       y: Infinity,
       draw: () => {
         for (const t of tags) this.nameTag(ctx, t.x, t.y, rabbitName(t.id), scarfFor(t.id), t.alpha);
+        for (const e of edges) this.edgeBubble(ctx, d.view, e.s, e.id, e.emote, e.left);
         if (!talking.length) return;
         const sizes = talking.map((t) => this.bubbleSize(t.emote));
         // the city's own '!' bubble over your rabbit (something to talk to) stays put
@@ -464,6 +474,41 @@ export class Visitors implements CityPlugin, Actor {
     if (icon) ctx.drawImage(icon, l + 3, top + Math.floor((h - icon.height) / 2));
     else drawTiny(ctx, e.text, l + 3, top + 2, INK);
     ctx.restore();
+  }
+
+  /**
+   * Off-screen arrows (`?fan`): what a rabbit out of view said, in a bubble at the edge of the screen on the
+   * line toward it (`edgeSpot`), its name tag under, and an ink arrowhead pointing the way. Fades at the end.
+   */
+  private edgeBubble(ctx: CanvasRenderingContext2D, view: { w: number; h: number }, s: { x: number; y: number }, id: string, i: number, left: number) {
+    const size = this.bubbleSize(i);
+    const name = rabbitName(id);
+    const tagW = tinyWidth(name) + 8;
+    // clear of the screen's edge and the buttons along the top and bottom
+    const spot = edgeSpot(s, view, { x: Math.max(size.w, tagW) / 2 + 8, y: 34 });
+    const alpha = Math.max(0, Math.min(1, left / 0.4));
+    if (alpha <= 0) return;
+    const cx = spot.x;
+    const cy = spot.y - 4; // the bubble a little above the middle, the tag below
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    // the arrowhead: out from the bubble toward the rabbit
+    // just past the bubble's side or top, whichever the arrow leaves by
+    const reach = Math.min(Math.abs(spot.dx) > 0.01 ? (size.w / 2 + 2) / Math.abs(spot.dx) : Infinity, Math.abs(spot.dy) > 0.01 ? (size.h / 2 + 2) / Math.abs(spot.dy) : Infinity) + 5;
+    const tip = { x: cx + spot.dx * reach, y: cy + spot.dy * reach };
+    const base = { x: cx + spot.dx * (reach - 6), y: cy + spot.dy * (reach - 6) };
+    ctx.fillStyle = INK;
+    ctx.beginPath();
+    ctx.moveTo(Math.round(tip.x), Math.round(tip.y));
+    ctx.lineTo(Math.round(base.x - spot.dy * 4), Math.round(base.y + spot.dx * 4));
+    ctx.lineTo(Math.round(base.x + spot.dy * 4), Math.round(base.y - spot.dx * 4));
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+    // the bubble (no stalk: its tail is the arrow) and who said it
+    const bottom = cy + Math.ceil(size.h / 2);
+    this.bubble(ctx, cx, bottom + 1, bottom, size, i, left);
+    this.nameTag(ctx, cx, bottom - 1, name, scarfFor(id), alpha);
   }
 
   /**
