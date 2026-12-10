@@ -74,6 +74,17 @@ try {
   if (await page.locator('.dialog').count()) throw new Error('a dialog is in the way after PRESS START');
   assertClean();
 
+  // LOOK: your rabbit's picker opens, a hat goes on (drawn on a real canvas here), and it's remembered
+  check('LOOK → a hat');
+  await page.locator('.corner-look').click();
+  await page.locator('.look-picker .look-hat[aria-label="Crown"]').click();
+  await page.locator('.look-picker .look-hat[aria-label="Crown"][aria-pressed="true"]').waitFor({ timeout: 5_000 });
+  if (!(await page.evaluate(() => Object.keys(localStorage).some((k) => /look/i.test(k)))))
+    throw new Error('LOOK: the hat was not remembered');
+  await page.locator('.corner-look').click();
+  if (await page.locator('.look-picker').count()) throw new Error('LOOK: the picker did not close');
+  assertClean();
+
   check('?at=arcade → the Duck Arcade door');
   await page.goto(`${base}?solo&at=arcade`);
   await page.locator('.hud-spots').waitFor();
@@ -300,7 +311,7 @@ try {
   await page.locator('.title-start').waitFor();
   assertClean();
 
-  console.log(`smoke ok: boots, arcade, ${titles.length} cabinets, the bear, ?open= links, a sign's ride, the snack crow, /story/, /admin/, the notice board and a switch, a built wish, joining the list`);
+  console.log(`smoke ok: boots, LOOK, arcade, ${titles.length} cabinets, the bear, ?open= links, a sign's ride, the snack crow, /story/, /admin/, the notice board and a switch, a built wish, joining the list`);
 } catch (e) {
   mkdirSync('screenshots/smoke', { recursive: true });
   await page.screenshot({ path: 'screenshots/smoke/failure.png' }).catch(() => {});
