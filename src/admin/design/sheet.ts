@@ -9,6 +9,9 @@ import { TOKENS, type TokenKey } from '../../game/tokens';
 import { locations, type ArtLocation } from '../../content/locations';
 import { artManifest } from '../../content/artManifest';
 import type { ArtAsset } from '../../content/types';
+import { arcadeGames, ARCADE_MUSIC, ARCADE_WHERE } from '../../content/duckArcade';
+import { moonStories } from '../../content/duckOnTheMoon';
+import shots from './shots.json';
 
 /** every token, with where it's used: a hunt's find, a hunt's medal, a badge (none: drawn but unused) */
 export function tokenUses(): { key: TokenKey; uses: string[] }[] {
@@ -84,4 +87,95 @@ export function installations(locs: ArtLocation[] = locations, manifest: Record<
       sharesWith: locs.filter((o) => o !== loc && o.set === loc.set).map((o) => o.name),
     };
   });
+}
+
+/** Something to play, ride or look through, as /admin/design/ shows it. */
+export interface Playable {
+  id: string;
+  name: string;
+  kind: 'room' | 'cabinet' | 'ride' | 'view';
+  /** how you get there on the map */
+  how: string;
+  blurb: string;
+  ready: boolean;
+  /** `?open=` link straight into it, or null (a cabinet that isn't wired up) */
+  open: string | null;
+  /** a cabinet's body, screen and trim */
+  colors?: { body: string; screen: string; trim: string };
+  /** the art and sounds it ships, paths under public/ */
+  files: string[];
+  /** a picture of it running, under public/ (npm run design:shots), or null */
+  shot: string | null;
+}
+
+/** where `npm run design:shots` saves a still of each */
+export const shotPath = (id: string) => `design/${id}.jpg`;
+
+/**
+ * Every game and ride: the Duck Arcade and each cabinet (content/duckArcade.ts), Luna Park's two rides and the
+ * viewfinder. Art spots' scenes are in `installations`. `taken`: which have a still (shots.json, written by the script).
+ */
+export function playables(taken: Record<string, string> = shots): Playable[] {
+  const shot = (id: string) => (taken[id] ? shotPath(id) : null);
+  const moonSounds = Object.values(moonStories).map((m) => `duck-on-the-moon/${m.file}`);
+  return [
+    {
+      id: 'duck-arcade',
+      name: 'The Duck Arcade',
+      kind: 'room',
+      how: `Its door on the map: ${ARCADE_WHERE}`,
+      blurb: 'A first-person room (three.js) with a cabinet per game, posters, a forest on the ceiling and the bear.',
+      ready: true,
+      open: '?open=arcade',
+      files: [ARCADE_MUSIC.file],
+      shot: shot('duck-arcade'),
+    },
+    ...arcadeGames.map(
+      (g): Playable => ({
+        id: g.id,
+        name: g.title,
+        kind: 'cabinet',
+        how: g.id === 'cone-catch' ? 'A cabinet in the Duck Arcade, and the chicken on California asks you to play' : 'A cabinet in the Duck Arcade',
+        blurb: g.blurb,
+        ready: g.ready,
+        open: g.ready ? `?open=arcade:${g.id}` : null,
+        colors: g.colors,
+        files: [...(g.front ? [g.front] : []), ...(g.files ?? []), ...(g.id === 'duck-on-the-moon' ? moonSounds : [])],
+        shot: g.ready ? shot(g.id) : null,
+      }),
+    ),
+    {
+      id: 'figure8',
+      name: 'The Great Figure Eight',
+      kind: 'ride',
+      how: "Luna Park: {A} at the roller coaster's sign",
+      blurb: 'A first-person ride at dusk (three.js); reduced motion watches from the boardwalk.',
+      ready: true,
+      open: '?open=ride:figure8',
+      files: [],
+      shot: shot('figure8'),
+    },
+    {
+      id: 'whirl',
+      name: 'The Giant Whirl',
+      kind: 'ride',
+      how: "Luna Park: {A} at the circle swing's sign",
+      blurb: 'A first-person circle swing at dusk: spin up, swing out, wind down.',
+      ready: true,
+      open: '?open=ride:whirl',
+      files: [],
+      shot: shot('whirl'),
+    },
+    {
+      id: 'viewfinder',
+      name: 'Downtown through the viewfinder',
+      kind: 'view',
+      how: 'The viewfinder at Duwamish Head: drop in a quarter',
+      blurb: 'A 1280×200 pixel panorama of downtown across Elliott Bay, day, dusk or night by the game clock, through two round lenses.',
+      ready: true,
+      open: '?open=view:downtown',
+      files: [],
+      shot: shot('viewfinder'),
+    },
+  ];
 }

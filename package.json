@@ -16,6 +16,7 @@
     "map:fetch": "node scripts/city/fetch-osm.mjs && node scripts/city/fetch-detail.mjs",
     "audit": "node scripts/city/road-audit.mjs",
     "hunt:walk": "node scripts/hunt-walk.mjs",
+    "design:shots": "node scripts/design-shots.mjs",
     "smoke": "node scripts/smoke.mjs",
     "story": "node scripts/story/record.mjs",
     "tides": "node scripts/tides.mjs"

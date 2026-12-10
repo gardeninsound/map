@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { canvasesIn, installations, SCENE_KINDS, tokenUses } from './sheet';
+import { canvasesIn, installations, playables, SCENE_KINDS, shotPath, tokenUses } from './sheet';
+import { arcadeGames } from '../../content/duckArcade';
 import { experiences } from '../../experiences/registry';
 import { locations } from '../../content/locations';
 import { TOKENS } from '../../game/tokens';
@@ -50,5 +51,22 @@ describe('the design sheet', () => {
     expect(i!.sharesWith).toEqual([]);
     const twin = { ...loc, id: 'twin', name: 'Twin' };
     expect(installations([loc, twin], {})[0]!.sharesWith).toEqual(['Twin']);
+  });
+
+  it('lists every game and ride, with a link into the ready ones', () => {
+    const all = playables({});
+    for (const g of arcadeGames) expect(all.find((p) => p.id === g.id)).toBeTruthy();
+    expect(new Set(all.map((p) => p.id)).size).toBe(all.length);
+    for (const p of all) expect(p.open === null).toBe(!p.ready);
+    expect(all.find((p) => p.id === 'duck-scroller')!.files).toContain('duck-scroller/pineapple.webp');
+    expect(all.find((p) => p.id === 'duck-on-the-moon')!.files.some((f) => f.endsWith('.mp3'))).toBe(true);
+    expect(all.every((p) => p.shot === null)).toBe(true);
+  });
+
+  it('shows a still for the ones the script took', () => {
+    const all = playables({ whirl: '2026-12-10', 'bread-toss': '2026-12-10' });
+    expect(all.find((p) => p.id === 'whirl')!.shot).toBe(shotPath('whirl'));
+    // a cabinet that isn't wired up has nothing to show
+    expect(all.find((p) => p.id === 'bread-toss')!.shot).toBeNull();
   });
 });

@@ -264,6 +264,7 @@ try {
   await page.locator('.design-cards.is-tokens .design-card', { hasText: 'catFace' }).waitFor({ timeout: 10_000 });
   await page.locator('.design-sprite', { hasText: 'The snack crow' }).waitFor({ timeout: 10_000 });
   await page.locator('.design-install.is-open', { hasText: 'The Big Cup' }).waitFor({ timeout: 10_000 });
+  await page.locator('.design-play.is-ready', { hasText: 'DUCK SCROLLER' }).waitFor({ timeout: 10_000 });
   assertClean();
 
   // the notice board (net/board.ts): on the title screen, then the crier on the map; GO THERE hops to the place

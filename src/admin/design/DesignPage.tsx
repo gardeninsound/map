@@ -19,7 +19,7 @@ import { drawTiny, TINY_H, tinyWidth } from '../../game/tinyFont';
 import { ponies } from '../../content/ponies';
 import { mermaids } from '../../content/mermaids';
 import { raceAnimals } from '../../content/bikeRace';
-import { canvasesIn, installations, tokenUses, type Installation } from './sheet';
+import { canvasesIn, installations, playables, tokenUses, type Installation, type Playable } from './sheet';
 import { artUrl } from '../../content/art';
 import { PagesNav } from '../PagesNav';
 
@@ -119,6 +119,77 @@ function InstallationCard({ it }: { it: Installation }) {
   );
 }
 
+/** One file a game ships: a picture (with its size once it loads) or a sound to play. */
+function ShippedFile({ path }: { path: string }) {
+  const [size, setSize] = useState('');
+  const name = path.split('/').pop()!;
+  if (/\.(mp3|ogg|wav)$/.test(path))
+    return (
+      <li className="design-file is-sound">
+        <audio controls preload="none" src={SITE + path} />
+        <small>{name}</small>
+      </li>
+    );
+  return (
+    <li className="design-file">
+      <a href={SITE + path} target="_blank" rel="noreferrer">
+        <img src={SITE + path} alt="" loading="lazy" onLoad={(e) => setSize(`${e.currentTarget.naturalWidth}×${e.currentTarget.naturalHeight}`)} />
+      </a>
+      <small>
+        {name} {size && <em>{size}</em>}
+      </small>
+    </li>
+  );
+}
+
+/** A game or ride: a still of it running (or its cabinet, drawn in its colours), what it is, its files, and a link to play. */
+function PlayableCard({ p }: { p: Playable }) {
+  return (
+    <figure className={`design-play${p.ready ? ' is-ready' : ''}`} data-id={p.id}>
+      <div className="design-play-cover">
+        {p.shot ? (
+          <img src={SITE + p.shot} alt="" loading="lazy" />
+        ) : p.colors ? (
+          <div className="design-cabinet" style={{ background: p.colors.body, borderColor: p.colors.trim }}>
+            <span className="design-cabinet-marquee" style={{ color: p.colors.trim }}>
+              {p.name}
+            </span>
+            <span className="design-cabinet-screen" style={{ background: p.colors.screen }} />
+          </div>
+        ) : (
+          <span className="design-play-none">no still yet: npm run design:shots</span>
+        )}
+        <span className="design-install-status">{p.ready ? p.kind.toUpperCase() : 'COMING SOON'}</span>
+      </div>
+      <figcaption>
+        <b>{p.name}</b>
+        <small>{p.how.replace(/\{A\}/g, 'A')}</small>
+        <span>{p.blurb}</span>
+        {p.colors && (
+          <span className="design-play-colors">
+            {Object.entries(p.colors).map(([k, c]) => (
+              <i key={k} style={{ background: c }} title={`${k} ${c}`} />
+            ))}
+            <small>body, screen, trim</small>
+          </span>
+        )}
+        {p.files.length > 0 && (
+          <ul className="design-files">
+            {p.files.map((f) => (
+              <ShippedFile key={f} path={f} />
+            ))}
+          </ul>
+        )}
+        {p.open && (
+          <span className="design-install-links">
+            <a href={SITE + p.open}>Play</a>
+          </span>
+        )}
+      </figcaption>
+    </figure>
+  );
+}
+
 /** a pocket made up for the specimens: one badge earned, the mermaids one of three, a hunt half done */
 const SAMPLE_AT = '2026-12-10T12:00:00Z';
 const samplePocket = {
@@ -138,6 +209,7 @@ export function DesignPage() {
   const hunt = HUNTS[0]!;
   const pieces = useMemo(() => installations(), []);
   const open = pieces.filter((p) => p.open).length;
+  const games = useMemo(() => playables(), []);
 
   return (
     <div className="design-page">
@@ -152,6 +224,7 @@ export function DesignPage() {
         <nav className="design-nav">
           {[
             ['installations', 'Installations'],
+            ['games', 'Games & rides'],
             ['colors', 'Colours'],
             ['type', 'Type'],
             ['badges', 'Badges'],
@@ -175,6 +248,18 @@ export function DesignPage() {
         <div className="design-installs">
           {pieces.map((it) => (
             <InstallationCard key={it.loc.id} it={it} />
+          ))}
+        </div>
+      </Section>
+
+      <Section
+        id="games"
+        title="Games & rides"
+        why={`The Duck Arcade and its cabinets (content/duckArcade.ts), Luna Park's rides and the viewfinder: ${games.filter((g) => g.ready).length} ready, ${games.filter((g) => !g.ready).length} coming soon. Stills by npm run design:shots; a cabinet's files are its \`files\` there. The art spots' own scenes are under Installations.`}
+      >
+        <div className="design-installs">
+          {games.map((p) => (
+            <PlayableCard key={p.id} p={p} />
           ))}
         </div>
       </Section>
