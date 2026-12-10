@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T03:28:24.983Z",
+  "generated_at": "2026-12-10T03:29:54.529Z",
   "changes": [
     {
       "pr": null,
@@ -6310,6 +6310,53 @@
         "arcade_cabinets_ready": 4,
         "source_lines": 31978,
         "commits": 140
+      }
+    },
+    {
+      "pr": 121,
+      "sha": "9c1fdd46262cad1bdc19e160523d350ff26ccad3",
+      "title": "Up the Spine: two found lines fixed to match the sources",
+      "url": "https://github.com/gardeninsound/map/pull/121",
+      "merged_at": "2026-12-10T03:28:31Z",
+      "dir": "changes/2026-12-09-pr121-up-the-spine-two-found-lines-fixed-to-ma",
+      "ideas": [],
+      "summary": null,
+      "story": {
+        "askedVsMade": "Jim asked for the two rewrites from the fact-check, as drafts.\n- **The Husky cone (#3):** \"In the Depression, they took IOUs\" came from a single blog. It's now the story of the name: \"Its 'Husky' was a big cone rolled in chocolate and nuts, and it got the family through the Depression\" (UW Magazine, West Seattle Blog).\n- **The key (#7):** \"It built the Admiral streetcar line, the first city-owned streetcar line in the country\" is now \"It ran its own streetcar line, said to be the first city-owned one in the country.\" Sources disagree on whether West Seattle built the line or bought it, and on what it was called.",
+        "mike": null,
+        "note": "Mike, these are drafts for your pass. One more is yours to check in person: the porthole (#8) says the Admiral Theatre has \"portholes and all\", and no source mentions portholes. If it has round windows the line stands; if not, the token needs a new angle."
+      },
+      "authors": [
+        "Jim"
+      ],
+      "files": 1,
+      "additions": 2,
+      "deletions": 2,
+      "areas": [
+        "words & content"
+      ],
+      "tags": [
+        "words"
+      ],
+      "shots": [
+        {
+          "query": "at=47.5612,-122.3868",
+          "lat": 47.5612,
+          "lon": -122.3868,
+          "label": "the Junction, where everyone starts",
+          "before": "changes/2026-12-09-pr121-up-the-spine-two-found-lines-fixed-to-ma/before-1.webp",
+          "after": "changes/2026-12-09-pr121-up-the-spine-two-found-lines-fixed-to-ma/after-1.webp",
+          "moving": "changes/2026-12-09-pr121-up-the-spine-two-found-lines-fixed-to-ma/moving-1.webp"
+        }
+      ],
+      "census": {
+        "spots": 15,
+        "plugins": 26,
+        "scenes": 13,
+        "content_files": 34,
+        "arcade_cabinets_ready": 4,
+        "source_lines": 31978,
+        "commits": 141
       }
     }
   ],

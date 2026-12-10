@@ -2,7 +2,25 @@
 
 Every change that went live on [gardeninsound.website](https://gardeninsound.website), newest first, with the wish that started it, what was made, who made it, and how the spot looked before and after. Written automatically by [`.github/workflows/story.yml`](https://github.com/gardeninsound/map/blob/main/.github/workflows/story.yml) when a change merges; the raw records are in `changes/` and `wishes/`, and `story.json` indexes them all.
 
-**123** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+**124** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+
+---
+
+### Dec 9, 2026 · Up the Spine: two found lines fixed to match the sources ([#121](https://github.com/gardeninsound/map/pull/121))
+
+**Asked vs made:** Jim asked for the two rewrites from the fact-check, as drafts.
+- **The Husky cone (#3):** "In the Depression, they took IOUs" came from a single blog. It's now the story of the name: "Its 'Husky' was a big cone rolled in chocolate and nuts, and it got the family through the Depression" (UW Magazine, West Seattle Blog).
+- **The key (#7):** "It built the Admiral streetcar line, the first city-owned streetcar line in the country" is now "It ran its own streetcar line, said to be the first city-owned one in the country." Sources disagree on whether West Seattle built the line or bought it, and on what it was called.
+
+Mike, these are drafts for your pass. One more is yours to check in person: the porthole (#8) says the Admiral Theatre has "portholes and all", and no source mentions portholes. If it has round windows the line stands; if not, the token needs a new angle.
+
+| before · the Junction, where everyone starts | after |
+|---|---|
+| <img src="changes/2026-12-09-pr121-up-the-spine-two-found-lines-fixed-to-ma/before-1.webp" width="400"> | <img src="changes/2026-12-09-pr121-up-the-spine-two-found-lines-fixed-to-ma/after-1.webp" width="400"> |
+
+<img src="changes/2026-12-09-pr121-up-the-spine-two-found-lines-fixed-to-ma/moving-1.webp" width="400" alt="moving">
+
+<sub>Jim · 1 files, +2 −2 · words & content · [record](changes/2026-12-09-pr121-up-the-spine-two-found-lines-fixed-to-ma/entry.json)</sub>
 
 ---
 
