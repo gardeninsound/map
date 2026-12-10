@@ -61,3 +61,19 @@ export function findTarget<T extends { key: string; kind: string; label: { name:
     (ofKind[0] || null)
   );
 }
+
+/**
+ * `?at=` / `?atTile=`: a link that skips the title and starts you somewhere (it works on the live site too; the smoke
+ * test walks into the Duck Arcade with `?at=arcade`). `?at=lat,lon` wins over `?atTile=x,y`.
+ */
+export type StartAt = { kind: 'arcade' } | { kind: 'latlon'; lat: number; lon: number } | { kind: 'tile'; x: number; y: number };
+
+export function startFromSearch(search: string): StartAt | null {
+  const q = new URLSearchParams(search);
+  const at = q.get('at');
+  const atTile = q.get('atTile');
+  if (at === 'arcade') return { kind: 'arcade' };
+  if (!at && !atTile) return null;
+  const [a = NaN, b = NaN] = (at || atTile || '').split(',').map(Number);
+  return at ? { kind: 'latlon', lat: a, lon: b } : { kind: 'tile', x: a, y: b };
+}
