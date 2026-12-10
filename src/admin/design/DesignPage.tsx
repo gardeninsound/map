@@ -19,7 +19,8 @@ import { drawTiny, TINY_H, tinyWidth } from '../../game/tinyFont';
 import { ponies } from '../../content/ponies';
 import { mermaids } from '../../content/mermaids';
 import { raceAnimals } from '../../content/bikeRace';
-import { canvasesIn, tokenUses } from './sheet';
+import { canvasesIn, installations, tokenUses, type Installation } from './sheet';
+import { artUrl } from '../../content/art';
 import { PagesNav } from '../PagesNav';
 
 const isCanvas = (v: unknown): v is HTMLCanvasElement => v instanceof HTMLCanvasElement;
@@ -82,6 +83,42 @@ function TinyText({ text }: { text: string }) {
   return <img className="design-tiny" src={url} alt={text} />;
 }
 
+const SITE = import.meta.env.BASE_URL;
+const year = (d: string | null) => d?.slice(0, 4) ?? '';
+
+/** One of Mike's pieces: its photo, whether it's open, what its scene is, and links straight to it on the map. */
+function InstallationCard({ it }: { it: Installation }) {
+  const { loc } = it;
+  const span = it.from && year(it.from) !== year(it.to) ? `${year(it.from)}–${year(it.to)}` : year(it.from);
+  const media = [it.stills && `${it.stills} photo${it.stills === 1 ? '' : 's'}`, it.videos && `${it.videos} video${it.videos === 1 ? '' : 's'}`].filter(Boolean).join(' · ');
+  return (
+    <figure className={`design-install${it.open ? ' is-open' : ''}`}>
+      <div className="design-install-cover" style={{ background: it.cover?.color ?? `linear-gradient(135deg, ${loc.colors.p}, ${loc.colors.t})` }}>
+        {it.cover && <img src={artUrl(loc.set, it.cover.id, true)} alt="" loading="lazy" />}
+        <span className="design-install-status">{it.open ? 'OPEN' : 'COMING SOON'}</span>
+      </div>
+      <figcaption>
+        <b>{loc.name}</b>
+        <small>{loc.where}</small>
+        <span>{it.scene ? `Scene: ${it.scene}` : 'No scene yet: Mike says his lines, the lemon is green'}</span>
+        <span>{media ? `${media}${span ? `, ${span}` : ''}` : <em className="is-unused">no photos yet</em>}</span>
+        {it.sharesWith.length > 0 && (
+          <span className="is-unused">
+            Photos from the shared "{loc.set}" folder, with {it.sharesWith.join(', ')}: not its own yet
+          </span>
+        )}
+        {it.hunts.length > 0 && <span>On the hunt: {it.hunts.join(', ')}</span>}
+        {loc.approx && <span className="is-unused">The pin is a guess: Mike to confirm</span>}
+        {loc.greeting[0] && <q>{loc.greeting[0]}</q>}
+        <span className="design-install-links">
+          <a href={`${SITE}?at=${loc.lat},${loc.lon}`}>On the map</a>
+          {it.open && <a href={`${SITE}?open=scene:${loc.id}`}>Open the scene</a>}
+        </span>
+      </figcaption>
+    </figure>
+  );
+}
+
 /** a pocket made up for the specimens: one badge earned, the mermaids one of three, a hunt half done */
 const SAMPLE_AT = '2026-12-10T12:00:00Z';
 const samplePocket = {
@@ -99,6 +136,8 @@ export function DesignPage() {
   const looks = useMemo(() => FURS.map((_, fur) => dress(buildRabbit(LOOK_SCARVES[fur % LOOK_SCARVES.length]), { fur, scarf: fur % LOOK_SCARVES.length, hat: (fur + 1) % HATS.length }).down), []);
   const [dialog, setDialog] = useState(0);
   const hunt = HUNTS[0]!;
+  const pieces = useMemo(() => installations(), []);
+  const open = pieces.filter((p) => p.open).length;
 
   return (
     <div className="design-page">
@@ -112,6 +151,7 @@ export function DesignPage() {
         </p>
         <nav className="design-nav">
           {[
+            ['installations', 'Installations'],
             ['colors', 'Colours'],
             ['type', 'Type'],
             ['badges', 'Badges'],
@@ -126,6 +166,18 @@ export function DesignPage() {
           ))}
         </nav>
       </header>
+
+      <Section
+        id="installations"
+        title="Installations"
+        why={`Mike's pieces around West Seattle, each a lemon on the map (content/places.csv → npm run places; photos in public/art/<set>/). ${open} of ${pieces.length} are open, with a scene; the rest are coming soon.`}
+      >
+        <div className="design-installs">
+          {pieces.map((it) => (
+            <InstallationCard key={it.loc.id} it={it} />
+          ))}
+        </div>
+      </Section>
 
       <Section id="colors" title="Colours" why="The UI's colours (src/city/ui/ui.css) and the map's palette (PAL, src/city/render/palette.ts). Pixel art outlines are ink: #2b2350.">
         <div className="design-swatches">
