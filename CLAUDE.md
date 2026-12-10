@@ -149,9 +149,9 @@ root file only for new commands, workflow, conventions or a new area.
 - `src/story/` — the **/story/** page (a second Vite entry, `story/index.html`; not linked from the map yet): reads
   `story.json` live from the story branch (`?src=<url>` for a local copy, e.g. `?src=/.story/` in dev); rules in
   `model.ts` (tested); covered by the smoke test on a made-up log.
-- `src/admin/` — the **/admin/** page for Mike and Jim (a third Vite entry, `admin/index.html`; not linked, `noindex`; its contents sidebar lists the cards in `SECTIONS`, `model.ts`): the
-  relay's counts (`relay/README.md`, "Counts"), open PRs with their Check and preview, wishes waiting, pins to confirm and
-  spots still "coming soon", who's waiting to hear when their wish is built (under each wish; `wish/CLAUDE.md`), the newsletter list with its CSV download (`wish/CLAUDE.md`), the **notice board** editor ("On the island now": what's on, by date; shown on the title screen
+- `src/admin/` — the **/admin/** page for Mike and Jim (a third Vite entry, `admin/index.html`; not linked, `noindex`; its contents sidebar lists the cards in `SECTIONS`, `model.ts`): in this order: stats (the
+  relay's counts, `relay/README.md` "Counts", and where visitors came from by Cloudflare Web Analytics; Cloudflare's whole-site visitor counts include bots, so they aren't shown), to do (pins to confirm and
+  spots still "coming soon", wishes waiting), the controls below, then open PRs with their Check and preview; who's waiting to hear when their wish is built (under each wish; `wish/CLAUDE.md`), the newsletter list with its CSV download (`wish/CLAUDE.md`), the **notice board** editor ("On the island now": what's on, by date; shown on the title screen
   and called out by the crier on the map, `src/ui/CLAUDE.md`), and **switches** (features on or off by date without a deploy, kept beside the board; rules in `relay/src/switches.ts`, which features have one in `src/net/switches.ts`; `?on=key` / `?off=key` on the site beat them). Mike and Jim only (Cloudflare Access; its numbers at `/admin/api/`, `relay/README.md`, "Admin access"). `?stats=` / `?traffic=` / `?board=` / `?wishes=` / `?letter=` / `?gh=` point it elsewhere; words for count keys in
   `nameOf` (`model.ts`, tested); every call goes through `adminFetch` (`src/admin/api.ts`, so errors read the same); covered by the smoke test on made-up data.
 
