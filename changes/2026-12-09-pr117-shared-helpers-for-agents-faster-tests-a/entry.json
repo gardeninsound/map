@@ -1,0 +1,365 @@
+{
+  "schema": 1,
+  "kind": "change",
+  "sha": "8770fd09a9f366b299d816a4f46ecb253eaee58c",
+  "parent": "a7af61c7e87aaced47bd02d58f72bfd2c2b33ea2",
+  "pr": 117,
+  "title": "Shared helpers for agents: faster tests, a pixel art check, one admin fetch, one ground shadow",
+  "url": "https://github.com/gardeninsound/map/pull/117",
+  "merged_at": "2026-12-10T02:58:45Z",
+  "body": "## Story\n\nIdea: Make the next feature easier and safer to build (by Claude or anyone), by giving the patterns every feature repeats one home and one test.\nWhere: /?solo&at=47.5612,-122.3870\nTags: behind-the-scenes\nAsked vs made: Jim asked for items 1–4 from a code review aimed at future agent work. Made:\n- **Tests in Node by default.** Only the six tests that need a browser load one now (marked `// @vitest-environment jsdom`). The run goes from 4.7 s to 2.0 s.\n- **A pixel art check.** `gridToCanvas` notes any ragged grid or letter missing from its palette, and `src/game/pixelArt.test.ts` builds every sprite (plus the hats, which are drawn separately) and expects none. Planted typos in a token and a hat were both caught. All existing art is clean.\n- **One admin fetch.** `adminFetch` (`src/admin/api.ts`, tested) replaces five hand-written copies across the admin page, board, switches, newsletter list and waiting list.\n- **One ground shadow.** `groundShadow` replaces 11 hand-drawn shadows (9 plugins, plus the city's own neighbors and player) with the same widths and positions. The shadow darkness is now one value: four of them were 0.22 instead of 0.2, too slight to see. Before/after screenshots at the Junction match.\n- The guides (root, `src/city`, `src/game`, `docs/plugging-in.md`) point to these.\n- Two admin screenshots that #113 committed by accident are removed.\nMike:\nNote: Nothing on the site should look different.",
+  "authors": [
+    {
+      "login": "vlandham"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "0c047b1420074349f62416448cb154c3ef88d8d3",
+      "message": "Tests run in Node by default; the six that need a browser say so (4.7 s → 2.0 s)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-10T02:51:55Z"
+    },
+    {
+      "sha": "861e80e742d05281d2d5a28d77a8f16b2e08fa35",
+      "message": "Pixel art check: every sprite grid rectangular, every letter in its palette\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-10T02:53:17Z"
+    },
+    {
+      "sha": "83deebcd201fad1cccdf91f032c0b6e4fb66fd9d",
+      "message": "/admin/: one adminFetch for every card (errors read the same everywhere)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-10T02:54:09Z"
+    },
+    {
+      "sha": "7ea2218374938cab2d6fa9ed2b721a507ffe7abe",
+      "message": "One groundShadow for everyone on the map; guides point agents at the new helpers; stray screenshots out\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-10T02:57:10Z"
+    }
+  ],
+  "files": [
+    {
+      "path": "CLAUDE.md",
+      "status": "M",
+      "additions": 2,
+      "deletions": 1
+    },
+    {
+      "path": "docs/plugging-in.md",
+      "status": "M",
+      "additions": 5,
+      "deletions": 4
+    },
+    {
+      "path": "shots/nav-narrow-3.png",
+      "status": "D",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "shots/nav-narrow-4.png",
+      "status": "D",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "src/admin/AdminPage.tsx",
+      "status": "M",
+      "additions": 2,
+      "deletions": 6
+    },
+    {
+      "path": "src/admin/BoardEditor.tsx",
+      "status": "M",
+      "additions": 4,
+      "deletions": 7
+    },
+    {
+      "path": "src/admin/LetterList.tsx",
+      "status": "M",
+      "additions": 5,
+      "deletions": 5
+    },
+    {
+      "path": "src/admin/SwitchesEditor.tsx",
+      "status": "M",
+      "additions": 4,
+      "deletions": 7
+    },
+    {
+      "path": "src/admin/WaitingList.tsx",
+      "status": "M",
+      "additions": 5,
+      "deletions": 5
+    },
+    {
+      "path": "src/admin/api.test.ts",
+      "status": "A",
+      "additions": 35,
+      "deletions": 0
+    },
+    {
+      "path": "src/admin/api.ts",
+      "status": "A",
+      "additions": 25,
+      "deletions": 0
+    },
+    {
+      "path": "src/city/CLAUDE.md",
+      "status": "M",
+      "additions": 2,
+      "deletions": 0
+    },
+    {
+      "path": "src/city/engine/CityGame.ts",
+      "status": "M",
+      "additions": 3,
+      "deletions": 6
+    },
+    {
+      "path": "src/city/index.ts",
+      "status": "M",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "path": "src/city/render/sprites.ts",
+      "status": "M",
+      "additions": 32,
+      "deletions": 0
+    },
+    {
+      "path": "src/city/stored.test.ts",
+      "status": "M",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "src/city/ui/DialogBox.test.tsx",
+      "status": "M",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "src/experiences/cabinet.test.tsx",
+      "status": "M",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "src/game/CLAUDE.md",
+      "status": "M",
+      "additions": 2,
+      "deletions": 0
+    },
+    {
+      "path": "src/game/actions.test.ts",
+      "status": "M",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "src/game/pixelArt.test.ts",
+      "status": "A",
+      "additions": 85,
+      "deletions": 0
+    },
+    {
+      "path": "src/game/plugins/bikeRace.ts",
+      "status": "M",
+      "additions": 2,
+      "deletions": 3
+    },
+    {
+      "path": "src/game/plugins/busker.ts",
+      "status": "M",
+      "additions": 2,
+      "deletions": 3
+    },
+    {
+      "path": "src/game/plugins/chicken.ts",
+      "status": "M",
+      "additions": 2,
+      "deletions": 3
+    },
+    {
+      "path": "src/game/plugins/crow.ts",
+      "status": "M",
+      "additions": 2,
+      "deletions": 3
+    },
+    {
+      "path": "src/game/plugins/ham.ts",
+      "status": "M",
+      "additions": 2,
+      "deletions": 3
+    },
+    {
+      "path": "src/game/plugins/index.test.ts",
+      "status": "M",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "src/game/plugins/lunaPark.ts",
+      "status": "M",
+      "additions": 4,
+      "deletions": 4
+    },
+    {
+      "path": "src/game/plugins/mikeHello.ts",
+      "status": "M",
+      "additions": 2,
+      "deletions": 3
+    },
+    {
+      "path": "src/game/plugins/pegasus.ts",
+      "status": "M",
+      "additions": 2,
+      "deletions": 3
+    },
+    {
+      "path": "src/game/plugins/ponies.ts",
+      "status": "M",
+      "additions": 2,
+      "deletions": 3
+    },
+    {
+      "path": "src/game/plugins/viewfinders.ts",
+      "status": "M",
+      "additions": 2,
+      "deletions": 2
+    },
+    {
+      "path": "src/game/plugins/visitors.ts",
+      "status": "M",
+      "additions": 2,
+      "deletions": 3
+    },
+    {
+      "path": "src/ui/MikeDialog.test.tsx",
+      "status": "M",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "vite.config.ts",
+      "status": "M",
+      "additions": 2,
+      "deletions": 1
+    }
+  ],
+  "additions": 244,
+  "deletions": 76,
+  "areas": [
+    "city",
+    "characters & map life",
+    "scenes & games",
+    "ui",
+    "docs"
+  ],
+  "branch": "agent-kit",
+  "opened_at": "2026-12-10T02:57:13Z",
+  "merged_by": "vlandham",
+  "summary": null,
+  "story": {
+    "ideas": [],
+    "where": [],
+    "askedVsMade": "Jim asked for items 1–4 from a code review aimed at future agent work. Made:\n- **Tests in Node by default.** Only the six tests that need a browser load one now (marked `// @vitest-environment jsdom`). The run goes from 4.7 s to 2.0 s.\n- **A pixel art check.** `gridToCanvas` notes any ragged grid or letter missing from its palette, and `src/game/pixelArt.test.ts` builds every sprite (plus the hats, which are drawn separately) and expects none. Planted typos in a token and a hat were both caught. All existing art is clean.\n- **One admin fetch.** `adminFetch` (`src/admin/api.ts`, tested) replaces five hand-written copies across the admin page, board, switches, newsletter list and waiting list.\n- **One ground shadow.** `groundShadow` replaces 11 hand-drawn shadows (9 plugins, plus the city's own neighbors and player) with the same widths and positions. The shadow darkness is now one value: four of them were 0.22 instead of 0.2, too slight to see. Before/after screenshots at the Junction match.\n- The guides (root, `src/city`, `src/game`, `docs/plugging-in.md`) point to these.\n- Two admin screenshots that #113 committed by accident are removed.",
+    "mike": null,
+    "note": "Nothing on the site should look different.",
+    "shots": true,
+    "tags": [
+      [
+        "+",
+        "behind-the-scenes"
+      ]
+    ],
+    "present": true,
+    "whereSaid": true
+  },
+  "ideas": [],
+  "requested_reviewers": [],
+  "reviews": [],
+  "labels": [],
+  "discussion": [
+    {
+      "at": "2026-12-10T02:57:25Z",
+      "by": "github-actions[bot]",
+      "body": "**Preview** · updated for 7ea2218 (ready when the Preview check is green)\nhttps://pr-117-garden-preview.gardeninsound.workers.dev\n\nmap · character · sound · multiplayer · code · agent · docs · behind-the-scenes · 35 files, +244 −76\n\n<sub>A full copy of the site: the other rabbits are the real ones, and the idea box files real issues (marked `[preview pr-117]`). Edit the description and this comment follows.</sub>\n",
+      "bot": true
+    }
+  ],
+  "preview_url": null,
+  "days_open": 0,
+  "made_with": {
+    "coauthors": [
+      "Claude Opus 5.5"
+    ],
+    "tools": [
+      "Claude Code"
+    ]
+  },
+  "census": {
+    "spots": 15,
+    "plugins": 26,
+    "scenes": 13,
+    "content_files": 34,
+    "arcade_cabinets_ready": 4,
+    "source_lines": 31737,
+    "commits": 137
+  },
+  "tags": [
+    "map",
+    "character",
+    "sound",
+    "multiplayer",
+    "code",
+    "agent",
+    "docs",
+    "behind-the-scenes"
+  ],
+  "where_from": "guessed",
+  "shots": [
+    {
+      "query": "at=47.5612,-122.3868",
+      "lat": 47.5612,
+      "lon": -122.3868,
+      "label": "the Junction, where everyone starts",
+      "guessed": true,
+      "before": "before-1.webp",
+      "after": "after-1.webp",
+      "moving": "moving-1.webp",
+      "problems": {
+        "before": [],
+        "after": []
+      },
+      "via": {
+        "before": "link",
+        "after": "link"
+      }
+    }
+  ],
+  "camera": {
+    "viewport": {
+      "width": 1280,
+      "height": 768
+    },
+    "zoom": 3,
+    "build": {
+      "before": "production",
+      "after": "production"
+    },
+    "note": "stills lossless; moving loop half size. A development build only where that commit's ?at= hook worked nowhere else. via 'way': a build from before ?open= links, walked in by pressing {A} at the place's `way`."
+  },
+  "first_recorded_at": "2026-12-10T02:59:21.163Z",
+  "earlier": [],
+  "recorded_at": "2026-12-10T02:59:21.163Z",
+  "recorded_by": "https://github.com/gardeninsound/map/actions/runs/48460782396"
+}

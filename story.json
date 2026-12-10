@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T00:57:35.803Z",
+  "generated_at": "2026-12-10T02:59:44.536Z",
   "changes": [
     {
       "pr": null,
@@ -6102,6 +6102,64 @@
         "arcade_cabinets_ready": 4,
         "source_lines": 31576,
         "commits": 136
+      }
+    },
+    {
+      "pr": 117,
+      "sha": "8770fd09a9f366b299d816a4f46ecb253eaee58c",
+      "title": "Shared helpers for agents: faster tests, a pixel art check, one admin fetch, one ground shadow",
+      "url": "https://github.com/gardeninsound/map/pull/117",
+      "merged_at": "2026-12-10T02:58:45Z",
+      "dir": "changes/2026-12-09-pr117-shared-helpers-for-agents-faster-tests-a",
+      "ideas": [],
+      "summary": null,
+      "story": {
+        "askedVsMade": "Jim asked for items 1–4 from a code review aimed at future agent work. Made:\n- **Tests in Node by default.** Only the six tests that need a browser load one now (marked `// @vitest-environment jsdom`). The run goes from 4.7 s to 2.0 s.\n- **A pixel art check.** `gridToCanvas` notes any ragged grid or letter missing from its palette, and `src/game/pixelArt.test.ts` builds every sprite (plus the hats, which are drawn separately) and expects none. Planted typos in a token and a hat were both caught. All existing art is clean.\n- **One admin fetch.** `adminFetch` (`src/admin/api.ts`, tested) replaces five hand-written copies across the admin page, board, switches, newsletter list and waiting list.\n- **One ground shadow.** `groundShadow` replaces 11 hand-drawn shadows (9 plugins, plus the city's own neighbors and player) with the same widths and positions. The shadow darkness is now one value: four of them were 0.22 instead of 0.2, too slight to see. Before/after screenshots at the Junction match.\n- The guides (root, `src/city`, `src/game`, `docs/plugging-in.md`) point to these.\n- Two admin screenshots that #113 committed by accident are removed.",
+        "mike": null,
+        "note": "Nothing on the site should look different."
+      },
+      "authors": [
+        "Jim"
+      ],
+      "files": 35,
+      "additions": 244,
+      "deletions": 76,
+      "areas": [
+        "city",
+        "characters & map life",
+        "scenes & games",
+        "ui",
+        "docs"
+      ],
+      "tags": [
+        "map",
+        "character",
+        "sound",
+        "multiplayer",
+        "code",
+        "agent",
+        "docs",
+        "behind-the-scenes"
+      ],
+      "shots": [
+        {
+          "query": "at=47.5612,-122.3868",
+          "lat": 47.5612,
+          "lon": -122.3868,
+          "label": "the Junction, where everyone starts",
+          "before": "changes/2026-12-09-pr117-shared-helpers-for-agents-faster-tests-a/before-1.webp",
+          "after": "changes/2026-12-09-pr117-shared-helpers-for-agents-faster-tests-a/after-1.webp",
+          "moving": "changes/2026-12-09-pr117-shared-helpers-for-agents-faster-tests-a/moving-1.webp"
+        }
+      ],
+      "census": {
+        "spots": 15,
+        "plugins": 26,
+        "scenes": 13,
+        "content_files": 34,
+        "arcade_cabinets_ready": 4,
+        "source_lines": 31737,
+        "commits": 137
       }
     }
   ],

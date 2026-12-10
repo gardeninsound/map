@@ -2,7 +2,29 @@
 
 Every change that went live on [gardeninsound.website](https://gardeninsound.website), newest first, with the wish that started it, what was made, who made it, and how the spot looked before and after. Written automatically by [`.github/workflows/story.yml`](https://github.com/gardeninsound/map/blob/main/.github/workflows/story.yml) when a change merges; the raw records are in `changes/` and `wishes/`, and `story.json` indexes them all.
 
-**119** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+**120** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+
+---
+
+### Dec 9, 2026 · Shared helpers for agents: faster tests, a pixel art check, one admin fetch, one ground shadow ([#117](https://github.com/gardeninsound/map/pull/117))
+
+**Asked vs made:** Jim asked for items 1–4 from a code review aimed at future agent work. Made:
+- **Tests in Node by default.** Only the six tests that need a browser load one now (marked `// @vitest-environment jsdom`). The run goes from 4.7 s to 2.0 s.
+- **A pixel art check.** `gridToCanvas` notes any ragged grid or letter missing from its palette, and `src/game/pixelArt.test.ts` builds every sprite (plus the hats, which are drawn separately) and expects none. Planted typos in a token and a hat were both caught. All existing art is clean.
+- **One admin fetch.** `adminFetch` (`src/admin/api.ts`, tested) replaces five hand-written copies across the admin page, board, switches, newsletter list and waiting list.
+- **One ground shadow.** `groundShadow` replaces 11 hand-drawn shadows (9 plugins, plus the city's own neighbors and player) with the same widths and positions. The shadow darkness is now one value: four of them were 0.22 instead of 0.2, too slight to see. Before/after screenshots at the Junction match.
+- The guides (root, `src/city`, `src/game`, `docs/plugging-in.md`) point to these.
+- Two admin screenshots that #113 committed by accident are removed.
+
+Nothing on the site should look different.
+
+| before · the Junction, where everyone starts | after |
+|---|---|
+| <img src="changes/2026-12-09-pr117-shared-helpers-for-agents-faster-tests-a/before-1.webp" width="400"> | <img src="changes/2026-12-09-pr117-shared-helpers-for-agents-faster-tests-a/after-1.webp" width="400"> |
+
+<img src="changes/2026-12-09-pr117-shared-helpers-for-agents-faster-tests-a/moving-1.webp" width="400" alt="moving">
+
+<sub>Jim · 35 files, +244 −76 · city, characters & map life, scenes & games, ui, docs · [record](changes/2026-12-09-pr117-shared-helpers-for-agents-faster-tests-a/entry.json)</sub>
 
 ---
 
