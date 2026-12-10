@@ -57,7 +57,7 @@ export class Squirrels implements CityPlugin {
         d.push({ y: s.pos.y + 0.6, draw: () => ctx.drawImage(sp.tail[s.facing], p.x - 8 + twitch, p.y - 22) });
         return;
       }
-      const moving = s.mode !== 'forage';
+      const moving = s.mode !== 'forage' || !!s.to;
       const img = moving ? (Math.floor(time * 12) % 2 ? sp.hop : sp.sit)[s.facing] : sp.sit[s.facing];
       d.push({
         y: s.pos.y,

@@ -1,4 +1,4 @@
-import { CALM, FAR, forageSpot, nearestTree, newSquirrel, SCARE, stepSquirrel, type Ground } from './squirrels';
+import { CALM, DASH, FAR, SCAMPER, forageSpot, nearestTree, newSquirrel, SCARE, stepSquirrel, type Ground } from './squirrels';
 import { SQUIRREL_GRIDS } from './squirrelSprites';
 
 let seed = 11;
@@ -50,5 +50,22 @@ describe('squirrels', () => {
   it.each(Object.entries(SQUIRREL_GRIDS))('the %s sprite is 16×16', (_, grid) => {
     expect(grid).toHaveLength(16);
     for (const row of grid) expect(row).toHaveLength(16);
+  });
+
+  it('moves smoothly: never further in one frame than it can run, foraging or dashing', () => {
+    const s = newSquirrel(forageSpot({ x: 30, y: 30 }, 3, 10, g, rand)!);
+    const dt = 1 / 60;
+    let foraging = 0;
+    for (let i = 0; i < 60 * 60; i++) {
+      // a person wanders by now and then, so it goes up its tree and comes down again
+      const people = i % 1200 < 120 ? [{ x: s.pos.x + 2, y: s.pos.y }] : [];
+      const before = { ...s.pos };
+      const mode = s.mode;
+      stepSquirrel(s, dt, people, { x: 30, y: 30 }, g, rand);
+      const moved = Math.hypot(s.pos.x - before.x, s.pos.y - before.y);
+      expect(moved, `frame ${i} (${mode})`).toBeLessThanOrEqual((mode === 'forage' ? SCAMPER : DASH) * dt + 1e-9);
+      if (mode === 'forage' && moved > 0) foraging++;
+    }
+    expect(foraging).toBeGreaterThan(0); // it did scamper about
   });
 });

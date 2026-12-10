@@ -14,8 +14,10 @@ export const CLEAR = 5.5;
 export const CALM = 2.5;
 /** how far it'll run for a tree */
 export const TREE_REACH = 5;
-/** tiles a second, dashing */
+/** tiles a second, dashing (up a tree, back down) */
 export const DASH = 7;
+/** tiles a second, scampering about while it forages */
+export const SCAMPER = 3;
 /** further than this from you and it moves somewhere near you, out of view */
 export const FAR = 28;
 
@@ -30,6 +32,8 @@ export interface Squirrel {
   mode: Mode;
   /** seconds: till the next scamper; up a tree, how long it's been clear */
   t: number;
+  /** where it's scampering to while it forages (null: sitting) */
+  to: Vec | null;
   facing: 'left' | 'right';
 }
 
@@ -67,12 +71,12 @@ export function forageSpot(c: Vec, r0: number, r1: number, g: Ground, rand: () =
 }
 
 export function newSquirrel(pos: Vec): Squirrel {
-  return { pos, home: { ...pos }, tree: null, mode: 'forage', t: 0, facing: 'right' };
+  return { pos, home: { ...pos }, tree: null, mode: 'forage', t: 0, facing: 'right', to: null };
 }
 
-const toward = (s: Squirrel, to: Vec, dt: number) => {
+const toward = (s: Squirrel, to: Vec, dt: number, speed = DASH) => {
   const dx = to.x - s.pos.x, dy = to.y - s.pos.y, d = Math.hypot(dx, dy);
-  const step = DASH * dt;
+  const step = speed * dt;
   if (Math.abs(dx) > 0.05) s.facing = dx > 0 ? 'right' : 'left';
   if (d <= step) {
     s.pos = { ...to };
@@ -96,18 +100,21 @@ export function stepSquirrel(s: Squirrel, dt: number, people: Vec[], you: Vec, g
         s.tree = nearestTree(s.pos, g);
         if (s.tree) {
           s.mode = 'up';
+          s.to = null;
           return;
         }
       }
-      // a scamper this way or that, never far from home
+      // scampering somewhere: run there (never a jump), then sit a while
+      if (s.to) {
+        if (toward(s, s.to, dt, SCAMPER)) s.to = null;
+        return;
+      }
+      // sitting: then a scamper this way or that, never far from home
       s.t -= dt;
       if (s.t <= 0) {
         s.t = 0.6 + rand() * 1.6;
         const p = { x: s.home.x + (rand() - 0.5) * 2.4, y: s.home.y + (rand() - 0.5) * 1.6 };
-        if (g.ground(p.x, p.y)) {
-          s.facing = p.x > s.pos.x ? 'right' : 'left';
-          s.pos = p;
-        }
+        if (g.ground(p.x, p.y)) s.to = p;
       }
       return;
     }
