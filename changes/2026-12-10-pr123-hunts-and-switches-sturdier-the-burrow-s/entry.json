@@ -1,0 +1,249 @@
+{
+  "schema": 1,
+  "kind": "change",
+  "sha": "766f93dbd0aca0a79b3e03eaaf35d329e5fd1e4a",
+  "parent": "7e9d13ea7f8c4d2522fe3fd5fa1548bc3cce81df",
+  "pr": 123,
+  "title": "Hunts and switches, sturdier: the burrow sees switches, overlap warning, ?hunt=<id>, dates pass in an open tab",
+  "url": "https://github.com/gardeninsound/map/pull/123",
+  "merged_at": "2026-12-10T15:16:02Z",
+  "body": "Hunts and switches, made ready for Up the Spine's launch and a second hunt later.\n\n- **Burrow:** the shelf now goes by the hunts with their switches applied, the same list the map uses. A hunt launched by its switch (Spine is `ready: false` in code) now shows its \"missed\" outline once it's over.\n- **/admin/:** Switches warns when two hunts' dates overlap. Only one hunt shows at a time, so the second would never appear.\n- **`?hunt=<id>`:** previews any hunt, even while another is live. `npm run hunt:walk -- <id>` plays it.\n- **A test** checks that every `beside: place:…` / `luna:…` and `landmark` id a hunt uses exists. A missing one would leave a find with no glint.\n- **Open tabs:** the board is read again every 5 min, and the last copy is kept if the relay can't be reached. Every plugin with switches hears them once a minute, so a hunt starts and ends on time without a reload.\n- **Switches for any plugin:** a new `Switched` interface (`setSwitches`), handed the switches by `applySwitches`. A new feature with a switch lives in its own plugin plus one line in `KNOWN_SWITCHES`, with nothing added to App.tsx. The hunt plugin is the worked example.\n- **One date rule:** `within()` replaces three copies in switches, hunts and the burrow. A bare date in code (`starts: '2027-01-10'`) now means midnight in Seattle, not UTC (which was 4pm the day before).\n\nChecked: tests (494), build, smoke and `npm run hunt:walk -- spine` all pass. In Chrome, a fake board switched Spine on with an end date 75 s away. Before it, there was a glint and POCKET read 0/9. After it, in the same tab with no reload, the glint and POCKET were gone and BURROW showed the missed outline.\n\nMike: only comments in `src/content/hunts.ts` changed (how dates read, `?hunt=<id>`), no words on the site.\n\nThe relay's own copy of the date rule changes only when the relay is next deployed. Until then it reads a bare date sent by hand as UTC; /admin/ always sends full times, so nothing changes in practice.\n\n## Story\nIdea: a code review of hunts and switches, so they hold up for launching Up the Spine and for the hunts after it\nWhere: /admin/\nTags: behind-the-scenes\nAsked vs made: asked to fix items 1–8 from the review; all eight done (the burrow and switches, the overlap warning, ?hunt=<id>, the place-id test, refreshing in open tabs, Switched plugins, one date rule, Seattle-midnight dates)\nMike:\nNote: nothing changes on the site until a hunt is switched on",
+  "authors": [
+    {
+      "login": "vlandham"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "99ff023ae4bc4be3e52ba2fb9f5e50689de255c5",
+      "message": "Hunts and switches: one date rule, the burrow sees switches, a switched plugin hook, dates pass in an open tab\n\n- The burrow shelf goes by the hunts with their switches applied, so a hunt launched by its switch shows as missed once over.\n- /admin/ warns when two hunts' dates overlap (clashes): only the first would show.\n- ?hunt=<id> previews a hunt even while another is on; npm run hunt:walk -- <id> plays it.\n- A test checks every beside/landmark id a hunt uses is on the island.\n- The board is read again every 5 min (keeping the last copy if the relay is down), and every Switched plugin\n  hears the switches once a minute (applySwitches), so hunts start and end on time in an open tab.\n- Switched interface: any plugin can have switches without touching App.tsx; the hunt plugin is the example.\n- One \"within its dates\" rule (within) for switches, hunts and the burrow; a bare date means midnight in Seattle (whenMs).\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-10T15:13:56Z"
+    }
+  ],
+  "files": [
+    {
+      "path": "CLAUDE.md",
+      "status": "M",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "path": "relay/src/switches.test.ts",
+      "status": "M",
+      "additions": 17,
+      "deletions": 3
+    },
+    {
+      "path": "relay/src/switches.ts",
+      "status": "M",
+      "additions": 19,
+      "deletions": 4
+    },
+    {
+      "path": "scripts/hunt-walk.mjs",
+      "status": "M",
+      "additions": 3,
+      "deletions": 2
+    },
+    {
+      "path": "src/App.tsx",
+      "status": "M",
+      "additions": 12,
+      "deletions": 7
+    },
+    {
+      "path": "src/admin/SwitchesEditor.tsx",
+      "status": "M",
+      "additions": 10,
+      "deletions": 1
+    },
+    {
+      "path": "src/content/hunts.ts",
+      "status": "M",
+      "additions": 7,
+      "deletions": 3
+    },
+    {
+      "path": "src/game/CLAUDE.md",
+      "status": "M",
+      "additions": 8,
+      "deletions": 2
+    },
+    {
+      "path": "src/game/burrow.ts",
+      "status": "M",
+      "additions": 3,
+      "deletions": 2
+    },
+    {
+      "path": "src/game/hunt.test.ts",
+      "status": "M",
+      "additions": 52,
+      "deletions": 1
+    },
+    {
+      "path": "src/game/hunt.ts",
+      "status": "M",
+      "additions": 27,
+      "deletions": 4
+    },
+    {
+      "path": "src/game/plugins/hunt.ts",
+      "status": "M",
+      "additions": 23,
+      "deletions": 9
+    },
+    {
+      "path": "src/game/plugins/index.ts",
+      "status": "M",
+      "additions": 12,
+      "deletions": 0
+    },
+    {
+      "path": "src/net/board.ts",
+      "status": "M",
+      "additions": 4,
+      "deletions": 4
+    },
+    {
+      "path": "src/net/switches.test.ts",
+      "status": "M",
+      "additions": 8,
+      "deletions": 0
+    },
+    {
+      "path": "src/net/switches.ts",
+      "status": "M",
+      "additions": 18,
+      "deletions": 4
+    },
+    {
+      "path": "src/net/useBoard.ts",
+      "status": "M",
+      "additions": 18,
+      "deletions": 4
+    },
+    {
+      "path": "src/ui/RabbitCorner.test.tsx",
+      "status": "M",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "src/ui/RabbitCorner.tsx",
+      "status": "M",
+      "additions": 5,
+      "deletions": 3
+    }
+  ],
+  "additions": 248,
+  "deletions": 54,
+  "areas": [
+    "characters & map life",
+    "ui",
+    "words & content",
+    "relay",
+    "docs",
+    "tools"
+  ],
+  "branch": "hunts-review",
+  "opened_at": "2026-12-10T15:14:12Z",
+  "merged_by": "vlandham",
+  "summary": "Hunts and switches, made ready for Up the Spine's launch and a second hunt later.\n\n- **Burrow:** the shelf now goes by the hunts with their switches applied, the same list the map uses. A hunt launched by its switch (Spine is `ready: false` in code) now shows its \"missed\" outline once it's over.\n- **/admin/:** Switches warns when two hunts' dates overlap. Only one hunt shows at a time, so the second would never appear.\n- **`?hunt=<id>`:** previews any hunt, even while another is live. `npm run hunt:walk -- <id>` plays it.\n- **A test** checks that every `beside: place:…` / `luna:…` and `landmark` id a hunt uses exists. A missing one would leave a find with no glint.\n- **Open tabs:** the board is read again every 5 min, and the last copy is kept if the relay can't be reached. Every plugin with switches hears them once a minute, so a hunt starts and ends on time without a reload.\n- **Switches for any plugin:** a new `Switched` interface (`setSwitches`), handed the switches by `applySwitches`. A new feature with a switch lives in its own plugin plus one line in `KNOWN_SWITCHES`, with nothing added to App.tsx. The hunt plugin is the worked example.\n- **One date rule:** `within()` replaces three copies in switches, hunts and the burrow. A bare date in code (`starts: '2027-01-10'`) now means midnight in Seattle, not UTC (which was 4pm the day before).\n\nChecked: tests (494), build, smoke and `npm run hunt:walk -- spine` all pass. In Chrome, a fake board switched Spine on with an end date 75 s away. Before it, there was a glint and POCKET read 0/9. After it, in the same tab with no reload, the glint and POCKET were gone and BURROW showed the missed outline.\n\nMike: only comments in `src/content/hunts.ts` changed (how dates read, `?hunt=<id>`), no words on the site.\n\nThe relay's own copy of the date rule changes only when the relay is next deployed. Until then it reads a bare date sent by hand as UTC; /admin/ always sends full times, so nothing changes in practice.",
+  "story": {
+    "ideas": [],
+    "where": [],
+    "askedVsMade": "asked to fix items 1–8 from the review; all eight done (the burrow and switches, the overlap warning, ?hunt=<id>, the place-id test, refreshing in open tabs, Switched plugins, one date rule, Seattle-midnight dates)",
+    "mike": null,
+    "note": "nothing changes on the site until a hunt is switched on",
+    "shots": true,
+    "tags": [
+      [
+        "+",
+        "behind-the-scenes"
+      ]
+    ],
+    "present": true,
+    "whereSaid": true
+  },
+  "ideas": [],
+  "requested_reviewers": [
+    "exit320-stack"
+  ],
+  "reviews": [],
+  "labels": [],
+  "discussion": [
+    {
+      "at": "2026-12-10T15:14:28Z",
+      "by": "github-actions[bot]",
+      "body": "**Preview** · updated for 99ff023 (ready when the Preview check is green)\nhttps://pr-123-garden-preview.gardeninsound.workers.dev\n\ncharacter · words · ui · multiplayer · code · behind-the-scenes · 19 files, +248 −54 · touches Mike's area (`src/content/hunts.ts`)\n\n<sub>A full copy of the site: the other rabbits are the real ones, and the idea box files real issues (marked `[preview pr-123]`). Edit the description and this comment follows.</sub>\n",
+      "bot": true
+    }
+  ],
+  "preview_url": null,
+  "days_open": 0,
+  "made_with": {
+    "coauthors": [
+      "Claude Opus 5.5"
+    ],
+    "tools": [
+      "Claude Code"
+    ]
+  },
+  "census": {
+    "spots": 15,
+    "plugins": 26,
+    "scenes": 13,
+    "content_files": 34,
+    "arcade_cabinets_ready": 4,
+    "source_lines": 32160,
+    "commits": 143
+  },
+  "tags": [
+    "character",
+    "words",
+    "ui",
+    "multiplayer",
+    "code",
+    "behind-the-scenes"
+  ],
+  "where_from": "guessed",
+  "shots": [
+    {
+      "query": "at=47.5612,-122.3868",
+      "lat": 47.5612,
+      "lon": -122.3868,
+      "label": "the Junction, where everyone starts",
+      "guessed": true,
+      "before": "before-1.webp",
+      "after": "after-1.webp",
+      "moving": "moving-1.webp",
+      "problems": {
+        "before": [],
+        "after": []
+      },
+      "via": {
+        "before": "link",
+        "after": "link"
+      }
+    }
+  ],
+  "camera": {
+    "viewport": {
+      "width": 1280,
+      "height": 768
+    },
+    "zoom": 3,
+    "build": {
+      "before": "production",
+      "after": "production"
+    },
+    "note": "stills lossless; moving loop half size. A development build only where that commit's ?at= hook worked nowhere else. via 'way': a build from before ?open= links, walked in by pressing {A} at the place's `way`."
+  },
+  "first_recorded_at": "2026-12-10T15:16:33.667Z",
+  "earlier": [],
+  "recorded_at": "2026-12-10T15:16:33.667Z",
+  "recorded_by": "https://github.com/gardeninsound/map/actions/runs/48578119455"
+}

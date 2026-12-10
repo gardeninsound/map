@@ -2,7 +2,23 @@
 
 Every change that went live on [gardeninsound.website](https://gardeninsound.website), newest first, with the wish that started it, what was made, who made it, and how the spot looked before and after. Written automatically by [`.github/workflows/story.yml`](https://github.com/gardeninsound/map/blob/main/.github/workflows/story.yml) when a change merges; the raw records are in `changes/` and `wishes/`, and `story.json` indexes them all.
 
-**125** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+**126** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+
+---
+
+### Dec 10, 2026 · Hunts and switches, sturdier: the burrow sees switches, overlap warning, ?hunt=&lt;id&gt;, dates pass in an open tab ([#123](https://github.com/gardeninsound/map/pull/123))
+
+**Asked vs made:** asked to fix items 1–8 from the review; all eight done (the burrow and switches, the overlap warning, ?hunt=&lt;id&gt;, the place-id test, refreshing in open tabs, Switched plugins, one date rule, Seattle-midnight dates)
+
+nothing changes on the site until a hunt is switched on
+
+| before · the Junction, where everyone starts | after |
+|---|---|
+| <img src="changes/2026-12-10-pr123-hunts-and-switches-sturdier-the-burrow-s/before-1.webp" width="400"> | <img src="changes/2026-12-10-pr123-hunts-and-switches-sturdier-the-burrow-s/after-1.webp" width="400"> |
+
+<img src="changes/2026-12-10-pr123-hunts-and-switches-sturdier-the-burrow-s/moving-1.webp" width="400" alt="moving">
+
+<sub>Jim · 19 files, +248 −54 · characters & map life, ui, words & content, relay, docs, tools · [record](changes/2026-12-10-pr123-hunts-and-switches-sturdier-the-burrow-s/entry.json)</sub>
 
 ---
 

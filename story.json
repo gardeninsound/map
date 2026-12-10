@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T03:33:17.326Z",
+  "generated_at": "2026-12-10T15:16:54.339Z",
   "changes": [
     {
       "pr": null,
@@ -6404,6 +6404,63 @@
         "arcade_cabinets_ready": 4,
         "source_lines": 32002,
         "commits": 142
+      }
+    },
+    {
+      "pr": 123,
+      "sha": "766f93dbd0aca0a79b3e03eaaf35d329e5fd1e4a",
+      "title": "Hunts and switches, sturdier: the burrow sees switches, overlap warning, ?hunt=<id>, dates pass in an open tab",
+      "url": "https://github.com/gardeninsound/map/pull/123",
+      "merged_at": "2026-12-10T15:16:02Z",
+      "dir": "changes/2026-12-10-pr123-hunts-and-switches-sturdier-the-burrow-s",
+      "ideas": [],
+      "summary": "Hunts and switches, made ready for Up the Spine's launch and a second hunt later.\n\n- **Burrow:** the shelf now goes by the hunts with their switches applied, the same list the map uses. A hunt launched by its switch (Spine is `ready: false` in code) now shows its \"missed\" outline once it's over.\n- **/admin/:** Switches warns when two hunts' dates overlap. Only one hunt shows at a time, so the second would never appear.\n- **`?hunt=<id>`:** previews any hunt, even while another is live. `npm run hunt:walk -- <id>` plays it.\n- **A test** checks that every `beside: place:…` / `luna:…` and `landmark` id a hunt uses exists. A missing one would leave a find with no glint.\n- **Open tabs:** the board is read again every 5 min, and the last copy is kept if the relay can't be reached. Every plugin with switches hears them once a minute, so a hunt starts and ends on time without a reload.\n- **Switches for any plugin:** a new `Switched` interface (`setSwitches`), handed the switches by `applySwitches`. A new feature with a switch lives in its own plugin plus one line in `KNOWN_SWITCHES`, with nothing added to App.tsx. The hunt plugin is the worked example.\n- **One date rule:** `within()` replaces three copies in switches, hunts and the burrow. A bare date in code (`starts: '2027-01-10'`) now means midnight in Seattle, not UTC (which was 4pm the day before).\n\nChecked: tests (494), build, smoke and `npm run hunt:walk -- spine` all pass. In Chrome, a fake board switched Spine on with an end date 75 s away. Before it, there was a glint and POCKET read 0/9. After it, in the same tab with no reload, the glint and POCKET were gone and BURROW showed the missed outline.\n\nMike: only comments in `src/content/hunts.ts` changed (how dates read, `?hunt=<id>`), no words on the site.\n\nThe relay's own copy of the date rule changes only when the relay is next deployed. Until then it reads a bare date sent by hand as UTC; /admin/ always sends full times, so nothing changes in practice.",
+      "story": {
+        "askedVsMade": "asked to fix items 1–8 from the review; all eight done (the burrow and switches, the overlap warning, ?hunt=<id>, the place-id test, refreshing in open tabs, Switched plugins, one date rule, Seattle-midnight dates)",
+        "mike": null,
+        "note": "nothing changes on the site until a hunt is switched on"
+      },
+      "authors": [
+        "Jim"
+      ],
+      "files": 19,
+      "additions": 248,
+      "deletions": 54,
+      "areas": [
+        "characters & map life",
+        "ui",
+        "words & content",
+        "relay",
+        "docs",
+        "tools"
+      ],
+      "tags": [
+        "character",
+        "words",
+        "ui",
+        "multiplayer",
+        "code",
+        "behind-the-scenes"
+      ],
+      "shots": [
+        {
+          "query": "at=47.5612,-122.3868",
+          "lat": 47.5612,
+          "lon": -122.3868,
+          "label": "the Junction, where everyone starts",
+          "before": "changes/2026-12-10-pr123-hunts-and-switches-sturdier-the-burrow-s/before-1.webp",
+          "after": "changes/2026-12-10-pr123-hunts-and-switches-sturdier-the-burrow-s/after-1.webp",
+          "moving": "changes/2026-12-10-pr123-hunts-and-switches-sturdier-the-burrow-s/moving-1.webp"
+        }
+      ],
+      "census": {
+        "spots": 15,
+        "plugins": 26,
+        "scenes": 13,
+        "content_files": 34,
+        "arcade_cabinets_ready": 4,
+        "source_lines": 32160,
+        "commits": 143
       }
     }
   ],
