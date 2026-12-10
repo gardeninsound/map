@@ -53,6 +53,8 @@ Sibling projects: `../bearisland` (first attempt, scrollytelling) and `../bearis
 - `npm run audit [-- N]` — with `npm run dev` up (set `MAP_URL` if Vite isn't on 5173): renders
   every chunk at `?audit` and counts road-drawing glitches (slivers walled in by road, loose road
   fragments; detailed places skipped), writes `screenshots/audit/audit.json` + shots of the N biggest.
+- `npm run design:shots [-- <id> …]` — with `npm run dev` up: a still of every game and ride on /admin/design/, taken through its
+  `?open=` link in Chrome → `public/design/<id>.jpg` + `src/admin/design/shots.json` (commit both; `scripts/design-shots.mjs`). Rerun when one changes.
 - `npm run hunt:walk [-- <hunt id>]` — with `npm run dev` up: plays a hunt (`?hunt=<id>`; no id, the first) from start to finish in Chrome like a visitor
   (stands at each glint, {A}, reads every line, checks the pocket), prints each find, the gap to the last and anything
   else within reach; shots in `screenshots/hunt-walk/`. Run it before switching a hunt on (`scripts/hunt-walk.mjs`).
@@ -157,7 +159,8 @@ root file only for new commands, workflow, conventions or a new area.
   Both admin pages open with the same bar of big links (`PagesNav.tsx`, its list in `PAGES`): the island today, design, the story log, the map.
   **/admin/design/** (a fourth Vite entry, `admin/design/index.html`, `src/admin/design/`; same login): the island's design sheet, drawn by the
   map's own code and CSS: Mike's installations (every art spot with its photo, open or coming soon, its scene, its hunts, a guessed pin or
-  photos borrowed from a shared folder, and links into the map), colours, type, badges, every token and where it's used, every sprite builder's frames, the looks, and the real
+  photos borrowed from a shared folder, and links into the map), games & rides (the arcade, each cabinet with its colours and `files`, Luna Park's
+  rides, the viewfinder; a still of each and a Play link), colours, type, badges, every token and where it's used, every sprite builder's frames, the looks, and the real
   UI components with made-up data. Worked out from the code (`sheet.ts`, tested), so a new token or badge shows up by itself; a new
   sprite builder → add it to `SPRITES` in `DesignPage.tsx` (beside `pixelArt.test.ts`).
 

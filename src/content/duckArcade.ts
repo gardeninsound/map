@@ -16,6 +16,8 @@ export interface ArcadeGame {
   ready: boolean;
   /** picture on the cabinet's front panel, a path under public/ (about 5:4, pixel-sized) */
   front?: string;
+  /** the art and sounds the game ships, paths under public/ (/admin/design/ shows them; published.test.ts checks they're in git) */
+  files?: string[];
   /** what's said back on the floor, for a game without a score to read out (see `arcadeAfter`) */
   after?: (score: number, best: number) => string;
 }
@@ -40,6 +42,7 @@ export const arcadeGames: ArcadeGame[] = [
     blurb: 'Walk the duck through the painted world until it finds the pineapple.',
     colors: { body: '#2e8f8a', screen: '#7fd9c4', trim: '#ffd23f' },
     ready: true,
+    files: ['background.jpg', 'duck_walk.webp', 'figures_idle.png', 'person_sheep.webp', 'pineapple.webp', 'credits.webp'].map((f) => `duck-scroller/${f}`),
     after: (found, times) =>
       found ? `DUCK SCROLLER: the pineapple, found${times > 1 ? ` (${times} times now)` : ''}. Lucky duck.` : 'DUCK SCROLLER: the pineapple is still out there.',
   },
@@ -50,6 +53,7 @@ export const arcadeGames: ArcadeGame[] = [
     colors: { body: '#1b2e39', screen: '#ff3d4f', trim: '#eeaaac' },
     ready: true,
     front: 'rabbit-zapper/cabinet-front.png',
+    files: ['rabbit-zapper/background.jpg', 'rabbit-zapper/monster.png'],
     after: (won, wins) =>
       won ? `RABBIT ZAPPER: the boss melted${wins > 1 ? ` (${wins} times now)` : ''}. Picnic time.` : 'RABBIT ZAPPER: the boss is still out there.',
   },

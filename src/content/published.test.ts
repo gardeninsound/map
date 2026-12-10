@@ -5,6 +5,7 @@ import { CEILING_VIDEO, POSTERS } from '../experiences/arcade/ArcadeScene';
 import { DINO_SHEET } from '../game/dinoSheet';
 import { arcadeGames, ARCADE_MUSIC } from './duckArcade';
 import { moonStories } from './duckOnTheMoon';
+import shots from '../admin/design/shots.json';
 
 /**
  * Every file the content points at must be in git: the deploy builds from a fresh checkout, so
@@ -25,8 +26,11 @@ describe('published files', () => {
       ...CEILING_VIDEO.map((file) => `public/${file}`),
       `public/${DINO_SHEET.file}`,
       ...arcadeGames.flatMap((g) => (g.front ? [`public/${g.front}`] : [])),
+      ...arcadeGames.flatMap((g) => (g.files ?? []).map((f) => `public/${f}`)),
       `public/${ARCADE_MUSIC.file}`,
       ...Object.values(moonStories).map((s) => `public/duck-on-the-moon/${s.file}`),
+      // /admin/design/'s stills (npm run design:shots)
+      ...Object.keys(shots).map((id) => `public/design/${id}.jpg`),
     ];
     expect(missing(files)).toEqual([]);
   });
