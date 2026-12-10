@@ -2,6 +2,7 @@ import { groundShadow, buildBikeRabbit, buildRabbit, drawStanding, facingFor, gr
 import { dress, lookFrom, LOOK_SCARVES } from '../look';
 import type { MapMarker } from '../../city';
 import { EMOTES } from '../../content/emotes';
+import { offerReply, type ReplyOffer } from '../quickReply';
 import type { Action, Actor } from '../actions';
 import { APP_ID } from '../../net/counts';
 import { joinRelay, type RelayRoom } from '../../net/relay';
@@ -86,6 +87,12 @@ export class Visitors implements CityPlugin, Actor {
   private sending = sendLimit();
   /** no '…' targets until this clock time (set when you emote) */
   private quietUntil = 0;
+  /** quick replies (`?fan`, game/quickReply.ts): offer an answer when a rabbit close by says something */
+  replies = false;
+  /** called when the offered answer comes or goes (App draws the chip) */
+  onReply: ((offer: ReplyOffer | null) => void) | null = null;
+  private offer: ReplyOffer | null = null;
+  private lastSaid: { emote: number; at: number } | null = null;
   private icons = { heart: gridToCanvas(HEART, { '#': '#e84a5f' }), note: gridToCanvas(NOTE, { '#': INK }) };
   private state: Presence = 'here';
   private hiddenAt: number | null = null;
@@ -243,6 +250,8 @@ export class Visitors implements CityPlugin, Actor {
     if (decodeEmote(i) === null || !this.sending.take(this.clock)) return false;
     this.said.set(this.room?.selfId ?? '', { emote: i, until: this.clock + EMOTE_TIME });
     this.quietUntil = this.clock + TALK_QUIET;
+    this.lastSaid = { emote: i, at: this.clock };
+    this.setOffer(null);
     this.room?.send('e', i);
     return true;
   }
@@ -254,11 +263,32 @@ export class Visitors implements CityPlugin, Actor {
     if (!limit) this.shown.set(from, (limit = showLimit()));
     if (!limit.take(this.clock)) return;
     this.said.set(from, { emote, until: this.clock + EMOTE_TIME });
-    // a soft blip if they're close enough to see
     const g = this.game;
+    if (this.replies && !this._hidden && g) {
+      const dist = Math.hypot(v.shown.x - g.player.pos.x, v.shown.y - g.player.pos.y);
+      const offer = offerReply({ from, emote, dist }, this.clock, this.lastSaid);
+      if (offer) this.setOffer(offer);
+    }
+    // a soft blip if they're close enough to see
     if (!this._hidden && g && !g.quiet && Math.hypot(v.shown.x - g.player.pos.x, v.shown.y - g.player.pos.y) < 12) {
       tone(780, 0.05, 'square', 0.018, 120);
     }
+  }
+
+  /** The answer on offer under your rabbit, if any (quick replies). */
+  get reply(): ReplyOffer | null {
+    return this.offer;
+  }
+
+  /** Say the answer on offer. False if there's none, or you've said too much too fast. */
+  sayReply(): boolean {
+    return !!this.offer && this.emote(this.offer.emote);
+  }
+
+  private setOffer(o: ReplyOffer | null) {
+    if (o === this.offer) return;
+    this.offer = o;
+    this.onReply?.(o);
   }
 
   /** Other rabbits for the minimap, in their scarf colors. */
@@ -317,6 +347,7 @@ export class Visitors implements CityPlugin, Actor {
 
   update(dt: number) {
     this.clock += dt;
+    if (this.offer && (this.clock >= this.offer.until || !this.visitors.has(this.offer.from))) this.setOffer(null);
     for (const v of this.visitors.values()) easeVisitor(v, dt);
     for (const [id, s] of this.said) if (s.until <= this.clock) this.said.delete(id);
     if (!this.room) return;

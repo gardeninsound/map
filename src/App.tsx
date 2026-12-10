@@ -24,6 +24,8 @@ import type { ArtSpots, PlacedLocation } from './game/plugins/artSpots';
 import { raceResult } from './content/bikeRace';
 import { hitsRabbit, RabbitCorner, type CornerPanel } from './ui/RabbitCorner';
 import { SayFan } from './ui/SayFan';
+import { QuickReply } from './ui/QuickReply';
+import type { ReplyOffer } from './game/quickReply';
 import { dress, loadLook, lookCode, LOOK_SCARVES, saveLook } from './game/look';
 import type { MiniGameResult } from './experiences/minigames/ConeCatch';
 import { DialogBox } from './ui/MikeDialog';
@@ -113,6 +115,12 @@ export default function App() {
   }, [overlay]);
   const overlayKind = useRef<Overlay['kind']>('none');
   overlayKind.current = overlay.kind;
+  /** quick replies (`?fan`): the answer offered under your rabbit when a rabbit close by says something (ui/QuickReply.tsx) */
+  const [reply, setReply] = useState<ReplyOffer | null>(null);
+  /** {A} says the reply when nothing else nearby wants {A} (another rabbit's '…' doesn't count: that's talking too) */
+  const replyWithA = !!reply && (!nearby || nearby.kind === 'rabbit');
+  const sayReplyOnA = useRef<(() => boolean) | null>(null);
+  sayReplyOnA.current = replyWithA && visitors && panel === null ? () => visitors.sayReply() : null;
   const [mapOpen, setMapOpen] = useState(false);
   const touch = isTouch();
   const [island, setIsland] = useState<Island | null>(null);
@@ -145,7 +153,11 @@ export default function App() {
     // everyone and everything on the island, by id (src/game/plugins/index.ts): App names none of them
     const isle = createIsland({ visitors: params.has('solo') ? null : [params.get('relay') ?? undefined, room, timings] });
     const { art, race, visitors: live } = isle;
-    if (live) live.onChange = () => setRabbitTick((n) => n + 1);
+    if (live) {
+      live.onChange = () => setRabbitTick((n) => n + 1);
+      live.replies = params.has('fan');
+      live.onReply = setReply;
+    }
     const plugins = pluginList(isle);
     /** plugins that say what {A} does on their targets */
     const actors = plugins.filter(isActor);
@@ -279,6 +291,10 @@ export default function App() {
           setOverlay({ kind: 'spots' });
         } else if (b === 'b' && overlayKind.current === 'none') {
           setPanel((p) => (p === 'say' ? null : p)); // {B} puts the SAY picker away
+        } else if (b === 'a' && overlayKind.current === 'none' && sayReplyOnA.current) {
+          // a quick reply is waiting and nothing else wants {A}: say it (before the game sees {A})
+          input.consume('a');
+          if (sayReplyOnA.current()) sounds.pop();
         }
       }),
     [],
@@ -489,6 +505,18 @@ export default function App() {
                   : null
               }
               onDone={() => setHeard((h) => markHeard(calling.id, h))}
+            />
+          )}
+          {reply && panel !== 'say' && overlay.kind === 'none' && game && visitors && (
+            <QuickReply
+              key={`${reply.from}:${reply.until}`}
+              game={game}
+              offer={reply}
+              touch={touch}
+              withA={replyWithA}
+              onSay={() => {
+                if (visitors.sayReply()) sounds.pop();
+              }}
             />
           )}
           {fan && panel === 'say' && overlay.kind === 'none' && game && visitors && (
