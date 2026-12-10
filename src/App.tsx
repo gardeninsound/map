@@ -23,6 +23,7 @@ import { experiences } from './experiences/registry';
 import type { ArtSpots, PlacedLocation } from './game/plugins/artSpots';
 import { raceResult } from './content/bikeRace';
 import { hitsRabbit, RabbitCorner, type CornerPanel } from './ui/RabbitCorner';
+import { SayFan } from './ui/SayFan';
 import { dress, loadLook, lookCode, LOOK_SCARVES, saveLook } from './game/look';
 import type { MiniGameResult } from './experiences/minigames/ConeCatch';
 import { DialogBox } from './ui/MikeDialog';
@@ -96,6 +97,8 @@ export default function App() {
   const [, setRabbitTick] = useState(0);
   /** the rabbit corner's open panel: LOOK, SAY or the other rabbits (ui/RabbitCorner.tsx) */
   const [panel, setPanel] = useState<CornerPanel>(null);
+  /** `?fan`: SAY opens a ring of emotes around your rabbit and Q opens it (ui/SayFan.tsx); being tried out */
+  const fan = useMemo(() => new URLSearchParams(location.search).has('fan'), []);
   // your rabbit's fur, scarf and hat (idea box #38, #34), remembered here and sent to everyone
   const [look, setLook] = useState(loadLook);
   const [started, setStarted] = useState(false);
@@ -286,14 +289,22 @@ export default function App() {
     if (!visitors) return;
     const onKey = (e: KeyboardEvent) => {
       const n = /^Digit([1-9])$/.exec(e.code);
-      if (!n || e.repeat || !started || overlayKind.current !== 'none') return;
+      const q = fan && e.code === 'KeyQ' && !e.metaKey && !e.ctrlKey && !e.altKey;
+      if ((!n && !q) || e.repeat || !started || overlayKind.current !== 'none') return;
       if (e.target instanceof HTMLElement && e.target.closest('input, textarea')) return;
+      if (q) {
+        // Q: open the SAY fan, or put it away
+        e.preventDefault();
+        setPanel((p) => (p === 'say' ? null : 'say'));
+        return;
+      }
+      if (!n) return;
       if (visitors.emote(Number(n[1]) - 1)) sounds.pop();
       setPanel((p) => (p === 'say' ? null : p));
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [visitors, started]);
+  }, [visitors, started, fan]);
   // The rabbit list shows streets, which change as they walk: refresh it while open.
   useEffect(() => {
     if (panel !== 'rabbits') return;
@@ -480,6 +491,9 @@ export default function App() {
               onDone={() => setHeard((h) => markHeard(calling.id, h))}
             />
           )}
+          {fan && panel === 'say' && overlay.kind === 'none' && game && visitors && (
+            <SayFan game={game} visitors={visitors} touch={touch} onClose={() => setPanel(null)} />
+          )}
           <RabbitCorner
             touch={touch}
             visitors={visitors}
@@ -488,6 +502,7 @@ export default function App() {
             onLook={setLook}
             panel={panel}
             onPanel={setPanel}
+            fan={fan}
             free={overlay.kind === 'none'}
             hunt={hunts.on}
             hunts={hunts.all}

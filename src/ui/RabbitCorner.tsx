@@ -46,6 +46,8 @@ interface Props {
   hunts: Hunt[];
   /** save my rabbit in the burrow (its switch, src/net/saves.ts) */
   saveOn?: boolean;
+  /** `?fan`: SAY is the ring around your rabbit (App draws it, ui/SayFan.tsx), not a panel here */
+  fan?: boolean;
 }
 
 /**
@@ -54,7 +56,7 @@ interface Props {
  * On touch screens SAY is a round ♥ by the A button instead (TouchPad's corner), and the corner sits
  * above the D-pad.
  */
-export function RabbitCorner({ touch, visitors, others, look, onLook, panel, onPanel, free, onGoTo, hunt, hunts, saveOn = false }: Props) {
+export function RabbitCorner({ touch, visitors, others, look, onLook, panel, onPanel, free, onGoTo, hunt, hunts, saveOn = false, fan = false }: Props) {
   const me = useMemo(() => dress(buildRabbit(LOOK_SCARVES[look.scarf]), look).down[0]!.toDataURL(), [look]);
   const toggle = (p: Exclude<CornerPanel, null>) => onPanel(panel === p ? null : p);
   const showOthers = !!visitors && others > 0;
@@ -71,7 +73,7 @@ export function RabbitCorner({ touch, visitors, others, look, onLook, panel, onP
         {free && panel === 'pocket' && hunt && <PocketPanel hunt={hunt} onClose={() => onPanel(null)} />}
         {free && panel === 'burrow' && anyBadges && <BurrowPanel hunts={huntBadges} others={otherBadges} save={saveOn ? save : undefined} onClose={() => onPanel(null)} />}
         {free && panel === 'look' && <LookPicker look={look} onChange={onLook} onClose={() => onPanel(null)} />}
-        {free && panel === 'say' && visitors && (
+        {free && panel === 'say' && visitors && !fan && (
           <div className="say-picker" role="group" aria-label="Say something">
             {EMOTES.map((e, i) => (
               <button
@@ -127,7 +129,7 @@ export function RabbitCorner({ touch, visitors, others, look, onLook, panel, onP
           )}
           {visitors && !touch && (
             <button onClick={() => toggle('say')} aria-pressed={panel === 'say'} aria-label="Say something to other rabbits">
-              ♥ SAY
+              {fan && <kbd>Q</kbd>}♥ SAY
             </button>
           )}
           {showOthers && (

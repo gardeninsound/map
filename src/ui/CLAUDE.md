@@ -32,6 +32,10 @@ first, then `src/styles.css` (title, scenes, spots).
   sound stay in the top bar). LOOK (a picture of your rabbit as dressed), SAY and "N OTHER RABBITS HERE", one panel open at a time
   above them (App's `panel`). On touch screens it sits above the D-pad and SAY is a round ♥ above the A button. Tapping your own
   rabbit on the map opens LOOK (`hitsRabbit`, tested); tapping elsewhere puts the panel away.
+- **The SAY fan** (`?fan`, being tried out; `SayFan.tsx`, layout pure + tested in `src/game/sayFan.ts`): Q, SAY or the touch ♥
+  opens the emotes in a ring around your rabbit instead of the corner panel, each always in the same place; a direction says
+  that one (two at once for a diagonal; the rabbit doesn't walk while it's open), {A} the ♥ on the rabbit, {B} or Q again
+  puts it away, or tap one. Without `?fan` nothing changes (Q does nothing).
 - `LookPicker.tsx` — the LOOK panel: fur, scarf and hat for your rabbit (rules in `src/game/look.ts`), each hat previewed on your rabbit.
 - **`?open=` links** (`openLink.ts`, pure + tested; App acts on them through the same paths {A} takes): `?open=crow` /
   `garden` / `sundrop` (walks up and presses {A}: a plugin's id from `src/game/plugins/index.ts` → that plugin's own target, else
