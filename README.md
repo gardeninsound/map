@@ -2,7 +2,37 @@
 
 Every change that went live on [gardeninsound.website](https://gardeninsound.website), newest first, with the wish that started it, what was made, who made it, and how the spot looked before and after. Written automatically by [`.github/workflows/story.yml`](https://github.com/gardeninsound/map/blob/main/.github/workflows/story.yml) when a change merges; the raw records are in `changes/` and `wishes/`, and `story.json` indexes them all.
 
-**129** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+**131** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+
+---
+
+### Dec 10, 2026 · /admin/design/: every token, character and piece of UI on one page ([#127](https://github.com/gardeninsound/map/pull/127))
+
+**Asked vs made:** asked for a design-system admin sub page showing the art and UI; made /admin/design/ with colours, type, badges, tokens, characters, looks and live UI components
+
+| before · the Junction, where everyone starts | after |
+|---|---|
+| <img src="changes/2026-12-10-pr127-admindesign-every-token-character-and-pi/before-1.webp" width="400"> | <img src="changes/2026-12-10-pr127-admindesign-every-token-character-and-pi/after-1.webp" width="400"> |
+
+<img src="changes/2026-12-10-pr127-admindesign-every-token-character-and-pi/moving-1.webp" width="400" alt="moving">
+
+<sub>Jim · 12 files, +439 −16 · characters & map life, docs, tools · [record](changes/2026-12-10-pr127-admindesign-every-token-character-and-pi/entry.json)</sub>
+
+---
+
+### Dec 10, 2026 · Save my rabbit: a save code brings your badges to another device ([#128](https://github.com/gardeninsound/map/pull/128))
+
+**Asked vs made:** asked for the next step of the badges plan; made save my rabbit (relay endpoint, the burrow's save box, syncing), behind a switch until the relay is deployed
+
+nothing changes on the site until the relay is deployed and the switch is on
+
+| before | after |
+|---|---|
+| <img src="changes/2026-12-10-pr128-save-my-rabbit-a-save-code-brings-your-b/before-1.webp" width="400"> | <img src="changes/2026-12-10-pr128-save-my-rabbit-a-save-code-brings-your-b/after-1.webp" width="400"> |
+
+<img src="changes/2026-12-10-pr128-save-my-rabbit-a-save-code-brings-your-b/moving-1.webp" width="400" alt="moving">
+
+<sub>Jim · 22 files, +484 −24 · characters & map life, ui, words & content, relay, docs · [record](changes/2026-12-10-pr128-save-my-rabbit-a-save-code-brings-your-b/entry.json)</sub>
 
 ---
 

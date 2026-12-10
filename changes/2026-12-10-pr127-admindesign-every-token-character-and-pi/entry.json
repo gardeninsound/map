@@ -1,0 +1,201 @@
+{
+  "schema": 1,
+  "kind": "change",
+  "sha": "fae2c0b2ccde478116812219d09fbdc1795eb990",
+  "parent": "58ff72a143a00cfee97b66fc0c9f7e0c1f01de1c",
+  "pr": 127,
+  "title": "/admin/design/: every token, character and piece of UI on one page",
+  "url": "https://github.com/gardeninsound/map/pull/127",
+  "merged_at": "2026-12-10T17:21:10Z",
+  "body": "A design page for Mike and Jim at **/admin/design/**, under the same login as /admin/ and linked from its top.\n\nEverything on it is drawn by the map's own code and CSS, so it can't drift from the map:\n- **Colours:** the UI's colours and the map's palette.\n- **Type:** Press Start 2P, Pixelify Sans, and the 3×5 tiny font.\n- **Badges:** each one earned and as its outline, with its hint and line.\n- **Tokens:** every 16×16 token and where it's used (each hunt find, the medal, each badge). An unused one says so.\n- **Characters:** every sprite builder's frames, from the rabbit to the racers, ponies, mermaids and squirrel.\n- **Looks:** your rabbit in each fur, with scarves and hats.\n- **UI:** the real HUD and corner buttons, the dialog (click to go on), \"New badge!\", the burrow and the pocket, filled with made-up data.\n\nA new token or badge shows up on its own. A new sprite builder is one line in `SPRITES`, next to the pixel-art test.\n\nThe page already caught one mismatch: the Cat Person badge was grey, but Ham is a ginger tabby. It now uses Ham's own colours.\n\nMike: the badge art is easiest to judge here, earned and as its outline side by side.\n\nChecked: tests (505), build, smoke (opens /admin/design/ from the admin link and checks the tokens, characters and burrow render with no errors). Screenshots looked over in Chrome.\n\n## Story\nIdea: one page that shows all the island's art and UI, to keep new work in step and to look at the badges\nWhere: /admin/design/\nTags: behind-the-scenes\nAsked vs made: asked for a design-system admin sub page showing the art and UI; made /admin/design/ with colours, type, badges, tokens, characters, looks and live UI components\nMike:\nNote:\n",
+  "authors": [
+    {
+      "login": "vlandham"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "756437df6c2797327de728861257976e4b459f83",
+      "message": "/admin/design/: the island's design sheet (colours, type, badges, tokens, characters, looks, UI); Ham's badge in Ham's colours\n\nA fourth page under the admin login, drawn by the map's own code and CSS so it can't drift: every token with where\nit's used (sheet.ts, tested), every sprite builder's frames, the looks, and the real components with made-up data.\nLinked from /admin/; covered by the smoke test.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-10T17:08:00Z"
+    }
+  ],
+  "files": [
+    {
+      "path": "CLAUDE.md",
+      "status": "M",
+      "additions": 4,
+      "deletions": 0
+    },
+    {
+      "path": "admin/design/index.html",
+      "status": "A",
+      "additions": 15,
+      "deletions": 0
+    },
+    {
+      "path": "scripts/smoke.mjs",
+      "status": "M",
+      "additions": 9,
+      "deletions": 1
+    },
+    {
+      "path": "src/admin/AdminPage.tsx",
+      "status": "M",
+      "additions": 5,
+      "deletions": 0
+    },
+    {
+      "path": "src/admin/design/DesignPage.tsx",
+      "status": "A",
+      "additions": 269,
+      "deletions": 0
+    },
+    {
+      "path": "src/admin/design/design.css",
+      "status": "A",
+      "additions": 49,
+      "deletions": 0
+    },
+    {
+      "path": "src/admin/design/main.tsx",
+      "status": "A",
+      "additions": 16,
+      "deletions": 0
+    },
+    {
+      "path": "src/admin/design/sheet.test.ts",
+      "status": "A",
+      "additions": 22,
+      "deletions": 0
+    },
+    {
+      "path": "src/admin/design/sheet.ts",
+      "status": "A",
+      "additions": 34,
+      "deletions": 0
+    },
+    {
+      "path": "src/game/CLAUDE.md",
+      "status": "M",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "path": "src/game/tokens.ts",
+      "status": "M",
+      "additions": 13,
+      "deletions": 13
+    },
+    {
+      "path": "vite.config.ts",
+      "status": "M",
+      "additions": 2,
+      "deletions": 1
+    }
+  ],
+  "additions": 439,
+  "deletions": 16,
+  "areas": [
+    "characters & map life",
+    "docs",
+    "tools"
+  ],
+  "branch": "design-page",
+  "opened_at": "2026-12-10T17:18:21Z",
+  "merged_by": "vlandham",
+  "summary": "A design page for Mike and Jim at **/admin/design/**, under the same login as /admin/ and linked from its top.\n\nEverything on it is drawn by the map's own code and CSS, so it can't drift from the map:\n- **Colours:** the UI's colours and the map's palette.\n- **Type:** Press Start 2P, Pixelify Sans, and the 3×5 tiny font.\n- **Badges:** each one earned and as its outline, with its hint and line.\n- **Tokens:** every 16×16 token and where it's used (each hunt find, the medal, each badge). An unused one says so.\n- **Characters:** every sprite builder's frames, from the rabbit to the racers, ponies, mermaids and squirrel.\n- **Looks:** your rabbit in each fur, with scarves and hats.\n- **UI:** the real HUD and corner buttons, the dialog (click to go on), \"New badge!\", the burrow and the pocket, filled with made-up data.\n\nA new token or badge shows up on its own. A new sprite builder is one line in `SPRITES`, next to the pixel-art test.\n\nThe page already caught one mismatch: the Cat Person badge was grey, but Ham is a ginger tabby. It now uses Ham's own colours.\n\nMike: the badge art is easiest to judge here, earned and as its outline side by side.\n\nChecked: tests (505), build, smoke (opens /admin/design/ from the admin link and checks the tokens, characters and burrow render with no errors). Screenshots looked over in Chrome.",
+  "story": {
+    "ideas": [],
+    "where": [],
+    "askedVsMade": "asked for a design-system admin sub page showing the art and UI; made /admin/design/ with colours, type, badges, tokens, characters, looks and live UI components",
+    "mike": null,
+    "note": null,
+    "shots": true,
+    "tags": [
+      [
+        "+",
+        "behind-the-scenes"
+      ]
+    ],
+    "present": true,
+    "whereSaid": true
+  },
+  "ideas": [],
+  "requested_reviewers": [
+    "exit320-stack"
+  ],
+  "reviews": [],
+  "labels": [],
+  "discussion": [
+    {
+      "at": "2026-12-10T17:18:52Z",
+      "by": "github-actions[bot]",
+      "body": "**Preview** · updated for 756437d (ready when the Preview check is green)\nhttps://pr-127-garden-preview.gardeninsound.workers.dev\n\ncharacter · code · behind-the-scenes · 12 files, +439 −16\n\n<sub>A full copy of the site: the other rabbits are the real ones, and the idea box files real issues (marked `[preview pr-127]`). Edit the description and this comment follows.</sub>\n",
+      "bot": true
+    }
+  ],
+  "preview_url": null,
+  "days_open": 0,
+  "made_with": {
+    "coauthors": [
+      "Claude Opus 5.5"
+    ],
+    "tools": [
+      "Claude Code"
+    ]
+  },
+  "census": {
+    "spots": 15,
+    "plugins": 26,
+    "scenes": 13,
+    "content_files": 35,
+    "arcade_cabinets_ready": 4,
+    "source_lines": 33116,
+    "commits": 148
+  },
+  "tags": [
+    "character",
+    "code",
+    "behind-the-scenes"
+  ],
+  "where_from": "guessed",
+  "shots": [
+    {
+      "query": "at=47.5612,-122.3868",
+      "lat": 47.5612,
+      "lon": -122.3868,
+      "label": "the Junction, where everyone starts",
+      "guessed": true,
+      "before": "before-1.webp",
+      "after": "after-1.webp",
+      "moving": "moving-1.webp",
+      "problems": {
+        "before": [],
+        "after": []
+      },
+      "via": {
+        "before": "link",
+        "after": "link"
+      }
+    }
+  ],
+  "camera": {
+    "viewport": {
+      "width": 1280,
+      "height": 768
+    },
+    "zoom": 3,
+    "build": {
+      "before": "production",
+      "after": "production"
+    },
+    "note": "stills lossless; moving loop half size. A development build only where that commit's ?at= hook worked nowhere else. via 'way': a build from before ?open= links, walked in by pressing {A} at the place's `way`."
+  },
+  "first_recorded_at": "2026-12-10T17:22:15.006Z",
+  "earlier": [],
+  "recorded_at": "2026-12-10T17:22:15.006Z",
+  "recorded_by": "https://github.com/gardeninsound/map/actions/runs/48603017224"
+}

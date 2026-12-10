@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T16:39:29.370Z",
+  "generated_at": "2026-12-10T17:22:53.605Z",
   "changes": [
     {
       "pr": null,
@@ -6591,6 +6591,113 @@
         "arcade_cabinets_ready": 4,
         "source_lines": 32515,
         "commits": 146
+      }
+    },
+    {
+      "pr": 128,
+      "sha": "58ff72a143a00cfee97b66fc0c9f7e0c1f01de1c",
+      "title": "Save my rabbit: a save code brings your badges to another device",
+      "url": "https://github.com/gardeninsound/map/pull/128",
+      "merged_at": "2026-12-10T17:20:55Z",
+      "dir": "changes/2026-12-10-pr128-save-my-rabbit-a-save-code-brings-your-b",
+      "ideas": [],
+      "summary": "Step 2 of the badges plan: **save my rabbit**. Your pocket (hunt finds and badges) is kept on the relay under a save code like `FERN-ALKI-4821`, so it follows you to another phone or computer. There are no accounts, emails or passwords.\n\n- **In the burrow:** a SAVE MY RABBIT box at the bottom. GET A SAVE CODE, or type a code from another device (any case, spaces or dashes) and USE IT.\n- **Keeping it in step:** with a code, every new find or badge is merged into the save, and the save's things come back. Merging keeps everything from both, so nothing is lost.\n- **Relay:** `POST/GET/PUT /save/<appId>[/<code>]`, one small Durable Object per code (migration v4), allowed origins only, at most 1000 things. The rules are shared with the site (`relay/src/saves.ts`), like the switches.\n\n**Off until the relay is deployed.** The box is behind a new `save` switch on /admin/ (default off), since the live relay doesn't have `/save` yet. To turn it on:\n1. `cd relay && npm run deploy` (adds the new Durable Object).\n2. /admin/ → Switches → \"Save my rabbit\" → on.\n\nTry it first with `?on=save` and a local relay.\n\nChecked: tests (510), build, smoke, and the relay's own end-to-end test (`cd relay && npm test`, new save checks). In Chrome against a local relay, with two separate browsers: A earned the Fairy Ring and got a code. B typed the code and had the Fairy Ring. B then said hi to a mermaid, and A showed Mermaid Friend 1/3 after a reload.\n\nMike: the save box's words are drafts (`SAVE` in `src/content/burrow.ts`).",
+      "story": {
+        "askedVsMade": "asked for the next step of the badges plan; made save my rabbit (relay endpoint, the burrow's save box, syncing), behind a switch until the relay is deployed",
+        "mike": null,
+        "note": "nothing changes on the site until the relay is deployed and the switch is on"
+      },
+      "authors": [
+        "Jim"
+      ],
+      "files": 22,
+      "additions": 484,
+      "deletions": 24,
+      "areas": [
+        "characters & map life",
+        "ui",
+        "words & content",
+        "relay",
+        "docs"
+      ],
+      "tags": [
+        "character",
+        "words",
+        "ui",
+        "multiplayer",
+        "docs",
+        "behind-the-scenes"
+      ],
+      "shots": [
+        {
+          "query": "on=save",
+          "lat": null,
+          "lon": null,
+          "label": null,
+          "before": "changes/2026-12-10-pr128-save-my-rabbit-a-save-code-brings-your-b/before-1.webp",
+          "after": "changes/2026-12-10-pr128-save-my-rabbit-a-save-code-brings-your-b/after-1.webp",
+          "moving": "changes/2026-12-10-pr128-save-my-rabbit-a-save-code-brings-your-b/moving-1.webp"
+        }
+      ],
+      "census": {
+        "spots": 15,
+        "plugins": 26,
+        "scenes": 13,
+        "content_files": 35,
+        "arcade_cabinets_ready": 4,
+        "source_lines": 32770,
+        "commits": 147
+      }
+    },
+    {
+      "pr": 127,
+      "sha": "fae2c0b2ccde478116812219d09fbdc1795eb990",
+      "title": "/admin/design/: every token, character and piece of UI on one page",
+      "url": "https://github.com/gardeninsound/map/pull/127",
+      "merged_at": "2026-12-10T17:21:10Z",
+      "dir": "changes/2026-12-10-pr127-admindesign-every-token-character-and-pi",
+      "ideas": [],
+      "summary": "A design page for Mike and Jim at **/admin/design/**, under the same login as /admin/ and linked from its top.\n\nEverything on it is drawn by the map's own code and CSS, so it can't drift from the map:\n- **Colours:** the UI's colours and the map's palette.\n- **Type:** Press Start 2P, Pixelify Sans, and the 3×5 tiny font.\n- **Badges:** each one earned and as its outline, with its hint and line.\n- **Tokens:** every 16×16 token and where it's used (each hunt find, the medal, each badge). An unused one says so.\n- **Characters:** every sprite builder's frames, from the rabbit to the racers, ponies, mermaids and squirrel.\n- **Looks:** your rabbit in each fur, with scarves and hats.\n- **UI:** the real HUD and corner buttons, the dialog (click to go on), \"New badge!\", the burrow and the pocket, filled with made-up data.\n\nA new token or badge shows up on its own. A new sprite builder is one line in `SPRITES`, next to the pixel-art test.\n\nThe page already caught one mismatch: the Cat Person badge was grey, but Ham is a ginger tabby. It now uses Ham's own colours.\n\nMike: the badge art is easiest to judge here, earned and as its outline side by side.\n\nChecked: tests (505), build, smoke (opens /admin/design/ from the admin link and checks the tokens, characters and burrow render with no errors). Screenshots looked over in Chrome.",
+      "story": {
+        "askedVsMade": "asked for a design-system admin sub page showing the art and UI; made /admin/design/ with colours, type, badges, tokens, characters, looks and live UI components",
+        "mike": null,
+        "note": null
+      },
+      "authors": [
+        "Jim"
+      ],
+      "files": 12,
+      "additions": 439,
+      "deletions": 16,
+      "areas": [
+        "characters & map life",
+        "docs",
+        "tools"
+      ],
+      "tags": [
+        "character",
+        "code",
+        "behind-the-scenes"
+      ],
+      "shots": [
+        {
+          "query": "at=47.5612,-122.3868",
+          "lat": 47.5612,
+          "lon": -122.3868,
+          "label": "the Junction, where everyone starts",
+          "before": "changes/2026-12-10-pr127-admindesign-every-token-character-and-pi/before-1.webp",
+          "after": "changes/2026-12-10-pr127-admindesign-every-token-character-and-pi/after-1.webp",
+          "moving": "changes/2026-12-10-pr127-admindesign-every-token-character-and-pi/moving-1.webp"
+        }
+      ],
+      "census": {
+        "spots": 15,
+        "plugins": 26,
+        "scenes": 13,
+        "content_files": 35,
+        "arcade_cabinets_ready": 4,
+        "source_lines": 33116,
+        "commits": 148
       }
     }
   ],
