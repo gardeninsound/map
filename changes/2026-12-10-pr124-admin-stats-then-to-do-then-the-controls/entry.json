@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "kind": "change",
+  "sha": "e940f1f22b4e641e13af0c6f302c9e794077d7cc",
+  "parent": "766f93dbd0aca0a79b3e03eaaf35d329e5fd1e4a",
+  "pr": 124,
+  "title": "/admin/: stats, then to do, then the controls; no more Cloudflare visitor counts",
+  "url": "https://github.com/gardeninsound/map/pull/124",
+  "merged_at": "2026-12-10T15:27:36Z",
+  "body": "The admin page now reads top to bottom as numbers, then what needs doing, then the knobs.\n\n- **Order:** Visitors → To do (For Mike first: pins to confirm, spots still \"coming soon\"; then wishes waiting and other issues) → notice board → switches → the list → pull requests. The sidebar follows.\n- **Cloudflare's whole-site visitor counts are gone.** They count every request, bots and crawlers included, so they ran far above the real visits. The relay's own counts in Visitors are the numbers to trust.\n- **Where they came from stays.** Referrers, pages, countries and devices come from Cloudflare Web Analytics, which only runs in real browsers. They now sit at the bottom of Visitors.\n- The \"Open items\" card is now \"To do\". `daily`/`sumDays`, used only by the removed bars, are gone with their test.\n\nThe relay still fetches the zone numbers; that's harmless and can go next time the relay is deployed.\n\nChecked: tests (493), build and smoke (which opens /admin/ on made-up data and clicks through the sidebar).\n\n## Story\nIdea: make /admin/ read in the order it's used: stats, Mike's to-dos, then the controls\nWhere: /admin/\nTags: behind-the-scenes\nAsked vs made: asked to reorder (stats, Mike's action items, switches and other controls) and whether to keep the all-traffic card; reordered, and dropped its visitor counts but kept where people came from\nMike:\nNote:",
+  "authors": [
+    {
+      "login": "vlandham"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "175c9de43f2d392a754b1c27c32946926c501d21",
+      "message": "/admin/: stats first, then to do, then the controls; drop Cloudflare's visitor counts (they count bots)\n\nVisitors (with where they came from) → To do (For Mike first, then wishes) → notice board, switches, the list → pull requests.\nThe whole-site card's tiles and bars are gone; its referrers, pages, countries and devices move under Visitors.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-10T15:23:47Z"
+    }
+  ],
+  "files": [
+    {
+      "path": "CLAUDE.md",
+      "status": "M",
+      "additions": 3,
+      "deletions": 3
+    },
+    {
+      "path": "scripts/smoke.mjs",
+      "status": "M",
+      "additions": 2,
+      "deletions": 2
+    },
+    {
+      "path": "src/admin/AdminPage.tsx",
+      "status": "M",
+      "additions": 49,
+      "deletions": 76
+    },
+    {
+      "path": "src/admin/model.test.ts",
+      "status": "M",
+      "additions": 1,
+      "deletions": 14
+    },
+    {
+      "path": "src/admin/model.ts",
+      "status": "M",
+      "additions": 2,
+      "deletions": 12
+    }
+  ],
+  "additions": 57,
+  "deletions": 107,
+  "areas": [
+    "docs",
+    "tools"
+  ],
+  "branch": "admin-order",
+  "opened_at": "2026-12-10T15:23:49Z",
+  "merged_by": "vlandham",
+  "summary": "The admin page now reads top to bottom as numbers, then what needs doing, then the knobs.\n\n- **Order:** Visitors → To do (For Mike first: pins to confirm, spots still \"coming soon\"; then wishes waiting and other issues) → notice board → switches → the list → pull requests. The sidebar follows.\n- **Cloudflare's whole-site visitor counts are gone.** They count every request, bots and crawlers included, so they ran far above the real visits. The relay's own counts in Visitors are the numbers to trust.\n- **Where they came from stays.** Referrers, pages, countries and devices come from Cloudflare Web Analytics, which only runs in real browsers. They now sit at the bottom of Visitors.\n- The \"Open items\" card is now \"To do\". `daily`/`sumDays`, used only by the removed bars, are gone with their test.\n\nThe relay still fetches the zone numbers; that's harmless and can go next time the relay is deployed.\n\nChecked: tests (493), build and smoke (which opens /admin/ on made-up data and clicks through the sidebar).",
+  "story": {
+    "ideas": [],
+    "where": [],
+    "askedVsMade": "asked to reorder (stats, Mike's action items, switches and other controls) and whether to keep the all-traffic card; reordered, and dropped its visitor counts but kept where people came from",
+    "mike": null,
+    "note": null,
+    "shots": true,
+    "tags": [
+      [
+        "+",
+        "behind-the-scenes"
+      ]
+    ],
+    "present": true,
+    "whereSaid": true
+  },
+  "ideas": [],
+  "requested_reviewers": [],
+  "reviews": [],
+  "labels": [],
+  "discussion": [
+    {
+      "at": "2026-12-10T15:24:11Z",
+      "by": "github-actions[bot]",
+      "body": "**Preview** · updated for 175c9de (ready when the Preview check is green)\nhttps://pr-124-garden-preview.gardeninsound.workers.dev\n\nbehind-the-scenes · 5 files, +57 −107\n\n<sub>A full copy of the site: the other rabbits are the real ones, and the idea box files real issues (marked `[preview pr-124]`). Edit the description and this comment follows.</sub>\n",
+      "bot": true
+    }
+  ],
+  "preview_url": null,
+  "days_open": 0,
+  "made_with": {
+    "coauthors": [
+      "Claude Opus 5.5"
+    ],
+    "tools": [
+      "Claude Code"
+    ]
+  },
+  "census": {
+    "spots": 15,
+    "plugins": 26,
+    "scenes": 13,
+    "content_files": 34,
+    "arcade_cabinets_ready": 4,
+    "source_lines": 32110,
+    "commits": 144
+  },
+  "tags": [
+    "behind-the-scenes"
+  ],
+  "where_from": "guessed",
+  "shots": [],
+  "first_recorded_at": "2026-12-10T15:29:22.843Z",
+  "earlier": [],
+  "recorded_at": "2026-12-10T15:29:22.843Z",
+  "recorded_by": "https://github.com/gardeninsound/map/actions/runs/48580594802"
+}

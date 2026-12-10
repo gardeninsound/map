@@ -2,7 +2,15 @@
 
 Every change that went live on [gardeninsound.website](https://gardeninsound.website), newest first, with the wish that started it, what was made, who made it, and how the spot looked before and after. Written automatically by [`.github/workflows/story.yml`](https://github.com/gardeninsound/map/blob/main/.github/workflows/story.yml) when a change merges; the raw records are in `changes/` and `wishes/`, and `story.json` indexes them all.
 
-**126** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+**127** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+
+---
+
+### Dec 10, 2026 · /admin/: stats, then to do, then the controls; no more Cloudflare visitor counts ([#124](https://github.com/gardeninsound/map/pull/124))
+
+**Asked vs made:** asked to reorder (stats, Mike's action items, switches and other controls) and whether to keep the all-traffic card; reordered, and dropped its visitor counts but kept where people came from
+
+<sub>Jim · 5 files, +57 −107 · docs, tools · [record](changes/2026-12-10-pr124-admin-stats-then-to-do-then-the-controls/entry.json)</sub>
 
 ---
 

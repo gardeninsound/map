@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T15:16:54.339Z",
+  "generated_at": "2026-12-10T15:29:25.480Z",
   "changes": [
     {
       "pr": null,
@@ -6461,6 +6461,44 @@
         "arcade_cabinets_ready": 4,
         "source_lines": 32160,
         "commits": 143
+      }
+    },
+    {
+      "pr": 124,
+      "sha": "e940f1f22b4e641e13af0c6f302c9e794077d7cc",
+      "title": "/admin/: stats, then to do, then the controls; no more Cloudflare visitor counts",
+      "url": "https://github.com/gardeninsound/map/pull/124",
+      "merged_at": "2026-12-10T15:27:36Z",
+      "dir": "changes/2026-12-10-pr124-admin-stats-then-to-do-then-the-controls",
+      "ideas": [],
+      "summary": "The admin page now reads top to bottom as numbers, then what needs doing, then the knobs.\n\n- **Order:** Visitors → To do (For Mike first: pins to confirm, spots still \"coming soon\"; then wishes waiting and other issues) → notice board → switches → the list → pull requests. The sidebar follows.\n- **Cloudflare's whole-site visitor counts are gone.** They count every request, bots and crawlers included, so they ran far above the real visits. The relay's own counts in Visitors are the numbers to trust.\n- **Where they came from stays.** Referrers, pages, countries and devices come from Cloudflare Web Analytics, which only runs in real browsers. They now sit at the bottom of Visitors.\n- The \"Open items\" card is now \"To do\". `daily`/`sumDays`, used only by the removed bars, are gone with their test.\n\nThe relay still fetches the zone numbers; that's harmless and can go next time the relay is deployed.\n\nChecked: tests (493), build and smoke (which opens /admin/ on made-up data and clicks through the sidebar).",
+      "story": {
+        "askedVsMade": "asked to reorder (stats, Mike's action items, switches and other controls) and whether to keep the all-traffic card; reordered, and dropped its visitor counts but kept where people came from",
+        "mike": null,
+        "note": null
+      },
+      "authors": [
+        "Jim"
+      ],
+      "files": 5,
+      "additions": 57,
+      "deletions": 107,
+      "areas": [
+        "docs",
+        "tools"
+      ],
+      "tags": [
+        "behind-the-scenes"
+      ],
+      "shots": [],
+      "census": {
+        "spots": 15,
+        "plugins": 26,
+        "scenes": 13,
+        "content_files": 34,
+        "arcade_cabinets_ready": 4,
+        "source_lines": 32110,
+        "commits": 144
       }
     }
   ],
