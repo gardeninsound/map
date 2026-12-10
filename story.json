@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T23:04:43.328Z",
+  "generated_at": "2026-12-10T23:17:13.539Z",
   "changes": [
     {
       "pr": null,
@@ -7583,6 +7583,55 @@
         "arcade_cabinets_ready": 4,
         "source_lines": 35003,
         "commits": 165
+      }
+    },
+    {
+      "pr": 146,
+      "sha": "e34f489cd21fb436ff398a28fdc6279c3d81719d",
+      "title": "Rabbit Zapper on phones: tall zap pads under your thumbs, a bigger game sideways, and words you can read",
+      "url": "https://github.com/gardeninsound/map/pull/146",
+      "merged_at": "2026-12-10T23:15:28Z",
+      "dir": "changes/2026-12-10-pr146-rabbit-zapper-on-phones-tall-zap-pads-un",
+      "ideas": [],
+      "summary": "The phone pass on Rabbit Zapper, after Duck Scroller's (#145). Its files were already small (170 KB), so this is all layout and readability.\n\n**Controls on touch screens**\n- Portrait: the game spans the width, with two ZAP pads under it (about 180×96 px each).\n- Sideways: ZAP LEFT and ZAP RIGHT become tall columns on either side of the game, right where your thumbs rest. The game grows from 380 to 624 px wide on a 844×390 phone. BACK moves to the corner, and the \"Tap a monster\" line is hidden to make room.\n\n**Words you can read**\n- The kit draws on a 1024-wide picture, so on a phone its words came out about 7 px tall.\n- On a narrow canvas it now draws the title card, the boss warning, the picnic speech bubbles and the end screens up to 1.7× bigger (`textK` in `public/rabbit-zapper.js`).\n- Each stays inside the picture, and the bubbles' tails still point at whoever is speaking.\n- On a laptop the scale is 1, so nothing changes there.\n\nI played full runs in portrait and sideways on an emulated phone: start, monsters, the boss, game over, and the picnic ending. The ending was checked on a copy of the kit set to win quickly.",
+      "story": {
+        "askedVsMade": "Asked for a phone pass on Rabbit Zapper. Made thumb-sized zap pads (beside the game when sideways) and bigger in-game words on small screens. Its files were already small, so nothing to shrink.",
+        "mike": null,
+        "note": "The game plays the same; only the layout and the size of its words change on small screens."
+      },
+      "authors": [
+        "Jim"
+      ],
+      "files": 3,
+      "additions": 53,
+      "deletions": 8,
+      "areas": [
+        "scenes & games"
+      ],
+      "tags": [
+        "scene",
+        "ui",
+        "games"
+      ],
+      "shots": [
+        {
+          "query": "open=arcade:rabbit-zapper",
+          "lat": null,
+          "lon": null,
+          "label": null,
+          "before": "changes/2026-12-10-pr146-rabbit-zapper-on-phones-tall-zap-pads-un/before-1.webp",
+          "after": "changes/2026-12-10-pr146-rabbit-zapper-on-phones-tall-zap-pads-un/after-1.webp",
+          "moving": "changes/2026-12-10-pr146-rabbit-zapper-on-phones-tall-zap-pads-un/moving-1.webp"
+        }
+      ],
+      "census": {
+        "spots": 15,
+        "plugins": 27,
+        "scenes": 15,
+        "content_files": 36,
+        "arcade_cabinets_ready": 4,
+        "source_lines": 35003,
+        "commits": 166
       }
     }
   ],

@@ -2,7 +2,23 @@
 
 Every change that went live on [gardeninsound.website](https://gardeninsound.website), newest first, with the wish that started it, what was made, who made it, and how the spot looked before and after. Written automatically by [`.github/workflows/story.yml`](https://github.com/gardeninsound/map/blob/main/.github/workflows/story.yml) when a change merges; the raw records are in `changes/` and `wishes/`, and `story.json` indexes them all.
 
-**148** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+**149** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+
+---
+
+### Dec 10, 2026 · Rabbit Zapper on phones: tall zap pads under your thumbs, a bigger game sideways, and words you can read ([#146](https://github.com/gardeninsound/map/pull/146))
+
+**Asked vs made:** Asked for a phone pass on Rabbit Zapper. Made thumb-sized zap pads (beside the game when sideways) and bigger in-game words on small screens. Its files were already small, so nothing to shrink.
+
+The game plays the same; only the layout and the size of its words change on small screens.
+
+| before | after |
+|---|---|
+| <img src="changes/2026-12-10-pr146-rabbit-zapper-on-phones-tall-zap-pads-un/before-1.webp" width="400"> | <img src="changes/2026-12-10-pr146-rabbit-zapper-on-phones-tall-zap-pads-un/after-1.webp" width="400"> |
+
+<img src="changes/2026-12-10-pr146-rabbit-zapper-on-phones-tall-zap-pads-un/moving-1.webp" width="400" alt="moving">
+
+<sub>Jim · 3 files, +53 −8 · scenes & games · [record](changes/2026-12-10-pr146-rabbit-zapper-on-phones-tall-zap-pads-un/entry.json)</sub>
 
 ---
 

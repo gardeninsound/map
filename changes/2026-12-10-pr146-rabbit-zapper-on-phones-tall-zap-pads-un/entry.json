@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "kind": "change",
+  "sha": "e34f489cd21fb436ff398a28fdc6279c3d81719d",
+  "parent": "1264da909f58bb34f21c7fb19aef4452001bccb5",
+  "pr": 146,
+  "title": "Rabbit Zapper on phones: tall zap pads under your thumbs, a bigger game sideways, and words you can read",
+  "url": "https://github.com/gardeninsound/map/pull/146",
+  "merged_at": "2026-12-10T23:15:28Z",
+  "body": "The phone pass on Rabbit Zapper, after Duck Scroller's (#145). Its files were already small (170 KB), so this is all layout and readability.\n\n**Controls on touch screens**\n- Portrait: the game spans the width, with two ZAP pads under it (about 180×96 px each).\n- Sideways: ZAP LEFT and ZAP RIGHT become tall columns on either side of the game, right where your thumbs rest. The game grows from 380 to 624 px wide on a 844×390 phone. BACK moves to the corner, and the \"Tap a monster\" line is hidden to make room.\n\n**Words you can read**\n- The kit draws on a 1024-wide picture, so on a phone its words came out about 7 px tall.\n- On a narrow canvas it now draws the title card, the boss warning, the picnic speech bubbles and the end screens up to 1.7× bigger (`textK` in `public/rabbit-zapper.js`).\n- Each stays inside the picture, and the bubbles' tails still point at whoever is speaking.\n- On a laptop the scale is 1, so nothing changes there.\n\nI played full runs in portrait and sideways on an emulated phone: start, monsters, the boss, game over, and the picnic ending. The ending was checked on a copy of the kit set to win quickly.\n\n## Story\nIdea: Rabbit Zapper should be easy to play with your thumbs, and its words readable on a phone.\nWhere: ?open=arcade:rabbit-zapper\nTags: games\nAsked vs made: Asked for a phone pass on Rabbit Zapper. Made thumb-sized zap pads (beside the game when sideways) and bigger in-game words on small screens. Its files were already small, so nothing to shrink.\nMike:\nNote: The game plays the same; only the layout and the size of its words change on small screens.",
+  "authors": [
+    {
+      "login": "vlandham"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "da919d0834caee0e9cee54f71faf84d1dfcdfd4d",
+      "message": "Rabbit Zapper on phones: tall zap pads under your thumbs, a bigger game sideways, and words you can read\n\nOn touch, the ZAP pads are 96 px tall under the game in portrait, and tall columns either side of it sideways\n(the game grows from 380 to 624 px wide on a 844×390 phone). The kit draws its title card, boss warning,\nspeech bubbles and end screen up to 1.7× bigger on a narrow canvas (textK), kept inside the picture with the\nbubbles' tails still pointing at whoever speaks. Unchanged on a laptop.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-10T23:13:31Z"
+    }
+  ],
+  "files": [
+    {
+      "path": "public/rabbit-zapper.js",
+      "status": "M",
+      "additions": 31,
+      "deletions": 8
+    },
+    {
+      "path": "src/experiences/CLAUDE.md",
+      "status": "M",
+      "additions": 2,
+      "deletions": 0
+    },
+    {
+      "path": "src/styles.css",
+      "status": "M",
+      "additions": 20,
+      "deletions": 0
+    }
+  ],
+  "additions": 53,
+  "deletions": 8,
+  "areas": [
+    "scenes & games"
+  ],
+  "branch": "rabbit-zapper-phone",
+  "opened_at": "2026-12-10T23:13:33Z",
+  "merged_by": "vlandham",
+  "summary": "The phone pass on Rabbit Zapper, after Duck Scroller's (#145). Its files were already small (170 KB), so this is all layout and readability.\n\n**Controls on touch screens**\n- Portrait: the game spans the width, with two ZAP pads under it (about 180×96 px each).\n- Sideways: ZAP LEFT and ZAP RIGHT become tall columns on either side of the game, right where your thumbs rest. The game grows from 380 to 624 px wide on a 844×390 phone. BACK moves to the corner, and the \"Tap a monster\" line is hidden to make room.\n\n**Words you can read**\n- The kit draws on a 1024-wide picture, so on a phone its words came out about 7 px tall.\n- On a narrow canvas it now draws the title card, the boss warning, the picnic speech bubbles and the end screens up to 1.7× bigger (`textK` in `public/rabbit-zapper.js`).\n- Each stays inside the picture, and the bubbles' tails still point at whoever is speaking.\n- On a laptop the scale is 1, so nothing changes there.\n\nI played full runs in portrait and sideways on an emulated phone: start, monsters, the boss, game over, and the picnic ending. The ending was checked on a copy of the kit set to win quickly.",
+  "story": {
+    "ideas": [],
+    "where": [
+      {
+        "query": "open=arcade:rabbit-zapper",
+        "label": null,
+        "goal": ".arcade-scene",
+        "way": "at=arcade"
+      }
+    ],
+    "askedVsMade": "Asked for a phone pass on Rabbit Zapper. Made thumb-sized zap pads (beside the game when sideways) and bigger in-game words on small screens. Its files were already small, so nothing to shrink.",
+    "mike": null,
+    "note": "The game plays the same; only the layout and the size of its words change on small screens.",
+    "shots": true,
+    "tags": [
+      [
+        "+",
+        "games"
+      ]
+    ],
+    "present": true,
+    "whereSaid": true
+  },
+  "ideas": [],
+  "requested_reviewers": [],
+  "reviews": [],
+  "labels": [],
+  "discussion": [
+    {
+      "at": "2026-12-10T23:13:59Z",
+      "by": "github-actions[bot]",
+      "body": "**Preview** · updated for da919d0 (ready when the Preview check is green)\nhttps://pr-146-garden-preview.gardeninsound.workers.dev\n\n**Go straight to it**\n- [open=arcade:rabbit-zapper](https://pr-146-garden-preview.gardeninsound.workers.dev/?solo&open=arcade:rabbit-zapper)\n\nscene · ui · games · 3 files, +53 −8\n\n<sub>A full copy of the site: the other rabbits are the real ones, and the idea box files real issues (marked `[preview pr-146]`). Edit the description and this comment follows.</sub>\n",
+      "bot": true
+    }
+  ],
+  "preview_url": null,
+  "days_open": 0,
+  "made_with": {
+    "coauthors": [
+      "Claude Opus 5.5"
+    ],
+    "tools": [
+      "Claude Code"
+    ]
+  },
+  "census": {
+    "spots": 15,
+    "plugins": 27,
+    "scenes": 15,
+    "content_files": 36,
+    "arcade_cabinets_ready": 4,
+    "source_lines": 35003,
+    "commits": 166
+  },
+  "tags": [
+    "scene",
+    "ui",
+    "games"
+  ],
+  "where_from": "pr",
+  "shots": [
+    {
+      "query": "open=arcade:rabbit-zapper",
+      "way": "at=arcade",
+      "goal": ".arcade-scene",
+      "lat": null,
+      "lon": null,
+      "label": null,
+      "guessed": false,
+      "before": "before-1.webp",
+      "after": "after-1.webp",
+      "moving": "moving-1.webp",
+      "problems": {
+        "before": [],
+        "after": []
+      },
+      "via": {
+        "before": "link",
+        "after": "link"
+      }
+    }
+  ],
+  "camera": {
+    "viewport": {
+      "width": 1280,
+      "height": 768
+    },
+    "zoom": 3,
+    "build": {
+      "before": "production",
+      "after": "production"
+    },
+    "note": "stills lossless; moving loop half size. A development build only where that commit's ?at= hook worked nowhere else. via 'way': a build from before ?open= links, walked in by pressing {A} at the place's `way`."
+  },
+  "first_recorded_at": "2026-12-10T23:16:36.944Z",
+  "earlier": [],
+  "recorded_at": "2026-12-10T23:16:36.944Z",
+  "recorded_by": "https://github.com/gardeninsound/map/actions/runs/48670594367"
+}
