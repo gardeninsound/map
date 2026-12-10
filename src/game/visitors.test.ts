@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { EMOTES, SCARF_NAMES } from '../content/emotes';
-import { MY_SCARF, PRESENCE, RateLimit, SCARVES, SEND_INTERVAL, decode, decodeEmote, easeVisitor, encode, newVisitor, presence, rabbitName, scarfFor, sendLimit, shouldSend, stackBubbles, tagAlpha, NAME_RANGE, TALK_NAME_TIME, type RabbitState } from './visitors';
+import { MY_SCARF, PRESENCE, RateLimit, SCARVES, SEND_INTERVAL, decode, decodeEmote, easeVisitor, encode, newVisitor, presence, rabbitName, scarfFor, sendLimit, shouldSend, stackBubbles, tagAlpha, NAME_RANGE, TALK_NAME_TIME, edgeSpot, type RabbitState } from './visitors';
 
 const at = (x: number, y: number, more: Partial<RabbitState> = {}): RabbitState => ({ pos: { x, y }, facing: 'down', moving: false, away: false, ...more });
 
@@ -156,5 +156,35 @@ describe("who's talking: name tags", () => {
     const a = tagAlpha(10, TALK_NAME_TIME - 0.25, true);
     expect(a).toBeGreaterThan(0);
     expect(a).toBeLessThan(1);
+  });
+});
+
+describe('off-screen arrows: edgeSpot', () => {
+  const view = { w: 200, h: 100 };
+  const inset = { x: 20, y: 10 };
+  it('puts a rabbit straight up at the top edge, pointing up', () => {
+    const e = edgeSpot({ x: 100, y: -300 }, view, inset);
+    expect(e).toMatchObject({ x: 100, y: 10 });
+    expect(e.dy).toBeCloseTo(-1);
+  });
+  it('puts a rabbit off to the right at the right edge', () => {
+    expect(edgeSpot({ x: 900, y: 50 }, view, inset)).toMatchObject({ x: 180, y: 50 });
+  });
+  it('slides along the edge toward a rabbit off a corner', () => {
+    const e = edgeSpot({ x: 600, y: -200 }, view, inset);
+    expect(e.x).toBeGreaterThan(100);
+    expect(e.x).toBeLessThanOrEqual(180);
+    expect(e.y).toBe(10); // the top edge comes first on this line
+    expect(e.dx).toBeGreaterThan(0);
+    expect(e.dy).toBeLessThan(0);
+  });
+  it('stays inside the view', () => {
+    for (const s of [{ x: -1e4, y: 3 }, { x: 5, y: 1e4 }, { x: 1e4, y: 1e4 }]) {
+      const e = edgeSpot(s, view, inset);
+      expect(e.x).toBeGreaterThanOrEqual(20);
+      expect(e.x).toBeLessThanOrEqual(180);
+      expect(e.y).toBeGreaterThanOrEqual(10);
+      expect(e.y).toBeLessThanOrEqual(90);
+    }
   });
 });

@@ -220,3 +220,22 @@ export function stackBubbles(boxes: BubbleBox[], gap = 2, fixed: BubbleBox[] = [
   }
   return out;
 }
+
+/** Off-screen arrows (`?fan`): rabbits further than this (tiles) get no arrow, they're somewhere else on the island. */
+export const EDGE_RANGE = 40;
+
+/**
+ * Off-screen arrows (`?fan`): a rabbit off screen at `s` (screen px) said something. Where its bubble goes: on the
+ * line from the middle of the view toward it, kept `inset` px inside the edge; `dx`/`dy` is the way to point (a unit step).
+ */
+export function edgeSpot(s: { x: number; y: number }, view: { w: number; h: number }, inset: { x: number; y: number }) {
+  const cx = view.w / 2;
+  const cy = view.h / 2;
+  const dx = s.x - cx;
+  const dy = s.y - cy;
+  const len = Math.hypot(dx, dy) || 1;
+  // how far along that line before it meets the inset box
+  const t = Math.min(dx ? (cx - inset.x) / Math.abs(dx) : Infinity, dy ? (cy - inset.y) / Math.abs(dy) : Infinity);
+  const k = Math.min(1, t);
+  return { x: Math.round(cx + dx * k), y: Math.round(cy + dy * k), dx: dx / len, dy: dy / len };
+}

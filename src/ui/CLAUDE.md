@@ -42,6 +42,9 @@ first, then `src/styles.css` (title, scenes, spots).
   to what you just said, so two rabbits never get stuck saying HI! back and forth.
   **Who's talking** (also `?fan`; `tagAlpha` in `src/game/visitors.ts`, tested; drawn by the Visitors plugin): a rabbit that says
   something shows its name tag for `TALK_NAME_TIME` s wherever it is on screen, not just within `NAME_RANGE`, fading at the end.
+  **Off-screen arrows** (also `?fan`; `edgeSpot` in `src/game/visitors.ts`, tested; `edgeBubble` in the Visitors plugin): a rabbit out
+  of view, within `EDGE_RANGE` tiles, that says something gets its bubble and name tag at the screen's edge on the line toward it,
+  with an ink arrowhead pointing the way, for the same `TALK_NAME_TIME` s.
 - `LookPicker.tsx` — the LOOK panel: fur, scarf and hat for your rabbit (rules in `src/game/look.ts`), each hat previewed on your rabbit.
 - **`?open=` links** (`openLink.ts`, pure + tested; App acts on them through the same paths {A} takes): `?open=crow` /
   `garden` / `sundrop` (walks up and presses {A}: a plugin's id from `src/game/plugins/index.ts` → that plugin's own target, else
