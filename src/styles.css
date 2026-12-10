@@ -132,6 +132,30 @@
 .filmstrip img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .film-badge { position: absolute; right: 2px; bottom: 2px; font-size: 10px; background: var(--ink); padding: 1px 3px; }
 
+/* the Power Box time-lapse: every version stacked in place, only one shown */
+.box-stage { justify-content: center; align-items: center; }
+.box-frame {
+  position: relative; height: 100%; max-width: 100%; margin: 12px;
+  box-shadow: 0 0 0 4px var(--ink), 0 0 0 8px #fff, 0 0 0 12px var(--ink);
+  background: rgba(0,0,0,0.25);
+}
+.box-version { position: absolute; inset: 0; width: 100%; height: 100%; display: block; visibility: hidden; user-select: none; }
+.box-version.on { visibility: visible; }
+.box-loading { position: absolute; left: 8px; bottom: 8px; font-family: var(--pixel); font-size: 9px; background: var(--ink); padding: 4px 6px; }
+.box-timeline { position: relative; margin: 4px 36px 0; padding: 12px 0 22px; cursor: pointer; touch-action: none; }
+.box-timeline:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.box-track { position: relative; height: 8px; background: var(--ink); box-shadow: 0 0 0 2px #fff; }
+.box-tick { position: absolute; top: -4px; width: 4px; height: 16px; margin-left: -2px; background: #8a7fc0; }
+.box-tick.past { background: var(--pink); }
+.box-tick.on { background: var(--yellow); }
+.box-knob {
+  position: absolute; top: -10px; width: 14px; height: 28px; margin-left: -7px;
+  background: var(--yellow); box-shadow: 0 0 0 3px var(--ink); pointer-events: none;
+}
+.box-year { position: absolute; top: 30px; transform: translateX(-50%); font-family: var(--pixel); font-size: 9px; opacity: 0.8; pointer-events: none; }
+.box-speeds { display: flex; gap: 6px; }
+.box-speeds button { padding: 11px 10px; }
+
 .stat-chips { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
 .stat-chips span {
   font-family: var(--pixel); font-size: 11px;
