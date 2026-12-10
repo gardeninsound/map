@@ -2,7 +2,23 @@
 
 Every change that went live on [gardeninsound.website](https://gardeninsound.website), newest first, with the wish that started it, what was made, who made it, and how the spot looked before and after. Written automatically by [`.github/workflows/story.yml`](https://github.com/gardeninsound/map/blob/main/.github/workflows/story.yml) when a change merges; the raw records are in `changes/` and `wishes/`, and `story.json` indexes them all.
 
-**142** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+**143** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+
+---
+
+### Dec 10, 2026 · The Power Box gets a scene: every version as a time-lapse ([#140](https://github.com/gardeninsound/map/pull/140))
+
+**Asked vs made:** Asked for a quick-cycling experience for the power box (idea 2, a time-lapse slider). Made a scrubber with three playback speeds, every photo lined up by perspective-correcting the box face.
+
+Mike, the lines are drafts: "We changed this one every few weeks for two years" and the intro list of animals. Rewrite freely.
+
+| before | after |
+|---|---|
+| <img src="changes/2026-12-10-pr140-the-power-box-gets-a-scene-every-version/before-1.webp" width="400"> | <img src="changes/2026-12-10-pr140-the-power-box-gets-a-scene-every-version/after-1.webp" width="400"> |
+
+<img src="changes/2026-12-10-pr140-the-power-box-gets-a-scene-every-version/moving-1.webp" width="400" alt="moving">
+
+<sub>Jim · 41 files, +435 −2 · scenes & games, words & content, art & sound, docs, tools · [record](changes/2026-12-10-pr140-the-power-box-gets-a-scene-every-version/entry.json)</sub>
 
 ---
 

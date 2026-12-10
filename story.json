@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T20:39:47.846Z",
+  "generated_at": "2026-12-10T22:25:14.068Z",
   "changes": [
     {
       "pr": null,
@@ -7238,6 +7238,60 @@
         "arcade_cabinets_ready": 4,
         "source_lines": 34165,
         "commits": 159
+      }
+    },
+    {
+      "pr": 140,
+      "sha": "8394f625713f731884cf1ab3740fa6840113df4f",
+      "title": "The Power Box gets a scene: every version as a time-lapse",
+      "url": "https://github.com/gardeninsound/map/pull/140",
+      "merged_at": "2026-12-10T22:24:01Z",
+      "dir": "changes/2026-12-10-pr140-the-power-box-gets-a-scene-every-version",
+      "ideas": [],
+      "summary": "The Power Box on Fauntleroy opens a time-lapse: 25 front-on photos of the box, each straightened so the box stands in exactly the same place, flipping by at SLOW, FAST or BLUR. Drag the timeline to scrub, ← → to step.\n\n- Corners of the box in each photo: `src/content/powerBox.ts`. `npm run power-box` warps them into `public/power-box/` (AVIF, 616 KB for all 25, loaded only when the scene opens).\n- Left out: side and corner shots (the OK box), close-ups, photos that cut the box off, near-duplicates, the videos.\n- Mike's greeting and intro lines are drafts.",
+      "story": {
+        "askedVsMade": "Asked for a quick-cycling experience for the power box (idea 2, a time-lapse slider). Made a scrubber with three playback speeds, every photo lined up by perspective-correcting the box face.",
+        "mike": null,
+        "note": "Mike, the lines are drafts: \"We changed this one every few weeks for two years\" and the intro list of animals. Rewrite freely."
+      },
+      "authors": [
+        "Jim"
+      ],
+      "files": 41,
+      "additions": 435,
+      "deletions": 2,
+      "areas": [
+        "scenes & games",
+        "words & content",
+        "art & sound",
+        "docs",
+        "tools"
+      ],
+      "tags": [
+        "scene",
+        "art",
+        "words",
+        "ui"
+      ],
+      "shots": [
+        {
+          "query": "open=scene:power-box",
+          "lat": null,
+          "lon": null,
+          "label": null,
+          "before": "changes/2026-12-10-pr140-the-power-box-gets-a-scene-every-version/before-1.webp",
+          "after": "changes/2026-12-10-pr140-the-power-box-gets-a-scene-every-version/after-1.webp",
+          "moving": "changes/2026-12-10-pr140-the-power-box-gets-a-scene-every-version/moving-1.webp"
+        }
+      ],
+      "census": {
+        "spots": 15,
+        "plugins": 26,
+        "scenes": 14,
+        "content_files": 36,
+        "arcade_cabinets_ready": 4,
+        "source_lines": 34513,
+        "commits": 160
       }
     }
   ],

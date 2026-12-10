@@ -1,0 +1,386 @@
+{
+  "schema": 1,
+  "kind": "change",
+  "sha": "8394f625713f731884cf1ab3740fa6840113df4f",
+  "parent": "2ebe2a4f938bd506edde78069b8958c16d69dcc7",
+  "pr": 140,
+  "title": "The Power Box gets a scene: every version as a time-lapse",
+  "url": "https://github.com/gardeninsound/map/pull/140",
+  "merged_at": "2026-12-10T22:24:01Z",
+  "body": "The Power Box on Fauntleroy opens a time-lapse: 25 front-on photos of the box, each straightened so the box stands in exactly the same place, flipping by at SLOW, FAST or BLUR. Drag the timeline to scrub, ← → to step.\n\n- Corners of the box in each photo: `src/content/powerBox.ts`. `npm run power-box` warps them into `public/power-box/` (AVIF, 616 KB for all 25, loaded only when the scene opens).\n- Left out: side and corner shots (the OK box), close-ups, photos that cut the box off, near-duplicates, the videos.\n- Mike's greeting and intro lines are drafts.\n\n## Story\nIdea: The Power Box changed every few weeks for two years. Flip through every version fast, in place, so you see it change.\nWhere: ?open=scene:power-box\nTags: art\nAsked vs made: Asked for a quick-cycling experience for the power box (idea 2, a time-lapse slider). Made a scrubber with three playback speeds, every photo lined up by perspective-correcting the box face.\nMike:\nNote: Mike, the lines are drafts: \"We changed this one every few weeks for two years\" and the intro list of animals. Rewrite freely.",
+  "authors": [
+    {
+      "login": "vlandham"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "be0df2e1ef76b71755a03248b8277489295c5e7a",
+      "message": "The Power Box gets a scene: a time-lapse of every version, lined up in place and flipped fast\n\n25 front-on photos of the utility box on Fauntleroy, each straightened onto the same frame from\nthe box face's four corners (npm run power-box → public/power-box/, AVIF, 616 KB in all, loaded\nonly when the scene opens). PLAY at SLOW/FAST/BLUR, step with ← →, drag the timeline.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-10T21:48:24Z"
+    }
+  ],
+  "files": [
+    {
+      "path": "CLAUDE.md",
+      "status": "M",
+      "additions": 3,
+      "deletions": 0
+    },
+    {
+      "path": "content/places.csv",
+      "status": "M",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "path": "package.json",
+      "status": "M",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "public/design/spot-power-box.jpg",
+      "status": "A",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "public/power-box/img-3364.avif",
+      "status": "A",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "public/power-box/img-3985.avif",
+      "status": "A",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "public/power-box/img-4067.avif",
+      "status": "A",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "public/power-box/img-4073.avif",
+      "status": "A",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "public/power-box/img-4131.avif",
+      "status": "A",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "public/power-box/img-4144.avif",
+      "status": "A",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "public/power-box/img-4223.avif",
+      "status": "A",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "public/power-box/img-4448.avif",
+      "status": "A",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "public/power-box/img-4510.avif",
+      "status": "A",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "public/power-box/img-4515.avif",
+      "status": "A",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "public/power-box/img-4601.avif",
+      "status": "A",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "public/power-box/img-4678.avif",
+      "status": "A",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "public/power-box/img-4716.avif",
+      "status": "A",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "public/power-box/img-4745.avif",
+      "status": "A",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "public/power-box/img-4755.avif",
+      "status": "A",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "public/power-box/img-4803.avif",
+      "status": "A",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "public/power-box/img-4919.avif",
+      "status": "A",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "public/power-box/img-4993.avif",
+      "status": "A",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "public/power-box/img-5185.avif",
+      "status": "A",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "public/power-box/img-5186.avif",
+      "status": "A",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "public/power-box/img-5221.avif",
+      "status": "A",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "public/power-box/img-5392.avif",
+      "status": "A",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "public/power-box/img-5461.avif",
+      "status": "A",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "public/power-box/img-8807.avif",
+      "status": "A",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "public/power-box/img-e4177.avif",
+      "status": "A",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "scripts/make-power-box.mjs",
+      "status": "A",
+      "additions": 52,
+      "deletions": 0
+    },
+    {
+      "path": "src/admin/design/sheet.ts",
+      "status": "M",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "src/admin/design/shots.json",
+      "status": "M",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "src/content/placesData.json",
+      "status": "M",
+      "additions": 2,
+      "deletions": 1
+    },
+    {
+      "path": "src/content/powerBox.ts",
+      "status": "A",
+      "additions": 75,
+      "deletions": 0
+    },
+    {
+      "path": "src/content/published.test.ts",
+      "status": "M",
+      "additions": 3,
+      "deletions": 0
+    },
+    {
+      "path": "src/experiences/CLAUDE.md",
+      "status": "M",
+      "additions": 3,
+      "deletions": 0
+    },
+    {
+      "path": "src/experiences/PowerBoxLapse.tsx",
+      "status": "A",
+      "additions": 192,
+      "deletions": 0
+    },
+    {
+      "path": "src/experiences/boxLapse.test.ts",
+      "status": "A",
+      "additions": 34,
+      "deletions": 0
+    },
+    {
+      "path": "src/experiences/boxLapse.ts",
+      "status": "A",
+      "additions": 41,
+      "deletions": 0
+    },
+    {
+      "path": "src/experiences/registry.ts",
+      "status": "M",
+      "additions": 2,
+      "deletions": 0
+    },
+    {
+      "path": "src/styles.css",
+      "status": "M",
+      "additions": 24,
+      "deletions": 0
+    }
+  ],
+  "additions": 435,
+  "deletions": 2,
+  "areas": [
+    "scenes & games",
+    "words & content",
+    "art & sound",
+    "docs",
+    "tools"
+  ],
+  "branch": "power-box-timelapse",
+  "opened_at": "2026-12-10T21:48:28Z",
+  "merged_by": "vlandham",
+  "summary": "The Power Box on Fauntleroy opens a time-lapse: 25 front-on photos of the box, each straightened so the box stands in exactly the same place, flipping by at SLOW, FAST or BLUR. Drag the timeline to scrub, ← → to step.\n\n- Corners of the box in each photo: `src/content/powerBox.ts`. `npm run power-box` warps them into `public/power-box/` (AVIF, 616 KB for all 25, loaded only when the scene opens).\n- Left out: side and corner shots (the OK box), close-ups, photos that cut the box off, near-duplicates, the videos.\n- Mike's greeting and intro lines are drafts.",
+  "story": {
+    "ideas": [],
+    "where": [
+      {
+        "query": "open=scene:power-box",
+        "label": null,
+        "goal": ".scene"
+      }
+    ],
+    "askedVsMade": "Asked for a quick-cycling experience for the power box (idea 2, a time-lapse slider). Made a scrubber with three playback speeds, every photo lined up by perspective-correcting the box face.",
+    "mike": null,
+    "note": "Mike, the lines are drafts: \"We changed this one every few weeks for two years\" and the intro list of animals. Rewrite freely.",
+    "shots": true,
+    "tags": [
+      [
+        "+",
+        "art"
+      ]
+    ],
+    "present": true,
+    "whereSaid": true
+  },
+  "ideas": [],
+  "requested_reviewers": [
+    "exit320-stack"
+  ],
+  "reviews": [],
+  "labels": [],
+  "discussion": [
+    {
+      "at": "2026-12-10T21:48:52Z",
+      "by": "github-actions[bot]",
+      "body": "**Preview** · updated for be0df2e (ready when the Preview check is green)\nhttps://pr-140-garden-preview.gardeninsound.workers.dev\n\n**Go straight to it**\n- [open=scene:power-box](https://pr-140-garden-preview.gardeninsound.workers.dev/?solo&open=scene:power-box)\n\nscene · art · words · ui · 41 files, +435 −2 · touches Mike's area (`content/places.csv`, `src/content/placesData.json`, `src/content/powerBox.ts` and 1 more)\n\n<sub>A full copy of the site: the other rabbits are the real ones, and the idea box files real issues (marked `[preview pr-140]`). Edit the description and this comment follows.</sub>\n",
+      "bot": true
+    }
+  ],
+  "preview_url": null,
+  "days_open": 0,
+  "made_with": {
+    "coauthors": [
+      "Claude Opus 5.5"
+    ],
+    "tools": [
+      "Claude Code"
+    ]
+  },
+  "census": {
+    "spots": 15,
+    "plugins": 26,
+    "scenes": 14,
+    "content_files": 36,
+    "arcade_cabinets_ready": 4,
+    "source_lines": 34513,
+    "commits": 160
+  },
+  "tags": [
+    "scene",
+    "art",
+    "words",
+    "ui"
+  ],
+  "where_from": "pr",
+  "shots": [
+    {
+      "query": "open=scene:power-box",
+      "lat": null,
+      "lon": null,
+      "label": null,
+      "guessed": false,
+      "before": "before-1.webp",
+      "after": "after-1.webp",
+      "moving": "moving-1.webp",
+      "problems": {
+        "before": [
+          "nothing opened: no .scene on screen (on a \"before\" photo, usually because it wasn't there yet)"
+        ],
+        "after": []
+      },
+      "via": {
+        "before": "link",
+        "after": "link"
+      }
+    }
+  ],
+  "camera": {
+    "viewport": {
+      "width": 1280,
+      "height": 768
+    },
+    "zoom": 3,
+    "build": {
+      "before": "production",
+      "after": "production"
+    },
+    "note": "stills lossless; moving loop half size. A development build only where that commit's ?at= hook worked nowhere else. via 'way': a build from before ?open= links, walked in by pressing {A} at the place's `way`."
+  },
+  "first_recorded_at": "2026-12-10T22:24:38.438Z",
+  "earlier": [],
+  "recorded_at": "2026-12-10T22:24:38.438Z",
+  "recorded_by": "https://github.com/gardeninsound/map/actions/runs/48661944672"
+}
