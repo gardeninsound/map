@@ -89,7 +89,7 @@ export const HUNTS: Hunt[] = [
         thing: 'a Husky cone',
         token: 'cone',
         place: { beside: 'place:cup' },
-        found: ['Up the street, Husky Deli has made ice cream in its front window since 1932. In the Depression, they took IOUs.'],
+        found: ["Up the street, Husky Deli has made ice cream in its front window since 1932. Its 'Husky' was a big cone rolled in chocolate and nuts, and it got the family through the Depression."],
         hint: 'The cone drips north, toward a wall that never sits still.',
       },
       {
@@ -122,7 +122,7 @@ export const HUNTS: Hunt[] = [
         token: 'key',
         // the corner of California Ave SW and SW Admiral Way (Circa and Admiral Bird on its corners)
         place: { lat: 47.58125, lon: -122.38690 },
-        found: ['From 1902 to 1907, West Seattle was its own city, mostly right here in the Admiral District. It built the Admiral streetcar line, the first city-owned streetcar line in the country.'],
+        found: ['From 1902 to 1907, West Seattle was its own city, mostly right here in the Admiral District. It ran its own streetcar line, said to be the first city-owned one in the country.'],
         hint: 'The key has a tag on it that says ADMIRAL. Look for the ship docked on California, and peek through its windows.',
       },
       {
