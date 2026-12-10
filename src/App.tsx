@@ -46,7 +46,7 @@ import type { Visitors } from './game/plugins/visitors';
 import { store, storedFlag } from './city/stored';
 import { comingUp, heardIds, markHeard, onNow, toCall } from './net/board';
 import { useBoard, useBuiltWishes } from './net/useBoard';
-import { decide } from './net/switches';
+import { decide, talkOn } from './net/switches';
 import { SAVE_SWITCH } from './net/saves';
 import type { Hunt } from './content/hunts';
 import { BoardCard, Crier, WishBuilt } from './ui/Crier';
@@ -99,8 +99,6 @@ export default function App() {
   const [, setRabbitTick] = useState(0);
   /** the rabbit corner's open panel: LOOK, SAY or the other rabbits (ui/RabbitCorner.tsx) */
   const [panel, setPanel] = useState<CornerPanel>(null);
-  /** `?fan`: SAY opens a ring of emotes around your rabbit and Q opens it (ui/SayFan.tsx); being tried out */
-  const fan = useMemo(() => new URLSearchParams(location.search).has('fan'), []);
   // your rabbit's fur, scarf and hat (idea box #38, #34), remembered here and sent to everyone
   const [look, setLook] = useState(loadLook);
   const [started, setStarted] = useState(false);
@@ -126,6 +124,8 @@ export default function App() {
   const [island, setIsland] = useState<Island | null>(null);
   // the notice board and switches from /admin/ (the crier calls each notice once), and your wishes since built
   const { notices, switches } = useBoard();
+  /** the `talk` switch (/admin/, `?fan`): SAY opens a ring of emotes around your rabbit and Q opens it (ui/SayFan.tsx); the Visitors plugin reads it too */
+  const fan = talkOn(switches, clockNow(), location.search);
   const [heard, setHeard] = useState(heardIds);
   const wishes = useBuiltWishes();
   /** the hunt that's on (POCKET shows it) and every hunt as the switches have them (BURROW's shelf) */
@@ -155,8 +155,6 @@ export default function App() {
     const { art, race, visitors: live } = isle;
     if (live) {
       live.onChange = () => setRabbitTick((n) => n + 1);
-      live.replies = params.has('fan');
-      live.talkNames = params.has('fan');
       live.onReply = setReply;
     }
     const plugins = pluginList(isle);

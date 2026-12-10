@@ -1,6 +1,8 @@
 import { groundShadow, buildBikeRabbit, buildRabbit, drawStanding, facingFor, gridToCanvas, INK, tone, type CityGame, type CityPlugin, type DrawContext, type Grid, type Target, type Walker } from '../../city';
 import { dress, lookFrom, LOOK_SCARVES } from '../look';
 import type { MapMarker } from '../../city';
+import { now as clockNow } from '../../city';
+import { talkOn, type Switch, type Switched } from '../../net/switches';
 import { EMOTES } from '../../content/emotes';
 import { offerReply, type ReplyOffer } from '../quickReply';
 import type { Action, Actor } from '../actions';
@@ -70,7 +72,7 @@ export interface RabbitInfo {
  * mouse move, click or tap fades it too, thirty leaves. Coming back rejoins as the same rabbit. The
  * relay also drops connections that go silent (a laptop that slept), see relay/.
  */
-export class Visitors implements CityPlugin, Actor {
+export class Visitors implements CityPlugin, Actor, Switched {
   readonly visitors = new Map<string, Visitor>();
   /** called when the set of other rabbits changes (for the HUD) */
   onChange: (() => void) | null = null;
@@ -89,12 +91,12 @@ export class Visitors implements CityPlugin, Actor {
   private sending = sendLimit();
   /** no '…' targets until this clock time (set when you emote) */
   private quietUntil = 0;
-  /** quick replies (`?fan`, game/quickReply.ts): offer an answer when a rabbit close by says something */
+  /** quick replies (the `talk` switch, game/quickReply.ts): offer an answer when a rabbit close by says something */
   replies = false;
   /** called when the offered answer comes or goes (App draws the chip) */
   onReply: ((offer: ReplyOffer | null) => void) | null = null;
   private offer: ReplyOffer | null = null;
-  /** who's talking (`?fan`): a rabbit's name tag shows for a while after it says something, near or not */
+  /** who's talking and off-screen arrows (the `talk` switch): a rabbit's name tag shows for a while after it says something, near or not */
   talkNames = false;
   /** what each rabbit last said and when (clock time): its name tag and, off screen, an arrow at the edge stay this long */
   private spoke = new Map<string, { at: number; emote: number }>();
@@ -280,6 +282,15 @@ export class Visitors implements CityPlugin, Actor {
     if (!this._hidden && g && !g.quiet && Math.hypot(v.shown.x - g.player.pos.x, v.shown.y - g.player.pos.y) < 12) {
       tone(780, 0.05, 'square', 0.018, 120);
     }
+  }
+
+  /** The `talk` switch (src/net/switches.ts: /admin/, `?fan`, `?on=talk`): quick replies, who's talking, off-screen arrows. */
+  setSwitches(switches: Switch[]): boolean {
+    const on = talkOn(switches, clockNow(), location.search);
+    if (on === this.replies && on === this.talkNames) return false;
+    this.replies = this.talkNames = on;
+    if (!on) this.setOffer(null);
+    return true;
   }
 
   /** The answer on offer under your rabbit, if any (quick replies). */
