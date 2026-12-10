@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "kind": "change",
+  "sha": "0bc346f5fd5d0488cd7de019204b3c220e362f76",
+  "parent": "78c829ac1d7afd3ba154dc07ea43c685c2acc81b",
+  "pr": 134,
+  "title": "Off-screen arrows (?fan): a rabbit out of view gets its bubble at the screen's edge",
+  "url": "https://github.com/gardeninsound/map/pull/134",
+  "merged_at": "2026-12-10T19:44:29Z",
+  "body": "With `?fan` on the address: when a rabbit out of view (within 40 tiles) says something, its bubble shows at the edge of the screen on the line toward it, with its name tag under it and an ink arrowhead pointing the way. It stays 4 seconds, like the name tags in #133, then fades. OVER HERE! now works across a distance.\n\nWithout `?fan` nothing changes. Nothing new goes over the relay.\n\n- Where the bubble goes: `edgeSpot` in `src/game/visitors.ts`, with tests (straight up, off to the side, off a corner, always inside the view)\n- Drawn by the Visitors plugin (`edgeBubble`), kept clear of the buttons along the top and bottom\n- Checked in Chrome with three rabbits: one off the top saying OVER HERE!, one off the left saying ♥\n\n## Story\n\nIdea: Make talking between rabbits clearer: show where a rabbit off screen is calling from\nWhere: /?fan\nTags: behind-the-scenes\nAsked vs made: Jim asked for off-screen arrows, the last piece of the talking list. Made an edge bubble with the rabbit's name and an arrow toward it\nMike:\nNote: With this, the fan, quick replies, who's talking and the arrows are all behind ?fan, ready to turn on together.",
+  "authors": [
+    {
+      "login": "vlandham"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "1d9d3ab78490ef6b77e251eb3e30b0ffa300a240",
+      "message": "Off-screen arrows (?fan): a rabbit out of view that says something gets its bubble at the screen's edge, pointing the way\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-10T19:42:16Z"
+    }
+  ],
+  "files": [
+    {
+      "path": "src/game/plugins/visitors.ts",
+      "status": "M",
+      "additions": 51,
+      "deletions": 6
+    },
+    {
+      "path": "src/game/visitors.test.ts",
+      "status": "M",
+      "additions": 31,
+      "deletions": 1
+    },
+    {
+      "path": "src/game/visitors.ts",
+      "status": "M",
+      "additions": 19,
+      "deletions": 0
+    },
+    {
+      "path": "src/ui/CLAUDE.md",
+      "status": "M",
+      "additions": 3,
+      "deletions": 0
+    }
+  ],
+  "additions": 104,
+  "deletions": 7,
+  "areas": [
+    "characters & map life",
+    "ui"
+  ],
+  "branch": "offscreen-arrows",
+  "opened_at": "2026-12-10T19:42:30Z",
+  "merged_by": "vlandham",
+  "summary": "With `?fan` on the address: when a rabbit out of view (within 40 tiles) says something, its bubble shows at the edge of the screen on the line toward it, with its name tag under it and an ink arrowhead pointing the way. It stays 4 seconds, like the name tags in #133, then fades. OVER HERE! now works across a distance.\n\nWithout `?fan` nothing changes. Nothing new goes over the relay.\n\n- Where the bubble goes: `edgeSpot` in `src/game/visitors.ts`, with tests (straight up, off to the side, off a corner, always inside the view)\n- Drawn by the Visitors plugin (`edgeBubble`), kept clear of the buttons along the top and bottom\n- Checked in Chrome with three rabbits: one off the top saying OVER HERE!, one off the left saying ♥",
+  "story": {
+    "ideas": [],
+    "where": [],
+    "askedVsMade": "Jim asked for off-screen arrows, the last piece of the talking list. Made an edge bubble with the rabbit's name and an arrow toward it",
+    "mike": null,
+    "note": "With this, the fan, quick replies, who's talking and the arrows are all behind ?fan, ready to turn on together.",
+    "shots": true,
+    "tags": [
+      [
+        "+",
+        "behind-the-scenes"
+      ]
+    ],
+    "present": true,
+    "whereSaid": true
+  },
+  "ideas": [],
+  "requested_reviewers": [],
+  "reviews": [],
+  "labels": [],
+  "discussion": [
+    {
+      "at": "2026-12-10T19:42:43Z",
+      "by": "github-actions[bot]",
+      "body": "**Preview** · updated for 1d9d3ab (ready when the Preview check is green)\nhttps://pr-134-garden-preview.gardeninsound.workers.dev\n\ncharacter · ui · multiplayer · behind-the-scenes · 4 files, +104 −7\n\n<sub>A full copy of the site: the other rabbits are the real ones, and the idea box files real issues (marked `[preview pr-134]`). Edit the description and this comment follows.</sub>\n",
+      "bot": true
+    }
+  ],
+  "preview_url": null,
+  "days_open": 0,
+  "made_with": {
+    "coauthors": [
+      "Claude Opus 5.5"
+    ],
+    "tools": [
+      "Claude Code"
+    ]
+  },
+  "census": {
+    "spots": 15,
+    "plugins": 26,
+    "scenes": 13,
+    "content_files": 35,
+    "arcade_cabinets_ready": 4,
+    "source_lines": 33729,
+    "commits": 154
+  },
+  "tags": [
+    "character",
+    "ui",
+    "multiplayer",
+    "behind-the-scenes"
+  ],
+  "where_from": "guessed",
+  "shots": [
+    {
+      "query": "at=47.5612,-122.3868",
+      "lat": 47.5612,
+      "lon": -122.3868,
+      "label": "the Junction, where everyone starts",
+      "guessed": true,
+      "before": "before-1.webp",
+      "after": "after-1.webp",
+      "moving": "moving-1.webp",
+      "problems": {
+        "before": [],
+        "after": []
+      },
+      "via": {
+        "before": "link",
+        "after": "link"
+      }
+    }
+  ],
+  "camera": {
+    "viewport": {
+      "width": 1280,
+      "height": 768
+    },
+    "zoom": 3,
+    "build": {
+      "before": "production",
+      "after": "production"
+    },
+    "note": "stills lossless; moving loop half size. A development build only where that commit's ?at= hook worked nowhere else. via 'way': a build from before ?open= links, walked in by pressing {A} at the place's `way`."
+  },
+  "first_recorded_at": "2026-12-10T19:45:02.955Z",
+  "earlier": [],
+  "recorded_at": "2026-12-10T19:45:02.955Z",
+  "recorded_by": "https://github.com/gardeninsound/map/actions/runs/48631716898"
+}

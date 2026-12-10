@@ -2,7 +2,23 @@
 
 Every change that went live on [gardeninsound.website](https://gardeninsound.website), newest first, with the wish that started it, what was made, who made it, and how the spot looked before and after. Written automatically by [`.github/workflows/story.yml`](https://github.com/gardeninsound/map/blob/main/.github/workflows/story.yml) when a change merges; the raw records are in `changes/` and `wishes/`, and `story.json` indexes them all.
 
-**136** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+**137** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+
+---
+
+### Dec 10, 2026 · Off-screen arrows (?fan): a rabbit out of view gets its bubble at the screen's edge ([#134](https://github.com/gardeninsound/map/pull/134))
+
+**Asked vs made:** Jim asked for off-screen arrows, the last piece of the talking list. Made an edge bubble with the rabbit's name and an arrow toward it
+
+With this, the fan, quick replies, who's talking and the arrows are all behind ?fan, ready to turn on together.
+
+| before · the Junction, where everyone starts | after |
+|---|---|
+| <img src="changes/2026-12-10-pr134-off-screen-arrows-fan-a-rabbit-out-of-vi/before-1.webp" width="400"> | <img src="changes/2026-12-10-pr134-off-screen-arrows-fan-a-rabbit-out-of-vi/after-1.webp" width="400"> |
+
+<img src="changes/2026-12-10-pr134-off-screen-arrows-fan-a-rabbit-out-of-vi/moving-1.webp" width="400" alt="moving">
+
+<sub>Jim · 4 files, +104 −7 · characters & map life, ui · [record](changes/2026-12-10-pr134-off-screen-arrows-fan-a-rabbit-out-of-vi/entry.json)</sub>
 
 ---
 

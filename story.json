@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T19:42:08.136Z",
+  "generated_at": "2026-12-10T19:45:26.983Z",
   "changes": [
     {
       "pr": null,
@@ -6937,6 +6937,57 @@
         "arcade_cabinets_ready": 4,
         "source_lines": 33635,
         "commits": 153
+      }
+    },
+    {
+      "pr": 134,
+      "sha": "0bc346f5fd5d0488cd7de019204b3c220e362f76",
+      "title": "Off-screen arrows (?fan): a rabbit out of view gets its bubble at the screen's edge",
+      "url": "https://github.com/gardeninsound/map/pull/134",
+      "merged_at": "2026-12-10T19:44:29Z",
+      "dir": "changes/2026-12-10-pr134-off-screen-arrows-fan-a-rabbit-out-of-vi",
+      "ideas": [],
+      "summary": "With `?fan` on the address: when a rabbit out of view (within 40 tiles) says something, its bubble shows at the edge of the screen on the line toward it, with its name tag under it and an ink arrowhead pointing the way. It stays 4 seconds, like the name tags in #133, then fades. OVER HERE! now works across a distance.\n\nWithout `?fan` nothing changes. Nothing new goes over the relay.\n\n- Where the bubble goes: `edgeSpot` in `src/game/visitors.ts`, with tests (straight up, off to the side, off a corner, always inside the view)\n- Drawn by the Visitors plugin (`edgeBubble`), kept clear of the buttons along the top and bottom\n- Checked in Chrome with three rabbits: one off the top saying OVER HERE!, one off the left saying ♥",
+      "story": {
+        "askedVsMade": "Jim asked for off-screen arrows, the last piece of the talking list. Made an edge bubble with the rabbit's name and an arrow toward it",
+        "mike": null,
+        "note": "With this, the fan, quick replies, who's talking and the arrows are all behind ?fan, ready to turn on together."
+      },
+      "authors": [
+        "Jim"
+      ],
+      "files": 4,
+      "additions": 104,
+      "deletions": 7,
+      "areas": [
+        "characters & map life",
+        "ui"
+      ],
+      "tags": [
+        "character",
+        "ui",
+        "multiplayer",
+        "behind-the-scenes"
+      ],
+      "shots": [
+        {
+          "query": "at=47.5612,-122.3868",
+          "lat": 47.5612,
+          "lon": -122.3868,
+          "label": "the Junction, where everyone starts",
+          "before": "changes/2026-12-10-pr134-off-screen-arrows-fan-a-rabbit-out-of-vi/before-1.webp",
+          "after": "changes/2026-12-10-pr134-off-screen-arrows-fan-a-rabbit-out-of-vi/after-1.webp",
+          "moving": "changes/2026-12-10-pr134-off-screen-arrows-fan-a-rabbit-out-of-vi/moving-1.webp"
+        }
+      ],
+      "census": {
+        "spots": 15,
+        "plugins": 26,
+        "scenes": 13,
+        "content_files": 35,
+        "arcade_cabinets_ready": 4,
+        "source_lines": 33729,
+        "commits": 154
       }
     }
   ],
