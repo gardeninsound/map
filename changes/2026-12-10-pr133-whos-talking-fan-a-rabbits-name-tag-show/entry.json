@@ -1,0 +1,157 @@
+{
+  "schema": 1,
+  "kind": "change",
+  "sha": "78c829ac1d7afd3ba154dc07ea43c685c2acc81b",
+  "parent": "e4b609f9789b288149466f6ea525d1672e1a794f",
+  "pr": 133,
+  "title": "Who's talking (?fan): a rabbit's name tag shows while it talks",
+  "url": "https://github.com/gardeninsound/map/pull/133",
+  "merged_at": "2026-12-10T19:40:57Z",
+  "body": "With `?fan` on the address: a rabbit that says something shows its name tag for 4 seconds wherever it is on screen, then the tag fades. Until now tags only showed within 3.5 tiles of you. In a crowd, or when a bubble is off the top of the screen, you can now tell who said what.\n\nWithout `?fan` nothing changes. Nothing new goes over the relay: names already come from each rabbit's id.\n\n- The rule: `tagAlpha` in `src/game/visitors.ts`, with tests (close is always shown, far only while talking and with the flag, fades at the end)\n- Checked in Chrome with two rabbits 6 tiles apart, with and without `?fan`\n\n## Story\n\nIdea: Make talking between rabbits clearer: show who said it\nWhere: /?fan\nTags: behind-the-scenes\nAsked vs made: Jim asked for who's talking after quick replies. Made the talking rabbit's name tag show for a few seconds at any distance on screen\nMike:\nNote: Behind ?fan with the fan and quick replies. Off-screen arrows are the last piece on the list.",
+  "authors": [
+    {
+      "login": "vlandham"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "5a5e8ff19e613c22a698c2a1b6be97c4af2ad23d",
+      "message": "Who's talking (?fan): a rabbit that says something shows its name tag for a while, near or not\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-10T19:38:43Z"
+    }
+  ],
+  "files": [
+    {
+      "path": "src/App.tsx",
+      "status": "M",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "src/game/plugins/visitors.ts",
+      "status": "M",
+      "additions": 15,
+      "deletions": 8
+    },
+    {
+      "path": "src/game/visitors.test.ts",
+      "status": "M",
+      "additions": 19,
+      "deletions": 1
+    },
+    {
+      "path": "src/game/visitors.ts",
+      "status": "M",
+      "additions": 18,
+      "deletions": 0
+    },
+    {
+      "path": "src/ui/CLAUDE.md",
+      "status": "M",
+      "additions": 2,
+      "deletions": 0
+    }
+  ],
+  "additions": 55,
+  "deletions": 9,
+  "areas": [
+    "characters & map life",
+    "ui"
+  ],
+  "branch": "whos-talking",
+  "opened_at": "2026-12-10T19:38:47Z",
+  "merged_by": "vlandham",
+  "summary": "With `?fan` on the address: a rabbit that says something shows its name tag for 4 seconds wherever it is on screen, then the tag fades. Until now tags only showed within 3.5 tiles of you. In a crowd, or when a bubble is off the top of the screen, you can now tell who said what.\n\nWithout `?fan` nothing changes. Nothing new goes over the relay: names already come from each rabbit's id.\n\n- The rule: `tagAlpha` in `src/game/visitors.ts`, with tests (close is always shown, far only while talking and with the flag, fades at the end)\n- Checked in Chrome with two rabbits 6 tiles apart, with and without `?fan`",
+  "story": {
+    "ideas": [],
+    "where": [],
+    "askedVsMade": "Jim asked for who's talking after quick replies. Made the talking rabbit's name tag show for a few seconds at any distance on screen",
+    "mike": null,
+    "note": "Behind ?fan with the fan and quick replies. Off-screen arrows are the last piece on the list.",
+    "shots": true,
+    "tags": [
+      [
+        "+",
+        "behind-the-scenes"
+      ]
+    ],
+    "present": true,
+    "whereSaid": true
+  },
+  "ideas": [],
+  "requested_reviewers": [],
+  "reviews": [],
+  "labels": [],
+  "discussion": [
+    {
+      "at": "2026-12-10T19:39:00Z",
+      "by": "github-actions[bot]",
+      "body": "**Preview** · updated for 5a5e8ff (ready when the Preview check is green)\nhttps://pr-133-garden-preview.gardeninsound.workers.dev\n\ncharacter · ui · multiplayer · behind-the-scenes · 5 files, +55 −9\n\n<sub>A full copy of the site: the other rabbits are the real ones, and the idea box files real issues (marked `[preview pr-133]`). Edit the description and this comment follows.</sub>\n",
+      "bot": true
+    }
+  ],
+  "preview_url": null,
+  "days_open": 0,
+  "made_with": {
+    "coauthors": [
+      "Claude Opus 5.5"
+    ],
+    "tools": [
+      "Claude Code"
+    ]
+  },
+  "census": {
+    "spots": 15,
+    "plugins": 26,
+    "scenes": 13,
+    "content_files": 35,
+    "arcade_cabinets_ready": 4,
+    "source_lines": 33635,
+    "commits": 153
+  },
+  "tags": [
+    "character",
+    "ui",
+    "multiplayer",
+    "behind-the-scenes"
+  ],
+  "where_from": "guessed",
+  "shots": [
+    {
+      "query": "at=47.5612,-122.3868",
+      "lat": 47.5612,
+      "lon": -122.3868,
+      "label": "the Junction, where everyone starts",
+      "guessed": true,
+      "before": "before-1.webp",
+      "after": "after-1.webp",
+      "moving": "moving-1.webp",
+      "problems": {
+        "before": [],
+        "after": []
+      },
+      "via": {
+        "before": "link",
+        "after": "link"
+      }
+    }
+  ],
+  "camera": {
+    "viewport": {
+      "width": 1280,
+      "height": 768
+    },
+    "zoom": 3,
+    "build": {
+      "before": "production",
+      "after": "production"
+    },
+    "note": "stills lossless; moving loop half size. A development build only where that commit's ?at= hook worked nowhere else. via 'way': a build from before ?open= links, walked in by pressing {A} at the place's `way`."
+  },
+  "first_recorded_at": "2026-12-10T19:41:39.960Z",
+  "earlier": [],
+  "recorded_at": "2026-12-10T19:41:39.960Z",
+  "recorded_by": "https://github.com/gardeninsound/map/actions/runs/48631024037"
+}

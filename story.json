@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T19:35:30.157Z",
+  "generated_at": "2026-12-10T19:42:08.136Z",
   "changes": [
     {
       "pr": null,
@@ -6886,6 +6886,57 @@
         "arcade_cabinets_ready": 4,
         "source_lines": 33591,
         "commits": 152
+      }
+    },
+    {
+      "pr": 133,
+      "sha": "78c829ac1d7afd3ba154dc07ea43c685c2acc81b",
+      "title": "Who's talking (?fan): a rabbit's name tag shows while it talks",
+      "url": "https://github.com/gardeninsound/map/pull/133",
+      "merged_at": "2026-12-10T19:40:57Z",
+      "dir": "changes/2026-12-10-pr133-whos-talking-fan-a-rabbits-name-tag-show",
+      "ideas": [],
+      "summary": "With `?fan` on the address: a rabbit that says something shows its name tag for 4 seconds wherever it is on screen, then the tag fades. Until now tags only showed within 3.5 tiles of you. In a crowd, or when a bubble is off the top of the screen, you can now tell who said what.\n\nWithout `?fan` nothing changes. Nothing new goes over the relay: names already come from each rabbit's id.\n\n- The rule: `tagAlpha` in `src/game/visitors.ts`, with tests (close is always shown, far only while talking and with the flag, fades at the end)\n- Checked in Chrome with two rabbits 6 tiles apart, with and without `?fan`",
+      "story": {
+        "askedVsMade": "Jim asked for who's talking after quick replies. Made the talking rabbit's name tag show for a few seconds at any distance on screen",
+        "mike": null,
+        "note": "Behind ?fan with the fan and quick replies. Off-screen arrows are the last piece on the list."
+      },
+      "authors": [
+        "Jim"
+      ],
+      "files": 5,
+      "additions": 55,
+      "deletions": 9,
+      "areas": [
+        "characters & map life",
+        "ui"
+      ],
+      "tags": [
+        "character",
+        "ui",
+        "multiplayer",
+        "behind-the-scenes"
+      ],
+      "shots": [
+        {
+          "query": "at=47.5612,-122.3868",
+          "lat": 47.5612,
+          "lon": -122.3868,
+          "label": "the Junction, where everyone starts",
+          "before": "changes/2026-12-10-pr133-whos-talking-fan-a-rabbits-name-tag-show/before-1.webp",
+          "after": "changes/2026-12-10-pr133-whos-talking-fan-a-rabbits-name-tag-show/after-1.webp",
+          "moving": "changes/2026-12-10-pr133-whos-talking-fan-a-rabbits-name-tag-show/moving-1.webp"
+        }
+      ],
+      "census": {
+        "spots": 15,
+        "plugins": 26,
+        "scenes": 13,
+        "content_files": 35,
+        "arcade_cabinets_ready": 4,
+        "source_lines": 33635,
+        "commits": 153
       }
     }
   ],

@@ -2,7 +2,23 @@
 
 Every change that went live on [gardeninsound.website](https://gardeninsound.website), newest first, with the wish that started it, what was made, who made it, and how the spot looked before and after. Written automatically by [`.github/workflows/story.yml`](https://github.com/gardeninsound/map/blob/main/.github/workflows/story.yml) when a change merges; the raw records are in `changes/` and `wishes/`, and `story.json` indexes them all.
 
-**135** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+**136** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+
+---
+
+### Dec 10, 2026 · Who's talking (?fan): a rabbit's name tag shows while it talks ([#133](https://github.com/gardeninsound/map/pull/133))
+
+**Asked vs made:** Jim asked for who's talking after quick replies. Made the talking rabbit's name tag show for a few seconds at any distance on screen
+
+Behind ?fan with the fan and quick replies. Off-screen arrows are the last piece on the list.
+
+| before · the Junction, where everyone starts | after |
+|---|---|
+| <img src="changes/2026-12-10-pr133-whos-talking-fan-a-rabbits-name-tag-show/before-1.webp" width="400"> | <img src="changes/2026-12-10-pr133-whos-talking-fan-a-rabbits-name-tag-show/after-1.webp" width="400"> |
+
+<img src="changes/2026-12-10-pr133-whos-talking-fan-a-rabbits-name-tag-show/moving-1.webp" width="400" alt="moving">
+
+<sub>Jim · 5 files, +55 −9 · characters & map life, ui · [record](changes/2026-12-10-pr133-whos-talking-fan-a-rabbits-name-tag-show/entry.json)</sub>
 
 ---
 
