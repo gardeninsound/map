@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T20:02:01.004Z",
+  "generated_at": "2026-12-10T20:09:47.753Z",
   "changes": [
     {
       "pr": null,
@@ -7089,6 +7089,57 @@
         "arcade_cabinets_ready": 4,
         "source_lines": 34071,
         "commits": 156
+      }
+    },
+    {
+      "pr": 137,
+      "sha": "7904367b7eeea577937b1f6998aaaa3fcc8990c6",
+      "title": "A switch on /admin/ for the talking tools (talk)",
+      "url": "https://github.com/gardeninsound/map/pull/137",
+      "merged_at": "2026-12-10T20:08:36Z",
+      "dir": "changes/2026-12-10-pr137-a-switch-on-admin-for-the-talking-tools",
+      "ideas": [],
+      "summary": "The SAY fan and Q, quick replies, who's talking and off-screen arrows now have a switch on /admin/: **Talking between rabbits**, key `talk`, off by default. Turn it on (now, or between dates) and everyone gets them without a deploy. `?fan` still turns them on for whoever has it in the address, as before, and `?on=talk` / `?off=talk` beat everything.\n\n- The rule: `talkOn` in `src/net/switches.ts`, with tests (off with no switch, follows the switch and its dates, `?fan`, `?on=`/`?off=` win)\n- App reads it for the fan and Q. The Visitors plugin is now `Switched` (like the hunt plugin) and reads it for quick replies, name tags and arrows, so a date passing in an open tab takes effect within a minute\n- Checked in Chrome: off with no switch (Q does nothing, no chip), the fan with `?fan`, two rabbits' quick replies with `?on=talk`, and the switch's row on /admin/",
+      "story": {
+        "askedVsMade": "Jim asked to make the ?fan features a switch on /admin/. Made the talk switch, with ?fan still working to try them",
+        "mike": null,
+        "note": "Nothing changes for visitors until the switch is turned on."
+      },
+      "authors": [
+        "Jim"
+      ],
+      "files": 5,
+      "additions": 67,
+      "deletions": 16,
+      "areas": [
+        "characters & map life",
+        "ui",
+        "relay"
+      ],
+      "tags": [
+        "ui",
+        "multiplayer",
+        "behind-the-scenes"
+      ],
+      "shots": [
+        {
+          "query": "at=47.5612,-122.3868",
+          "lat": 47.5612,
+          "lon": -122.3868,
+          "label": "the Junction, where everyone starts",
+          "before": "changes/2026-12-10-pr137-a-switch-on-admin-for-the-talking-tools/before-1.webp",
+          "after": "changes/2026-12-10-pr137-a-switch-on-admin-for-the-talking-tools/after-1.webp",
+          "moving": "changes/2026-12-10-pr137-a-switch-on-admin-for-the-talking-tools/moving-1.webp"
+        }
+      ],
+      "census": {
+        "spots": 15,
+        "plugins": 26,
+        "scenes": 13,
+        "content_files": 35,
+        "arcade_cabinets_ready": 4,
+        "source_lines": 34121,
+        "commits": 157
       }
     }
   ],

@@ -1,0 +1,157 @@
+{
+  "schema": 1,
+  "kind": "change",
+  "sha": "7904367b7eeea577937b1f6998aaaa3fcc8990c6",
+  "parent": "5d5d234686dd00393410dd358aa77c540325f05a",
+  "pr": 137,
+  "title": "A switch on /admin/ for the talking tools (talk)",
+  "url": "https://github.com/gardeninsound/map/pull/137",
+  "merged_at": "2026-12-10T20:08:36Z",
+  "body": "The SAY fan and Q, quick replies, who's talking and off-screen arrows now have a switch on /admin/: **Talking between rabbits**, key `talk`, off by default. Turn it on (now, or between dates) and everyone gets them without a deploy. `?fan` still turns them on for whoever has it in the address, as before, and `?on=talk` / `?off=talk` beat everything.\n\n- The rule: `talkOn` in `src/net/switches.ts`, with tests (off with no switch, follows the switch and its dates, `?fan`, `?on=`/`?off=` win)\n- App reads it for the fan and Q. The Visitors plugin is now `Switched` (like the hunt plugin) and reads it for quick replies, name tags and arrows, so a date passing in an open tab takes effect within a minute\n- Checked in Chrome: off with no switch (Q does nothing, no chip), the fan with `?fan`, two rabbits' quick replies with `?on=talk`, and the switch's row on /admin/\n\n## Story\n\nIdea: Turn the talking tools on for everyone from /admin/, without a deploy\nWhere: /admin/\nTags: behind-the-scenes\nAsked vs made: Jim asked to make the ?fan features a switch on /admin/. Made the talk switch, with ?fan still working to try them\nMike:\nNote: Nothing changes for visitors until the switch is turned on.",
+  "authors": [
+    {
+      "login": "vlandham"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "6f625b9c35bfc5abb770cd4d721b439171228ac9",
+      "message": "The talking tools get a switch on /admin/ (talk): the SAY fan and Q, quick replies, who's talking, off-screen arrows; ?fan still tries them\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-10T20:06:46Z"
+    }
+  ],
+  "files": [
+    {
+      "path": "src/App.tsx",
+      "status": "M",
+      "additions": 3,
+      "deletions": 5
+    },
+    {
+      "path": "src/game/plugins/visitors.ts",
+      "status": "M",
+      "additions": 14,
+      "deletions": 3
+    },
+    {
+      "path": "src/net/switches.test.ts",
+      "status": "M",
+      "additions": 24,
+      "deletions": 2
+    },
+    {
+      "path": "src/net/switches.ts",
+      "status": "M",
+      "additions": 20,
+      "deletions": 1
+    },
+    {
+      "path": "src/ui/CLAUDE.md",
+      "status": "M",
+      "additions": 6,
+      "deletions": 5
+    }
+  ],
+  "additions": 67,
+  "deletions": 16,
+  "areas": [
+    "characters & map life",
+    "ui",
+    "relay"
+  ],
+  "branch": "talk-switch",
+  "opened_at": "2026-12-10T20:06:50Z",
+  "merged_by": "vlandham",
+  "summary": "The SAY fan and Q, quick replies, who's talking and off-screen arrows now have a switch on /admin/: **Talking between rabbits**, key `talk`, off by default. Turn it on (now, or between dates) and everyone gets them without a deploy. `?fan` still turns them on for whoever has it in the address, as before, and `?on=talk` / `?off=talk` beat everything.\n\n- The rule: `talkOn` in `src/net/switches.ts`, with tests (off with no switch, follows the switch and its dates, `?fan`, `?on=`/`?off=` win)\n- App reads it for the fan and Q. The Visitors plugin is now `Switched` (like the hunt plugin) and reads it for quick replies, name tags and arrows, so a date passing in an open tab takes effect within a minute\n- Checked in Chrome: off with no switch (Q does nothing, no chip), the fan with `?fan`, two rabbits' quick replies with `?on=talk`, and the switch's row on /admin/",
+  "story": {
+    "ideas": [],
+    "where": [],
+    "askedVsMade": "Jim asked to make the ?fan features a switch on /admin/. Made the talk switch, with ?fan still working to try them",
+    "mike": null,
+    "note": "Nothing changes for visitors until the switch is turned on.",
+    "shots": true,
+    "tags": [
+      [
+        "+",
+        "behind-the-scenes"
+      ]
+    ],
+    "present": true,
+    "whereSaid": true
+  },
+  "ideas": [],
+  "requested_reviewers": [],
+  "reviews": [],
+  "labels": [],
+  "discussion": [
+    {
+      "at": "2026-12-10T20:07:04Z",
+      "by": "github-actions[bot]",
+      "body": "**Preview** · updated for 6f625b9 (ready when the Preview check is green)\nhttps://pr-137-garden-preview.gardeninsound.workers.dev\n\nui · multiplayer · behind-the-scenes · 5 files, +67 −16\n\n<sub>A full copy of the site: the other rabbits are the real ones, and the idea box files real issues (marked `[preview pr-137]`). Edit the description and this comment follows.</sub>\n",
+      "bot": true
+    }
+  ],
+  "preview_url": null,
+  "days_open": 0,
+  "made_with": {
+    "coauthors": [
+      "Claude Opus 5.5"
+    ],
+    "tools": [
+      "Claude Code"
+    ]
+  },
+  "census": {
+    "spots": 15,
+    "plugins": 26,
+    "scenes": 13,
+    "content_files": 35,
+    "arcade_cabinets_ready": 4,
+    "source_lines": 34121,
+    "commits": 157
+  },
+  "tags": [
+    "ui",
+    "multiplayer",
+    "behind-the-scenes"
+  ],
+  "where_from": "guessed",
+  "shots": [
+    {
+      "query": "at=47.5612,-122.3868",
+      "lat": 47.5612,
+      "lon": -122.3868,
+      "label": "the Junction, where everyone starts",
+      "guessed": true,
+      "before": "before-1.webp",
+      "after": "after-1.webp",
+      "moving": "moving-1.webp",
+      "problems": {
+        "before": [],
+        "after": []
+      },
+      "via": {
+        "before": "link",
+        "after": "link"
+      }
+    }
+  ],
+  "camera": {
+    "viewport": {
+      "width": 1280,
+      "height": 768
+    },
+    "zoom": 3,
+    "build": {
+      "before": "production",
+      "after": "production"
+    },
+    "note": "stills lossless; moving loop half size. A development build only where that commit's ?at= hook worked nowhere else. via 'way': a build from before ?open= links, walked in by pressing {A} at the place's `way`."
+  },
+  "first_recorded_at": "2026-12-10T20:09:25.134Z",
+  "earlier": [],
+  "recorded_at": "2026-12-10T20:09:25.134Z",
+  "recorded_by": "https://github.com/gardeninsound/map/actions/runs/48636445292"
+}

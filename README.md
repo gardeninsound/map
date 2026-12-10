@@ -2,7 +2,23 @@
 
 Every change that went live on [gardeninsound.website](https://gardeninsound.website), newest first, with the wish that started it, what was made, who made it, and how the spot looked before and after. Written automatically by [`.github/workflows/story.yml`](https://github.com/gardeninsound/map/blob/main/.github/workflows/story.yml) when a change merges; the raw records are in `changes/` and `wishes/`, and `story.json` indexes them all.
 
-**139** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+**140** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+
+---
+
+### Dec 10, 2026 · A switch on /admin/ for the talking tools (talk) ([#137](https://github.com/gardeninsound/map/pull/137))
+
+**Asked vs made:** Jim asked to make the ?fan features a switch on /admin/. Made the talk switch, with ?fan still working to try them
+
+Nothing changes for visitors until the switch is turned on.
+
+| before · the Junction, where everyone starts | after |
+|---|---|
+| <img src="changes/2026-12-10-pr137-a-switch-on-admin-for-the-talking-tools/before-1.webp" width="400"> | <img src="changes/2026-12-10-pr137-a-switch-on-admin-for-the-talking-tools/after-1.webp" width="400"> |
+
+<img src="changes/2026-12-10-pr137-a-switch-on-admin-for-the-talking-tools/moving-1.webp" width="400" alt="moving">
+
+<sub>Jim · 5 files, +67 −16 · characters & map life, ui, relay · [record](changes/2026-12-10-pr137-a-switch-on-admin-for-the-talking-tools/entry.json)</sub>
 
 ---
 
