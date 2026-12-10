@@ -36,6 +36,10 @@ first, then `src/styles.css` (title, scenes, spots).
   opens the emotes in a ring around your rabbit instead of the corner panel, each always in the same place; a direction says
   that one (two at once for a diagonal; the rabbit doesn't walk while it's open), {A} the ♥ on the rabbit, {B} or Q again
   puts it away, or tap one. Without `?fan` nothing changes (Q does nothing).
+  **Quick replies** (also `?fan`; `QuickReply.tsx`, rules pure + tested in `src/game/quickReply.ts`, which answer goes with which in
+  `REPLIES`, `src/content/emotes.ts`): a rabbit within `REPLY_RANGE` says something and a lavender chip under your rabbit offers the
+  answer for `REPLY_TIME` s; tap it, or {A} when nothing but rabbits is nearby (a door or a lemon keeps {A}). No chip for an answer
+  to what you just said, so two rabbits never get stuck saying HI! back and forth.
 - `LookPicker.tsx` — the LOOK panel: fur, scarf and hat for your rabbit (rules in `src/game/look.ts`), each hat previewed on your rabbit.
 - **`?open=` links** (`openLink.ts`, pure + tested; App acts on them through the same paths {A} takes): `?open=crow` /
   `garden` / `sundrop` (walks up and presses {A}: a plugin's id from `src/game/plugins/index.ts` → that plugin's own target, else

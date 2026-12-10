@@ -44,3 +44,18 @@ export const PLACE_NAMES = [
   'Alki', 'Admiral', 'Fauntleroy', 'Delridge', 'Genesee', 'Morgan', 'Junction', 'Gatewood',
   'Arbor', 'Seaview', 'Fairmount', 'Lincoln', 'Schmitz', 'Duwamish', 'Beach', 'Lowman',
 ];
+
+/**
+ * Quick replies (`?fan`, game/quickReply.ts): when a rabbit near you says the first, a chip under your rabbit
+ * offers the second, said back with {A} or a tap. By label; an emote with no entry gets no chip.
+ */
+export const REPLIES: Record<string, string> = {
+  'Hi!': 'Hi!',
+  Heart: 'Heart',
+  'Nice scarf': 'Heart',
+  'Look!': 'Surprised',
+  'Over here!': 'Hi!',
+  Music: 'Music',
+  Puzzled: 'Puzzled',
+  'Bye!': 'Bye!',
+};
