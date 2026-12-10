@@ -1,0 +1,179 @@
+{
+  "schema": 1,
+  "kind": "change",
+  "sha": "e4b609f9789b288149466f6ea525d1672e1a794f",
+  "parent": "064c278e61e7660d5b2261d7f982b1e72b7516c8",
+  "pr": 132,
+  "title": "Quick replies (?fan): a chip under your rabbit offers the answer",
+  "url": "https://github.com/gardeninsound/map/pull/132",
+  "merged_at": "2026-12-10T19:34:21Z",
+  "body": "With `?fan` on the address: when a rabbit close by says something, a lavender chip under your rabbit's feet offers the answer for 5 seconds. Tap it, or press {A}. HI! gets HI!, NICE SCARF gets ♥, LOOK! gets !, OVER HERE! gets HI!. A door, a lemon or a character next to you keeps {A}, and then the chip is tap-only. Two rabbits never get stuck saying HI! back and forth, because you get no chip for an answer to what you just said.\n\nWithout `?fan` nothing changes. Nothing new goes over the relay: an answer is an ordinary emote.\n\n- Which answer goes with which: `REPLIES` in `src/content/emotes.ts` (Mike's to change)\n- When there's an offer: `src/game/quickReply.ts`, with tests. The Visitors plugin keeps it\n- The chip: `src/ui/QuickReply.tsx`\n- Checked with two rabbits in a private room in Chrome: a chip and {A}, a tap, no answer to an answer, it runs out\n\n## Story\n\nIdea: Make talking between rabbits easier: answer what another rabbit said with one key or tap\nWhere: /?fan\nTags: behind-the-scenes\nAsked vs made: Jim asked for quick replies after the SAY fan. Made the chip, {A} or a tap, and a table of answers Mike can change\nMike:\nNote: Behind ?fan with the fan. Showing who's talking is next.",
+  "authors": [
+    {
+      "login": "vlandham"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "e21e4ee7e5076ab13b5e8e3bc2b77eeebb4dca6c",
+      "message": "Quick replies (?fan): a rabbit close by says something, a chip under yours offers the answer\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-10T19:28:56Z"
+    }
+  ],
+  "files": [
+    {
+      "path": "src/App.tsx",
+      "status": "M",
+      "additions": 29,
+      "deletions": 1
+    },
+    {
+      "path": "src/content/emotes.ts",
+      "status": "M",
+      "additions": 15,
+      "deletions": 0
+    },
+    {
+      "path": "src/game/plugins/visitors.ts",
+      "status": "M",
+      "additions": 32,
+      "deletions": 1
+    },
+    {
+      "path": "src/game/quickReply.test.ts",
+      "status": "A",
+      "additions": 36,
+      "deletions": 0
+    },
+    {
+      "path": "src/game/quickReply.ts",
+      "status": "A",
+      "additions": 47,
+      "deletions": 0
+    },
+    {
+      "path": "src/styles.css",
+      "status": "M",
+      "additions": 15,
+      "deletions": 0
+    },
+    {
+      "path": "src/ui/CLAUDE.md",
+      "status": "M",
+      "additions": 4,
+      "deletions": 0
+    },
+    {
+      "path": "src/ui/QuickReply.tsx",
+      "status": "A",
+      "additions": 50,
+      "deletions": 0
+    }
+  ],
+  "additions": 228,
+  "deletions": 2,
+  "areas": [
+    "characters & map life",
+    "ui",
+    "words & content"
+  ],
+  "branch": "quick-replies",
+  "opened_at": "2026-12-10T19:28:59Z",
+  "merged_by": "vlandham",
+  "summary": "With `?fan` on the address: when a rabbit close by says something, a lavender chip under your rabbit's feet offers the answer for 5 seconds. Tap it, or press {A}. HI! gets HI!, NICE SCARF gets ♥, LOOK! gets !, OVER HERE! gets HI!. A door, a lemon or a character next to you keeps {A}, and then the chip is tap-only. Two rabbits never get stuck saying HI! back and forth, because you get no chip for an answer to what you just said.\n\nWithout `?fan` nothing changes. Nothing new goes over the relay: an answer is an ordinary emote.\n\n- Which answer goes with which: `REPLIES` in `src/content/emotes.ts` (Mike's to change)\n- When there's an offer: `src/game/quickReply.ts`, with tests. The Visitors plugin keeps it\n- The chip: `src/ui/QuickReply.tsx`\n- Checked with two rabbits in a private room in Chrome: a chip and {A}, a tap, no answer to an answer, it runs out",
+  "story": {
+    "ideas": [],
+    "where": [],
+    "askedVsMade": "Jim asked for quick replies after the SAY fan. Made the chip, {A} or a tap, and a table of answers Mike can change",
+    "mike": null,
+    "note": "Behind ?fan with the fan. Showing who's talking is next.",
+    "shots": true,
+    "tags": [
+      [
+        "+",
+        "behind-the-scenes"
+      ]
+    ],
+    "present": true,
+    "whereSaid": true
+  },
+  "ideas": [],
+  "requested_reviewers": [
+    "exit320-stack"
+  ],
+  "reviews": [],
+  "labels": [],
+  "discussion": [
+    {
+      "at": "2026-12-10T19:29:14Z",
+      "by": "github-actions[bot]",
+      "body": "**Preview** · updated for e21e4ee (ready when the Preview check is green)\nhttps://pr-132-garden-preview.gardeninsound.workers.dev\n\ncharacter · words · ui · multiplayer · behind-the-scenes · 8 files, +228 −2 · touches Mike's area (`src/content/emotes.ts`)\n\n<sub>A full copy of the site: the other rabbits are the real ones, and the idea box files real issues (marked `[preview pr-132]`). Edit the description and this comment follows.</sub>\n",
+      "bot": true
+    }
+  ],
+  "preview_url": null,
+  "days_open": 0,
+  "made_with": {
+    "coauthors": [
+      "Claude Opus 5.5"
+    ],
+    "tools": [
+      "Claude Code"
+    ]
+  },
+  "census": {
+    "spots": 15,
+    "plugins": 26,
+    "scenes": 13,
+    "content_files": 35,
+    "arcade_cabinets_ready": 4,
+    "source_lines": 33591,
+    "commits": 152
+  },
+  "tags": [
+    "character",
+    "words",
+    "ui",
+    "multiplayer",
+    "behind-the-scenes"
+  ],
+  "where_from": "guessed",
+  "shots": [
+    {
+      "query": "at=47.5612,-122.3868",
+      "lat": 47.5612,
+      "lon": -122.3868,
+      "label": "the Junction, where everyone starts",
+      "guessed": true,
+      "before": "before-1.webp",
+      "after": "after-1.webp",
+      "moving": "moving-1.webp",
+      "problems": {
+        "before": [],
+        "after": []
+      },
+      "via": {
+        "before": "link",
+        "after": "link"
+      }
+    }
+  ],
+  "camera": {
+    "viewport": {
+      "width": 1280,
+      "height": 768
+    },
+    "zoom": 3,
+    "build": {
+      "before": "production",
+      "after": "production"
+    },
+    "note": "stills lossless; moving loop half size. A development build only where that commit's ?at= hook worked nowhere else. via 'way': a build from before ?open= links, walked in by pressing {A} at the place's `way`."
+  },
+  "first_recorded_at": "2026-12-10T19:35:05.179Z",
+  "earlier": [],
+  "recorded_at": "2026-12-10T19:35:05.179Z",
+  "recorded_by": "https://github.com/gardeninsound/map/actions/runs/48629722381"
+}

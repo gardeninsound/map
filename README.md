@@ -2,7 +2,23 @@
 
 Every change that went live on [gardeninsound.website](https://gardeninsound.website), newest first, with the wish that started it, what was made, who made it, and how the spot looked before and after. Written automatically by [`.github/workflows/story.yml`](https://github.com/gardeninsound/map/blob/main/.github/workflows/story.yml) when a change merges; the raw records are in `changes/` and `wishes/`, and `story.json` indexes them all.
 
-**134** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+**135** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+
+---
+
+### Dec 10, 2026 · Quick replies (?fan): a chip under your rabbit offers the answer ([#132](https://github.com/gardeninsound/map/pull/132))
+
+**Asked vs made:** Jim asked for quick replies after the SAY fan. Made the chip, {A} or a tap, and a table of answers Mike can change
+
+Behind ?fan with the fan. Showing who's talking is next.
+
+| before · the Junction, where everyone starts | after |
+|---|---|
+| <img src="changes/2026-12-10-pr132-quick-replies-fan-a-chip-under-your-rabb/before-1.webp" width="400"> | <img src="changes/2026-12-10-pr132-quick-replies-fan-a-chip-under-your-rabb/after-1.webp" width="400"> |
+
+<img src="changes/2026-12-10-pr132-quick-replies-fan-a-chip-under-your-rabb/moving-1.webp" width="400" alt="moving">
+
+<sub>Jim · 8 files, +228 −2 · characters & map life, ui, words & content · [record](changes/2026-12-10-pr132-quick-replies-fan-a-chip-under-your-rabb/entry.json)</sub>
 
 ---
 

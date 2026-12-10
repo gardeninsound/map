@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T19:23:52.690Z",
+  "generated_at": "2026-12-10T19:35:30.157Z",
   "changes": [
     {
       "pr": null,
@@ -6833,6 +6833,59 @@
         "arcade_cabinets_ready": 4,
         "source_lines": 33384,
         "commits": 151
+      }
+    },
+    {
+      "pr": 132,
+      "sha": "e4b609f9789b288149466f6ea525d1672e1a794f",
+      "title": "Quick replies (?fan): a chip under your rabbit offers the answer",
+      "url": "https://github.com/gardeninsound/map/pull/132",
+      "merged_at": "2026-12-10T19:34:21Z",
+      "dir": "changes/2026-12-10-pr132-quick-replies-fan-a-chip-under-your-rabb",
+      "ideas": [],
+      "summary": "With `?fan` on the address: when a rabbit close by says something, a lavender chip under your rabbit's feet offers the answer for 5 seconds. Tap it, or press {A}. HI! gets HI!, NICE SCARF gets ♥, LOOK! gets !, OVER HERE! gets HI!. A door, a lemon or a character next to you keeps {A}, and then the chip is tap-only. Two rabbits never get stuck saying HI! back and forth, because you get no chip for an answer to what you just said.\n\nWithout `?fan` nothing changes. Nothing new goes over the relay: an answer is an ordinary emote.\n\n- Which answer goes with which: `REPLIES` in `src/content/emotes.ts` (Mike's to change)\n- When there's an offer: `src/game/quickReply.ts`, with tests. The Visitors plugin keeps it\n- The chip: `src/ui/QuickReply.tsx`\n- Checked with two rabbits in a private room in Chrome: a chip and {A}, a tap, no answer to an answer, it runs out",
+      "story": {
+        "askedVsMade": "Jim asked for quick replies after the SAY fan. Made the chip, {A} or a tap, and a table of answers Mike can change",
+        "mike": null,
+        "note": "Behind ?fan with the fan. Showing who's talking is next."
+      },
+      "authors": [
+        "Jim"
+      ],
+      "files": 8,
+      "additions": 228,
+      "deletions": 2,
+      "areas": [
+        "characters & map life",
+        "ui",
+        "words & content"
+      ],
+      "tags": [
+        "character",
+        "words",
+        "ui",
+        "multiplayer",
+        "behind-the-scenes"
+      ],
+      "shots": [
+        {
+          "query": "at=47.5612,-122.3868",
+          "lat": 47.5612,
+          "lon": -122.3868,
+          "label": "the Junction, where everyone starts",
+          "before": "changes/2026-12-10-pr132-quick-replies-fan-a-chip-under-your-rabb/before-1.webp",
+          "after": "changes/2026-12-10-pr132-quick-replies-fan-a-chip-under-your-rabb/after-1.webp",
+          "moving": "changes/2026-12-10-pr132-quick-replies-fan-a-chip-under-your-rabb/moving-1.webp"
+        }
+      ],
+      "census": {
+        "spots": 15,
+        "plugins": 26,
+        "scenes": 13,
+        "content_files": 35,
+        "arcade_cabinets_ready": 4,
+        "source_lines": 33591,
+        "commits": 152
       }
     }
   ],
