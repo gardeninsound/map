@@ -1,4 +1,3 @@
 public/art/snuggle/snuggle.mp4
-public/duck-scroller/duck_walk.webp
 src/city/world/worldData.json
 data/source/seal-swim-spritesheet.png

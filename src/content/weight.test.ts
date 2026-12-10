@@ -12,9 +12,8 @@ const IMAGE_KB = 300;
 
 /** Images allowed over IMAGE_KB, and why. Shrink one and take it off; never add one without a reason. */
 const ALLOWED: Record<string, string> = {
-  'public/duck-scroller/duck_walk.webp': "Duck Scroller's kit (loads only inside its cabinet); its sheets get a phone pass of their own",
-  'public/duck-scroller/person_sheep.webp': "Duck Scroller's kit (loads only inside its cabinet)",
-  'public/duck-scroller/pineapple.webp': "Duck Scroller's kit (loads only inside its cabinet)",
+  'public/duck-scroller/duck_walk.webp': "Duck Scroller's walk cycle, 37 painted frames (lossy WebP; loads only inside its cabinet, and a phone draws the duck bigger than its frames already)",
+  'public/duck-scroller/pineapple.webp': "Duck Scroller's pineapple, 61 painted frames (lossy WebP; loads only inside its cabinet)",
 };
 
 const tracked = execFileSync('git', ['ls-files', 'public'], { encoding: 'utf8' }).split('\n').filter((f) => IMAGE.test(f));
