@@ -1,15 +1,28 @@
 /**
  * Switches, from the site's side (the rules: relay/src/switches.ts). Mike and Jim set them on /admin/
- * beside the notice board; the site reads them with the board (src/net/board.ts) and each feature that
- * has a switch asks `decide()`. No switch: the feature's own code decides. `?on=key` / `?off=key` beat both.
+ * beside the notice board; the site reads them with the board (src/net/board.ts, again every few minutes).
+ * No switch: the feature's own code decides. `?on=key` / `?off=key` beat both.
  *
- * KNOWN_SWITCHES is what /admin/ offers: every hunt, so far. A new feature with a switch adds itself here.
+ * A new feature with a switch, in two steps:
+ * 1. add its entry to KNOWN_SWITCHES below (what /admin/ offers);
+ * 2. its plugin is `Switched`: `setSwitches(switches)` asks `decide(key, itsDefault, switches, now(), location.search)`.
+ *    App hands every plugin the switches when they arrive and once a minute after (applySwitches,
+ *    src/game/plugins/index.ts), so it also notices its dates passing. Nothing to add to App.tsx.
+ * The hunt plugin is the worked example (src/game/plugins/hunt.ts).
  */
 import { HUNTS, type Hunt } from '../content/hunts';
 import { urlSwitches, type Switch } from '../../relay/src/switches';
 
 export type { Switch } from '../../relay/src/switches';
-export { decide, switchOn } from '../../relay/src/switches';
+export { decide, switchOn, whenMs, within } from '../../relay/src/switches';
+
+/** a plugin with switches (step 2 above) */
+export interface Switched {
+  /** the switches as they are now: decide again (the time may have moved on too); true when something the page shows changed */
+  setSwitches(switches: Switch[]): boolean;
+}
+
+export const isSwitched = (p: unknown): p is Switched => typeof (p as Partial<Switched> | null)?.setSwitches === 'function';
 
 export type KnownSwitch = {
   key: string;
@@ -29,6 +42,7 @@ function huntDefault(h: Hunt): string {
   return `on${h.starts ? ` from ${day(h.starts)}` : ''}${h.ends ? ` until ${day(h.ends)}` : ''}`;
 }
 
+/** what /admin/ offers: every hunt so far; a new feature's switch is a line here */
 export const KNOWN_SWITCHES: KnownSwitch[] = HUNTS.map((h) => ({ key: huntKey(h), label: `${h.title} (treasure hunt)`, byDefault: huntDefault(h) }));
 
 /**

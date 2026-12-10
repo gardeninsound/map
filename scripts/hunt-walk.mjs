@@ -1,6 +1,6 @@
 /**
  * npm run hunt:walk [-- <hunt id>] — with `npm run dev` up (set MAP_URL if Vite isn't on 5173): plays the hunt that
- * `?hunt` shows from start to finish in Chrome, the way a visitor would: stands at each glint, checks the card
+ * `?hunt=<id>` shows (no id: the first hunt) from start to finish in Chrome, the way a visitor would: stands at each glint, checks the card
  * says "Something glints here", presses {A}, reads every line, and checks the pocket counts up. Prints each find
  * with the gap to the last one and anything else within reach that could win {A} instead, then the burrow.
  * Shots of each glint: screenshots/hunt-walk/. Exits non-zero if a find can't be found or the page errors.
@@ -12,6 +12,7 @@ import { homedir } from 'node:os';
 const { chromium } = await import(`${homedir()}/code/games/arcade/node_modules/playwright-core/index.mjs`);
 const BASE = process.env.MAP_URL ?? 'http://localhost:5173/';
 const OUT = 'screenshots/hunt-walk';
+const ID = process.argv[2] ?? '';
 mkdirSync(OUT, { recursive: true });
 
 const b = await chromium.launch({ channel: 'chrome' });
@@ -25,7 +26,7 @@ const fail = (why) => {
   console.log(`  ✗ ${why}`);
 };
 
-await p.goto(`${BASE}?solo&hunt&time=2026-12-09T12:00&seed=1&at=47.5612,-122.3870`);
+await p.goto(`${BASE}?solo&hunt${ID ? `=${encodeURIComponent(ID)}` : ''}&time=2026-12-09T12:00&seed=1&at=47.5612,-122.3870`);
 await p.evaluate(() => localStorage.removeItem('bearisland-pocket'));
 await p.reload();
 await p.locator('.corner-pocket').waitFor({ timeout: 15_000 });

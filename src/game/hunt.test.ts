@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { HUNTS, endsWords, type Hunt } from '../content/hunts';
-import { APART, CLEAR, HUNT_FINDS, around, clearSpot, daysLeft, foundLines, huntOn, progress } from './hunt';
+import { APART, CLEAR, HUNT_FINDS, around, clashes, clearSpot, daysLeft, foundLines, huntOn, huntOut, progress } from './hunt';
+import { lunaRides } from '../content/lunaPark';
 import { mergePockets, readPocket, thingId } from './pocket';
 import landmarks from '../city/world/landmarksData.json';
 import { locations } from '../content/locations';
@@ -28,6 +29,43 @@ describe('a hunt', () => {
     expect(huntOn([{ ...hunt, starts: '2026-12-11' }], t)).toBeNull();
     expect(huntOn([{ ...hunt, ends: '2026-12-09' }], t)).toBeNull();
     expect(huntOn([{ ...hunt, ready: false }], t, '?hunt')).toMatchObject({ id: 'h' });
+  });
+
+  it('?hunt=<id> shows that hunt, even while another is on', () => {
+    const t = Date.parse('2026-12-10T00:00:00Z');
+    const next = { ...hunt, id: 'tree', ready: false };
+    expect(huntOn([hunt, next], t)?.id).toBe('h');
+    expect(huntOn([hunt, next], t, '?hunt=tree')?.id).toBe('tree');
+    expect(huntOn([hunt, next], t, '?hunt=nope')).toBeNull();
+  });
+
+  it('a bare date starts at midnight in Seattle, not UTC (winter and summer)', () => {
+    const jan = { ...hunt, starts: '2027-01-10' };
+    expect(huntOn([jan], Date.parse('2027-01-09T23:59:00-08:00'))).toBeNull();
+    expect(huntOn([jan], Date.parse('2027-01-10T00:00:00-08:00'))?.id).toBe('h');
+    const jul = { ...hunt, ends: '2027-07-10' };
+    expect(huntOn([jul], Date.parse('2027-07-09T23:59:00-07:00'))?.id).toBe('h');
+    expect(huntOn([jul], Date.parse('2027-07-10T00:00:00-07:00'))).toBeNull();
+  });
+
+  it('has been out once ready and started, over or not', () => {
+    const t = Date.parse('2027-03-01T00:00:00Z');
+    expect(huntOut({ ...hunt, starts: '2027-01-10', ends: '2027-02-01' }, t)).toBe(true);
+    expect(huntOut({ ...hunt, starts: '2027-04-01' }, t)).toBe(false);
+    expect(huntOut({ ...hunt, ready: false }, t)).toBe(false);
+  });
+
+  it('finds hunts whose dates overlap, ignoring ones that are over or not ready', () => {
+    const t = Date.parse('2027-01-01T00:00:00Z');
+    const a = { ...hunt, id: 'a', starts: '2027-01-10', ends: '2027-02-01' };
+    const b = { ...hunt, id: 'b', starts: '2027-01-20', ends: '2027-03-01' };
+    const c = { ...hunt, id: 'c', starts: '2027-02-01', ends: '2027-03-01' }; // starts the moment a ends
+    const open = { ...hunt, id: 'open' }; // no dates: always on
+    expect(clashes([a, c], t)).toEqual([]);
+    expect(clashes([a, b], t).map(([x, y]) => x.id + y.id)).toEqual(['ab']);
+    expect(clashes([a, { ...b, ready: false }], t)).toEqual([]);
+    expect(clashes([{ ...a, ends: '2026-12-01', starts: undefined }, open], t)).toEqual([]);
+    expect(clashes([a, open], t).length).toBe(1);
   });
 
   it('counts the days left once it has an end date', () => {
@@ -64,6 +102,19 @@ describe('a hunt', () => {
       for (const f of h.finds) expect(TOKENS).toHaveProperty(f.token);
       expect(TOKENS).toHaveProperty(h.badge);
     }
+  });
+
+  it('every place a find sits beside or at is on the island (a missing one would stall the hunt with no glint)', () => {
+    const ids: Record<string, string[]> = { place: locations.map((l) => l.id), luna: lunaRides.map((r) => r.id) };
+    for (const h of HUNTS)
+      for (const f of h.finds) {
+        if ('landmark' in f.place) expect(landmarks.map((l) => l.id), `${h.id}:${f.id}`).toContain(f.place.landmark);
+        if ('beside' in f.place) {
+          const [kind, id] = f.place.beside.split(':');
+          expect(ids[kind!], `${h.id}:${f.id}: add the ids for "${kind}:" targets to this test`).toBeDefined();
+          expect(ids[kind!], `${h.id}:${f.id}`).toContain(id);
+        }
+      }
   });
 
   it('every hunt has the same number of finds, so the pocket always fills its two rows', () => {

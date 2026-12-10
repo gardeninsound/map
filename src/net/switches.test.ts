@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { HUNTS, type Hunt } from '../content/hunts';
 import { huntOn } from '../game/hunt';
+import { shelf } from '../game/burrow';
 import { huntsWithSwitches, KNOWN_SWITCHES } from './switches';
 
 const hunt: Hunt = { ...HUNTS[0]!, id: 'spine', ready: false, starts: undefined, ends: undefined };
@@ -18,6 +19,13 @@ describe('switches and hunts', () => {
     expect(on).toMatchObject({ id: 'spine', ends: '2027-02-01T00:00:00Z' });
     expect(huntOn(huntsWithSwitches([hunt], sw(true, '2027-01-20T00:00:00Z')), t)).toBeNull();
     expect(huntOn(huntsWithSwitches([{ ...hunt, ready: true }], sw(false)), t)).toBeNull();
+  });
+
+  it('a hunt launched by its switch shows as missed on the burrow shelf once it is over', () => {
+    const over = Date.parse('2027-03-01T00:00:00Z');
+    const hunts = huntsWithSwitches([hunt], sw(true, '2027-01-10T00:00:00Z', '2027-02-01T00:00:00Z'));
+    expect(shelf(hunts, {}, over, null).map((b) => b.state)).toEqual(['missed']);
+    expect(shelf([hunt], {}, over, null)).toEqual([]); // as written it was never out
   });
 
   it('?on= and ?off= beat the switch', () => {

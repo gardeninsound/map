@@ -26,15 +26,15 @@ export function boardUrl(search: string): string {
 /** read it on this page? Always, except in a scripted browser with no `?board=` */
 export const boardHere = (search: string, scripted: boolean) => new URLSearchParams(search).has('board') || !scripted;
 
-/** the notices and the switches (src/net/switches.ts), or none if the board can't be reached (it never gets in the way) */
-export async function loadBoard(url: string): Promise<{ notices: Notice[]; switches: Switch[] }> {
+/** the notices and the switches (src/net/switches.ts), or null if the board can't be reached (it never gets in the way) */
+export async function loadBoard(url: string): Promise<{ notices: Notice[]; switches: Switch[] } | null> {
   try {
     const r = await fetch(url, { signal: AbortSignal.timeout(6000) });
-    if (!r.ok) return { notices: [], switches: [] };
+    if (!r.ok) return null;
     const body = (await r.json()) as { notices?: Notice[]; switches?: Switch[] };
     return { notices: Array.isArray(body.notices) ? body.notices : [], switches: Array.isArray(body.switches) ? body.switches : [] };
   } catch {
-    return { notices: [], switches: [] };
+    return null;
   }
 }
 

@@ -10,7 +10,7 @@
  * ../bearisland-manual/docs/research/06-mike-in-the-press.md.
  *
  * DRAFTS, Mike's to rewrite: the things, the places, every word. A hunt goes live with `ready: true`
- * (and optional dates); until then only `?hunt` shows it (dev and previews).
+ * (and optional dates), or with its switch on /admin/; until then only `?hunt=<id>` shows it (dev and previews).
  */
 import type { TokenKey } from '../game/tokens';
 
@@ -39,9 +39,13 @@ export type HuntFind = {
 export type Hunt = {
   id: string;
   title: string;
-  /** shown by `?hunt` only until true */
+  /** shown by `?hunt=<id>` only until true (or its switch is on) */
   ready: boolean;
-  /** ISO dates it runs between (both optional); outside them nothing can be found, but the pocket keeps what was */
+  /**
+   * When it runs (both optional): an ISO time, or a bare date ("2027-01-10") for midnight in Seattle. Outside
+   * them nothing can be found, but the pocket keeps what was. Easier: leave these out and set the dates with
+   * the hunt's switch on /admin/, no deploy needed.
+   */
   starts?: string;
   ends?: string;
   /** the first hint, before anything is found (the pocket shows it, so does a notice on the board) */

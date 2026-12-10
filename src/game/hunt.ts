@@ -6,6 +6,7 @@
  */
 import type { Hunt, HuntFind } from '../content/hunts';
 import { thingId, type Pocket } from './pocket';
+import { whenMs, within } from '../../relay/src/switches';
 
 /** how many finds every hunt has (with the medal: ten, the pocket's two rows of five) */
 export const HUNT_FINDS = 9;
@@ -36,16 +37,38 @@ export function clearSpot<P extends Pt>(candidates: P[], avoid: Pt[], finds: Pt[
   return candidates.find((c) => avoid.every((a) => far(c, a, CLEAR)) && finds.every((f) => far(c, f, APART))) ?? candidates[0] ?? null;
 }
 
-/** the hunt that's on now: a ready one within its dates, or with `?hunt` (dev, previews) the first one, ready or not */
+/**
+ * The hunt that's on now: the first ready one within its dates (pass the hunts with their switches applied,
+ * huntsWithSwitches in src/net/switches.ts). `?hunt=<id>` (dev, previews) shows that one, ready or not;
+ * a bare `?hunt` the first.
+ */
 export function huntOn(hunts: Hunt[], now: number, search = ''): Hunt | null {
-  if (new URLSearchParams(search).has('hunt')) return hunts[0] ?? null;
-  return hunts.find((h) => h.ready && (!h.starts || Date.parse(h.starts) <= now) && (!h.ends || now < Date.parse(h.ends))) ?? null;
+  const q = new URLSearchParams(search);
+  if (q.has('hunt')) {
+    const id = q.get('hunt');
+    return (id ? hunts.find((h) => h.id === id) : hunts[0]) ?? null;
+  }
+  return hunts.find((h) => h.ready && within(h.starts, h.ends, now)) ?? null;
+}
+
+/** has this hunt been out (ready, and started)? Over or not: the burrow shows a missed one */
+export const huntOut = (h: Hunt, now: number) => h.ready && within(h.starts, null, now);
+
+/**
+ * Hunts whose dates overlap, on now or still to come, in pairs. Only one shows at a time (the first in the
+ * list), so /admin/ warns about these.
+ */
+export function clashes(hunts: Hunt[], now: number): [Hunt, Hunt][] {
+  const live = hunts.filter((h) => h.ready && (!h.ends || whenMs(h.ends) > now));
+  const from = (h: Hunt) => (h.starts ? whenMs(h.starts) : -Infinity);
+  const to = (h: Hunt) => (h.ends ? whenMs(h.ends) : Infinity);
+  return live.flatMap((a, i) => live.slice(i + 1).filter((b) => from(a) < to(b) && from(b) < to(a)).map((b): [Hunt, Hunt] => [a, b]));
 }
 
 /** whole days until the hunt ends (1 on its last day), or null when it has no end date */
 export function daysLeft(hunt: Hunt, now: number): number | null {
   if (!hunt.ends) return null;
-  return Math.max(0, Math.ceil((Date.parse(hunt.ends) - now) / 86_400_000));
+  return Math.max(0, Math.ceil((whenMs(hunt.ends) - now) / 86_400_000));
 }
 
 export type Progress = { found: HuntFind[]; next: HuntFind | null; done: boolean; hint: string };
