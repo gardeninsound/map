@@ -156,6 +156,7 @@ export default function App() {
     if (live) {
       live.onChange = () => setRabbitTick((n) => n + 1);
       live.replies = params.has('fan');
+      live.talkNames = params.has('fan');
       live.onReply = setReply;
     }
     const plugins = pluginList(isle);

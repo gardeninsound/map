@@ -12,6 +12,8 @@ import {
   decodeEmote,
   easeVisitor,
   EMOTE_TIME,
+  TALK_NAME_TIME,
+  tagAlpha,
   encode,
   MY_SCARF,
   newVisitor,
@@ -32,8 +34,6 @@ import { store, storedFlag } from '../../city/stored';
 
 const ROOM = 'island';
 const HIDE_KEY = 'bearisland-hide-rabbits';
-/** Name tags show on rabbits within this many tiles of yours. */
-const NAME_RANGE = 3.5;
 /** After you emote, nearby rabbits drop their '…' (and {A}) for this long (s); keys 1–9 still work. */
 const TALK_QUIET = 6;
 /** The '…' over you for another player is lavender (the minimap's other-rabbits purple, lightened); neighbors' stays white. */
@@ -92,6 +92,10 @@ export class Visitors implements CityPlugin, Actor {
   /** called when the offered answer comes or goes (App draws the chip) */
   onReply: ((offer: ReplyOffer | null) => void) | null = null;
   private offer: ReplyOffer | null = null;
+  /** who's talking (`?fan`): a rabbit's name tag shows for a while after it says something, near or not */
+  talkNames = false;
+  /** when each rabbit last said something (clock time) */
+  private spoke = new Map<string, number>();
   private lastSaid: { emote: number; at: number } | null = null;
   private icons = { heart: gridToCanvas(HEART, { '#': '#e84a5f' }), note: gridToCanvas(NOTE, { '#': INK }) };
   private state: Presence = 'here';
@@ -263,6 +267,7 @@ export class Visitors implements CityPlugin, Actor {
     if (!limit) this.shown.set(from, (limit = showLimit()));
     if (!limit.take(this.clock)) return;
     this.said.set(from, { emote, until: this.clock + EMOTE_TIME });
+    this.spoke.set(from, this.clock);
     const g = this.game;
     if (this.replies && !this._hidden && g) {
       const dist = Math.hypot(v.shown.x - g.player.pos.x, v.shown.y - g.player.pos.y);
@@ -350,6 +355,7 @@ export class Visitors implements CityPlugin, Actor {
     if (this.offer && (this.clock >= this.offer.until || !this.visitors.has(this.offer.from))) this.setOffer(null);
     for (const v of this.visitors.values()) easeVisitor(v, dt);
     for (const [id, s] of this.said) if (s.until <= this.clock) this.said.delete(id);
+    for (const [id, at] of this.spoke) if (this.clock - at > TALK_NAME_TIME) this.spoke.delete(id);
     if (!this.room) return;
     this.sinceSend += dt;
     const me = this.mine();
@@ -385,7 +391,7 @@ export class Visitors implements CityPlugin, Actor {
       talking.push({ x: s.x, y: s.y - 18, emote: mine.emote, left: mine.until - this.clock });
     }
     /** name tags of the rabbits near yours, drawn on top so buildings never hide them */
-    const tags: { x: number; y: number; id: string; away: boolean }[] = [];
+    const tags: { x: number; y: number; id: string; alpha: number }[] = [];
     const me = game.player.pos;
     for (const v of this._hidden ? [] : this.visitors.values()) {
       const s = d.toScreen(v.shown);
@@ -393,9 +399,10 @@ export class Visitors implements CityPlugin, Actor {
       const frames = this.spriteFor(v.id, v.target.riding, v.target.look)[v.target.facing];
       const frame = v.walkT ? Math.floor(v.walkT * 8) % 2 : 0;
       const said = this.said.get(v.id);
-      const near = Math.hypot(v.shown.x - me.x, v.shown.y - me.y) < NAME_RANGE;
+      const spoke = this.spoke.get(v.id);
+      const tag = tagAlpha(Math.hypot(v.shown.x - me.x, v.shown.y - me.y), spoke === undefined ? null : this.clock - spoke, this.talkNames);
       if (said) talking.push({ x: s.x, y: s.y - 18, emote: said.emote, left: said.until - this.clock });
-      if (near) tags.push({ x: s.x, y: s.y, id: v.id, away: v.target.away });
+      if (tag > 0) tags.push({ x: s.x, y: s.y, id: v.id, alpha: tag * (v.target.away ? 0.6 : 1) });
       d.push({
         y: v.shown.y,
         draw: () => {
@@ -413,7 +420,7 @@ export class Visitors implements CityPlugin, Actor {
     d.push({
       y: Infinity,
       draw: () => {
-        for (const t of tags) this.nameTag(ctx, t.x, t.y, rabbitName(t.id), scarfFor(t.id), t.away);
+        for (const t of tags) this.nameTag(ctx, t.x, t.y, rabbitName(t.id), scarfFor(t.id), t.alpha);
         if (!talking.length) return;
         const sizes = talking.map((t) => this.bubbleSize(t.emote));
         // the city's own '!' bubble over your rabbit (something to talk to) stays put
@@ -463,14 +470,14 @@ export class Visitors implements CityPlugin, Actor {
    * A rabbit's name on a small dark tag under its feet, with a swatch of its scarf: a
    * player tag, not a place on the map (those are big coloured letters, no box).
    */
-  private nameTag(ctx: CanvasRenderingContext2D, x: number, feet: number, name: string, color: string, away: boolean) {
+  private nameTag(ctx: CanvasRenderingContext2D, x: number, feet: number, name: string, color: string, alpha: number) {
     const tw = tinyWidth(name);
     const w = 2 + 2 + 2 + tw + 2; // pad, swatch, gap, text, pad
     const h = TINY_H + 4;
     const l = Math.round(x - w / 2);
     const top = Math.round(feet + 4);
     ctx.save();
-    if (away) ctx.globalAlpha = 0.6;
+    ctx.globalAlpha = alpha;
     ctx.fillStyle = INK;
     ctx.fillRect(l + 1, top, w - 2, h); // corners nipped off
     ctx.fillRect(l, top + 1, w, h - 2);
