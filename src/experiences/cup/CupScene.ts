@@ -5,7 +5,8 @@ import { CupPainter, TEX_H, TEX_W } from './cupTexture';
 
 
 // The mug, in metres-ish. It hangs open-end-down from an L-shaped pole, tilted, like the real one.
-const CUP = { rTop: 1.45, rBottom: 1.62, h: 3.3, y: 6.4 };
+/** right way up: the rim on top, a little wider than the base (Mike's photos) */
+const CUP = { rTop: 1.62, rBottom: 1.45, h: 3.3, y: 6.4 };
 const BRUSH_M = 0.3;
 
 const flat = (color: string, extra: THREE.MeshLambertMaterialParameters = {}) =>
@@ -161,21 +162,22 @@ export class CupScene extends PixelScene {
     });
     this.shop = shop;
 
-    // The L-shaped pole the mug hangs from.
+    // The pole beside the mug, and the two arms that hold it off its side: one to the wall near the
+    // rim, one under the base, where it's bolted on (Mike's photos, public/art/cup/).
     const white = flat('#f6f6f8');
-    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.2, 9.2, 10), white);
-    pole.position.set(-3.1, 4.6, 0);
+    const poleH = CUP.y + CUP.h / 2 + 0.6;
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.2, poleH, 10), white);
+    pole.position.set(-3.1, poleH / 2, 0);
     s.add(pole);
-    const arm = new THREE.Mesh(new THREE.BoxGeometry(3.1, 0.28, 0.28), white);
-    arm.position.set(-1.55, 9.0, 0);
-    s.add(arm);
-    const brace = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.18, 0.18), white);
-    brace.position.set(-2.3, 8.1, 0);
-    brace.rotation.z = 0.75;
-    s.add(brace);
-    const drop = new THREE.Mesh(new THREE.BoxGeometry(0.24, 1.0, 0.24), white);
-    drop.position.set(0, 8.55, 0);
-    s.add(drop);
+    const topArm = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.26, 0.26), white);
+    topArm.position.set(-2.25, CUP.y + CUP.h / 2 - 0.45, 0);
+    s.add(topArm);
+    const baseArm = new THREE.Mesh(new THREE.BoxGeometry(3.0, 0.26, 0.26), white);
+    baseArm.position.set(-1.6, CUP.y - CUP.h / 2 - 0.2, 0);
+    s.add(baseArm);
+    const plate = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.1, 0.6), white);
+    plate.position.set(-0.1, CUP.y - CUP.h / 2 - 0.08, 0);
+    s.add(plate);
     const footing = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.5, 0.3, 10), flat('#b9b6c4'));
     footing.position.set(-3.1, 0.15, 0);
     s.add(footing);
@@ -223,17 +225,18 @@ export class CupScene extends PixelScene {
       flat('#f7f3ee', { side: THREE.BackSide }),
     );
     cup.add(inner);
-    const base = new THREE.Mesh(new THREE.CircleGeometry(CUP.rTop, 40), flat('#efeae4'));
-    base.rotation.x = -Math.PI / 2;
-    base.position.y = CUP.h / 2;
+    // the base underneath (facing down), the floor inside, and the rim round the open top
+    const base = new THREE.Mesh(new THREE.CircleGeometry(CUP.rBottom, 40), flat('#efeae4'));
+    base.rotation.x = Math.PI / 2;
+    base.position.y = -CUP.h / 2;
     cup.add(base);
-    const insideBase = new THREE.Mesh(new THREE.CircleGeometry(CUP.rTop - 0.08, 40), flat('#fbf8f4'));
-    insideBase.rotation.x = Math.PI / 2;
-    insideBase.position.y = CUP.h / 2 - 0.06;
+    const insideBase = new THREE.Mesh(new THREE.CircleGeometry(CUP.rBottom - 0.08, 40), flat('#e6e0d8'));
+    insideBase.rotation.x = -Math.PI / 2;
+    insideBase.position.y = -CUP.h / 2 + 0.06;
     cup.add(insideBase);
-    const rim = new THREE.Mesh(new THREE.TorusGeometry(CUP.rBottom - 0.04, 0.06, 6, 40), flat('#f7f3ee'));
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(CUP.rTop - 0.04, 0.06, 6, 40), flat('#f7f3ee'));
     rim.rotation.x = Math.PI / 2;
-    rim.position.y = -CUP.h / 2;
+    rim.position.y = CUP.h / 2;
     cup.add(rim);
     // Handle: a fat C off the +x side. The arc runs a bit past a half-circle and its centre sits
     // inside the wall, so both ends sink into the body instead of floating beside it.
@@ -243,9 +246,9 @@ export class CupScene extends PixelScene {
     handle.position.set((CUP.rTop + CUP.rBottom) / 2 - 0.2, 0, 0);
     handle.name = 'handle';
     cup.add(handle);
-    // Hung from the arm, tipped toward the street.
+    // Held off the pole's side, leaning a touch: its top toward the handle and the street.
     cup.position.set(0.15, CUP.y, 0);
-    cup.rotation.set(0.22, 0.25, -0.12);
+    cup.rotation.set(0.08, 0.25, -0.1);
     this.scene.add(cup);
     this.handle = handle;
     return body;

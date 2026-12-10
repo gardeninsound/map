@@ -24,8 +24,9 @@ const FOOT = { x: 4, y: 46 };
 const MUG_X = 24;
 
 /**
- * Lulu's big cup, as it stands on California Ave: a white L-shaped pole, the arm reaching
- * out toward the street, and the giant mug hanging open-end-down from it, a little tilted.
+ * Lulu's big cup, as it stands on California Ave: a white pole, and the giant mug held off its
+ * side by two arms, one at the rim and one bolted to the base. Right way up (open end on top),
+ * leaning a touch, its top toward the handle and the street (Mike's photos, public/art/cup/).
  * Painted in its latest coat from src/content/cupVersions.ts (body, dashed frame, hare).
  */
 function drawBigCup(): HTMLCanvasElement {
@@ -37,25 +38,29 @@ function drawBigCup(): HTMLCanvasElement {
   const white = '#f3f0ea';
   const shade = '#c9c4bd';
 
-  // pole and its base plate
-  px(ctx, INK, 2, 3, 4, FOOT.y - 2);
-  px(ctx, white, 3, 4, 2, FOOT.y - 3);
-  px(ctx, shade, 4, 6, 1, FOOT.y - 5);
-  px(ctx, INK, 0, FOOT.y - 1, 8, 3);
-  px(ctx, '#9a948e', 1, FOOT.y, 6, 1);
-  // the arm, then the short hanger
-  px(ctx, INK, 2, 2, MUG_X, 4);
-  px(ctx, white, 3, 3, MUG_X - 2, 2);
-  px(ctx, shade, 5, 4, MUG_X - 4, 1);
-  px(ctx, INK, MUG_X - 1, 5, 3, 6);
-  px(ctx, white, MUG_X, 5, 1, 5);
-
-  // the mug, open end down: narrower at its (closed) top, widening to the rim, leaning a touch
   const top = 11;
   const bottom = 28;
-  const lean = (y: number) => Math.round((y - top) * 0.1);
+  /** leaning a touch: the top a pixel or two toward the handle (east, the street) */
+  const lean = (y: number) => Math.round((bottom - y) * 0.1);
+
+  // pole and its base plate
+  px(ctx, INK, 2, top - 3, 4, FOOT.y - top + 4);
+  px(ctx, white, 3, top - 2, 2, FOOT.y - top + 2);
+  px(ctx, shade, 4, top, 1, FOOT.y - top - 1);
+  px(ctx, INK, 0, FOOT.y - 1, 8, 3);
+  px(ctx, '#9a948e', 1, FOOT.y, 6, 1);
+  // two arms off its side: one to the mug's wall near the rim, one bolted under the base
+  for (const [y, reach] of [
+    [top + 2, MUG_X - 8 + lean(top + 2)],
+    [bottom + 1, MUG_X - 4 + lean(bottom)],
+  ] as const) {
+    px(ctx, INK, 5, y - 1, reach - 4, 3);
+    px(ctx, white, 5, y, reach - 5, 1);
+  }
+
+  // the mug, right way up: the rim on top, a little wider than the base, leaning a touch
   for (let y = top; y <= bottom; y++) {
-    const half = Math.round(6 + ((y - top) / (bottom - top)) * 2);
+    const half = Math.round(8 - ((y - top) / (bottom - top)) * 1.5);
     const x0 = MUG_X - half + lean(y);
     px(ctx, INK, x0 - 1, y, half * 2 + 2, 1);
     if (y === top || y === bottom) continue;
@@ -63,17 +68,20 @@ function drawBigCup(): HTMLCanvasElement {
     px(ctx, 'rgba(255,255,255,0.35)', x0 + 1, y, 1, 1);
     px(ctx, 'rgba(0,0,0,0.12)', x0 + half * 2 - 2, y, 2, 1);
   }
-  px(ctx, INK, MUG_X - 7 + lean(top), top - 1, 14, 1);
-  // the rim and a glimpse of the dark inside
-  const rx = MUG_X - 8 + lean(bottom);
-  px(ctx, white, rx, bottom - 1, 16, 1);
-  px(ctx, INK, rx + 2, bottom + 1, 12, 1);
+  // the base, a shade darker underneath
+  px(ctx, INK, MUG_X - 6 + lean(bottom), bottom + 1, 13, 1);
+  px(ctx, shade, MUG_X - 5 + lean(bottom), bottom - 1, 11, 1);
+  // the rim, and a glimpse of the dark inside
+  const rx = MUG_X - 8 + lean(top);
+  px(ctx, INK, rx, top - 1, 16, 1);
+  px(ctx, white, rx, top + 1, 16, 1);
+  px(ctx, '#3a3346', rx + 2, top, 12, 1);
 
-  // the handle, on the street side
-  const hx = MUG_X + 7 + lean(19);
-  px(ctx, INK, hx, 15, 5, 9);
-  px(ctx, coat.body, hx + 1, 16, 3, 7);
-  px(ctx, INK, hx, 17, 2, 5);
+  // the handle, on the street side, from just under the rim
+  const hx = MUG_X + 7 + lean(18);
+  px(ctx, INK, hx, 13, 5, 10);
+  px(ctx, coat.body, hx + 1, 14, 3, 8);
+  px(ctx, INK, hx, 15, 2, 6);
 
   // the dashed frame and the hare inside it
   const fx = MUG_X - 5 + lean(19);
