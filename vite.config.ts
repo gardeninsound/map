@@ -8,13 +8,14 @@ export default defineConfig({
   // set base: '/map/' — every asset URL goes through import.meta.env.BASE_URL.
   base: '/',
   plugins: [react()],
-  // three pages: the map, /story/ (the story log, src/story/) and /admin/ (src/admin/); neither linked from the map
+  // four pages: the map, /story/ (the story log, src/story/), /admin/ (src/admin/) and /admin/design/ (src/admin/design/); none linked from the map
   build: {
     rolldownOptions: {
       input: {
         main: resolve(import.meta.dirname, 'index.html'),
         story: resolve(import.meta.dirname, 'story/index.html'),
         admin: resolve(import.meta.dirname, 'admin/index.html'),
+        design: resolve(import.meta.dirname, 'admin/design/index.html'),
       },
     },
   },
