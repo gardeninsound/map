@@ -4,8 +4,9 @@
  * BOX_OUT.face with a perspective warp, so every version stands in the same place.
  * Reads the processed stills in public/art/fauntleroy-power-box/ (run `npm run images` first),
  * writes public/power-box/<id>.avif (commit those). Needs ImageMagick (`magick`).
- * Then the map's sheet of tiny faces (MAP_FACE): each frame's box face shrunk to a few pixels and cut to a
- * dozen colours so it reads as pixel art, side by side → public/power-box/map-faces.png.
+ * Then the map's sheet of tiny faces (MAP_FACE): each frame's box face softened, shrunk to a few pixels and cut
+ * to 3 colours (its main colour and one or two bold shapes, so it reads at that size), side by side →
+ * public/power-box/map-faces.png.
  * --check also writes screenshots/power-box/sheet.jpg: every frame side by side, to spot a corner that's off.
  */
 import { execFileSync } from 'node:child_process';
@@ -47,7 +48,7 @@ for (const f of boxFrames) {
 const frames = boxFrames.map((f) => `public/${boxFramePath(f.id)}`);
 if (frames.every(existsSync)) {
   execFileSync('magick', [
-    ...frames.flatMap((f) => ['(', f, '-crop', `${w}x${h}+${x}+${y}`, '+repage', '-modulate', '100,150', '-filter', 'Box', '-resize', `${MAP_FACE.w}x${MAP_FACE.h}!`, '+dither', '-colors', '12', ')']),
+    ...frames.flatMap((f) => ['(', f, '-crop', `${w}x${h}+${x}+${y}`, '+repage', '-blur', '0x8', '-modulate', '105,180', '-filter', 'Box', '-resize', `${MAP_FACE.w}x${MAP_FACE.h}!`, '+dither', '-colors', '3', ')']),
     '+append', '-strip', `PNG8:public/${MAP_FACE.sheet}`,
   ]);
   console.log(`${frames.length} faces → public/${MAP_FACE.sheet}`);
