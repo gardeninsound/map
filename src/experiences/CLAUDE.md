@@ -21,6 +21,8 @@ One scene per spot, lazy-loaded via `registry.ts`, wrapped in
   `src/game/CLAUDE.md`).
 - `luna/FigureEight.tsx` — the ride from Luna Park's Figure Eight sign (the park itself:
   `src/game/CLAUDE.md`).
+- `luna/LunaRide.tsx` — the screen both rides share: title bar with LEAVE, the hint, and at the end ride again ({A}, or a RIDE
+  AGAIN button on touch); words in `lunaRideWords` (`src/content/lunaPark.ts`). Both scenes set `portraitFov` so a phone held upright still sees the sides.
 - `luna/GiantWhirl.tsx` — riding the Giant Whirl (idea box #41): its sign offers a whirl (App's `ride` overlay, `ride: 'whirl'`);
   a first-person circle swing at dusk (`GiantWhirlScene.ts`), spin-up / swing-out / wind-down pure + tested in `luna/whirl.ts`.
 - `viewfinder/Viewfinder.tsx` — through the Duwamish Head viewfinder (App's `view` overlay, `?open=view:downtown`): downtown across
@@ -30,7 +32,7 @@ One scene per spot, lazy-loaded via `registry.ts`, wrapped in
 
 **A new three.js scene** extends `PixelScene` (`src/experiences/pixelScene.ts`): it makes the renderer (1/3 size and scaled up
 for the pixel look, or `smooth`), fits it on resize, runs the loop (`frame(dt, time)`; the base renders), tracks drags
-(`this.drag({ onDrag, onEnd })`), keeps listeners (`this.listen`) and frees everything on `dispose()` (`teardown()` for extras).
+(`this.drag({ onDrag, onEnd })`), widens the view on a phone held upright if asked (`portraitFov`, `fitFov`, tested), keeps listeners (`this.listen`) and frees everything on `dispose()` (`teardown()` for extras).
 Every scene uses it (arcade, Duck on the Moon, cup, park, both rides); the rides' drag-to-glance is `Glance`.
 
 ## Duck Arcade (`arcade/`)

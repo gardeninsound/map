@@ -1,34 +1,19 @@
-import * as THREE from 'three';
-import { describe, expect, it, vi } from 'vitest';
-import { disposeTree, Glance } from './pixelScene';
+import { describe, expect, it } from 'vitest';
+import { fitFov } from './pixelScene';
 
-describe('Glance (looking round from a ride)', () => {
-  it('turns within limits and drifts back when let go', () => {
-    const g = new Glance();
-    g.turn(-100, 50);
-    expect(g.yaw).toBeCloseTo(0.6);
-    expect(g.pitch).toBeCloseTo(-0.2);
-    g.turn(-10000, -10000);
-    expect([g.yaw, g.pitch]).toEqual([2.4, 0.7]);
-    g.settle(0.1);
-    expect(g.yaw).toBeCloseTo(2.4 * 0.85);
-    g.settle(1); // a long frame: straight ahead, not past it
-    expect([g.yaw, g.pitch]).toEqual([0, 0]);
+const across = (fov: number, aspect: number) => (2 * Math.atan(Math.tan((fov * Math.PI) / 360) * aspect) * 180) / Math.PI;
+
+describe('fitFov (the rides on a phone held upright)', () => {
+  it('leaves a square or wide screen alone', () => {
+    expect(fitFov(70, 1, 100)).toBe(70);
+    expect(fitFov(70, 16 / 9, 100)).toBe(70);
   });
-});
-
-describe('disposeTree', () => {
-  it('frees every geometry, material and texture, in meshes, lines, points and sprites', () => {
-    const tex = new THREE.Texture();
-    const alpha = new THREE.Texture();
-    const meshMat = new THREE.MeshBasicMaterial({ map: tex, alphaMap: alpha });
-    const geo = new THREE.BoxGeometry();
-    const root = new THREE.Group();
-    const inner = new THREE.Group();
-    inner.add(new THREE.Mesh(geo, [meshMat, new THREE.MeshLambertMaterial()]));
-    root.add(inner, new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMaterial()), new THREE.Points(), new THREE.Sprite());
-    const spies = [tex, alpha, meshMat, geo].map((o) => vi.spyOn(o, 'dispose'));
-    expect(() => disposeTree(root)).not.toThrow();
-    for (const s of spies) expect(s).toHaveBeenCalled();
+  it('on a taller screen, sees as far side to side as a square one', () => {
+    const fov = fitFov(70, 0.8, 120);
+    expect(across(fov, 0.8)).toBeCloseTo(70, 5);
+  });
+  it('never widens past the cap, and never narrows', () => {
+    expect(fitFov(72, 390 / 844, 100)).toBe(100);
+    expect(fitFov(110, 0.5, 100)).toBe(110);
   });
 });

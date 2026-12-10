@@ -193,6 +193,13 @@ export const lunaWagon: LunaSign & { route: { x: number; y: number }[] } = {
 /** The Figure Eight's sign offers the ride. */
 export const lunaRideInvite = { yes: 'Ride it', no: 'Not today' };
 
+/** Shown on both rides: the hint while riding, and the button at the end on a touch screen. */
+export const lunaRideWords = {
+  drag: 'drag to look around',
+  watch: 'watching from the boardwalk',
+  rideAgain: 'RIDE AGAIN',
+};
+
 /** Shown riding the Giant Whirl (idea box #41). */
 export const whirlScript = {
   title: 'THE GIANT WHIRL',

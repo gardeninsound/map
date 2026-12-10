@@ -35,7 +35,7 @@ export class GiantWhirlScene extends PixelScene {
     private events: WhirlEvents,
     private watch: boolean,
   ) {
-    super(host, new THREE.PerspectiveCamera(72, 1, 0.1, 6000));
+    super(host, new THREE.PerspectiveCamera(72, 1, 0.1, 6000), { portraitFov: 100 });
     this.buildWorld();
     this.buildWhirl();
     if (watch) {

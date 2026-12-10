@@ -72,7 +72,7 @@ export class FigureEightScene extends PixelScene {
     private events: FigureEightEvents,
     private watch: boolean,
   ) {
-    super(host, new THREE.PerspectiveCamera(70, 1, 0.1, 6000));
+    super(host, new THREE.PerspectiveCamera(70, 1, 0.1, 6000), { portraitFov: 100 });
 
     const pts = Array.from({ length: 160 }, (_, i) => trackPoint(i / 160));
     this.curve = new THREE.CatmullRomCurve3(pts, true, 'centripetal');
