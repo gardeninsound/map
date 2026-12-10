@@ -58,6 +58,7 @@ function Corner({ visitors, touch = false, onGoTo = () => {} }: { visitors: Retu
       free
       onGoTo={onGoTo}
       hunt={null}
+      hunts={[]}
     />
   );
 }

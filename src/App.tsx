@@ -37,7 +37,7 @@ import { TitleScreen } from './ui/TitleScreen';
 import { sounds } from './ui/sounds';
 import { findTarget, openFromSearch, startFromSearch } from './ui/openLink';
 import { isActor, talk, type Action } from './game/actions';
-import { createIsland, devHooks, pluginById, pluginIds, pluginList, targetsOf, type Island } from './game/plugins';
+import { applySwitches, createIsland, devHooks, pluginById, pluginIds, pluginList, targetsOf, type Island } from './game/plugins';
 import { count, countKey, overlayKey } from './net/counts';
 import type { Visitors } from './game/plugins/visitors';
 import { store, storedFlag } from './city/stored';
@@ -115,12 +115,16 @@ export default function App() {
   const { notices, switches } = useBoard();
   const [heard, setHeard] = useState(heardIds);
   const wishes = useBuiltWishes();
-  /** the hunt that's on (POCKET shows it): picked when the island starts, again once the switches arrive */
-  const [hunt, setHunt] = useState<Hunt | null>(null);
+  /** the hunt that's on (POCKET shows it) and every hunt as the switches have them (BURROW's shelf) */
+  const [hunts, setHunts] = useState<{ on: Hunt | null; all: Hunt[] }>({ on: null, all: [] });
 
-  // the switches can turn a hunt on or off (or give it an end date) once they arrive
+  // every plugin with switches hears them when they arrive, and again each minute so dates pass on time
   useEffect(() => {
-    if (island && switches.length && island.hunt.useSwitches(switches)) setHunt(island.hunt.hunt);
+    if (!island) return;
+    const apply = () => applySwitches(island, switches) && setHunts({ on: island.hunt.hunt, all: island.hunt.hunts });
+    apply();
+    const t = setInterval(apply, 60_000);
+    return () => clearInterval(t);
   }, [island, switches]);
 
   useEffect(() => bindKeyboard(), []);
@@ -218,7 +222,7 @@ export default function App() {
     setGame(g);
     setSpots(art);
     setIsland(isle);
-    setHunt(isle.hunt.hunt);
+    setHunts({ on: isle.hunt.hunt, all: isle.hunt.hunts });
     setVisitors(live);
     return () => {
       g.stop();
@@ -483,7 +487,8 @@ export default function App() {
             panel={panel}
             onPanel={setPanel}
             free={overlay.kind === 'none'}
-            hunt={hunt}
+            hunt={hunts.on}
+            hunts={hunts.all}
             onGoTo={(id) => {
               const p = visitors?.where(id);
               if (!p) return;

@@ -22,6 +22,7 @@ import { ForestMaze } from './forestMaze';
 import { Garden } from './garden';
 import { Ham } from './ham';
 import { HuntPlugin } from './hunt';
+import { isSwitched, type Switch } from '../../net/switches';
 import { LunaPark } from './lunaPark';
 import { Mermaids } from './mermaids';
 import { MikeHello } from './mikeHello';
@@ -84,6 +85,17 @@ export type PluginId = keyof Island;
 
 /** the plugins, in order, for `CityGame` */
 export const pluginList = (island: Island): CityPlugin[] => Object.values(island).filter((p): p is NonNullable<typeof p> => p !== null);
+
+/**
+ * Hand the switches from /admin/ to every plugin that has some (`Switched`, src/net/switches.ts). App calls
+ * this when they arrive and once a minute after, so dates pass on time. True when one changed something the
+ * page shows.
+ */
+export function applySwitches(island: Island, switches: Switch[]): boolean {
+  let changed = false;
+  for (const p of pluginList(island)) if (isSwitched(p)) changed = p.setSwitches(switches) || changed;
+  return changed;
+}
 
 /** each plugin's id (for counting what people open, src/net/counts.ts) */
 export const pluginIds = (island: Island): Map<CityPlugin, string> =>

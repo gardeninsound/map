@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { decide, normalizeSwitches, SWITCH_LIMIT, switchOn, urlSwitches, type Switch } from './switches';
+import { decide, normalizeSwitches, SWITCH_LIMIT, switchOn, urlSwitches, whenMs, within, type Switch } from './switches';
 
 const t = Date.parse('2027-01-15T12:00:00Z');
 const on = (starts: string | null = null, ends: string | null = null): Switch => ({ key: 'hunt:spine', on: true, starts, ends });
 
 describe('normalizeSwitches', () => {
-  it('keeps good switches, sorted, dates as ISO, none on an "off" one', () => {
+  it('keeps good switches, sorted, dates as ISO (a bare date: midnight in Seattle), none on an "off" one', () => {
     const r = normalizeSwitches([
       { key: 'hunt:spine', on: true, starts: '2027-01-10', ends: '' },
       { key: 'duck-moon', on: false, starts: '2027-01-01', ends: '2027-02-01' },
@@ -14,7 +14,7 @@ describe('normalizeSwitches', () => {
       ok: true,
       switches: [
         { key: 'duck-moon', on: false, starts: null, ends: null },
-        { key: 'hunt:spine', on: true, starts: '2027-01-10T00:00:00.000Z', ends: null },
+        { key: 'hunt:spine', on: true, starts: '2027-01-10T08:00:00.000Z', ends: null },
       ],
     });
   });
@@ -54,5 +54,19 @@ describe('a switch', () => {
 
   it('reads ?on= and ?off= lists', () => {
     expect([...urlSwitches('?on=a,b&off=c&on=d')]).toEqual([['a', true], ['b', true], ['d', true], ['c', false]]);
+  });
+});
+
+describe('dates', () => {
+  it('reads a bare date as midnight in Seattle, an ISO time as written', () => {
+    expect(whenMs('2027-01-10')).toBe(Date.parse('2027-01-10T08:00:00Z'));
+    expect(whenMs('2027-07-10')).toBe(Date.parse('2027-07-10T07:00:00Z'));
+    expect(whenMs('2027-01-10T00:00:00Z')).toBe(Date.parse('2027-01-10T00:00:00Z'));
+  });
+
+  it('is within open or closed dates, the end not included', () => {
+    expect(within(null, undefined, t)).toBe(true);
+    expect(within('2027-01-15T12:00:00Z', null, t)).toBe(true);
+    expect(within(null, '2027-01-15T12:00:00Z', t)).toBe(false);
   });
 });

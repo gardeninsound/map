@@ -5,6 +5,7 @@
  */
 import type { Hunt } from '../content/hunts';
 import { thingId, type Pocket } from './pocket';
+import { huntOut } from './hunt';
 
 /** earned: all its finds are in your pocket · on: the hunt that's on now · missed: it ran, you didn't finish */
 export type BadgeState = 'earned' | 'on' | 'missed';
@@ -18,7 +19,7 @@ export function finishedAt(hunt: Hunt, pocket: Pocket): string | null {
 }
 
 /**
- * The shelf, in the hunts' own order: every hunt you finished, plus outlines for the one that's on now and for
+ * The shelf, in the hunts' own order (pass them with their switches applied, as the map has them): every hunt you finished, plus outlines for the one that's on now and for
  * ready hunts that have started. Hunts that haven't been out yet stay off it (no spoilers).
  */
 export function shelf(hunts: Hunt[], pocket: Pocket, now: number, onNow: string | null): Badge[] {
@@ -26,7 +27,7 @@ export function shelf(hunts: Hunt[], pocket: Pocket, now: number, onNow: string 
     const at = finishedAt(hunt, pocket);
     if (at) return [{ hunt, state: 'earned', at }];
     if (hunt.id === onNow) return [{ hunt, state: 'on', at: null }];
-    if (hunt.ready && (!hunt.starts || Date.parse(hunt.starts) <= now)) return [{ hunt, state: 'missed', at: null }];
+    if (huntOut(hunt, now)) return [{ hunt, state: 'missed', at: null }];
     return [];
   });
 }

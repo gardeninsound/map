@@ -147,6 +147,12 @@ Don't use `do` to open a screen by reaching into React state. `do` is for side e
   `src/content/tidesData.json` (2026–2028; the test fails once they run short). Next tide, countdown, height between turns and the
   day's table are pure + tested in `src/game/tides.ts` (Seattle time). At the door, {A} (target `tides`) reads today's tide table.
 
+**Switches in a plugin** (features on or off by date from /admin/): the plugin is `Switched` (`src/net/switches.ts`):
+`setSwitches(switches)` decides again with `decide(key, itsDefault, switches, now(), location.search)` and says whether anything
+the page shows changed. App hands every plugin the switches when they arrive and once a minute after (`applySwitches`,
+`plugins/index.ts`), and the board is read again every 5 min, so dates pass on time in an open tab. Add the switch to
+`KNOWN_SWITCHES` so /admin/ offers it. The hunt plugin is the worked example. Nothing to add to App.tsx.
+
 ## Other people, live (`plugins/visitors.ts`)
 
 Everyone on the site shares one room
@@ -179,5 +185,5 @@ no pong for ~a minute.
   **your pocket** (`src/game/pocket.ts`, localStorage, a mergeable set) and shows the story and the hint. Finishing gives the
   hunt's medal. Token and medal pixel art (16×16 grids) in `src/game/tokens.ts`, tested. Rules pure + tested in
   `src/game/hunt.ts`; each glint keeps `CLEAR` of anything else you can press {A} on (even the busker), `APART` from the hunt's
-  other finds and within `NEAR` of its place (`clearSpot`). `npm run hunt:walk` plays a whole hunt. A hunt shows only with `ready: true` (and within its optional dates; with an `ends` date the pocket counts down, `endsWords`), or with `?hunt` in dev and previews. A **switch** on /admin/ (`hunt:<id>`, `src/net/switches.ts`) overrides `ready` and the dates without a deploy; `?on=hunt:spine` / `?off=` beat both.
-  The pocket panel is POCKET in the rabbit corner (`src/ui/PocketPanel.tsx`); finished hunts' badges stay in your **burrow** (`src/game/burrow.ts`, `src/ui/BurrowPanel.tsx`). `__hunt` in dev; `?hunt&open=hunt` finds the next token.
+  other finds and within `NEAR` of its place (`clearSpot`). `npm run hunt:walk` plays a whole hunt. A hunt shows only with `ready: true` (and within its optional dates, `within`; a bare date is midnight in Seattle; with an `ends` date the pocket counts down, `endsWords`), or with `?hunt=<id>` in dev and previews (bare `?hunt`: the first). A **switch** on /admin/ (`hunt:<id>`, `src/net/switches.ts`) overrides `ready` and the dates without a deploy; `?on=hunt:spine` / `?off=` beat both. One hunt at a time: the first that's on wins, and /admin/ warns when two overlap (`clashes`). Every `beside`/`landmark` id is tested to exist.
+  The pocket panel is POCKET in the rabbit corner (`src/ui/PocketPanel.tsx`); finished hunts' badges stay in your **burrow** (`src/game/burrow.ts`, `src/ui/BurrowPanel.tsx`; it goes by `__hunt.hunts`, the hunts with their switches applied). `__hunt` in dev; `?hunt&open=hunt` finds the next token.

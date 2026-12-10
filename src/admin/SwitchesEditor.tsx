@@ -1,6 +1,8 @@
 import { adminFetch } from './api';
 import { useEffect, useMemo, useState } from 'react';
-import { KNOWN_SWITCHES } from '../net/switches';
+import { huntsWithSwitches, KNOWN_SWITCHES } from '../net/switches';
+import { HUNTS } from '../content/hunts';
+import { clashes } from '../game/hunt';
 import { fromLocalInput, switchWords, toLocalInput, type Board, type Switch } from './model';
 
 type Status = { kind: 'idle' } | { kind: 'saving' } | { kind: 'saved' } | { kind: 'error'; message: string };
@@ -44,6 +46,8 @@ export function SwitchesEditor({ url }: { url: string }) {
     }
   };
   // features the site no longer has, still with a switch: shown so they can be cleared
+  // only one hunt shows at a time: say so when two would be on together
+  const clash = clashes(huntsWithSwitches(HUNTS, switches), now);
   const known = [...KNOWN_SWITCHES, ...switches.filter((s) => !KNOWN_SWITCHES.some((k) => k.key === s.key)).map((s) => ({ key: s.key, label: s.key, byDefault: 'gone from the site' }))];
 
   return (
@@ -88,6 +92,11 @@ export function SwitchesEditor({ url }: { url: string }) {
           </fieldset>
         );
       })}
+      {clash.map(([a, b]) => (
+        <p key={`${a.id}+${b.id}`} className="board-error" role="alert">
+          {a.title} and {b.title} overlap. Only one hunt shows at a time, so {b.title} won't appear until {a.title} is over. Give them dates that don't overlap.
+        </p>
+      ))}
       <div className="board-actions">
         <button className="board-save" onClick={save} disabled={!dirty || status.kind === 'saving'}>
           {status.kind === 'saving' ? 'Saving…' : 'Save the switches'}

@@ -25,8 +25,24 @@ const KEY = /^[a-z0-9][a-z0-9:-]{0,39}$/;
 type Raw = Record<string, unknown>;
 const time = (v: unknown): string | null | 'bad' => {
   if (v == null || v === '') return null;
-  return typeof v === 'string' && !Number.isNaN(Date.parse(v)) ? new Date(Date.parse(v)).toISOString() : 'bad';
+  return typeof v === 'string' && !Number.isNaN(whenMs(v)) ? new Date(whenMs(v)).toISOString() : 'bad';
 };
+
+const SEATTLE_HOUR = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', hour: 'numeric', hourCycle: 'h23' });
+
+/**
+ * A time as ms: an ISO time as written, or a bare date ("2027-01-10") as midnight in Seattle. (Date.parse
+ * reads a bare date as midnight UTC, which is 4pm the day before here.)
+ */
+export function whenMs(s: string): number {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return Date.parse(s);
+  const pst = Date.parse(`${s}T00:00:00-08:00`);
+  return Number(SEATTLE_HOUR.format(pst)) === 0 ? pst : Date.parse(`${s}T00:00:00-07:00`);
+}
+
+/** is `now` within these dates? Either can be open (null or missing). The one rule for switches, hunts and the burrow. */
+export const within = (starts: string | null | undefined, ends: string | null | undefined, now: number) =>
+  (!starts || whenMs(starts) <= now) && (!ends || now < whenMs(ends));
 
 /** What the admin page sent → switches to keep, or what's wrong (in words for the page). */
 export function normalizeSwitches(list: unknown): { ok: true; switches: Switch[] } | { ok: false; why: string } {
@@ -43,15 +59,14 @@ export function normalizeSwitches(list: unknown): { ok: true; switches: Switch[]
     const starts = on ? time(s.starts) : null;
     const ends = on ? time(s.ends) : null;
     if (starts === 'bad' || ends === 'bad') return { ok: false, why: `${key}: its dates don't read as dates` };
-    if (starts && ends && Date.parse(ends) <= Date.parse(starts)) return { ok: false, why: `${key}: ends before it starts` };
+    if (starts && ends && whenMs(ends) <= whenMs(starts)) return { ok: false, why: `${key}: ends before it starts` };
     out.push({ key, on, starts, ends });
   }
   return { ok: true, switches: out.sort((a, b) => a.key.localeCompare(b.key)) };
 }
 
 /** is this switch on at `now`? */
-export const switchOn = (s: Switch, now: number) =>
-  s.on && (!s.starts || Date.parse(s.starts) <= now) && (!s.ends || now < Date.parse(s.ends));
+export const switchOn = (s: Switch, now: number) => s.on && within(s.starts, s.ends, now);
 
 /** `?on=a,b&off=c` → {a: true, b: true, c: false} */
 export function urlSwitches(search: string): Map<string, boolean> {

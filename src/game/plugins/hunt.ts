@@ -3,7 +3,7 @@ import { HUNTS, type Hunt, type HuntPlace } from '../../content/hunts';
 import { around, clearSpot, foundLines, huntOn, progress } from '../hunt';
 import { addToPocket, myPocket, thingId } from '../pocket';
 import { talk, type Action, type Actor } from '../actions';
-import { huntsWithSwitches, type Switch } from '../../net/switches';
+import { huntsWithSwitches, type Switch, type Switched } from '../../net/switches';
 
 type Pt = { x: number; y: number };
 
@@ -12,8 +12,11 @@ type Pt = { x: number; y: number };
  * place, with a little glint. Walk up and {A}: the thing goes in your pocket (src/game/pocket.ts) and
  * you read the hint to the next place. Nothing else to find until then; nothing at all when no hunt is on.
  */
-export class HuntPlugin implements CityPlugin, Actor {
+export class HuntPlugin implements CityPlugin, Actor, Switched {
+  /** the hunt that's on now, if any */
   hunt: Hunt | null = null;
+  /** every hunt, as the switches have them (the burrow's shelf goes by these too) */
+  hunts: Hunt[];
   /** where each find of the hunt is, on walkable ground */
   spots = new Map<string, Pt>();
   private still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
@@ -21,7 +24,9 @@ export class HuntPlugin implements CityPlugin, Actor {
   /** finds placed beside another plugin's target wait until those targets exist (after every plugin's attach) */
   private pending: string[] = [];
 
-  constructor(private hunts: Hunt[] = HUNTS) {}
+  constructor(private written: Hunt[] = HUNTS) {
+    this.hunts = written;
+  }
 
   attach(game: CityGame) {
     this.game = game;
@@ -29,20 +34,29 @@ export class HuntPlugin implements CityPlugin, Actor {
   }
 
   /**
-   * The switches from /admin/ have arrived (src/net/switches.ts, read with the notice board): pick the
-   * hunt again. Returns whether that changed anything, so the page can redraw the pocket button.
+   * The switches from /admin/ (src/net/switches.ts; App hands them over when they arrive and once a minute,
+   * so a hunt also starts and ends on time): pick the hunt again. True when the pocket or the burrow should
+   * redraw.
    */
-  useSwitches(switches: Switch[]): boolean {
-    const before = this.hunt;
+  setSwitches(switches: Switch[]): boolean {
+    const before = { hunt: this.hunt, dates: this.dates() };
     this.pick(switches);
-    return this.hunt?.id !== before?.id || this.hunt?.ends !== before?.ends;
+    return this.hunt?.id !== before.hunt?.id || this.dates() !== before.dates;
+  }
+
+  /** each hunt's switched state, as one string to compare */
+  private dates() {
+    return JSON.stringify(this.hunts.map((h) => [h.id, h.ready, h.starts, h.ends]));
   }
 
   private pick(switches: Switch[]) {
     const game = this.game;
+    const was = this.hunt?.id;
+    this.hunts = huntsWithSwitches(this.written, switches, location.search);
+    this.hunt = huntOn(this.hunts, now(), location.search);
+    if (this.hunt?.id === was && this.spots.size + this.pending.length) return; // same hunt: its finds stay where they are
     this.spots.clear();
     this.pending = [];
-    this.hunt = huntOn(huntsWithSwitches(this.hunts, switches, location.search), now(), location.search);
     if (!this.hunt || !game) return;
     for (const f of this.hunt.finds) {
       if ('beside' in f.place) this.pending.push(f.id);

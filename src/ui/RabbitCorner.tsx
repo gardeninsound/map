@@ -9,7 +9,7 @@ import { BurrowPanel } from './BurrowPanel';
 import { shelf } from '../game/burrow';
 import { now } from '../city';
 import { progress } from '../game/hunt';
-import { HUNTS, type Hunt } from '../content/hunts';
+import type { Hunt } from '../content/hunts';
 import { sounds } from './sounds';
 
 export type CornerPanel = 'say' | 'look' | 'rabbits' | 'pocket' | 'burrow' | null;
@@ -39,6 +39,8 @@ interface Props {
   onGoTo(id: string): void;
   /** the hunt that's on (POCKET shows it), or null */
   hunt: Hunt | null;
+  /** every hunt, with its switch applied (BURROW's shelf) */
+  hunts: Hunt[];
 }
 
 /**
@@ -47,13 +49,13 @@ interface Props {
  * On touch screens SAY is a round ♥ by the A button instead (TouchPad's corner), and the corner sits
  * above the D-pad.
  */
-export function RabbitCorner({ touch, visitors, others, look, onLook, panel, onPanel, free, onGoTo, hunt }: Props) {
+export function RabbitCorner({ touch, visitors, others, look, onLook, panel, onPanel, free, onGoTo, hunt, hunts }: Props) {
   const me = useMemo(() => dress(buildRabbit(LOOK_SCARVES[look.scarf]), look).down[0]!.toDataURL(), [look]);
   const toggle = (p: Exclude<CornerPanel, null>) => onPanel(panel === p ? null : p);
   const showOthers = !!visitors && others > 0;
   const pocket = usePocket();
   const found = hunt ? progress(hunt, pocket).found.length : 0;
-  const badges = shelf(HUNTS, pocket, now(), hunt?.id ?? null);
+  const badges = shelf(hunts, pocket, now(), hunt?.id ?? null);
 
   return (
     <>
