@@ -1,0 +1,240 @@
+{
+  "schema": 1,
+  "kind": "change",
+  "sha": "1c7f1cf00159316ed65e6c9cf88d4e2be16a7617",
+  "parent": "4a8d567f97eb6ab8c1641ce765ae51bf5b382c17",
+  "pr": 126,
+  "title": "Badges: Fairy Ring, Finisher, Cat Person, Mermaid Friend, on the burrow's shelf",
+  "url": "https://github.com/gardeninsound/map/pull/126",
+  "merged_at": "2026-12-10T16:38:27Z",
+  "body": "The first badges beyond hunts (step 1 of `docs/ideas/badges.md`).\n\n- **Four badges:**\n  - **Fairy Ring:** reach the middle of the Schmitz Preserve maze.\n  - **Finisher:** ride the whole bike race.\n  - **Cat Person:** pet Ham.\n  - **Mermaid Friend:** say hi to Marina, Coral and Pearl. It shows 0/3 → 3/3 on the way.\n- **BURROW** now has a row per kind: HUNTS, PLACES, DOINGS. Unearned badges show as dark outlines with a hint and progress, so BURROW is always there.\n- **\"New badge!\"** pops up under the top bar for 6 seconds without stopping play. Clicking it opens the burrow.\n- **For whoever adds the next badge:** an entry in `src/content/badges.ts`, its art in `tokens.ts`, and one `earn('<id>')` in the plugin that knows. A test fails if a badge is awarded nowhere, or a plugin awards one that isn't listed.\n\nMike: the names, hints, lines and the four pieces of 16×16 art are drafts, all yours to change (`src/content/badges.ts`, `src/game/tokens.ts`). The burrow's intro line changed too (`src/content/burrow.ts`).\n\nChecked: tests (503), build, smoke. In Chrome, wide and phone sizes: `?open=maze` earns the Fairy Ring, the card pops up, and the burrow shows it as found with the other three as outlines.\n\n## Story\nIdea: badges for places you find and things you do on the island, not only hunts\nWhere: ?open=maze\nTags: hunts\nAsked vs made: asked to build step 1 with the first few badges; made four (Explorer waits for tiers, since it needs visited spots saved), the burrow rows and the \"New badge!\" card. The card is a pop-up rather than a dialog, so it works mid-race too\nMike:\nNote: the art is a first pass",
+  "authors": [
+    {
+      "login": "vlandham"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "3e0167fefd3473e4533fea49a29062a433cf9407",
+      "message": "Badges, step 1: Fairy Ring, Finisher, Cat Person, Mermaid Friend; a row per kind in the burrow; \"New badge!\"\n\n- src/game/badges.ts: earn(id) / earnStep(id, step) put a badge in the pocket (badge:<id>), announce it once; badgeShelf for the burrow.\n- src/content/badges.ts: the four badges, Mike's drafts; their 16×16 art in tokens.ts.\n- Awarded by the plugin that knows: forest maze (fairy ring), bike race (finishing), Ham (pets), mermaids (each says hi: 1/3 → 3/3).\n- BURROW: rows for hunts, places and doings; unearned badges as outlines with a hint and progress. Always shown now.\n- BadgeToast: \"New badge!\" under the top bar for 6 s; clicking it opens the burrow.\n- Tests: the rules, the list (art, words, unique ids), every badge awarded by some plugin and every awarded id listed, the corner.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-10T16:36:36Z"
+    }
+  ],
+  "files": [
+    {
+      "path": "docs/ideas/badges.md",
+      "status": "M",
+      "additions": 7,
+      "deletions": 4
+    },
+    {
+      "path": "src/content/badges.ts",
+      "status": "A",
+      "additions": 68,
+      "deletions": 0
+    },
+    {
+      "path": "src/content/burrow.ts",
+      "status": "M",
+      "additions": 3,
+      "deletions": 2
+    },
+    {
+      "path": "src/game/CLAUDE.md",
+      "status": "M",
+      "additions": 7,
+      "deletions": 0
+    },
+    {
+      "path": "src/game/badges.test.ts",
+      "status": "A",
+      "additions": 77,
+      "deletions": 0
+    },
+    {
+      "path": "src/game/badges.ts",
+      "status": "A",
+      "additions": 60,
+      "deletions": 0
+    },
+    {
+      "path": "src/game/plugins/bikeRace.ts",
+      "status": "M",
+      "additions": 2,
+      "deletions": 0
+    },
+    {
+      "path": "src/game/plugins/forestMaze.ts",
+      "status": "M",
+      "additions": 3,
+      "deletions": 2
+    },
+    {
+      "path": "src/game/plugins/ham.ts",
+      "status": "M",
+      "additions": 3,
+      "deletions": 1
+    },
+    {
+      "path": "src/game/plugins/mermaids.ts",
+      "status": "M",
+      "additions": 4,
+      "deletions": 2
+    },
+    {
+      "path": "src/game/tokens.ts",
+      "status": "M",
+      "additions": 90,
+      "deletions": 2
+    },
+    {
+      "path": "src/styles.css",
+      "status": "M",
+      "additions": 20,
+      "deletions": 0
+    },
+    {
+      "path": "src/ui/BadgeToast.tsx",
+      "status": "A",
+      "additions": 40,
+      "deletions": 0
+    },
+    {
+      "path": "src/ui/BurrowPanel.tsx",
+      "status": "M",
+      "additions": 54,
+      "deletions": 16
+    },
+    {
+      "path": "src/ui/CLAUDE.md",
+      "status": "M",
+      "additions": 6,
+      "deletions": 4
+    },
+    {
+      "path": "src/ui/RabbitCorner.test.tsx",
+      "status": "M",
+      "additions": 24,
+      "deletions": 3
+    },
+    {
+      "path": "src/ui/RabbitCorner.tsx",
+      "status": "M",
+      "additions": 10,
+      "deletions": 5
+    }
+  ],
+  "additions": 478,
+  "deletions": 41,
+  "areas": [
+    "characters & map life",
+    "ui",
+    "words & content",
+    "docs"
+  ],
+  "branch": "badges",
+  "opened_at": "2026-12-10T16:36:39Z",
+  "merged_by": "vlandham",
+  "summary": "The first badges beyond hunts (step 1 of `docs/ideas/badges.md`).\n\n- **Four badges:**\n  - **Fairy Ring:** reach the middle of the Schmitz Preserve maze.\n  - **Finisher:** ride the whole bike race.\n  - **Cat Person:** pet Ham.\n  - **Mermaid Friend:** say hi to Marina, Coral and Pearl. It shows 0/3 → 3/3 on the way.\n- **BURROW** now has a row per kind: HUNTS, PLACES, DOINGS. Unearned badges show as dark outlines with a hint and progress, so BURROW is always there.\n- **\"New badge!\"** pops up under the top bar for 6 seconds without stopping play. Clicking it opens the burrow.\n- **For whoever adds the next badge:** an entry in `src/content/badges.ts`, its art in `tokens.ts`, and one `earn('<id>')` in the plugin that knows. A test fails if a badge is awarded nowhere, or a plugin awards one that isn't listed.\n\nMike: the names, hints, lines and the four pieces of 16×16 art are drafts, all yours to change (`src/content/badges.ts`, `src/game/tokens.ts`). The burrow's intro line changed too (`src/content/burrow.ts`).\n\nChecked: tests (503), build, smoke. In Chrome, wide and phone sizes: `?open=maze` earns the Fairy Ring, the card pops up, and the burrow shows it as found with the other three as outlines.",
+  "story": {
+    "ideas": [],
+    "where": [
+      {
+        "query": "open=maze",
+        "label": null,
+        "goal": ".dialog"
+      }
+    ],
+    "askedVsMade": "asked to build step 1 with the first few badges; made four (Explorer waits for tiers, since it needs visited spots saved), the burrow rows and the \"New badge!\" card. The card is a pop-up rather than a dialog, so it works mid-race too",
+    "mike": null,
+    "note": "the art is a first pass",
+    "shots": true,
+    "tags": [
+      [
+        "+",
+        "hunts"
+      ]
+    ],
+    "present": true,
+    "whereSaid": true
+  },
+  "ideas": [],
+  "requested_reviewers": [
+    "exit320-stack"
+  ],
+  "reviews": [],
+  "labels": [],
+  "discussion": [
+    {
+      "at": "2026-12-10T16:36:56Z",
+      "by": "github-actions[bot]",
+      "body": "**Preview** · updated for 3e0167f (ready when the Preview check is green)\nhttps://pr-126-garden-preview.gardeninsound.workers.dev\n\n**Go straight to it**\n- [open=maze](https://pr-126-garden-preview.gardeninsound.workers.dev/?solo&open=maze)\n\ncharacter · words · ui · docs · hunts · 17 files, +478 −41 · touches Mike's area (`src/content/badges.ts`, `src/content/burrow.ts`)\n\n<sub>A full copy of the site: the other rabbits are the real ones, and the idea box files real issues (marked `[preview pr-126]`). Edit the description and this comment follows.</sub>\n",
+      "bot": true
+    }
+  ],
+  "preview_url": null,
+  "days_open": 0,
+  "made_with": {
+    "coauthors": [
+      "Claude Opus 5.5"
+    ],
+    "tools": [
+      "Claude Code"
+    ]
+  },
+  "census": {
+    "spots": 15,
+    "plugins": 26,
+    "scenes": 13,
+    "content_files": 35,
+    "arcade_cabinets_ready": 4,
+    "source_lines": 32515,
+    "commits": 146
+  },
+  "tags": [
+    "character",
+    "words",
+    "ui",
+    "docs",
+    "hunts"
+  ],
+  "where_from": "pr",
+  "shots": [
+    {
+      "query": "open=maze",
+      "lat": null,
+      "lon": null,
+      "label": null,
+      "guessed": false,
+      "before": "before-1.webp",
+      "after": "after-1.webp",
+      "moving": "moving-1.webp",
+      "problems": {
+        "before": [],
+        "after": []
+      },
+      "via": {
+        "before": "link",
+        "after": "link"
+      }
+    }
+  ],
+  "camera": {
+    "viewport": {
+      "width": 1280,
+      "height": 768
+    },
+    "zoom": 3,
+    "build": {
+      "before": "production",
+      "after": "production"
+    },
+    "note": "stills lossless; moving loop half size. A development build only where that commit's ?at= hook worked nowhere else. via 'way': a build from before ?open= links, walked in by pressing {A} at the place's `way`."
+  },
+  "first_recorded_at": "2026-12-10T16:39:00.720Z",
+  "earlier": [],
+  "recorded_at": "2026-12-10T16:39:00.720Z",
+  "recorded_by": "https://github.com/gardeninsound/map/actions/runs/48595266385"
+}

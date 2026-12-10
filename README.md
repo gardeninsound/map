@@ -2,7 +2,23 @@
 
 Every change that went live on [gardeninsound.website](https://gardeninsound.website), newest first, with the wish that started it, what was made, who made it, and how the spot looked before and after. Written automatically by [`.github/workflows/story.yml`](https://github.com/gardeninsound/map/blob/main/.github/workflows/story.yml) when a change merges; the raw records are in `changes/` and `wishes/`, and `story.json` indexes them all.
 
-**128** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+**129** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+
+---
+
+### Dec 10, 2026 · Badges: Fairy Ring, Finisher, Cat Person, Mermaid Friend, on the burrow's shelf ([#126](https://github.com/gardeninsound/map/pull/126))
+
+**Asked vs made:** asked to build step 1 with the first few badges; made four (Explorer waits for tiers, since it needs visited spots saved), the burrow rows and the "New badge!" card. The card is a pop-up rather than a dialog, so it works mid-race too
+
+the art is a first pass
+
+| before | after |
+|---|---|
+| <img src="changes/2026-12-10-pr126-badges-fairy-ring-finisher-cat-person-me/before-1.webp" width="400"> | <img src="changes/2026-12-10-pr126-badges-fairy-ring-finisher-cat-person-me/after-1.webp" width="400"> |
+
+<img src="changes/2026-12-10-pr126-badges-fairy-ring-finisher-cat-person-me/moving-1.webp" width="400" alt="moving">
+
+<sub>Jim · 17 files, +478 −41 · characters & map life, ui, words & content, docs · [record](changes/2026-12-10-pr126-badges-fairy-ring-finisher-cat-person-me/entry.json)</sub>
 
 ---
 

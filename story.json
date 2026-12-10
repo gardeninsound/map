@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T16:30:36.885Z",
+  "generated_at": "2026-12-10T16:39:29.370Z",
   "changes": [
     {
       "pr": null,
@@ -6537,6 +6537,60 @@
         "arcade_cabinets_ready": 4,
         "source_lines": 32110,
         "commits": 145
+      }
+    },
+    {
+      "pr": 126,
+      "sha": "1c7f1cf00159316ed65e6c9cf88d4e2be16a7617",
+      "title": "Badges: Fairy Ring, Finisher, Cat Person, Mermaid Friend, on the burrow's shelf",
+      "url": "https://github.com/gardeninsound/map/pull/126",
+      "merged_at": "2026-12-10T16:38:27Z",
+      "dir": "changes/2026-12-10-pr126-badges-fairy-ring-finisher-cat-person-me",
+      "ideas": [],
+      "summary": "The first badges beyond hunts (step 1 of `docs/ideas/badges.md`).\n\n- **Four badges:**\n  - **Fairy Ring:** reach the middle of the Schmitz Preserve maze.\n  - **Finisher:** ride the whole bike race.\n  - **Cat Person:** pet Ham.\n  - **Mermaid Friend:** say hi to Marina, Coral and Pearl. It shows 0/3 → 3/3 on the way.\n- **BURROW** now has a row per kind: HUNTS, PLACES, DOINGS. Unearned badges show as dark outlines with a hint and progress, so BURROW is always there.\n- **\"New badge!\"** pops up under the top bar for 6 seconds without stopping play. Clicking it opens the burrow.\n- **For whoever adds the next badge:** an entry in `src/content/badges.ts`, its art in `tokens.ts`, and one `earn('<id>')` in the plugin that knows. A test fails if a badge is awarded nowhere, or a plugin awards one that isn't listed.\n\nMike: the names, hints, lines and the four pieces of 16×16 art are drafts, all yours to change (`src/content/badges.ts`, `src/game/tokens.ts`). The burrow's intro line changed too (`src/content/burrow.ts`).\n\nChecked: tests (503), build, smoke. In Chrome, wide and phone sizes: `?open=maze` earns the Fairy Ring, the card pops up, and the burrow shows it as found with the other three as outlines.",
+      "story": {
+        "askedVsMade": "asked to build step 1 with the first few badges; made four (Explorer waits for tiers, since it needs visited spots saved), the burrow rows and the \"New badge!\" card. The card is a pop-up rather than a dialog, so it works mid-race too",
+        "mike": null,
+        "note": "the art is a first pass"
+      },
+      "authors": [
+        "Jim"
+      ],
+      "files": 17,
+      "additions": 478,
+      "deletions": 41,
+      "areas": [
+        "characters & map life",
+        "ui",
+        "words & content",
+        "docs"
+      ],
+      "tags": [
+        "character",
+        "words",
+        "ui",
+        "docs",
+        "hunts"
+      ],
+      "shots": [
+        {
+          "query": "open=maze",
+          "lat": null,
+          "lon": null,
+          "label": null,
+          "before": "changes/2026-12-10-pr126-badges-fairy-ring-finisher-cat-person-me/before-1.webp",
+          "after": "changes/2026-12-10-pr126-badges-fairy-ring-finisher-cat-person-me/after-1.webp",
+          "moving": "changes/2026-12-10-pr126-badges-fairy-ring-finisher-cat-person-me/moving-1.webp"
+        }
+      ],
+      "census": {
+        "spots": 15,
+        "plugins": 26,
+        "scenes": 13,
+        "content_files": 35,
+        "arcade_cabinets_ready": 4,
+        "source_lines": 32515,
+        "commits": 146
       }
     }
   ],
