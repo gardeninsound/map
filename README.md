@@ -2,7 +2,29 @@
 
 Every change that went live on [gardeninsound.website](https://gardeninsound.website), newest first, with the wish that started it, what was made, who made it, and how the spot looked before and after. Written automatically by [`.github/workflows/story.yml`](https://github.com/gardeninsound/map/blob/main/.github/workflows/story.yml) when a change merges; the raw records are in `changes/` and `wishes/`, and `story.json` indexes them all.
 
-**120** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+**121** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+
+---
+
+### Dec 9, 2026 · App.tsx slimmer: shared pieces moved out, nothing on the site changes ([#118](https://github.com/gardeninsound/map/pull/118))
+
+**Asked vs made:** Jim asked to try item 6 from the code review, safely. Made (670 → 569 lines, behaviour unchanged):
+- `useBoard()` and `useBuiltWishes()` (`src/net/useBoard.ts`): the notice board, switches and built wishes as hooks.
+- `&lt;FullScreen&gt;` replaces five copies of the SceneBoundary + Suspense + "Loading…" wrapper.
+- `hop(p)` replaces five copies of teleport, clear input and close the map.
+- `HudButtons` (SPOTS, MAP, IDEA, sound, with the mute state inside it) and `usePelican()`.
+- `mapLandmarks` and the `?at=` start (`startFromSearch`) moved out as pure functions, now with tests.
+- The hunt the pocket shows is real state, set when the island starts and again when switches arrive, instead of a re-render nudge.
+Left alone on purpose: `runAction` and the CityGame setup, the core that everything goes through.
+Checked: 478 tests, build, the smoke test (arcade, every `?open=` kind, the crier's GO THERE, a switch turning the hunt on, a built wish), plus clicking the HUD buttons and the pocket with `?hunt`, with no page errors.
+
+| before · the Junction, where everyone starts | after |
+|---|---|
+| <img src="changes/2026-12-09-pr118-apptsx-slimmer-shared-pieces-moved-out-n/before-1.webp" width="400"> | <img src="changes/2026-12-09-pr118-apptsx-slimmer-shared-pieces-moved-out-n/after-1.webp" width="400"> |
+
+<img src="changes/2026-12-09-pr118-apptsx-slimmer-shared-pieces-moved-out-n/moving-1.webp" width="400" alt="moving">
+
+<sub>Jim · 11 files, +265 −176 · characters & map life, ui, relay · [record](changes/2026-12-09-pr118-apptsx-slimmer-shared-pieces-moved-out-n/entry.json)</sub>
 
 ---
 

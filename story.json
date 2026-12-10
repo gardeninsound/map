@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T02:59:44.536Z",
+  "generated_at": "2026-12-10T03:07:51.495Z",
   "changes": [
     {
       "pr": null,
@@ -6160,6 +6160,59 @@
         "arcade_cabinets_ready": 4,
         "source_lines": 31737,
         "commits": 137
+      }
+    },
+    {
+      "pr": 118,
+      "sha": "fc752f8003cd3b525f6b364a04f1eca4b8458f48",
+      "title": "App.tsx slimmer: shared pieces moved out, nothing on the site changes",
+      "url": "https://github.com/gardeninsound/map/pull/118",
+      "merged_at": "2026-12-10T03:06:41Z",
+      "dir": "changes/2026-12-09-pr118-apptsx-slimmer-shared-pieces-moved-out-n",
+      "ideas": [],
+      "summary": null,
+      "story": {
+        "askedVsMade": "Jim asked to try item 6 from the code review, safely. Made (670 → 569 lines, behaviour unchanged):\n- `useBoard()` and `useBuiltWishes()` (`src/net/useBoard.ts`): the notice board, switches and built wishes as hooks.\n- `<FullScreen>` replaces five copies of the SceneBoundary + Suspense + \"Loading…\" wrapper.\n- `hop(p)` replaces five copies of teleport, clear input and close the map.\n- `HudButtons` (SPOTS, MAP, IDEA, sound, with the mute state inside it) and `usePelican()`.\n- `mapLandmarks` and the `?at=` start (`startFromSearch`) moved out as pure functions, now with tests.\n- The hunt the pocket shows is real state, set when the island starts and again when switches arrive, instead of a re-render nudge.\nLeft alone on purpose: `runAction` and the CityGame setup, the core that everything goes through.\nChecked: 478 tests, build, the smoke test (arcade, every `?open=` kind, the crier's GO THERE, a switch turning the hunt on, a built wish), plus clicking the HUD buttons and the pocket with `?hunt`, with no page errors.",
+        "mike": null,
+        "note": null
+      },
+      "authors": [
+        "Jim"
+      ],
+      "files": 11,
+      "additions": 265,
+      "deletions": 176,
+      "areas": [
+        "characters & map life",
+        "ui",
+        "relay"
+      ],
+      "tags": [
+        "character",
+        "ui",
+        "multiplayer",
+        "code",
+        "behind-the-scenes"
+      ],
+      "shots": [
+        {
+          "query": "at=47.5612,-122.3868",
+          "lat": 47.5612,
+          "lon": -122.3868,
+          "label": "the Junction, where everyone starts",
+          "before": "changes/2026-12-09-pr118-apptsx-slimmer-shared-pieces-moved-out-n/before-1.webp",
+          "after": "changes/2026-12-09-pr118-apptsx-slimmer-shared-pieces-moved-out-n/after-1.webp",
+          "moving": "changes/2026-12-09-pr118-apptsx-slimmer-shared-pieces-moved-out-n/moving-1.webp"
+        }
+      ],
+      "census": {
+        "spots": 15,
+        "plugins": 26,
+        "scenes": 13,
+        "content_files": 34,
+        "arcade_cabinets_ready": 4,
+        "source_lines": 31823,
+        "commits": 138
       }
     }
   ],
