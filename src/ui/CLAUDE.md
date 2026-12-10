@@ -32,17 +32,18 @@ first, then `src/styles.css` (title, scenes, spots).
   sound stay in the top bar). LOOK (a picture of your rabbit as dressed), SAY and "N OTHER RABBITS HERE", one panel open at a time
   above them (App's `panel`). On touch screens it sits above the D-pad and SAY is a round ♥ above the A button. Tapping your own
   rabbit on the map opens LOOK (`hitsRabbit`, tested); tapping elsewhere puts the panel away.
-- **The SAY fan** (`?fan`, being tried out; `SayFan.tsx`, layout pure + tested in `src/game/sayFan.ts`): Q, SAY or the touch ♥
+- **The talking tools**, all behind the **`talk` switch** on /admin/ (off by default; `?fan` or `?on=talk` turns them on, `?off=talk` off;
+  `talkOn` in `src/net/switches.ts`, read by App and the Visitors plugin). **The SAY fan** (`SayFan.tsx`, layout pure + tested in `src/game/sayFan.ts`): Q, SAY or the touch ♥
   opens the emotes in a ring around your rabbit instead of the corner panel, each always in the same place; a direction says
   that one (two at once for a diagonal; the rabbit doesn't walk while it's open), {A} the ♥ on the rabbit, {B} or Q again
-  puts it away, or tap one. Without `?fan` nothing changes (Q does nothing).
-  **Quick replies** (also `?fan`; `QuickReply.tsx`, rules pure + tested in `src/game/quickReply.ts`, which answer goes with which in
+  puts it away, or tap one. With the switch off nothing changes (Q does nothing).
+  **Quick replies** (`QuickReply.tsx`, rules pure + tested in `src/game/quickReply.ts`, which answer goes with which in
   `REPLIES`, `src/content/emotes.ts`): a rabbit within `REPLY_RANGE` says something and a lavender chip under your rabbit offers the
   answer for `REPLY_TIME` s; tap it, or {A} when nothing but rabbits is nearby (a door or a lemon keeps {A}). No chip for an answer
   to what you just said, so two rabbits never get stuck saying HI! back and forth.
-  **Who's talking** (also `?fan`; `tagAlpha` in `src/game/visitors.ts`, tested; drawn by the Visitors plugin): a rabbit that says
+  **Who's talking** (`tagAlpha` in `src/game/visitors.ts`, tested; drawn by the Visitors plugin): a rabbit that says
   something shows its name tag for `TALK_NAME_TIME` s wherever it is on screen, not just within `NAME_RANGE`, fading at the end.
-  **Off-screen arrows** (also `?fan`; `edgeSpot` in `src/game/visitors.ts`, tested; `edgeBubble` in the Visitors plugin): a rabbit out
+  **Off-screen arrows** (`edgeSpot` in `src/game/visitors.ts`, tested; `edgeBubble` in the Visitors plugin): a rabbit out
   of view, within `EDGE_RANGE` tiles, that says something gets its bubble and name tag at the screen's edge on the line toward it,
   with an ink arrowhead pointing the way, for the same `TALK_NAME_TIME` s.
 - `LookPicker.tsx` — the LOOK panel: fur, scarf and hat for your rabbit (rules in `src/game/look.ts`), each hat previewed on your rabbit.
