@@ -45,6 +45,8 @@ Duck Scroller and Rabbit Zapper are plain-script kits in `public/` (`duck-scroll
 On touch, Duck Scroller's kit buttons become big pads (styles.css, "Duck Scroller on touch screens") and holding a finger on
 either half of the picture walks that way (`walkByTouch`, `DuckScroller.tsx`). Its sheets are lossy WebP and its music an MP3
 inside `duck-scroller-audio.js` (the kit decodes data URLs): re-encode any new art the same way.
+Rabbit Zapper on touch: tall ZAP pads under the game in portrait, beside it sideways (styles.css, "Rabbit Zapper on touch
+screens"); the kit draws its title card, boss warning, bubbles and end screen up to 1.7× bigger on a narrow canvas (`textK`).
 Duck on the Moon is a port into the app (`DuckMoonScene.ts` + `DuckOnTheMoon.tsx`, words in
 `src/content/duckOnTheMoon.ts`, MP3s in `public/duck-on-the-moon/`). While a game is open,
 `sfx.gameSound(true)` keeps its sound on even if the map is muted. Wall posters: `POSTERS` in `ArcadeScene.ts`;

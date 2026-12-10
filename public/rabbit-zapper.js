@@ -486,6 +486,7 @@
 
   function panel(title, lines, foot) {
     const w = 580, h = 56 + lines.length * 28 + 60, x = (VW - w) / 2, y = (VH - h) / 2 - 10;
+    ctx.save(); zoomAt(VW / 2, y + h / 2);
     rrect(x, y, w, h, 14); ctx.fillStyle = 'rgba(21,36,46,0.88)'; ctx.fill();
     ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
     ctx.fillStyle = '#f4f8f8'; ctx.font = '800 38px ui-rounded, system-ui, sans-serif';
@@ -494,7 +495,13 @@
     lines.forEach((t, i) => ctx.fillText(t, VW / 2, y + 88 + i * 28));
     ctx.fillStyle = '#ff6b7d'; ctx.font = '700 18px ui-rounded, system-ui, sans-serif';
     ctx.fillText(foot, VW / 2, y + h - 24);
+    ctx.restore();
   }
+
+  /** Words grow on a small canvas (a phone): up to 1.7× at 400 px wide, 1× from 700 px. Shared by the panels, bubbles and win screen. */
+  function textK() { return Math.min(1.7, Math.max(1, 700 / (cv.clientWidth || VW))); }
+  /** scale what's drawn next by textK() around (x, y) (inside a ctx.save()) */
+  function zoomAt(x, y) { const k = textK(); if (k === 1) return; ctx.translate(x, y); ctx.scale(k, k); ctx.translate(-x, -y); }
 
   // ---------- daisies ----------
   function drawDaisy(x, y, h, r, g, t, ph) {
@@ -592,18 +599,27 @@
     const lh = 21, pad = 13;
     const w = Math.max(...lines.map(l => ctx.measureText(l).width)) + pad * 2, h = lines.length * lh + pad * 2 - 4;
     const L = sp.cx - w / 2, T = sp.cy - h / 2, R = L + w, B = T + h;
+    // bigger on a phone, kept inside the picture, its tail still pointing at whoever speaks
+    let tipX = sp.tx, tipY = sp.ty;
+    const k = textK();
+    if (k > 1) {
+      const hw = w * k / 2 + 8, hh = h * k / 2 + 8;
+      const ox = Math.max(hw, Math.min(VW - hw, sp.cx)), oy = Math.max(hh, Math.min(VH - hh, sp.cy));
+      ctx.translate(ox, oy); ctx.scale(k, k); ctx.translate(-sp.cx, -sp.cy);
+      tipX = sp.cx + (sp.tx - ox) / k; tipY = sp.cy + (sp.ty - oy) / k;
+    }
     ctx.fillStyle = 'rgba(250,247,240,0.97)';
     rrect(L, T, w, h, 14); ctx.fill();
     ctx.beginPath();
-    if (sp.ty > B) {
-      const bx = Math.max(L + 18, Math.min(R - 18, sp.tx));
-      ctx.moveTo(bx - 9, B - 1); ctx.lineTo(bx + 9, B - 1); ctx.lineTo(sp.tx, sp.ty);
-    } else if (sp.tx > R) {
-      const by = Math.max(T + 14, Math.min(B - 14, sp.ty));
-      ctx.moveTo(R - 1, by - 8); ctx.lineTo(R - 1, by + 8); ctx.lineTo(sp.tx, sp.ty);
+    if (tipY > B) {
+      const bx = Math.max(L + 18, Math.min(R - 18, tipX));
+      ctx.moveTo(bx - 9, B - 1); ctx.lineTo(bx + 9, B - 1); ctx.lineTo(tipX, tipY);
+    } else if (tipX > R) {
+      const by = Math.max(T + 14, Math.min(B - 14, tipY));
+      ctx.moveTo(R - 1, by - 8); ctx.lineTo(R - 1, by + 8); ctx.lineTo(tipX, tipY);
     } else {
-      const by = Math.max(T + 14, Math.min(B - 14, sp.ty));
-      ctx.moveTo(L + 1, by - 8); ctx.lineTo(L + 1, by + 8); ctx.lineTo(sp.tx, sp.ty);
+      const by = Math.max(T + 14, Math.min(B - 14, tipY));
+      ctx.moveTo(L + 1, by - 8); ctx.lineTo(L + 1, by + 8); ctx.lineTo(tipX, tipY);
     }
     ctx.closePath(); ctx.fill();
     ctx.fillStyle = '#1d2a31'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
@@ -754,6 +770,7 @@
 
   function drawWinText(t) {
     ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    ctx.save(); zoomAt(VW / 2, 18);
     rrect(VW / 2 - 190, 18, 380, 100, 14); ctx.fillStyle = 'rgba(21,36,46,0.84)'; ctx.fill();
     ctx.fillStyle = '#f4f8f8'; ctx.font = '800 36px ui-rounded, system-ui, sans-serif';
     ctx.fillText('Boss melted', VW / 2, 60);
@@ -761,10 +778,13 @@
     ctx.fillText('The rain can wait. Picnic time.', VW / 2, 86);
     ctx.fillStyle = '#8ea6ae'; ctx.font = '600 13px ui-rounded, system-ui, sans-serif';
     ctx.fillText('Zaps ' + score + '   ·   Hearts left ' + lives, VW / 2, 106);
+    ctx.restore();
     if (overT > 0.8) {
+      ctx.save(); zoomAt(VW / 2, 510);
       rrect(VW / 2 - 112, 476, 224, 34, 17); ctx.fillStyle = 'rgba(21,36,46,0.84)'; ctx.fill();
       ctx.fillStyle = '#ff8a98'; ctx.font = '700 17px ui-rounded, system-ui, sans-serif';
       ctx.fillText('Tap to play again', VW / 2, 499);
+      ctx.restore();
     }
   }
 
@@ -829,6 +849,9 @@
       const k = Math.min(1, (2.6 - bannerT) / 0.25), out = Math.min(1, bannerT / 0.5);
       ctx.save(); ctx.globalAlpha = k * out; ctx.textAlign = 'center';
       const bx = 800;
+      // bigger on a phone, moved left just enough to stay inside the picture
+      const zk = textK();
+      if (zk > 1) { ctx.translate(Math.min(bx, VW - 200 * zk - 8), 132); ctx.scale(zk, zk); ctx.translate(-bx, -132); }
       ctx.fillStyle = 'rgba(21,36,46,0.8)'; rrect(bx - 200, 84, 400, 96, 14); ctx.fill();
       ctx.fillStyle = '#ff6b7d'; ctx.font = '800 54px ui-rounded, system-ui, sans-serif';
       ctx.fillText('BOSS', bx, 142);
