@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "kind": "change",
+  "sha": "a06d237a4bf3a80e2588267d37d52c70674cc36e",
+  "parent": "7904367b7eeea577937b1f6998aaaa3fcc8990c6",
+  "pr": 138,
+  "title": "The Big Cup the right way up, on the map and in its scene",
+  "url": "https://github.com/gardeninsound/map/pull/138",
+  "merged_at": "2026-12-10T20:14:28Z",
+  "body": "The mug was drawn hanging open end down from an arm over it, on the map and in the 3D scene. Mike's photos (public/art/cup/) show it the right way up. The rim is on top, the closed base is underneath with the lower arm bolted to it, and two arms hold it off the side of the pole. It leans a touch, its top toward the handle and the street.\n\n- **The map** (`src/game/plugins/bigCup.ts`): the rim and a glimpse of the inside on top, the base underneath. Two arms from the pole, one at the rim and one under the base. The lean is the right way.\n- **The 3D scene** (`src/experiences/cup/CupScene.ts`): the rim ring on top, the base disc underneath, a little wider at the top than the base. The gallows arm and brace are replaced by two side arms and a plate under the base. Painting works as before (same texture mapping).\n\n## Story\n\nIdea: The cup is upside down in the game\nWhere: /?open=scene:cup\nTags:\nAsked vs made: Jim sent a photo of the real cup and said it's upside down in the game. Turned it the right way up on the map and in the 3D scene, checked against Mike's photos\nMike:\nNote: Mike's line in the scene still says the mug \"hangs right over the sidewalk\", which still reads fine.",
+  "authors": [
+    {
+      "login": "vlandham"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "4aa6d5b1dbdd6cfe5075136f66bdb4ff4627cb1f",
+      "message": "The Big Cup the right way up: rim on top, held off the pole by two arms (map sprite and 3D scene)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-10T20:12:21Z"
+    }
+  ],
+  "files": [
+    {
+      "path": "src/experiences/cup/CupScene.ts",
+      "status": "M",
+      "additions": 27,
+      "deletions": 24
+    },
+    {
+      "path": "src/game/plugins/bigCup.ts",
+      "status": "M",
+      "additions": 34,
+      "deletions": 26
+    }
+  ],
+  "additions": 61,
+  "deletions": 50,
+  "areas": [
+    "characters & map life",
+    "scenes & games"
+  ],
+  "branch": "cup-right-way",
+  "opened_at": "2026-12-10T20:12:25Z",
+  "merged_by": "vlandham",
+  "summary": "The mug was drawn hanging open end down from an arm over it, on the map and in the 3D scene. Mike's photos (public/art/cup/) show it the right way up. The rim is on top, the closed base is underneath with the lower arm bolted to it, and two arms hold it off the side of the pole. It leans a touch, its top toward the handle and the street.\n\n- **The map** (`src/game/plugins/bigCup.ts`): the rim and a glimpse of the inside on top, the base underneath. Two arms from the pole, one at the rim and one under the base. The lean is the right way.\n- **The 3D scene** (`src/experiences/cup/CupScene.ts`): the rim ring on top, the base disc underneath, a little wider at the top than the base. The gallows arm and brace are replaced by two side arms and a plate under the base. Painting works as before (same texture mapping).",
+  "story": {
+    "ideas": [],
+    "where": [],
+    "askedVsMade": "Jim sent a photo of the real cup and said it's upside down in the game. Turned it the right way up on the map and in the 3D scene, checked against Mike's photos",
+    "mike": null,
+    "note": "Mike's line in the scene still says the mug \"hangs right over the sidewalk\", which still reads fine.",
+    "shots": true,
+    "tags": [],
+    "present": true,
+    "whereSaid": true
+  },
+  "ideas": [],
+  "requested_reviewers": [
+    "exit320-stack"
+  ],
+  "reviews": [],
+  "labels": [],
+  "discussion": [
+    {
+      "at": "2026-12-10T20:12:37Z",
+      "by": "github-actions[bot]",
+      "body": "**Preview** · updated for 4aa6d5b (ready when the Preview check is green)\nhttps://pr-138-garden-preview.gardeninsound.workers.dev\n\ncharacter · scene · 2 files, +61 −50\n\n<sub>A full copy of the site: the other rabbits are the real ones, and the idea box files real issues (marked `[preview pr-138]`). Edit the description and this comment follows.</sub>\n",
+      "bot": true
+    }
+  ],
+  "preview_url": null,
+  "days_open": 0,
+  "made_with": {
+    "coauthors": [
+      "Claude Opus 5.5"
+    ],
+    "tools": [
+      "Claude Code"
+    ]
+  },
+  "census": {
+    "spots": 15,
+    "plugins": 26,
+    "scenes": 13,
+    "content_files": 35,
+    "arcade_cabinets_ready": 4,
+    "source_lines": 34132,
+    "commits": 158
+  },
+  "tags": [
+    "character",
+    "scene"
+  ],
+  "where_from": "guessed",
+  "shots": [
+    {
+      "query": "at=47.5612,-122.3868",
+      "lat": 47.5612,
+      "lon": -122.3868,
+      "label": "the Junction, where everyone starts",
+      "guessed": true,
+      "before": "before-1.webp",
+      "after": "after-1.webp",
+      "moving": "moving-1.webp",
+      "problems": {
+        "before": [],
+        "after": []
+      },
+      "via": {
+        "before": "link",
+        "after": "link"
+      }
+    }
+  ],
+  "camera": {
+    "viewport": {
+      "width": 1280,
+      "height": 768
+    },
+    "zoom": 3,
+    "build": {
+      "before": "production",
+      "after": "production"
+    },
+    "note": "stills lossless; moving loop half size. A development build only where that commit's ?at= hook worked nowhere else. via 'way': a build from before ?open= links, walked in by pressing {A} at the place's `way`."
+  },
+  "first_recorded_at": "2026-12-10T20:15:06.210Z",
+  "earlier": [],
+  "recorded_at": "2026-12-10T20:15:06.210Z",
+  "recorded_by": "https://github.com/gardeninsound/map/actions/runs/48637606498"
+}

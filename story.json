@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T20:09:47.753Z",
+  "generated_at": "2026-12-10T20:15:30.570Z",
   "changes": [
     {
       "pr": null,
@@ -7140,6 +7140,55 @@
         "arcade_cabinets_ready": 4,
         "source_lines": 34121,
         "commits": 157
+      }
+    },
+    {
+      "pr": 138,
+      "sha": "a06d237a4bf3a80e2588267d37d52c70674cc36e",
+      "title": "The Big Cup the right way up, on the map and in its scene",
+      "url": "https://github.com/gardeninsound/map/pull/138",
+      "merged_at": "2026-12-10T20:14:28Z",
+      "dir": "changes/2026-12-10-pr138-the-big-cup-the-right-way-up-on-the-map",
+      "ideas": [],
+      "summary": "The mug was drawn hanging open end down from an arm over it, on the map and in the 3D scene. Mike's photos (public/art/cup/) show it the right way up. The rim is on top, the closed base is underneath with the lower arm bolted to it, and two arms hold it off the side of the pole. It leans a touch, its top toward the handle and the street.\n\n- **The map** (`src/game/plugins/bigCup.ts`): the rim and a glimpse of the inside on top, the base underneath. Two arms from the pole, one at the rim and one under the base. The lean is the right way.\n- **The 3D scene** (`src/experiences/cup/CupScene.ts`): the rim ring on top, the base disc underneath, a little wider at the top than the base. The gallows arm and brace are replaced by two side arms and a plate under the base. Painting works as before (same texture mapping).",
+      "story": {
+        "askedVsMade": "Jim sent a photo of the real cup and said it's upside down in the game. Turned it the right way up on the map and in the 3D scene, checked against Mike's photos",
+        "mike": null,
+        "note": "Mike's line in the scene still says the mug \"hangs right over the sidewalk\", which still reads fine."
+      },
+      "authors": [
+        "Jim"
+      ],
+      "files": 2,
+      "additions": 61,
+      "deletions": 50,
+      "areas": [
+        "characters & map life",
+        "scenes & games"
+      ],
+      "tags": [
+        "character",
+        "scene"
+      ],
+      "shots": [
+        {
+          "query": "at=47.5612,-122.3868",
+          "lat": 47.5612,
+          "lon": -122.3868,
+          "label": "the Junction, where everyone starts",
+          "before": "changes/2026-12-10-pr138-the-big-cup-the-right-way-up-on-the-map/before-1.webp",
+          "after": "changes/2026-12-10-pr138-the-big-cup-the-right-way-up-on-the-map/after-1.webp",
+          "moving": "changes/2026-12-10-pr138-the-big-cup-the-right-way-up-on-the-map/moving-1.webp"
+        }
+      ],
+      "census": {
+        "spots": 15,
+        "plugins": 26,
+        "scenes": 13,
+        "content_files": 35,
+        "arcade_cabinets_ready": 4,
+        "source_lines": 34132,
+        "commits": 158
       }
     }
   ],

@@ -2,7 +2,23 @@
 
 Every change that went live on [gardeninsound.website](https://gardeninsound.website), newest first, with the wish that started it, what was made, who made it, and how the spot looked before and after. Written automatically by [`.github/workflows/story.yml`](https://github.com/gardeninsound/map/blob/main/.github/workflows/story.yml) when a change merges; the raw records are in `changes/` and `wishes/`, and `story.json` indexes them all.
 
-**140** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+**141** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+
+---
+
+### Dec 10, 2026 · The Big Cup the right way up, on the map and in its scene ([#138](https://github.com/gardeninsound/map/pull/138))
+
+**Asked vs made:** Jim sent a photo of the real cup and said it's upside down in the game. Turned it the right way up on the map and in the 3D scene, checked against Mike's photos
+
+Mike's line in the scene still says the mug "hangs right over the sidewalk", which still reads fine.
+
+| before · the Junction, where everyone starts | after |
+|---|---|
+| <img src="changes/2026-12-10-pr138-the-big-cup-the-right-way-up-on-the-map/before-1.webp" width="400"> | <img src="changes/2026-12-10-pr138-the-big-cup-the-right-way-up-on-the-map/after-1.webp" width="400"> |
+
+<img src="changes/2026-12-10-pr138-the-big-cup-the-right-way-up-on-the-map/moving-1.webp" width="400" alt="moving">
+
+<sub>Jim · 2 files, +61 −50 · characters & map life, scenes & games · [record](changes/2026-12-10-pr138-the-big-cup-the-right-way-up-on-the-map/entry.json)</sub>
 
 ---
 
