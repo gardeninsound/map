@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T22:56:59.341Z",
+  "generated_at": "2026-12-10T23:04:43.328Z",
   "changes": [
     {
       "pr": null,
@@ -7529,6 +7529,60 @@
         "arcade_cabinets_ready": 4,
         "source_lines": 34962,
         "commits": 164
+      }
+    },
+    {
+      "pr": 145,
+      "sha": "1264da909f58bb34f21c7fb19aef4452001bccb5",
+      "title": "Duck Scroller on phones: big pads, walk by holding the picture, and 4.5 MB lighter",
+      "url": "https://github.com/gardeninsound/map/pull/145",
+      "merged_at": "2026-12-10T23:03:11Z",
+      "dir": "changes/2026-12-10-pr145-duck-scroller-on-phones-big-pads-walk-by",
+      "ideas": [],
+      "summary": "The phone pass on Duck Scroller that #144 left for later. On a phone the game was a thin strip with small outlined buttons, and opening it downloaded about 6.4 MB.\n\n**Controls on touch screens**\n- Portrait: the game spans the width, with two big arrow pads under it (about 180×96 px each), then Sound and Music.\n- Sideways: the game fills the height (618 px wide on a 844×390 phone, up from 498), with one row of 56 px buttons beneath and BACK in the corner.\n- Holding a finger on the left or right half of the picture walks the duck that way. Slide across to turn around, let go to stop.\n- The \"{A} play again\" note is hidden on touch, since the kit's own Play again button does that.\n\n**Lighter**\n- `duck_walk.webp`: 3.0 MB → 0.78 MB (lossless → lossy WebP, q80).\n- `person_sheep.webp`: 0.73 MB → 0.25 MB.\n- The music inside `duck-scroller-audio.js` goes from WAV to MP3: the script drops from 1.96 MB to 0.46 MB.\n- I compared frames side by side and couldn't tell them apart. Opening the game now downloads about 2.3 MB, down from 6.4 MB.\n- `duck_walk.webp` comes off `.github/large-files.txt`. The page-weight test still lists it and the pineapple, with reasons: the phone draws the duck bigger than its frames, so shrinking them further would blur it.",
+      "story": {
+        "askedVsMade": "Asked for the Duck Scroller phone pass. Made big touch pads, walking by holding the picture, and smaller art and music files.",
+        "mike": null,
+        "note": "The art and music are the same, just re-encoded."
+      },
+      "authors": [
+        "Jim"
+      ],
+      "files": 8,
+      "additions": 76,
+      "deletions": 8,
+      "areas": [
+        "scenes & games",
+        "words & content",
+        "art & sound",
+        "ci"
+      ],
+      "tags": [
+        "scene",
+        "arcade",
+        "ui",
+        "infra",
+        "games"
+      ],
+      "shots": [
+        {
+          "query": "open=arcade:duck-scroller",
+          "lat": null,
+          "lon": null,
+          "label": null,
+          "before": "changes/2026-12-10-pr145-duck-scroller-on-phones-big-pads-walk-by/before-1.webp",
+          "after": "changes/2026-12-10-pr145-duck-scroller-on-phones-big-pads-walk-by/after-1.webp",
+          "moving": "changes/2026-12-10-pr145-duck-scroller-on-phones-big-pads-walk-by/moving-1.webp"
+        }
+      ],
+      "census": {
+        "spots": 15,
+        "plugins": 27,
+        "scenes": 15,
+        "content_files": 36,
+        "arcade_cabinets_ready": 4,
+        "source_lines": 35003,
+        "commits": 165
       }
     }
   ],

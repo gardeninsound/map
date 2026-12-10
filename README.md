@@ -2,7 +2,23 @@
 
 Every change that went live on [gardeninsound.website](https://gardeninsound.website), newest first, with the wish that started it, what was made, who made it, and how the spot looked before and after. Written automatically by [`.github/workflows/story.yml`](https://github.com/gardeninsound/map/blob/main/.github/workflows/story.yml) when a change merges; the raw records are in `changes/` and `wishes/`, and `story.json` indexes them all.
 
-**147** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+**148** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+
+---
+
+### Dec 10, 2026 · Duck Scroller on phones: big pads, walk by holding the picture, and 4.5 MB lighter ([#145](https://github.com/gardeninsound/map/pull/145))
+
+**Asked vs made:** Asked for the Duck Scroller phone pass. Made big touch pads, walking by holding the picture, and smaller art and music files.
+
+The art and music are the same, just re-encoded.
+
+| before | after |
+|---|---|
+| <img src="changes/2026-12-10-pr145-duck-scroller-on-phones-big-pads-walk-by/before-1.webp" width="400"> | <img src="changes/2026-12-10-pr145-duck-scroller-on-phones-big-pads-walk-by/after-1.webp" width="400"> |
+
+<img src="changes/2026-12-10-pr145-duck-scroller-on-phones-big-pads-walk-by/moving-1.webp" width="400" alt="moving">
+
+<sub>Jim · 8 files, +76 −8 · scenes & games, words & content, art & sound, ci · [record](changes/2026-12-10-pr145-duck-scroller-on-phones-big-pads-walk-by/entry.json)</sub>
 
 ---
 

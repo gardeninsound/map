@@ -1,0 +1,187 @@
+{
+  "schema": 1,
+  "kind": "change",
+  "sha": "1264da909f58bb34f21c7fb19aef4452001bccb5",
+  "parent": "f941d3237b3f7833cd9760dad5c6b20c5e224301",
+  "pr": 145,
+  "title": "Duck Scroller on phones: big pads, walk by holding the picture, and 4.5 MB lighter",
+  "url": "https://github.com/gardeninsound/map/pull/145",
+  "merged_at": "2026-12-10T23:03:11Z",
+  "body": "The phone pass on Duck Scroller that #144 left for later. On a phone the game was a thin strip with small outlined buttons, and opening it downloaded about 6.4 MB.\n\n**Controls on touch screens**\n- Portrait: the game spans the width, with two big arrow pads under it (about 180×96 px each), then Sound and Music.\n- Sideways: the game fills the height (618 px wide on a 844×390 phone, up from 498), with one row of 56 px buttons beneath and BACK in the corner.\n- Holding a finger on the left or right half of the picture walks the duck that way. Slide across to turn around, let go to stop.\n- The \"{A} play again\" note is hidden on touch, since the kit's own Play again button does that.\n\n**Lighter**\n- `duck_walk.webp`: 3.0 MB → 0.78 MB (lossless → lossy WebP, q80).\n- `person_sheep.webp`: 0.73 MB → 0.25 MB.\n- The music inside `duck-scroller-audio.js` goes from WAV to MP3: the script drops from 1.96 MB to 0.46 MB.\n- I compared frames side by side and couldn't tell them apart. Opening the game now downloads about 2.3 MB, down from 6.4 MB.\n- `duck_walk.webp` comes off `.github/large-files.txt`. The page-weight test still lists it and the pineapple, with reasons: the phone draws the duck bigger than its frames, so shrinking them further would blur it.\n\n## Story\nIdea: Duck Scroller should be easy to play with a thumb, and quick to open on a phone.\nWhere: ?open=arcade:duck-scroller\nTags: games\nAsked vs made: Asked for the Duck Scroller phone pass. Made big touch pads, walking by holding the picture, and smaller art and music files.\nMike:\nNote: The art and music are the same, just re-encoded.",
+  "authors": [
+    {
+      "login": "vlandham"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "4543c22ae930a59e5662de14ef169810c81d7139",
+      "message": "Duck Scroller on phones: big pads, walk by holding the picture, and 4.5 MB lighter\n\nThe kit's buttons become big pads on touch screens (two 96 px arrows under the game in portrait, one row of\n56 px buttons sideways with the game filling the height), and holding a finger on either half of the picture\nwalks that way. The walk and person sheets go to lossy WebP (3.0 MB → 0.78 MB, 0.73 → 0.25 MB) and the music\ninside duck-scroller-audio.js from WAV to MP3 (1.96 MB → 0.46 MB), with no change you can see or hear.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-10T23:01:16Z"
+    }
+  ],
+  "files": [
+    {
+      "path": ".github/large-files.txt",
+      "status": "M",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "path": "public/duck-scroller-audio.js",
+      "status": "M",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "path": "public/duck-scroller/duck_walk.webp",
+      "status": "M",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "public/duck-scroller/person_sheep.webp",
+      "status": "M",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "src/content/weight.test.ts",
+      "status": "M",
+      "additions": 2,
+      "deletions": 3
+    },
+    {
+      "path": "src/experiences/CLAUDE.md",
+      "status": "M",
+      "additions": 3,
+      "deletions": 0
+    },
+    {
+      "path": "src/experiences/arcade/DuckScroller.tsx",
+      "status": "M",
+      "additions": 45,
+      "deletions": 3
+    },
+    {
+      "path": "src/styles.css",
+      "status": "M",
+      "additions": 25,
+      "deletions": 0
+    }
+  ],
+  "additions": 76,
+  "deletions": 8,
+  "areas": [
+    "scenes & games",
+    "words & content",
+    "art & sound",
+    "ci"
+  ],
+  "branch": "duck-scroller-phone",
+  "opened_at": "2026-12-10T23:01:19Z",
+  "merged_by": "vlandham",
+  "summary": "The phone pass on Duck Scroller that #144 left for later. On a phone the game was a thin strip with small outlined buttons, and opening it downloaded about 6.4 MB.\n\n**Controls on touch screens**\n- Portrait: the game spans the width, with two big arrow pads under it (about 180×96 px each), then Sound and Music.\n- Sideways: the game fills the height (618 px wide on a 844×390 phone, up from 498), with one row of 56 px buttons beneath and BACK in the corner.\n- Holding a finger on the left or right half of the picture walks the duck that way. Slide across to turn around, let go to stop.\n- The \"{A} play again\" note is hidden on touch, since the kit's own Play again button does that.\n\n**Lighter**\n- `duck_walk.webp`: 3.0 MB → 0.78 MB (lossless → lossy WebP, q80).\n- `person_sheep.webp`: 0.73 MB → 0.25 MB.\n- The music inside `duck-scroller-audio.js` goes from WAV to MP3: the script drops from 1.96 MB to 0.46 MB.\n- I compared frames side by side and couldn't tell them apart. Opening the game now downloads about 2.3 MB, down from 6.4 MB.\n- `duck_walk.webp` comes off `.github/large-files.txt`. The page-weight test still lists it and the pineapple, with reasons: the phone draws the duck bigger than its frames, so shrinking them further would blur it.",
+  "story": {
+    "ideas": [],
+    "where": [
+      {
+        "query": "open=arcade:duck-scroller",
+        "label": null,
+        "goal": ".arcade-scene",
+        "way": "at=arcade"
+      }
+    ],
+    "askedVsMade": "Asked for the Duck Scroller phone pass. Made big touch pads, walking by holding the picture, and smaller art and music files.",
+    "mike": null,
+    "note": "The art and music are the same, just re-encoded.",
+    "shots": true,
+    "tags": [
+      [
+        "+",
+        "games"
+      ]
+    ],
+    "present": true,
+    "whereSaid": true
+  },
+  "ideas": [],
+  "requested_reviewers": [],
+  "reviews": [],
+  "labels": [],
+  "discussion": [
+    {
+      "at": "2026-12-10T23:01:35Z",
+      "by": "github-actions[bot]",
+      "body": "**Preview** · updated for 4543c22 (ready when the Preview check is green)\nhttps://pr-145-garden-preview.gardeninsound.workers.dev\n\n**Go straight to it**\n- [open=arcade:duck-scroller](https://pr-145-garden-preview.gardeninsound.workers.dev/?solo&open=arcade:duck-scroller)\n\nscene · arcade · ui · infra · games · 8 files, +76 −8 · touches Mike's area (`src/content/weight.test.ts`)\n\n<sub>A full copy of the site: the other rabbits are the real ones, and the idea box files real issues (marked `[preview pr-145]`). Edit the description and this comment follows.</sub>\n",
+      "bot": true
+    }
+  ],
+  "preview_url": null,
+  "days_open": 0,
+  "made_with": {
+    "coauthors": [
+      "Claude Opus 5.5"
+    ],
+    "tools": [
+      "Claude Code"
+    ]
+  },
+  "census": {
+    "spots": 15,
+    "plugins": 27,
+    "scenes": 15,
+    "content_files": 36,
+    "arcade_cabinets_ready": 4,
+    "source_lines": 35003,
+    "commits": 165
+  },
+  "tags": [
+    "scene",
+    "arcade",
+    "ui",
+    "infra",
+    "games"
+  ],
+  "where_from": "pr",
+  "shots": [
+    {
+      "query": "open=arcade:duck-scroller",
+      "way": "at=arcade",
+      "goal": ".arcade-scene",
+      "lat": null,
+      "lon": null,
+      "label": null,
+      "guessed": false,
+      "before": "before-1.webp",
+      "after": "after-1.webp",
+      "moving": "moving-1.webp",
+      "problems": {
+        "before": [],
+        "after": []
+      },
+      "via": {
+        "before": "link",
+        "after": "link"
+      }
+    }
+  ],
+  "camera": {
+    "viewport": {
+      "width": 1280,
+      "height": 768
+    },
+    "zoom": 3,
+    "build": {
+      "before": "production",
+      "after": "production"
+    },
+    "note": "stills lossless; moving loop half size. A development build only where that commit's ?at= hook worked nowhere else. via 'way': a build from before ?open= links, walked in by pressing {A} at the place's `way`."
+  },
+  "first_recorded_at": "2026-12-10T23:04:01.351Z",
+  "earlier": [],
+  "recorded_at": "2026-12-10T23:04:01.351Z",
+  "recorded_by": "https://github.com/gardeninsound/map/actions/runs/48668578894"
+}
