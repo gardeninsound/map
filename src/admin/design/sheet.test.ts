@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { canvasesIn, installations, playables, SCENE_KINDS, shotPath, tokenUses } from './sheet';
+import { canvasesIn, installations, playables, SCENE_KINDS, shotPath, spotShot, tokenUses } from './sheet';
 import { arcadeGames } from '../../content/duckArcade';
 import { experiences } from '../../experiences/registry';
 import { locations } from '../../content/locations';
@@ -68,5 +68,14 @@ describe('the design sheet', () => {
     expect(all.find((p) => p.id === 'whirl')!.shot).toBe(shotPath('whirl'));
     // a cabinet that isn't wired up has nothing to show
     expect(all.find((p) => p.id === 'bread-toss')!.shot).toBeNull();
+  });
+
+  it("shows an open spot's scene beside its photo once the script took it", () => {
+    const taken = { [spotShot('cup')]: '2026-12-10', [spotShot('admiral')]: '2026-12-10' };
+    const all = installations(undefined, undefined, taken);
+    expect(all.find((i) => i.loc.id === 'cup')!.shot).toBe(shotPath('spot-cup'));
+    // no scene, nothing to show, whatever the file says
+    expect(all.find((i) => i.loc.id === 'admiral')!.shot).toBeNull();
+    expect(installations(undefined, undefined, {}).every((i) => i.shot === null)).toBe(true);
   });
 });

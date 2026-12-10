@@ -1,8 +1,9 @@
 /**
  * npm run design:shots [-- <id> …] — with `npm run dev` up (set MAP_URL if Vite isn't on 5173): a still of every game
- * and ride on /admin/design/ ("Games & rides"), taken through its own `?open=` link in Chrome, so the design page
- * can show what each looks like running. Writes public/design/<id>.jpg and src/admin/design/shots.json (id → date).
- * Commit both. Give ids to retake just those.
+ * and ride on /admin/design/ ("Games & rides") and every installation's scene (`spot-<id>`), taken through its own
+ * `?open=` link in Chrome, so the design page can show what each looks like in the game. Writes public/design/<id>.jpg
+ * and src/admin/design/shots.json (id → date). Commit both. Give ids to retake just those (`-- spot-cup`).
+ * A card that can be shot has `data-shot="<id>"` and its link `data-shoot` (DesignPage.tsx).
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
@@ -16,11 +17,11 @@ const SHOTS = 'src/admin/design/shots.json';
 
 const b = await chromium.launch({ channel: 'chrome' });
 const page = await b.newPage({ viewport: { width: 960, height: 600 } });
-// every game the design page offers to play, read off the page itself
+// everything the design page can open, read off the page itself
 await page.goto(new URL('admin/design/', BASE).href);
-await page.locator('.design-play').first().waitFor();
-const games = await page.$$eval('.design-play', (cards) =>
-  cards.map((c) => ({ id: c.dataset.id, href: c.querySelector('.design-install-links a')?.getAttribute('href') ?? null })).filter((g) => g.href),
+await page.locator('[data-shot]').first().waitFor();
+const games = await page.$$eval('[data-shot]', (cards) =>
+  cards.map((c) => ({ id: c.dataset.shot, href: c.querySelector('a[data-shoot]')?.getAttribute('href') ?? null })).filter((g) => g.href),
 );
 
 mkdirSync('public/design', { recursive: true });
