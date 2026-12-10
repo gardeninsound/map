@@ -66,6 +66,11 @@ export function AdminPage({ stats, traffic, board, wishes, letter, github }: { s
       <header className="story-head">
         <p className="story-kicker">Garden in Sound · for Mike and Jim</p>
         <h1 className="story-title">The island today</h1>
+        <p className="admin-quiet">
+          <a className="admin-design-link" href="design/">
+            The island's design: every token, character and piece of UI →
+          </a>
+        </p>
       </header>
       <AdminNav />
 

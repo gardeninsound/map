@@ -154,6 +154,10 @@ root file only for new commands, workflow, conventions or a new area.
   spots still "coming soon", wishes waiting), the controls below, then open PRs with their Check and preview; who's waiting to hear when their wish is built (under each wish; `wish/CLAUDE.md`), the newsletter list with its CSV download (`wish/CLAUDE.md`), the **notice board** editor ("On the island now": what's on, by date; shown on the title screen
   and called out by the crier on the map, `src/ui/CLAUDE.md`), and **switches** (features on or off by date without a deploy, kept beside the board; rules in `relay/src/switches.ts`, which features have one in `src/net/switches.ts`; `?on=key` / `?off=key` on the site beat them). Mike and Jim only (Cloudflare Access; its numbers at `/admin/api/`, `relay/README.md`, "Admin access"). `?stats=` / `?traffic=` / `?board=` / `?wishes=` / `?letter=` / `?gh=` point it elsewhere; words for count keys in
   `nameOf` (`model.ts`, tested); every call goes through `adminFetch` (`src/admin/api.ts`, so errors read the same); covered by the smoke test on made-up data.
+  **/admin/design/** (a fourth Vite entry, `admin/design/index.html`, `src/admin/design/`; same login): the island's design sheet, drawn by the
+  map's own code and CSS: colours, type, badges, every token and where it's used, every sprite builder's frames, the looks, and the real
+  UI components with made-up data. Worked out from the code (`sheet.ts`, tested), so a new token or badge shows up by itself; a new
+  sprite builder → add it to `SPRITES` in `DesignPage.tsx` (beside `pixelArt.test.ts`).
 
 ## Conventions
 

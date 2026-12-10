@@ -256,6 +256,14 @@ try {
   await page.locator('.admin-list', { hasText: 'more dinosaurs' }).waitFor({ timeout: 10_000 });
   assertClean();
 
+  // /admin/design/: every token, sprite and piece of UI, drawn by the map's own code
+  check('/admin/design/ page');
+  await page.locator('.admin-design-link').click();
+  await page.locator('section[aria-labelledby="ui"] .burrow').waitFor({ timeout: 10_000 });
+  await page.locator('.design-cards.is-tokens .design-card', { hasText: 'catFace' }).waitFor({ timeout: 10_000 });
+  await page.locator('.design-sprite', { hasText: 'The snack crow' }).waitFor({ timeout: 10_000 });
+  assertClean();
+
   // the notice board (net/board.ts): on the title screen, then the crier on the map; GO THERE hops to the place
   check('notice board → title card, crier');
   await page.goto(`${base}?solo&board=/__board`);
@@ -311,7 +319,7 @@ try {
   await page.locator('.title-start').waitFor();
   assertClean();
 
-  console.log(`smoke ok: boots, LOOK, arcade, ${titles.length} cabinets, the bear, ?open= links, a sign's ride, the snack crow, /story/, /admin/, the notice board and a switch, a built wish, joining the list`);
+  console.log(`smoke ok: boots, LOOK, arcade, ${titles.length} cabinets, the bear, ?open= links, a sign's ride, the snack crow, /story/, /admin/, /admin/design/, the notice board and a switch, a built wish, joining the list`);
 } catch (e) {
   mkdirSync('screenshots/smoke', { recursive: true });
   await page.screenshot({ path: 'screenshots/smoke/failure.png' }).catch(() => {});
