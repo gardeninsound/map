@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T03:19:07.214Z",
+  "generated_at": "2026-12-10T03:28:24.983Z",
   "changes": [
     {
       "pr": null,
@@ -6261,6 +6261,55 @@
         "arcade_cabinets_ready": 4,
         "source_lines": 31921,
         "commits": 139
+      }
+    },
+    {
+      "pr": 120,
+      "sha": "0e8938fe5308276be1e453c55d5647a96818f875",
+      "title": "Up the Spine: glints clear of the busker and of each other, plus a tool that plays a whole hunt",
+      "url": "https://github.com/gardeninsound/map/pull/120",
+      "merged_at": "2026-12-10T03:27:03Z",
+      "dir": "changes/2026-12-09-pr120-up-the-spine-glints-clear-of-the-busker",
+      "ideas": [],
+      "summary": null,
+      "story": {
+        "askedVsMade": "Jim asked for a fact-check and a scripted run of Up the Spine. The run found two problems:\n- **The record (#1)** sat one tile from the keyboard busker. Walking up from the south, {A} talked to the busker every time, and he hid the glint.\n- **The streetcar token (#2) and the cone (#3)** landed one tile apart, so two finds were really one stop.\nFixed in the placement rule, so every future hunt gets it too: each glint keeps 2.2 tiles from anything else you can press {A} on (including neighbors who stay put, like the busker), 4 tiles from the hunt's other finds, and never more than 4 tiles from its place. That last limit stops it jumping to the next street when the nearest walkable ground is behind a building. The rule (`clearSpot`) is pure and tested.\nNew: `npm run hunt:walk` (with the dev server up) plays the whole hunt in Chrome: it stands at each glint, checks the card, presses {A}, reads every line, checks the pocket counts up, and lists anything else within reach. Now all nine pass with nothing crowding them, and the badge lands in the burrow.\nNo words changed. The fact-check notes are for Mike, separately.",
+        "mike": null,
+        "note": null
+      },
+      "authors": [
+        "Jim"
+      ],
+      "files": 7,
+      "additions": 161,
+      "deletions": 17,
+      "areas": [
+        "characters & map life",
+        "docs",
+        "tools"
+      ],
+      "tags": [
+        "character"
+      ],
+      "shots": [
+        {
+          "query": "at=47.5612,-122.3868",
+          "lat": 47.5612,
+          "lon": -122.3868,
+          "label": "the Junction, where everyone starts",
+          "before": "changes/2026-12-09-pr120-up-the-spine-glints-clear-of-the-busker/before-1.webp",
+          "after": "changes/2026-12-09-pr120-up-the-spine-glints-clear-of-the-busker/after-1.webp",
+          "moving": "changes/2026-12-09-pr120-up-the-spine-glints-clear-of-the-busker/moving-1.webp"
+        }
+      ],
+      "census": {
+        "spots": 15,
+        "plugins": 26,
+        "scenes": 13,
+        "content_files": 34,
+        "arcade_cabinets_ready": 4,
+        "source_lines": 31978,
+        "commits": 140
       }
     }
   ],

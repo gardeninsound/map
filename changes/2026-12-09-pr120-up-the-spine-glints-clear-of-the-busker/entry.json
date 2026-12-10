@@ -1,0 +1,162 @@
+{
+  "schema": 1,
+  "kind": "change",
+  "sha": "0e8938fe5308276be1e453c55d5647a96818f875",
+  "parent": "b8b891b774602f97df3d4ed17b12a7ccfd51471b",
+  "pr": 120,
+  "title": "Up the Spine: glints clear of the busker and of each other, plus a tool that plays a whole hunt",
+  "url": "https://github.com/gardeninsound/map/pull/120",
+  "merged_at": "2026-12-10T03:27:03Z",
+  "body": "## Story\n\nIdea: Before Up the Spine goes live, play it start to finish like a visitor and fix what gets in the way.\nWhere: /?solo&hunt&at=47.5612,-122.3870\nAsked vs made: Jim asked for a fact-check and a scripted run of Up the Spine. The run found two problems:\n- **The record (#1)** sat one tile from the keyboard busker. Walking up from the south, {A} talked to the busker every time, and he hid the glint.\n- **The streetcar token (#2) and the cone (#3)** landed one tile apart, so two finds were really one stop.\n\nFixed in the placement rule, so every future hunt gets it too: each glint keeps 2.2 tiles from anything else you can press {A} on (including neighbors who stay put, like the busker), 4 tiles from the hunt's other finds, and never more than 4 tiles from its place. That last limit stops it jumping to the next street when the nearest walkable ground is behind a building. The rule (`clearSpot`) is pure and tested.\n\nNew: `npm run hunt:walk` (with the dev server up) plays the whole hunt in Chrome: it stands at each glint, checks the card, presses {A}, reads every line, checks the pocket counts up, and lists anything else within reach. Now all nine pass with nothing crowding them, and the badge lands in the burrow.\n\nNo words changed. The fact-check notes are for Mike, separately.\nMike:",
+  "authors": [
+    {
+      "login": "vlandham"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "7ee72eaba7fcf4352eb9f0dd57268c3865d0d56a",
+      "message": "Hunts: every glint clear of other things to {A} and of the other finds; npm run hunt:walk plays a whole hunt\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-10T03:25:02Z"
+    }
+  ],
+  "files": [
+    {
+      "path": "CLAUDE.md",
+      "status": "M",
+      "additions": 3,
+      "deletions": 0
+    },
+    {
+      "path": "package.json",
+      "status": "M",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "scripts/hunt-walk.mjs",
+      "status": "A",
+      "additions": 82,
+      "deletions": 0
+    },
+    {
+      "path": "src/game/CLAUDE.md",
+      "status": "M",
+      "additions": 2,
+      "deletions": 1
+    },
+    {
+      "path": "src/game/hunt.test.ts",
+      "status": "M",
+      "additions": 23,
+      "deletions": 1
+    },
+    {
+      "path": "src/game/hunt.ts",
+      "status": "M",
+      "additions": 26,
+      "deletions": 0
+    },
+    {
+      "path": "src/game/plugins/hunt.ts",
+      "status": "M",
+      "additions": 24,
+      "deletions": 15
+    }
+  ],
+  "additions": 161,
+  "deletions": 17,
+  "areas": [
+    "characters & map life",
+    "docs",
+    "tools"
+  ],
+  "branch": "hunt-placement",
+  "opened_at": "2026-12-10T03:25:06Z",
+  "merged_by": "vlandham",
+  "summary": null,
+  "story": {
+    "ideas": [],
+    "where": [],
+    "askedVsMade": "Jim asked for a fact-check and a scripted run of Up the Spine. The run found two problems:\n- **The record (#1)** sat one tile from the keyboard busker. Walking up from the south, {A} talked to the busker every time, and he hid the glint.\n- **The streetcar token (#2) and the cone (#3)** landed one tile apart, so two finds were really one stop.\nFixed in the placement rule, so every future hunt gets it too: each glint keeps 2.2 tiles from anything else you can press {A} on (including neighbors who stay put, like the busker), 4 tiles from the hunt's other finds, and never more than 4 tiles from its place. That last limit stops it jumping to the next street when the nearest walkable ground is behind a building. The rule (`clearSpot`) is pure and tested.\nNew: `npm run hunt:walk` (with the dev server up) plays the whole hunt in Chrome: it stands at each glint, checks the card, presses {A}, reads every line, checks the pocket counts up, and lists anything else within reach. Now all nine pass with nothing crowding them, and the badge lands in the burrow.\nNo words changed. The fact-check notes are for Mike, separately.",
+    "mike": null,
+    "note": null,
+    "shots": true,
+    "tags": [],
+    "present": true,
+    "whereSaid": true
+  },
+  "ideas": [],
+  "requested_reviewers": [],
+  "reviews": [],
+  "labels": [],
+  "discussion": [
+    {
+      "at": "2026-12-10T03:25:19Z",
+      "by": "github-actions[bot]",
+      "body": "**Preview** · updated for 7ee72ea (ready when the Preview check is green)\nhttps://pr-120-garden-preview.gardeninsound.workers.dev\n\ncharacter · 7 files, +161 −17\n\n<sub>A full copy of the site: the other rabbits are the real ones, and the idea box files real issues (marked `[preview pr-120]`). Edit the description and this comment follows.</sub>\n",
+      "bot": true
+    }
+  ],
+  "preview_url": null,
+  "days_open": 0,
+  "made_with": {
+    "coauthors": [
+      "Claude Opus 5.5"
+    ],
+    "tools": [
+      "Claude Code"
+    ]
+  },
+  "census": {
+    "spots": 15,
+    "plugins": 26,
+    "scenes": 13,
+    "content_files": 34,
+    "arcade_cabinets_ready": 4,
+    "source_lines": 31978,
+    "commits": 140
+  },
+  "tags": [
+    "character"
+  ],
+  "where_from": "guessed",
+  "shots": [
+    {
+      "query": "at=47.5612,-122.3868",
+      "lat": 47.5612,
+      "lon": -122.3868,
+      "label": "the Junction, where everyone starts",
+      "guessed": true,
+      "before": "before-1.webp",
+      "after": "after-1.webp",
+      "moving": "moving-1.webp",
+      "problems": {
+        "before": [],
+        "after": []
+      },
+      "via": {
+        "before": "link",
+        "after": "link"
+      }
+    }
+  ],
+  "camera": {
+    "viewport": {
+      "width": 1280,
+      "height": 768
+    },
+    "zoom": 3,
+    "build": {
+      "before": "production",
+      "after": "production"
+    },
+    "note": "stills lossless; moving loop half size. A development build only where that commit's ?at= hook worked nowhere else. via 'way': a build from before ?open= links, walked in by pressing {A} at the place's `way`."
+  },
+  "first_recorded_at": "2026-12-10T03:28:01.209Z",
+  "earlier": [],
+  "recorded_at": "2026-12-10T03:28:01.209Z",
+  "recorded_by": "https://github.com/gardeninsound/map/actions/runs/48464450784"
+}

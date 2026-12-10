@@ -2,7 +2,26 @@
 
 Every change that went live on [gardeninsound.website](https://gardeninsound.website), newest first, with the wish that started it, what was made, who made it, and how the spot looked before and after. Written automatically by [`.github/workflows/story.yml`](https://github.com/gardeninsound/map/blob/main/.github/workflows/story.yml) when a change merges; the raw records are in `changes/` and `wishes/`, and `story.json` indexes them all.
 
-**122** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+**123** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+
+---
+
+### Dec 9, 2026 · Up the Spine: glints clear of the busker and of each other, plus a tool that plays a whole hunt ([#120](https://github.com/gardeninsound/map/pull/120))
+
+**Asked vs made:** Jim asked for a fact-check and a scripted run of Up the Spine. The run found two problems:
+- **The record (#1)** sat one tile from the keyboard busker. Walking up from the south, {A} talked to the busker every time, and he hid the glint.
+- **The streetcar token (#2) and the cone (#3)** landed one tile apart, so two finds were really one stop.
+Fixed in the placement rule, so every future hunt gets it too: each glint keeps 2.2 tiles from anything else you can press {A} on (including neighbors who stay put, like the busker), 4 tiles from the hunt's other finds, and never more than 4 tiles from its place. That last limit stops it jumping to the next street when the nearest walkable ground is behind a building. The rule (`clearSpot`) is pure and tested.
+New: `npm run hunt:walk` (with the dev server up) plays the whole hunt in Chrome: it stands at each glint, checks the card, presses {A}, reads every line, checks the pocket counts up, and lists anything else within reach. Now all nine pass with nothing crowding them, and the badge lands in the burrow.
+No words changed. The fact-check notes are for Mike, separately.
+
+| before · the Junction, where everyone starts | after |
+|---|---|
+| <img src="changes/2026-12-09-pr120-up-the-spine-glints-clear-of-the-busker/before-1.webp" width="400"> | <img src="changes/2026-12-09-pr120-up-the-spine-glints-clear-of-the-busker/after-1.webp" width="400"> |
+
+<img src="changes/2026-12-09-pr120-up-the-spine-glints-clear-of-the-busker/moving-1.webp" width="400" alt="moving">
+
+<sub>Jim · 7 files, +161 −17 · characters & map life, docs, tools · [record](changes/2026-12-09-pr120-up-the-spine-glints-clear-of-the-busker/entry.json)</sub>
 
 ---
 
