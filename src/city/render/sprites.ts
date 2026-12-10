@@ -46,9 +46,10 @@ const RABBIT_UP: Grid = [
   '..kwwwwwwwwwwk..',
   '..kwwwwwwwwwwk..',
   '..kgwwwwwwwwgk..',
-  '...kttttttttk...',
-  '...kwwwttwwwk...',
-  '...kgwwttwwgk...',
+  // from behind, the scarf's tails blow out to one side (a tail down the middle read as a thong)
+  '...kttttttttttk.',
+  '...kwwwwwwwwkttk',
+  '...kgwwwwwwgkkk.',
   '...kwwk..kwwk...',
   '....kk....kk....',
 ];
