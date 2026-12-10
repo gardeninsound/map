@@ -1,0 +1,243 @@
+{
+  "schema": 1,
+  "kind": "change",
+  "sha": "5d5d234686dd00393410dd358aa77c540325f05a",
+  "parent": "2bca62aca8a35a6b1a9c0408bf0467dcbb7508b4",
+  "pr": 136,
+  "title": "/admin/design/: Games & rides, every game and ride with a still, its files and a Play link",
+  "url": "https://github.com/gardeninsound/map/pull/136",
+  "merged_at": "2026-12-10T20:00:17Z",
+  "body": "A new section on /admin/design/, after Installations: a card for the Duck Arcade, each of its 9 cabinets, Luna Park's two rides and the viewfinder. Each card shows:\n\n- a still of it running, or for a coming-soon cabinet, the cabinet drawn in its own colours\n- how you get there on the map, and its blurb\n- a cabinet's body, screen and trim colours\n- the art and sounds it ships, each image with its size, and the sounds playable (the arcade's music, Duck on the Moon's three sounds)\n- a Play link straight in (`?open=…`)\n\nThe stills come from a new `npm run design:shots`. With the dev server up, it opens each Play link in Chrome at a pinned time and saves `public/design/<id>.jpg` (8 stills, 370 KB in all) plus `shots.json`. Rerun it when a game changes.\n\nA cabinet's files are a new `files` list on its entry in `src/content/duckArcade.ts`, filled in for Duck Scroller and Rabbit Zapper. `published.test.ts` now checks those files and the stills are in git.\n\nStacked on #135 (Installations): it merges after that one.\n\n## Story\n\nIdea: Show the games and rides on the design page, next to the installations and the island's art\nWhere: /admin/design/#games\nTags: behind-the-scenes\nAsked vs made: Jim asked for games and scenes after installations. Made a card per game and ride with a still, its colours, its files and a Play link, plus a script that takes the stills\nMike:\nNote: The art spots' own scenes stay under Installations, with their Open links.",
+  "authors": [
+    {
+      "login": "vlandham"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "5967384b796f8b7887c915c24c9f6c01e19ce1df",
+      "message": "/admin/design/: Games & rides, the arcade, each cabinet, Luna Park's rides and the viewfinder, with stills (npm run design:shots), their files and Play links\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-10T19:52:41Z"
+    }
+  ],
+  "files": [
+    {
+      "path": "CLAUDE.md",
+      "status": "M",
+      "additions": 4,
+      "deletions": 1
+    },
+    {
+      "path": "package.json",
+      "status": "M",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "public/design/cone-catch.jpg",
+      "status": "A",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "public/design/duck-arcade.jpg",
+      "status": "A",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "public/design/duck-on-the-moon.jpg",
+      "status": "A",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "public/design/duck-scroller.jpg",
+      "status": "A",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "public/design/figure8.jpg",
+      "status": "A",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "public/design/rabbit-zapper.jpg",
+      "status": "A",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "public/design/viewfinder.jpg",
+      "status": "A",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "public/design/whirl.jpg",
+      "status": "A",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "scripts/design-shots.mjs",
+      "status": "A",
+      "additions": 47,
+      "deletions": 0
+    },
+    {
+      "path": "scripts/smoke.mjs",
+      "status": "M",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "src/admin/design/DesignPage.tsx",
+      "status": "M",
+      "additions": 86,
+      "deletions": 1
+    },
+    {
+      "path": "src/admin/design/design.css",
+      "status": "M",
+      "additions": 24,
+      "deletions": 0
+    },
+    {
+      "path": "src/admin/design/sheet.test.ts",
+      "status": "M",
+      "additions": 19,
+      "deletions": 1
+    },
+    {
+      "path": "src/admin/design/sheet.ts",
+      "status": "M",
+      "additions": 94,
+      "deletions": 0
+    },
+    {
+      "path": "src/admin/design/shots.json",
+      "status": "A",
+      "additions": 10,
+      "deletions": 0
+    },
+    {
+      "path": "src/content/duckArcade.ts",
+      "status": "M",
+      "additions": 4,
+      "deletions": 0
+    },
+    {
+      "path": "src/content/published.test.ts",
+      "status": "M",
+      "additions": 4,
+      "deletions": 0
+    }
+  ],
+  "additions": 294,
+  "deletions": 3,
+  "areas": [
+    "words & content",
+    "docs",
+    "tools"
+  ],
+  "branch": "design-games",
+  "opened_at": "2026-12-10T19:54:27Z",
+  "merged_by": "vlandham",
+  "summary": "A new section on /admin/design/, after Installations: a card for the Duck Arcade, each of its 9 cabinets, Luna Park's two rides and the viewfinder. Each card shows:\n\n- a still of it running, or for a coming-soon cabinet, the cabinet drawn in its own colours\n- how you get there on the map, and its blurb\n- a cabinet's body, screen and trim colours\n- the art and sounds it ships, each image with its size, and the sounds playable (the arcade's music, Duck on the Moon's three sounds)\n- a Play link straight in (`?open=…`)\n\nThe stills come from a new `npm run design:shots`. With the dev server up, it opens each Play link in Chrome at a pinned time and saves `public/design/<id>.jpg` (8 stills, 370 KB in all) plus `shots.json`. Rerun it when a game changes.\n\nA cabinet's files are a new `files` list on its entry in `src/content/duckArcade.ts`, filled in for Duck Scroller and Rabbit Zapper. `published.test.ts` now checks those files and the stills are in git.\n\nStacked on #135 (Installations): it merges after that one.",
+  "story": {
+    "ideas": [],
+    "where": [],
+    "askedVsMade": "Jim asked for games and scenes after installations. Made a card per game and ride with a still, its colours, its files and a Play link, plus a script that takes the stills",
+    "mike": null,
+    "note": "The art spots' own scenes stay under Installations, with their Open links.",
+    "shots": true,
+    "tags": [
+      [
+        "+",
+        "behind-the-scenes"
+      ]
+    ],
+    "present": true,
+    "whereSaid": true
+  },
+  "ideas": [],
+  "requested_reviewers": [
+    "exit320-stack"
+  ],
+  "reviews": [],
+  "labels": [],
+  "discussion": [
+    {
+      "at": "2026-12-10T19:54:43Z",
+      "by": "github-actions[bot]",
+      "body": "**Preview** · updated for 5967384 (ready when the Preview check is green)\nhttps://pr-136-garden-preview.gardeninsound.workers.dev\n\narcade · words · behind-the-scenes · 19 files, +294 −3 · touches Mike's area (`src/content/duckArcade.ts`, `src/content/published.test.ts`)\n\n<sub>A full copy of the site: the other rabbits are the real ones, and the idea box files real issues (marked `[preview pr-136]`). Edit the description and this comment follows.</sub>\n",
+      "bot": true
+    }
+  ],
+  "preview_url": null,
+  "days_open": 0,
+  "made_with": {
+    "coauthors": [
+      "Claude Opus 5.5"
+    ],
+    "tools": [
+      "Claude Code"
+    ]
+  },
+  "census": {
+    "spots": 15,
+    "plugins": 26,
+    "scenes": 13,
+    "content_files": 35,
+    "arcade_cabinets_ready": 4,
+    "source_lines": 34071,
+    "commits": 156
+  },
+  "tags": [
+    "arcade",
+    "words",
+    "behind-the-scenes"
+  ],
+  "where_from": "guessed",
+  "shots": [
+    {
+      "query": "at=arcade",
+      "lat": null,
+      "lon": null,
+      "label": "the Duck Arcade",
+      "guessed": true,
+      "before": "before-1.webp",
+      "after": "after-1.webp",
+      "moving": "moving-1.webp",
+      "problems": {
+        "before": [],
+        "after": []
+      },
+      "via": {
+        "before": "link",
+        "after": "link"
+      }
+    }
+  ],
+  "camera": {
+    "viewport": {
+      "width": 1280,
+      "height": 768
+    },
+    "zoom": 3,
+    "build": {
+      "before": "production",
+      "after": "production"
+    },
+    "note": "stills lossless; moving loop half size. A development build only where that commit's ?at= hook worked nowhere else. via 'way': a build from before ?open= links, walked in by pressing {A} at the place's `way`."
+  },
+  "first_recorded_at": "2026-12-10T20:01:35.349Z",
+  "earlier": [],
+  "recorded_at": "2026-12-10T20:01:35.349Z",
+  "recorded_by": "https://github.com/gardeninsound/map/actions/runs/48634793182"
+}

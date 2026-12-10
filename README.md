@@ -2,7 +2,23 @@
 
 Every change that went live on [gardeninsound.website](https://gardeninsound.website), newest first, with the wish that started it, what was made, who made it, and how the spot looked before and after. Written automatically by [`.github/workflows/story.yml`](https://github.com/gardeninsound/map/blob/main/.github/workflows/story.yml) when a change merges; the raw records are in `changes/` and `wishes/`, and `story.json` indexes them all.
 
-**138** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+**139** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+
+---
+
+### Dec 10, 2026 · /admin/design/: Games & rides, every game and ride with a still, its files and a Play link ([#136](https://github.com/gardeninsound/map/pull/136))
+
+**Asked vs made:** Jim asked for games and scenes after installations. Made a card per game and ride with a still, its colours, its files and a Play link, plus a script that takes the stills
+
+The art spots' own scenes stay under Installations, with their Open links.
+
+| before · the Duck Arcade | after |
+|---|---|
+| <img src="changes/2026-12-10-pr136-admindesign-games-rides-every-game-and-r/before-1.webp" width="400"> | <img src="changes/2026-12-10-pr136-admindesign-games-rides-every-game-and-r/after-1.webp" width="400"> |
+
+<img src="changes/2026-12-10-pr136-admindesign-games-rides-every-game-and-r/moving-1.webp" width="400" alt="moving">
+
+<sub>Jim · 19 files, +294 −3 · words & content, docs, tools · [record](changes/2026-12-10-pr136-admindesign-games-rides-every-game-and-r/entry.json)</sub>
 
 ---
 
