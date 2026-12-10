@@ -42,6 +42,9 @@ in `src/content/duckArcade.ts` (`ready` ones launch), `arcade/games.ts` maps id 
 taking `{ onExit(result) }` (same as Cone Catch). New duck game: component + one line there + `ready: true`.
 Duck Scroller and Rabbit Zapper are plain-script kits in `public/` (`duck-scroller.js`, `rabbit-zapper.js`
 + their asset folders) that a thin wrapper component loads and mounts; the kits handle their own keys.
+On touch, Duck Scroller's kit buttons become big pads (styles.css, "Duck Scroller on touch screens") and holding a finger on
+either half of the picture walks that way (`walkByTouch`, `DuckScroller.tsx`). Its sheets are lossy WebP and its music an MP3
+inside `duck-scroller-audio.js` (the kit decodes data URLs): re-encode any new art the same way.
 Duck on the Moon is a port into the app (`DuckMoonScene.ts` + `DuckOnTheMoon.tsx`, words in
 `src/content/duckOnTheMoon.ts`, MP3s in `public/duck-on-the-moon/`). While a game is open,
 `sfx.gameSound(true)` keeps its sound on even if the map is muted. Wall posters: `POSTERS` in `ArcadeScene.ts`;

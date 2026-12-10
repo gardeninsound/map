@@ -506,6 +506,31 @@
 .duck-scroller-scene { align-items: center; justify-content: center; background: #f3f5f9; color: #34465a; font-family: var(--pixel); font-size: 10px; padding: 16px; }
 .duck-scroller-slot { width: min(100%, (100vh - 140px) * 2, 1440px); }
 .duck-scroller-note { margin: 10px 0 0; }
+/* Duck Scroller on touch screens: the kit's buttons (.ds-pad, data-k left/right) become big pads under the
+   picture, edge to edge in portrait; sideways the picture fills the height over one row of buttons, BACK in the corner. */
+@media (pointer: coarse) {
+  .duck-scroller-scene { padding: 12px 10px; }
+  .duck-scroller-slot { width: min(100%, (100dvh - 220px) * 2, 1440px); }
+  .duck-scroller-slot .ds-pad { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .duck-scroller-slot .ds-pad button {
+    min-height: 48px; font-family: var(--pixel); font-size: 10px; background: #fff;
+    border: 3px solid currentColor; border-radius: 0; box-shadow: 3px 3px 0 currentColor;
+  }
+  .duck-scroller-slot .ds-pad button[data-k='left'], .duck-scroller-slot .ds-pad button[data-k='right'] { min-height: 96px; font-size: 14px; }
+  .duck-scroller-slot .ds-pad button:not([data-k='left']):not([data-k='right'])[hidden] { display: none; }
+  .duck-scroller-slot .ds-pad button:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .duck-scroller-slot .ds-pad button.ds-on { box-shadow: none; transform: translate(3px, 3px); }
+}
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 500px) {
+  .duck-scroller-scene { padding: 6px 10px; }
+  .duck-scroller-slot { width: min(100%, (100dvh - 80px) * 2, 1440px); }
+  .duck-scroller-slot .ds-root { gap: 8px; }
+  .duck-scroller-slot .ds-pad { grid-template-columns: 2fr 2fr 1fr 1fr; gap: 10px; }
+  .duck-scroller-slot .ds-pad button[data-k='left'], .duck-scroller-slot .ds-pad button[data-k='right'] { min-height: 56px; }
+  .duck-scroller-slot .ds-pad button { min-height: 56px; font-size: 8px; padding: 6px; }
+  .duck-scroller-slot .ds-pad button:last-child:nth-child(odd) { grid-column: auto; }
+  .duck-scroller-scene .minigame-back { position: absolute; top: 10px; left: 10px; margin: 0; z-index: 2; }
+}
 .rabbit-zapper-scene { align-items: center; justify-content: center; gap: 10px; background: #1b2e39; color: #e8f0f1; font-family: var(--pixel); font-size: 10px; padding: 16px; }
 .rabbit-zapper-scene .duck-scroller-note { margin: 0; color: #a9bcc2; }
 .rabbit-zapper-stage { display: block; width: min(100%, (100vh - 200px) * 2, 1200px); aspect-ratio: 2 / 1; background: #9fb2b6; border-radius: 6px; cursor: crosshair; touch-action: manipulation; }

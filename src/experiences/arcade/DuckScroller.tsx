@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { sfx, withButtons } from '../../city';
+import { isTouch, sfx, withButtons } from '../../city';
 import { BackButton, loadScripts, useCabinet } from '../cabinet';
 import type { ArcadeGameProps } from './games';
 import { store, storedNumber } from '../../city/stored';
@@ -32,7 +32,9 @@ const readFound = () => storedNumber(FOUND_KEY);
 /**
  * Duck Scroller: a painted side scroller (the Duck Scroller Kit, mounted as-is). Walk the duck
  * right with arrows / A-D until it finds the pineapple. {B} leaves; {A} plays again after the
- * credits. "Score" is 1 once the pineapple is found; best = times found.
+ * credits. "Score" is 1 once the pineapple is found; best = times found. On a touch screen the kit's
+ * buttons are restyled into big pads (styles.css, "Duck Scroller") and holding a finger on the left or right
+ * half of the picture walks that way (`walkByTouch`).
  */
 export default function DuckScroller({ onExit }: ArcadeGameProps) {
   const slot = useRef<HTMLDivElement>(null);
@@ -57,6 +59,7 @@ export default function DuckScroller({ onExit }: ArcadeGameProps) {
 
   useEffect(() => {
     let gone = false;
+    let stopTouch = () => {};
     loadKit()
       .then(() => {
         if (gone || !slot.current || !window.DuckScroller) return;
@@ -74,10 +77,12 @@ export default function DuckScroller({ onExit }: ArcadeGameProps) {
         });
         if (sfx.isMuted()) g.setSound(false);
         game.current = g;
+        stopTouch = walkByTouch(slot.current);
       })
       .catch(() => !gone && setFailed(true));
     return () => {
       gone = true;
+      stopTouch();
       game.current?.destroy();
       game.current = null;
     };
@@ -88,8 +93,45 @@ export default function DuckScroller({ onExit }: ArcadeGameProps) {
     <div className="scene duck-scroller-scene">
       <div ref={slot} className="duck-scroller-slot" aria-label="Duck Scroller: walk the duck right to find the pineapple" />
       {failed && <p className="duck-scroller-note">The duck got lost on the way in. Try again in a moment.</p>}
-      {finished && <p className="duck-scroller-note">{withButtons('{A} play again')}</p>}
+      {finished && !isTouch() && <p className="duck-scroller-note">{withButtons('{A} play again')}</p>}
       <BackButton onClick={leave} />
     </div>
   );
+}
+
+/**
+ * Hold a finger on the left or right half of the kit's picture to walk that way: it presses the kit's own
+ * arrow keys (the kit reads `key` on window keydown/keyup). Returns the clean-up.
+ */
+function walkByTouch(slot: HTMLElement): () => void {
+  let held: string | null = null;
+  const send = (type: 'keydown' | 'keyup', key: string) => window.dispatchEvent(new KeyboardEvent(type, { key }));
+  const release = () => {
+    if (held) send('keyup', held);
+    held = null;
+  };
+  const press = (e: PointerEvent) => {
+    const canvas = slot.querySelector('canvas');
+    if (!canvas || e.target !== canvas) return;
+    const r = canvas.getBoundingClientRect();
+    const key = e.clientX < r.left + r.width / 2 ? 'ArrowLeft' : 'ArrowRight';
+    if (key === held) return;
+    release();
+    held = key;
+    send('keydown', key);
+  };
+  const down = (e: PointerEvent) => {
+    press(e);
+    if (held) (e.target as Element).setPointerCapture?.(e.pointerId);
+  };
+  const move = (e: PointerEvent) => held && press(e);
+  slot.addEventListener('pointerdown', down);
+  slot.addEventListener('pointermove', move);
+  for (const n of ['pointerup', 'pointercancel', 'lostpointercapture'] as const) slot.addEventListener(n, release);
+  return () => {
+    release();
+    slot.removeEventListener('pointerdown', down);
+    slot.removeEventListener('pointermove', move);
+    for (const n of ['pointerup', 'pointercancel', 'lostpointercapture'] as const) slot.removeEventListener(n, release);
+  };
 }
