@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { locations } from '../content/locations';
 import { LIMITS } from '../../relay/src/board';
+import { adminFetch } from './api';
 import { fromLocalInput, latLonOf, latLonText, newNotice, noticeState, toLocalInput, type Board, type Notice } from './model';
 
 type Status = { kind: 'idle' } | { kind: 'saving' } | { kind: 'saved'; at: string } | { kind: 'error'; message: string };
@@ -19,10 +20,8 @@ export function BoardEditor({ url }: { url: string }) {
   const now = useMemo(() => Date.now(), [notices]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
-    fetch(url, { cache: 'no-cache' })
-      .then(async (r) => {
-        const body = (await r.json().catch(() => null)) as (Board & { error?: string }) | null;
-        if (!r.ok || !body) throw new Error(body?.error ?? `HTTP ${r.status}`);
+    adminFetch<Board>(url)
+      .then((body) => {
         setNotices(body.notices);
         setSaved(JSON.stringify(body.notices));
         setMeta({ updated_at: body.updated_at, by: body.by });
@@ -38,9 +37,7 @@ export function BoardEditor({ url }: { url: string }) {
   const save = async () => {
     setStatus({ kind: 'saving' });
     try {
-      const r = await fetch(url, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ notices }) });
-      const body = (await r.json().catch(() => null)) as (Board & { error?: string }) | null;
-      if (!r.ok || !body) throw new Error(body?.error ?? `HTTP ${r.status}`);
+      const body = await adminFetch<Board>(url, { method: 'PUT', send: { notices } });
       setNotices(body.notices);
       setSaved(JSON.stringify(body.notices));
       setMeta({ updated_at: body.updated_at, by: body.by });

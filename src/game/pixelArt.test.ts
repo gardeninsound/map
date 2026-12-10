@@ -12,7 +12,7 @@ function fakeCanvas() {
     height: 0,
     toDataURL: () => '',
     getContext: () =>
-      new Proxy({} as Record<string, unknown>, {
+      new Proxy({} as Record<string | symbol, unknown>, {
         get: (target, k) => {
           if (k in target) return target[k];
           if (k === 'getImageData' || k === 'createImageData')
@@ -24,7 +24,7 @@ function fakeCanvas() {
           if (k === 'canvas') return c;
           return () => undefined;
         },
-        set: (target, k, v) => ((target[k as string] = v), true),
+        set: (target, k, v) => ((target[k] = v), true),
       }),
   };
   return c;

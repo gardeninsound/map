@@ -1,3 +1,4 @@
+import { adminFetch, type AdminInit } from './api';
 import { useEffect, useState } from 'react';
 import { letterCsv, type Subscriber } from './model';
 
@@ -8,11 +9,10 @@ import { letterCsv, type Subscriber } from './model';
 export function LetterList({ url }: { url: string }) {
   const [list, setList] = useState<Subscriber[] | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const call = (init?: RequestInit, q = '') =>
-    fetch(`${url}${q}`, { cache: 'no-cache', ...init })
-      .then(async (r) => {
-        const body = (await r.json().catch(() => null)) as { list?: Subscriber[]; error?: string } | null;
-        if (!r.ok || !body?.list) throw new Error(body?.error ?? `HTTP ${r.status}`);
+  const call = (init?: AdminInit, q = '') =>
+    adminFetch<{ list?: Subscriber[] }>(`${url}${q}`, init)
+      .then((body) => {
+        if (!body.list) throw new Error('nothing came back');
         setList(body.list);
         setError(null);
       })
