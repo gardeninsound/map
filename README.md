@@ -2,7 +2,21 @@
 
 Every change that went live on [gardeninsound.website](https://gardeninsound.website), newest first, with the wish that started it, what was made, who made it, and how the spot looked before and after. Written automatically by [`.github/workflows/story.yml`](https://github.com/gardeninsound/map/blob/main/.github/workflows/story.yml) when a change merges; the raw records are in `changes/` and `wishes/`, and `story.json` indexes them all.
 
-**124** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+**125** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+
+---
+
+### Dec 9, 2026 · Squirrels scamper instead of jumping ([#122](https://github.com/gardeninsound/map/pull/122))
+
+**Asked vs made:** Jim asked to look at the jumpy squirrels. Found the cause: while foraging, a squirrel was moved straight to a new spot up to about 1.2 tiles away in a single frame, every second or two. Running up a tree and back down were already smooth. Now a foraging squirrel runs to each spot at a scampering pace (3 tiles a second), showing its hop frames, then sits. Measured in the real game at Lincoln Park over 8 seconds, the biggest move in one frame went from 36 px to 1.9 px. A new test steps a squirrel through a minute of foraging, hiding and coming down, and fails on any move faster than it can run. With the old jump put back, it fails.
+
+| before · the Junction, where everyone starts | after |
+|---|---|
+| <img src="changes/2026-12-09-pr122-squirrels-scamper-instead-of-jumping/before-1.webp" width="400"> | <img src="changes/2026-12-09-pr122-squirrels-scamper-instead-of-jumping/after-1.webp" width="400"> |
+
+<img src="changes/2026-12-09-pr122-squirrels-scamper-instead-of-jumping/moving-1.webp" width="400" alt="moving">
+
+<sub>Jim · 3 files, +35 −11 · characters & map life · [record](changes/2026-12-09-pr122-squirrels-scamper-instead-of-jumping/entry.json)</sub>
 
 ---
 

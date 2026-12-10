@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "kind": "change",
+  "sha": "7e9d13ea7f8c4d2522fe3fd5fa1548bc3cce81df",
+  "parent": "9c1fdd46262cad1bdc19e160523d350ff26ccad3",
+  "pr": 122,
+  "title": "Squirrels scamper instead of jumping",
+  "url": "https://github.com/gardeninsound/map/pull/122",
+  "merged_at": "2026-12-10T03:31:54Z",
+  "body": "## Story\n\nIdea: The squirrels' movement looked jumpy and jittery.\nWhere: /?solo&at=47.5310,-122.3960\nAsked vs made: Jim asked to look at the jumpy squirrels. Found the cause: while foraging, a squirrel was moved straight to a new spot up to about 1.2 tiles away in a single frame, every second or two. Running up a tree and back down were already smooth. Now a foraging squirrel runs to each spot at a scampering pace (3 tiles a second), showing its hop frames, then sits. Measured in the real game at Lincoln Park over 8 seconds, the biggest move in one frame went from 36 px to 1.9 px. A new test steps a squirrel through a minute of foraging, hiding and coming down, and fails on any move faster than it can run. With the old jump put back, it fails.\nMike:",
+  "authors": [
+    {
+      "login": "vlandham"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "e593941e53a4f9215e9dd8644737d21911c19ed8",
+      "message": "Squirrels scamper to each spot instead of jumping there\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-10T03:29:52Z"
+    }
+  ],
+  "files": [
+    {
+      "path": "src/game/plugins/squirrels.ts",
+      "status": "M",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "path": "src/game/squirrels.test.ts",
+      "status": "M",
+      "additions": 18,
+      "deletions": 1
+    },
+    {
+      "path": "src/game/squirrels.ts",
+      "status": "M",
+      "additions": 16,
+      "deletions": 9
+    }
+  ],
+  "additions": 35,
+  "deletions": 11,
+  "areas": [
+    "characters & map life"
+  ],
+  "branch": "squirrel-jitter",
+  "opened_at": "2026-12-10T03:29:56Z",
+  "merged_by": "vlandham",
+  "summary": null,
+  "story": {
+    "ideas": [],
+    "where": [],
+    "askedVsMade": "Jim asked to look at the jumpy squirrels. Found the cause: while foraging, a squirrel was moved straight to a new spot up to about 1.2 tiles away in a single frame, every second or two. Running up a tree and back down were already smooth. Now a foraging squirrel runs to each spot at a scampering pace (3 tiles a second), showing its hop frames, then sits. Measured in the real game at Lincoln Park over 8 seconds, the biggest move in one frame went from 36 px to 1.9 px. A new test steps a squirrel through a minute of foraging, hiding and coming down, and fails on any move faster than it can run. With the old jump put back, it fails.",
+    "mike": null,
+    "note": null,
+    "shots": true,
+    "tags": [],
+    "present": true,
+    "whereSaid": true
+  },
+  "ideas": [],
+  "requested_reviewers": [],
+  "reviews": [],
+  "labels": [],
+  "discussion": [
+    {
+      "at": "2026-12-10T03:30:07Z",
+      "by": "github-actions[bot]",
+      "body": "**Preview** · updated for e593941 (ready when the Preview check is green)\nhttps://pr-122-garden-preview.gardeninsound.workers.dev\n\ncharacter · 3 files, +35 −11\n\n<sub>A full copy of the site: the other rabbits are the real ones, and the idea box files real issues (marked `[preview pr-122]`). Edit the description and this comment follows.</sub>\n",
+      "bot": true
+    }
+  ],
+  "preview_url": null,
+  "days_open": 0,
+  "made_with": {
+    "coauthors": [
+      "Claude Opus 5.5"
+    ],
+    "tools": [
+      "Claude Code"
+    ]
+  },
+  "census": {
+    "spots": 15,
+    "plugins": 26,
+    "scenes": 13,
+    "content_files": 34,
+    "arcade_cabinets_ready": 4,
+    "source_lines": 32002,
+    "commits": 142
+  },
+  "tags": [
+    "character"
+  ],
+  "where_from": "guessed",
+  "shots": [
+    {
+      "query": "at=47.5612,-122.3868",
+      "lat": 47.5612,
+      "lon": -122.3868,
+      "label": "the Junction, where everyone starts",
+      "guessed": true,
+      "before": "before-1.webp",
+      "after": "after-1.webp",
+      "moving": "moving-1.webp",
+      "problems": {
+        "before": [],
+        "after": []
+      },
+      "via": {
+        "before": "link",
+        "after": "link"
+      }
+    }
+  ],
+  "camera": {
+    "viewport": {
+      "width": 1280,
+      "height": 768
+    },
+    "zoom": 3,
+    "build": {
+      "before": "production",
+      "after": "production"
+    },
+    "note": "stills lossless; moving loop half size. A development build only where that commit's ?at= hook worked nowhere else. via 'way': a build from before ?open= links, walked in by pressing {A} at the place's `way`."
+  },
+  "first_recorded_at": "2026-12-10T03:32:50.984Z",
+  "earlier": [],
+  "recorded_at": "2026-12-10T03:32:50.984Z",
+  "recorded_by": "https://github.com/gardeninsound/map/actions/runs/48465076744"
+}

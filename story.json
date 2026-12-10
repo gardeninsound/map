@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T03:29:54.529Z",
+  "generated_at": "2026-12-10T03:33:17.326Z",
   "changes": [
     {
       "pr": null,
@@ -6357,6 +6357,53 @@
         "arcade_cabinets_ready": 4,
         "source_lines": 31978,
         "commits": 141
+      }
+    },
+    {
+      "pr": 122,
+      "sha": "7e9d13ea7f8c4d2522fe3fd5fa1548bc3cce81df",
+      "title": "Squirrels scamper instead of jumping",
+      "url": "https://github.com/gardeninsound/map/pull/122",
+      "merged_at": "2026-12-10T03:31:54Z",
+      "dir": "changes/2026-12-09-pr122-squirrels-scamper-instead-of-jumping",
+      "ideas": [],
+      "summary": null,
+      "story": {
+        "askedVsMade": "Jim asked to look at the jumpy squirrels. Found the cause: while foraging, a squirrel was moved straight to a new spot up to about 1.2 tiles away in a single frame, every second or two. Running up a tree and back down were already smooth. Now a foraging squirrel runs to each spot at a scampering pace (3 tiles a second), showing its hop frames, then sits. Measured in the real game at Lincoln Park over 8 seconds, the biggest move in one frame went from 36 px to 1.9 px. A new test steps a squirrel through a minute of foraging, hiding and coming down, and fails on any move faster than it can run. With the old jump put back, it fails.",
+        "mike": null,
+        "note": null
+      },
+      "authors": [
+        "Jim"
+      ],
+      "files": 3,
+      "additions": 35,
+      "deletions": 11,
+      "areas": [
+        "characters & map life"
+      ],
+      "tags": [
+        "character"
+      ],
+      "shots": [
+        {
+          "query": "at=47.5612,-122.3868",
+          "lat": 47.5612,
+          "lon": -122.3868,
+          "label": "the Junction, where everyone starts",
+          "before": "changes/2026-12-09-pr122-squirrels-scamper-instead-of-jumping/before-1.webp",
+          "after": "changes/2026-12-09-pr122-squirrels-scamper-instead-of-jumping/after-1.webp",
+          "moving": "changes/2026-12-09-pr122-squirrels-scamper-instead-of-jumping/moving-1.webp"
+        }
+      ],
+      "census": {
+        "spots": 15,
+        "plugins": 26,
+        "scenes": 13,
+        "content_files": 34,
+        "arcade_cabinets_ready": 4,
+        "source_lines": 32002,
+        "commits": 142
       }
     }
   ],
