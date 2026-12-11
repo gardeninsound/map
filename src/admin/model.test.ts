@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { normalizeBoard } from '../../relay/src/board';
-import { checkOf, lastDays, nameOf, otherIssues, pullOf, sourcesFrom, spotsTodo, totals, wishesOf, ageLabel, fromLocalInput, latLonOf, newNotice, noticeState, toLocalInput, waitersFor, letterCsv, switchWords, currentSection, SECTIONS, type GhIssue, type Stats } from './model';
+import { checkOf, lastDays, nameOf, otherIssues, pullOf, sourcesFrom, spotsTodo, totals, wishesOf, ageLabel, fromLocalInput, latLonOf, newNotice, noticeState, toLocalInput, waitersFor, letterCsv, switchWords, currentSection, niceScale, SECTIONS, type GhIssue, type Stats } from './model';
 
 const stats: Stats = {
   generated_at: '2026-11-19T20:00:00Z',
@@ -184,5 +184,19 @@ describe('the contents', () => {
   });
   it('names every card once', () => {
     expect(new Set(SECTIONS.map((s) => s.id)).size).toBe(SECTIONS.length);
+  });
+});
+
+describe('niceScale (the visits chart y-axis)', () => {
+  it('steps of 1, 2 or 5, with a top at or above the most', () => {
+    expect(niceScale(11)).toEqual({ top: 15, ticks: [0, 5, 10, 15] });
+    expect(niceScale(3)).toEqual({ top: 3, ticks: [0, 1, 2, 3] });
+    expect(niceScale(7)).toEqual({ top: 8, ticks: [0, 2, 4, 6, 8] });
+    expect(niceScale(140)).toEqual({ top: 150, ticks: [0, 50, 100, 150] });
+    expect(niceScale(1200)).toEqual({ top: 1500, ticks: [0, 500, 1000, 1500] });
+  });
+  it('whole numbers only, and something to draw with no visits', () => {
+    expect(niceScale(1)).toEqual({ top: 1, ticks: [0, 1] });
+    expect(niceScale(0)).toEqual({ top: 1, ticks: [0, 1] });
   });
 });
