@@ -408,6 +408,9 @@
 .burrow .save-code { font-size: 11px; color: #fff6a8; letter-spacing: 1px; margin: 4px 0 8px; user-select: all; }
 .rabbit-corner.is-touch .rabbit-list.burrow { max-height: calc(100dvh - 252px - 96px); }
 .burrow .burrow-more { position: sticky; bottom: -10px; display: block; width: calc(100% + 24px); margin: 0 -12px -10px; padding: 8px; background: #2b1c10; color: #ffc93c; border: 0; font-size: 8px; cursor: pointer; }
+.save-code-row { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; margin: 4px 0 8px; }
+.burrow .save-code-row .save-code { margin: 0; }
+.burrow .save-copy { font-size: 7px; padding: 5px 8px; }
 .save-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .save-use { display: flex; gap: 6px; align-items: flex-end; margin-top: 8px; }
 .save-use label { display: flex; flex-direction: column; gap: 4px; font-family: var(--body); font-size: 13px; flex: 1; }
