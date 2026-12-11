@@ -2,7 +2,23 @@
 
 Every change that went live on [gardeninsound.website](https://gardeninsound.website), newest first, with the wish that started it, what was made, who made it, and how the spot looked before and after. Written automatically by [`.github/workflows/story.yml`](https://github.com/gardeninsound/map/blob/main/.github/workflows/story.yml) when a change merges; the raw records are in `changes/` and `wishes/`, and `story.json` indexes them all.
 
-**155** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+**156** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+
+---
+
+### Dec 11, 2026 · Save my rabbit keeps your rabbit's look too ([#153](https://github.com/gardeninsound/map/pull/153))
+
+**Asked vs made:** Asked to add the look to the save. Made the relay keep the look (newest pick wins) and the site send it and wear it; the burrow's words now say looks are saved.
+
+Words changed in src/content/burrow.ts ("Every new find, badge and look is saved under it."). Relay deployed before this merged.
+
+| before · the Junction, where everyone starts | after |
+|---|---|
+| <img src="changes/2026-12-11-pr153-save-my-rabbit-keeps-your-rabbits-look-t/before-1.webp" width="400"> | <img src="changes/2026-12-11-pr153-save-my-rabbit-keeps-your-rabbits-look-t/after-1.webp" width="400"> |
+
+<img src="changes/2026-12-11-pr153-save-my-rabbit-keeps-your-rabbits-look-t/moving-1.webp" width="400" alt="moving">
+
+<sub>Jim · 14 files, +197 −42 · characters & map life, ui, words & content, relay · [record](changes/2026-12-11-pr153-save-my-rabbit-keeps-your-rabbits-look-t/entry.json)</sub>
 
 ---
 

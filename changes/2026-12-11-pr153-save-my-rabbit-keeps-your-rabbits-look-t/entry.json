@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "kind": "change",
+  "sha": "e93954d593e41cc232eb08ab20a1b6b48b71cbfc",
+  "parent": "97d1e9aa660ea8e99b740ea5ef108ee79d38aa34",
+  "pr": 153,
+  "title": "Save my rabbit keeps your rabbit's look too",
+  "url": "https://github.com/gardeninsound/map/pull/153",
+  "merged_at": "2026-12-11T17:23:12Z",
+  "body": "Until now a save code brought your badges to another device, but your rabbit arrived in the default look. Now the fur, scarf and hat travel with the code too.\n\n- Pick a look on any device with the code and the others wear it the next time they open the map. If two devices disagree, the look picked last wins.\n- A new device that never picked a look takes the saved one as soon as you type the code.\n- The relay keeps the look beside the pocket. It's already deployed, and works with the old site too (it ignores a missing look).\n\nChecked with two browsers on a local relay: a cocoa rabbit in a crown came over with the code, and a top hat picked on the second device showed up on the first after a reload.\n\n## Story\nIdea: Your save code brings your rabbit's look along, not just its badges\nWhere: /?at=arcade\nTags: \nAsked vs made: Asked to add the look to the save. Made the relay keep the look (newest pick wins) and the site send it and wear it; the burrow's words now say looks are saved.\nMike:\nNote: Words changed in src/content/burrow.ts (\"Every new find, badge and look is saved under it.\"). Relay deployed before this merged.",
+  "authors": [
+    {
+      "login": "vlandham"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "dcb683f007acce06cef93212c5a421bd1a21df68",
+      "message": "Save my rabbit keeps your rabbit's look too: the one picked last wins, on every device with the code\n\nThe relay stores {code, at} beside the pocket (older or odd looks are left out); the site sends the look with\nevery save and wears a newer one that comes back. A device that never picked a look takes the saved one.\nWorks either way round while one side is older: the relay ignores a missing look, the site a missing answer.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-11T17:20:38Z"
+    }
+  ],
+  "files": [
+    {
+      "path": "relay/README.md",
+      "status": "M",
+      "additions": 7,
+      "deletions": 3
+    },
+    {
+      "path": "relay/src/index.ts",
+      "status": "M",
+      "additions": 10,
+      "deletions": 7
+    },
+    {
+      "path": "relay/src/savedPocket.ts",
+      "status": "M",
+      "additions": 15,
+      "deletions": 3
+    },
+    {
+      "path": "relay/src/saves.test.ts",
+      "status": "M",
+      "additions": 18,
+      "deletions": 1
+    },
+    {
+      "path": "relay/src/saves.ts",
+      "status": "M",
+      "additions": 17,
+      "deletions": 1
+    },
+    {
+      "path": "relay/test.mjs",
+      "status": "M",
+      "additions": 10,
+      "deletions": 1
+    },
+    {
+      "path": "src/content/burrow.ts",
+      "status": "M",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "path": "src/game/look.ts",
+      "status": "M",
+      "additions": 31,
+      "deletions": 1
+    },
+    {
+      "path": "src/game/lookSave.test.ts",
+      "status": "A",
+      "additions": 40,
+      "deletions": 0
+    },
+    {
+      "path": "src/net/saves.ts",
+      "status": "M",
+      "additions": 9,
+      "deletions": 6
+    },
+    {
+      "path": "src/ui/CLAUDE.md",
+      "status": "M",
+      "additions": 3,
+      "deletions": 2
+    },
+    {
+      "path": "src/ui/RabbitCorner.test.tsx",
+      "status": "M",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "path": "src/ui/RabbitCorner.tsx",
+      "status": "M",
+      "additions": 3,
+      "deletions": 3
+    },
+    {
+      "path": "src/ui/useSave.ts",
+      "status": "M",
+      "additions": 32,
+      "deletions": 12
+    }
+  ],
+  "additions": 197,
+  "deletions": 42,
+  "areas": [
+    "characters & map life",
+    "ui",
+    "words & content",
+    "relay"
+  ],
+  "branch": "save-look",
+  "opened_at": "2026-12-11T17:20:56Z",
+  "merged_by": "vlandham",
+  "summary": "Until now a save code brought your badges to another device, but your rabbit arrived in the default look. Now the fur, scarf and hat travel with the code too.\n\n- Pick a look on any device with the code and the others wear it the next time they open the map. If two devices disagree, the look picked last wins.\n- A new device that never picked a look takes the saved one as soon as you type the code.\n- The relay keeps the look beside the pocket. It's already deployed, and works with the old site too (it ignores a missing look).\n\nChecked with two browsers on a local relay: a cocoa rabbit in a crown came over with the code, and a top hat picked on the second device showed up on the first after a reload.",
+  "story": {
+    "ideas": [],
+    "where": [],
+    "askedVsMade": "Asked to add the look to the save. Made the relay keep the look (newest pick wins) and the site send it and wear it; the burrow's words now say looks are saved.",
+    "mike": null,
+    "note": "Words changed in src/content/burrow.ts (\"Every new find, badge and look is saved under it.\"). Relay deployed before this merged.",
+    "shots": true,
+    "tags": [],
+    "present": true,
+    "whereSaid": true
+  },
+  "ideas": [],
+  "requested_reviewers": [
+    "exit320-stack"
+  ],
+  "reviews": [],
+  "labels": [],
+  "discussion": [
+    {
+      "at": "2026-12-11T17:21:08Z",
+      "by": "github-actions[bot]",
+      "body": "**Preview** · updated for dcb683f (ready when the Preview check is green)\nhttps://pr-153-garden-preview.gardeninsound.workers.dev\n\nwords · ui · multiplayer · docs · 14 files, +197 −42 · touches Mike's area (`src/content/burrow.ts`)\n\n<sub>A full copy of the site: the other rabbits are the real ones, and the idea box files real issues (marked `[preview pr-153]`). Edit the description and this comment follows.</sub>\n",
+      "bot": true
+    }
+  ],
+  "preview_url": null,
+  "days_open": 0,
+  "made_with": {
+    "coauthors": [
+      "Claude Opus 5.5"
+    ],
+    "tools": [
+      "Claude Code"
+    ]
+  },
+  "census": {
+    "spots": 15,
+    "plugins": 27,
+    "scenes": 16,
+    "content_files": 36,
+    "arcade_cabinets_ready": 4,
+    "source_lines": 35160,
+    "commits": 173
+  },
+  "tags": [
+    "words",
+    "ui",
+    "multiplayer",
+    "docs"
+  ],
+  "where_from": "guessed",
+  "shots": [
+    {
+      "query": "at=47.5612,-122.3868",
+      "lat": 47.5612,
+      "lon": -122.3868,
+      "label": "the Junction, where everyone starts",
+      "guessed": true,
+      "before": "before-1.webp",
+      "after": "after-1.webp",
+      "moving": "moving-1.webp",
+      "problems": {
+        "before": [],
+        "after": []
+      },
+      "via": {
+        "before": "link",
+        "after": "link"
+      }
+    }
+  ],
+  "camera": {
+    "viewport": {
+      "width": 1280,
+      "height": 768
+    },
+    "zoom": 3,
+    "build": {
+      "before": "production",
+      "after": "production"
+    },
+    "note": "stills lossless; moving loop half size. A development build only where that commit's ?at= hook worked nowhere else. via 'way': a build from before ?open= links, walked in by pressing {A} at the place's `way`."
+  },
+  "first_recorded_at": "2026-12-11T17:23:46.568Z",
+  "earlier": [],
+  "recorded_at": "2026-12-11T17:23:46.568Z",
+  "recorded_by": "https://github.com/gardeninsound/map/actions/runs/48835664131"
+}
