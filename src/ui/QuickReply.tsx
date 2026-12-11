@@ -14,7 +14,7 @@ interface Props {
 }
 
 /**
- * Quick replies (`?fan`): a rabbit close by said something; this chip under your rabbit's feet offers the
+ * Quick replies: a rabbit close by said something; this chip under your rabbit's feet offers the
  * answer (rules in `game/quickReply.ts`) for a few seconds. Tap it, or {A} when nothing else wants {A}.
  */
 export function QuickReply({ game, offer, touch, withA, onSay }: Props) {

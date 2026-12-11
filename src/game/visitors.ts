@@ -139,7 +139,7 @@ export const EMOTE_TIME = 2.5;
 
 /** Name tags show on rabbits within this many tiles of yours. */
 export const NAME_RANGE = 3.5;
-/** Who's talking (`?fan`): a rabbit that says something shows its name tag this long (s), wherever it is on screen. */
+/** Who's talking: a rabbit that says something shows its name tag this long (s), wherever it is on screen. */
 export const TALK_NAME_TIME = EMOTE_TIME + 1.5;
 /** ...fading over its last part (s) */
 const TALK_NAME_FADE = 0.5;
@@ -221,11 +221,11 @@ export function stackBubbles(boxes: BubbleBox[], gap = 2, fixed: BubbleBox[] = [
   return out;
 }
 
-/** Off-screen arrows (`?fan`): rabbits further than this (tiles) get no arrow, they're somewhere else on the island. */
+/** Off-screen arrows: rabbits further than this (tiles) get no arrow, they're somewhere else on the island. */
 export const EDGE_RANGE = 40;
 
 /**
- * Off-screen arrows (`?fan`): a rabbit off screen at `s` (screen px) said something. Where its bubble goes: on the
+ * Off-screen arrows: a rabbit off screen at `s` (screen px) said something. Where its bubble goes: on the
  * line from the middle of the view toward it, kept `inset` px inside the edge; `dx`/`dy` is the way to point (a unit step).
  */
 export function edgeSpot(s: { x: number; y: number }, view: { w: number; h: number }, inset: { x: number; y: number }) {

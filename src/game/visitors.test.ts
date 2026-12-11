@@ -146,7 +146,7 @@ describe("who's talking: name tags", () => {
     expect(tagAlpha(NAME_RANGE - 1, null, false)).toBe(1);
     expect(tagAlpha(NAME_RANGE - 1, null, true)).toBe(1);
   });
-  it('shows a far rabbit only while it talks, with ?fan', () => {
+  it('shows a far rabbit only while it talks', () => {
     expect(tagAlpha(10, 0.5, false)).toBe(0);
     expect(tagAlpha(10, null, true)).toBe(0);
     expect(tagAlpha(10, 0.5, true)).toBe(1);

@@ -11,7 +11,7 @@
  * The hunt plugin is the worked example (src/game/plugins/hunt.ts).
  */
 import { HUNTS, type Hunt } from '../content/hunts';
-import { decide, urlSwitches, type Switch } from '../../relay/src/switches';
+import { urlSwitches, type Switch } from '../../relay/src/switches';
 
 export type { Switch } from '../../relay/src/switches';
 export { decide, switchOn, whenMs, within } from '../../relay/src/switches';
@@ -42,31 +42,10 @@ function huntDefault(h: Hunt): string {
   return `on${h.starts ? ` from ${day(h.starts)}` : ''}${h.ends ? ` until ${day(h.ends)}` : ''}`;
 }
 
-/** what /admin/ offers: every hunt, then the other features; a new feature's switch is a line here */
+/** what /admin/ offers: every hunt (a new feature's switch is a line here) */
 export const KNOWN_SWITCHES: KnownSwitch[] = [
   ...HUNTS.map((h) => ({ key: huntKey(h), label: `${h.title} (treasure hunt)`, byDefault: huntDefault(h) })),
-  // 'save' is SAVE_SWITCH in src/net/saves.ts (not imported here: that file needs the relay's address)
-  { key: 'save', label: 'Save my rabbit (a save code in the burrow; needs the relay deployed with /save)', byDefault: 'off' },
-  {
-    key: 'talk',
-    label: "Talking between rabbits: Q and the SAY fan, quick replies, who's talking, off-screen arrows (?fan tries it)",
-    byDefault: 'off',
-  },
 ];
-
-/** the talking tools' switch: the SAY fan and Q, quick replies, who's talking, off-screen arrows */
-export const TALK_SWITCH = 'talk';
-
-/**
- * Are the talking tools on? `?on=talk` / `?off=talk` first, then `?fan` (the link they were tried out with),
- * then the switch on /admin/; off without one. App reads it for the fan and Q, the Visitors plugin for the rest.
- */
-export function talkOn(switches: Switch[], now: number, search = ''): boolean {
-  const url = urlSwitches(search).get(TALK_SWITCH);
-  if (url !== undefined) return url;
-  if (new URLSearchParams(search).has('fan')) return true;
-  return decide(TALK_SWITCH, false, switches, now, search);
-}
 
 /**
  * The hunts as the switches have them: the URL (`?on=hunt:spine`), else a switch, else as written. A

@@ -5,7 +5,7 @@ thing in your pocket, shown on your burrow's shelf, earned by the plugin that kn
 
 **Step 1 is built** (Dec 2026): `src/game/badges.ts`, `src/content/badges.ts`, the burrow's rows and "New badge!", with
 Fairy Ring, Finisher, Cat Person and Mermaid Friend. Explorer waits for tiers. **Step 2, save my rabbit, is built**
-too, behind the `save` switch until the relay is deployed with `/save` (relay/README.md, "Save my rabbit"). The rest of
+too, and on the live site (relay/README.md, "Save my rabbit"). The rest of
 this page is still the plan.
 
 We start with what exists, then look at what NYT Games does, the plan itself, the first badges, and what we still

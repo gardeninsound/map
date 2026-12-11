@@ -3,7 +3,6 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import { useState } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup } from '@testing-library/react';
-import { EMOTES } from '../content/emotes';
 import { DEFAULT_LOOK } from '../game/look';
 import type { Visitors } from '../game/plugins/visitors';
 import { earn } from '../game/badges';
@@ -45,7 +44,7 @@ function fakeVisitors() {
 }
 
 /** the corner as App holds it: one panel open at a time */
-function Corner({ visitors, touch = false, onGoTo = () => {}, saveOn = false }: { visitors: ReturnType<typeof fakeVisitors> | null; touch?: boolean; onGoTo?(id: string): void; saveOn?: boolean }) {
+function Corner({ visitors, touch = false, onGoTo = () => {} }: { visitors: ReturnType<typeof fakeVisitors> | null; touch?: boolean; onGoTo?(id: string): void }) {
   const [panel, setPanel] = useState<CornerPanel>(null);
   const [look, setLook] = useState(DEFAULT_LOOK);
   return (
@@ -61,7 +60,6 @@ function Corner({ visitors, touch = false, onGoTo = () => {}, saveOn = false }: 
       onGoTo={onGoTo}
       hunt={null}
       hunts={[]}
-      saveOn={saveOn}
     />
   );
 }
@@ -75,22 +73,21 @@ describe('the rabbit corner', () => {
     expect(screen.queryByRole('group', { name: 'How your rabbit looks' })).toBeNull();
   });
 
-  it('SAY offers every emote; picking one says it and closes the picker', () => {
-    const v = fakeVisitors();
-    render(<Corner visitors={v} />);
-    fireEvent.click(screen.getByLabelText('Say something to other rabbits'));
-    const picker = screen.getByRole('group', { name: 'Say something' });
-    expect(picker.querySelectorAll('button')).toHaveLength(EMOTES.length);
-    fireEvent.click(screen.getByLabelText(EMOTES[1]!.label));
-    expect(v.emote).toHaveBeenCalledWith(1);
-    expect(screen.queryByRole('group', { name: 'Say something' })).toBeNull();
+  it('SAY (or Q) opens the fan round your rabbit, which App draws; a second press puts it away', () => {
+    render(<Corner visitors={fakeVisitors()} />);
+    const say = screen.getByLabelText('Say something to other rabbits');
+    expect(say.textContent).toBe('Q♥ SAY');
+    fireEvent.click(say);
+    expect(say.getAttribute('aria-pressed')).toBe('true');
+    fireEvent.click(say);
+    expect(say.getAttribute('aria-pressed')).toBe('false');
   });
 
   it('on a touch screen SAY is the round ♥ by the A button, not in the corner', () => {
     const { container } = render(<Corner visitors={fakeVisitors()} touch />);
     expect(container.querySelector('.rabbit-corner')!.textContent).not.toContain('SAY');
     fireEvent.click(container.querySelector('.corner-say')!);
-    expect(screen.getByRole('group', { name: 'Say something' })).toBeTruthy();
+    expect(container.querySelector('.corner-say')!.getAttribute('aria-pressed')).toBe('true');
   });
 
   it('the other rabbits: who and where, a tap hops you to one, and they can be hidden', () => {
@@ -132,12 +129,6 @@ describe('the rabbit corner', () => {
     expect(screen.getByText(/FOUND/)).toBeTruthy();
   });
 
-  it('save my rabbit is off without its switch', () => {
-    render(<Corner visitors={null} />);
-    fireEvent.click(screen.getByLabelText('Your burrow: your badges'));
-    expect(screen.queryByText('SAVE MY RABBIT')).toBeNull();
-  });
-
   it('save my rabbit: get a code, then bring another device\'s badges in by its code', async () => {
     const calls: { method: string; url: string; body: unknown }[] = [];
     vi.stubGlobal('fetch', async (url: string, init: RequestInit) => {
@@ -146,7 +137,7 @@ describe('the rabbit corner', () => {
       if (url.endsWith('/NOPE-NOPE-0000')) return Response.json({ error: 'no rabbit saved under that code' }, { status: 404 });
       return Response.json({ pocket: { 'badge:finisher': '2026-12-01T00:00:00Z' } });
     });
-    render(<Corner visitors={null} saveOn />);
+    render(<Corner visitors={null} />);
     fireEvent.click(screen.getByLabelText('Your burrow: your badges'));
     fireEvent.click(screen.getByText('GET A SAVE CODE'));
     await screen.findByText('FERN-ALKI-4821');

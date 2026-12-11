@@ -1,7 +1,7 @@
 import { EMOTES } from '../content/emotes';
 
 /**
- * The SAY fan (`?fan`): the emotes in a ring around your rabbit, each always in the same place,
+ * The SAY fan: the emotes in a ring around your rabbit, each always in the same place,
  * so Q then a direction says it (two keys, and soon muscle memory). Pure; drawn by `ui/SayFan.tsx`.
  * Slots name an emote by its label, so the wire's append-only index never matters here.
  */

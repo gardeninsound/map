@@ -1,7 +1,7 @@
 import { EMOTES, REPLIES } from '../content/emotes';
 
 /**
- * Quick replies (`?fan`): a rabbit close by says something, and a chip under yours offers the answer
+ * Quick replies: a rabbit close by says something, and a chip under yours offers the answer
  * (`REPLIES` in content/emotes.ts) for a few seconds, one key or tap away. Pure; the Visitors plugin
  * keeps the offer, `ui/QuickReply.tsx` draws it.
  */

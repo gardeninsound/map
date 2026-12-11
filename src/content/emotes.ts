@@ -46,7 +46,7 @@ export const PLACE_NAMES = [
 ];
 
 /**
- * Quick replies (`?fan`, game/quickReply.ts): when a rabbit near you says the first, a chip under your rabbit
+ * Quick replies (game/quickReply.ts): when a rabbit near you says the first, a chip under your rabbit
  * offers the second, said back with {A} or a tap. By label; an emote with no entry gets no chip.
  */
 export const REPLIES: Record<string, string> = {

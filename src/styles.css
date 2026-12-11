@@ -344,7 +344,7 @@
 .say-picker { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; max-width: 340px; }
 .say-picker button { cursor: pointer; padding: 7px 9px; }
 .say-picker kbd { font-family: inherit; font-size: 7px; opacity: 0.55; margin-right: 6px; }
-/* the SAY fan (?fan, ui/SayFan.tsx): the emotes in a ring around your rabbit; its middle follows the rabbit */
+/* the SAY fan (ui/SayFan.tsx): the emotes in a ring around your rabbit; its middle follows the rabbit */
 .say-fan { position: fixed; left: 0; top: 0; z-index: 12; width: 0; height: 0; }
 .say-fan-bubble {
   position: absolute; transform: translate(var(--ax, -50%), -50%); white-space: nowrap; cursor: pointer;
@@ -360,7 +360,7 @@
 .say-fan-bubble.is-center kbd { position: absolute; left: 50%; top: calc(100% + 6px); transform: translateX(-50%); margin: 0; padding: 2px 3px; background: var(--paper); color: var(--ink); opacity: 1; font-size: 5px; box-shadow: 0 0 0 2px var(--ink); }
 @keyframes say-fan-in { from { opacity: 0; scale: 0.6; } to { opacity: 1; scale: 1; } }
 @media (prefers-reduced-motion: reduce) { .say-fan-bubble { animation: none; } }
-/* quick replies (?fan, ui/QuickReply.tsx): the answer on offer, a lavender chip under your rabbit's feet (the colour of a rabbit's '…') */
+/* quick replies (ui/QuickReply.tsx): the answer on offer, a lavender chip under your rabbit's feet (the colour of a rabbit's '…') */
 .quick-reply {
   position: fixed; left: 0; top: 0; z-index: 12; display: flex; align-items: center; gap: 5px; white-space: nowrap; cursor: pointer;
   margin: 0; border: 0; padding: 5px 7px; font-family: var(--pixel); font-size: 9px;

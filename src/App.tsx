@@ -46,8 +46,6 @@ import type { Visitors } from './game/plugins/visitors';
 import { store, storedFlag } from './city/stored';
 import { comingUp, heardIds, markHeard, onNow, toCall } from './net/board';
 import { useBoard, useBuiltWishes } from './net/useBoard';
-import { decide, talkOn } from './net/switches';
-import { SAVE_SWITCH } from './net/saves';
 import type { Hunt } from './content/hunts';
 import { BoardCard, Crier, WishBuilt } from './ui/Crier';
 
@@ -113,7 +111,7 @@ export default function App() {
   }, [overlay]);
   const overlayKind = useRef<Overlay['kind']>('none');
   overlayKind.current = overlay.kind;
-  /** quick replies (`?fan`): the answer offered under your rabbit when a rabbit close by says something (ui/QuickReply.tsx) */
+  /** quick replies: the answer offered under your rabbit when a rabbit close by says something (ui/QuickReply.tsx) */
   const [reply, setReply] = useState<ReplyOffer | null>(null);
   /** {A} says the reply when nothing else nearby wants {A} (another rabbit's '…' doesn't count: that's talking too) */
   const replyWithA = !!reply && (!nearby || nearby.kind === 'rabbit');
@@ -124,8 +122,6 @@ export default function App() {
   const [island, setIsland] = useState<Island | null>(null);
   // the notice board and switches from /admin/ (the crier calls each notice once), and your wishes since built
   const { notices, switches } = useBoard();
-  /** the `talk` switch (/admin/, `?fan`): SAY opens a ring of emotes around your rabbit and Q opens it (ui/SayFan.tsx); the Visitors plugin reads it too */
-  const fan = talkOn(switches, clockNow(), location.search);
   const [heard, setHeard] = useState(heardIds);
   const wishes = useBuiltWishes();
   /** the hunt that's on (POCKET shows it) and every hunt as the switches have them (BURROW's shelf) */
@@ -304,7 +300,7 @@ export default function App() {
     if (!visitors) return;
     const onKey = (e: KeyboardEvent) => {
       const n = /^Digit([1-9])$/.exec(e.code);
-      const q = fan && e.code === 'KeyQ' && !e.metaKey && !e.ctrlKey && !e.altKey;
+      const q = e.code === 'KeyQ' && !e.metaKey && !e.ctrlKey && !e.altKey;
       if ((!n && !q) || e.repeat || !started || overlayKind.current !== 'none') return;
       if (e.target instanceof HTMLElement && e.target.closest('input, textarea')) return;
       if (q) {
@@ -319,7 +315,7 @@ export default function App() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [visitors, started, fan]);
+  }, [visitors, started]);
   // The rabbit list shows streets, which change as they walk: refresh it while open.
   useEffect(() => {
     if (panel !== 'rabbits') return;
@@ -518,7 +514,7 @@ export default function App() {
               }}
             />
           )}
-          {fan && panel === 'say' && overlay.kind === 'none' && game && visitors && (
+          {panel === 'say' && overlay.kind === 'none' && game && visitors && (
             <SayFan game={game} visitors={visitors} touch={touch} onClose={() => setPanel(null)} />
           )}
           <RabbitCorner
@@ -529,11 +525,9 @@ export default function App() {
             onLook={setLook}
             panel={panel}
             onPanel={setPanel}
-            fan={fan}
             free={overlay.kind === 'none'}
             hunt={hunts.on}
             hunts={hunts.all}
-            saveOn={decide(SAVE_SWITCH, false, switches, clockNow(), location.search)}
             onGoTo={(id) => {
               const p = visitors?.where(id);
               if (!p) return;
