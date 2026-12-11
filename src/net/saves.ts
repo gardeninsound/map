@@ -1,9 +1,9 @@
 /**
  * Save my rabbit, from the site's side (the rules and the relay's endpoint: relay/src/saves.ts). Your pocket kept
- * on the relay under a save code, so your finds and badges follow you to another device. This browser remembers
+ * on the relay under a save code, so your finds and badges (and your rabbit's look) follow you to another device. This browser remembers
  * its code; while it has one, every change to the pocket is merged in there (src/ui/useSave.ts).
  */
-import { readCode, type Pocket } from '../../relay/src/saves';
+import { readCode, type Pocket, type SavedLook } from '../../relay/src/saves';
 import { stored, store } from '../city/stored';
 import { APP_ID } from './counts';
 import { RELAY_URL } from './relay';
@@ -37,8 +37,11 @@ async function call<T>(url: string, method: string, body?: unknown): Promise<T> 
   return json;
 }
 
-/** start a save with this pocket: a new code */
-export const startSave = (base: string, pocket: Pocket) => call<{ code: string; pocket: Pocket }>(base, 'POST', { pocket });
+/** a whole save: the pocket, and the look picked last (null until one's sent; missing from a relay that predates looks) */
+export type Save = { pocket: Pocket; look?: SavedLook | null };
 
-/** merge this pocket into a save, and get the whole one back */
-export const syncSave = (base: string, code: string, pocket: Pocket) => call<{ pocket: Pocket }>(`${base}/${encodeURIComponent(code)}`, 'PUT', { pocket }).then((r) => r.pocket);
+/** start a save with this pocket and look: a new code */
+export const startSave = (base: string, pocket: Pocket, look: SavedLook | null) => call<Save & { code: string }>(base, 'POST', { pocket, look });
+
+/** merge this pocket and look into a save, and get the whole one back */
+export const syncSave = (base: string, code: string, pocket: Pocket, look: SavedLook | null) => call<Save>(`${base}/${encodeURIComponent(code)}`, 'PUT', { pocket, look });

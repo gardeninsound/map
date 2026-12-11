@@ -141,7 +141,7 @@ describe('the rabbit corner', () => {
     fireEvent.click(screen.getByLabelText('Your burrow: your badges'));
     fireEvent.click(screen.getByText('GET A SAVE CODE'));
     await screen.findByText('FERN-ALKI-4821');
-    expect(calls[0]).toMatchObject({ method: 'POST' });
+    expect(calls[0]).toMatchObject({ method: 'POST', body: { look: null } });
     expect(localStorage.getItem('bearisland-save-code')).toBe('FERN-ALKI-4821');
     const writeText = vi.fn(async () => {});
     Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });

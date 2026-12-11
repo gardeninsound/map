@@ -57,8 +57,9 @@ first, then `src/styles.css` (title, scenes, spots).
   (`shelf`, `src/game/burrow.ts`). PLACES and DOINGS: every other badge, an outline with its hint and progress ("0/3") until
   earned (`badgeShelf`, `src/game/badges.ts`). All worked out from the pocket. Words in `src/content/burrow.ts` and
   `src/content/badges.ts`. **"New badge!"** (`BadgeToast.tsx`) pops up under the top bar for `TOAST_FOR` when a plugin calls
-  `earn()`; clicking it opens the burrow. **Save my rabbit** at the bottom of the burrow (`SaveBox.tsx`, `useSave.ts`): GET A SAVE CODE, or type another device's code; with a code, every pocket change
-  is merged into the save and back (`src/net/saves.ts`; the relay side, `relay/src/saves.ts`). Words: `SAVE` in `src/content/burrow.ts`.
+  `earn()`; clicking it opens the burrow. **Save my rabbit** at the bottom of the burrow (`SaveBox.tsx`, `useSave.ts`): GET A SAVE CODE (with COPY), or I HAVE A CODE for another device's; with a code, every pocket change
+  and every look you pick is merged into the save and back (the look picked last wins: `pickLook` / `lookFromSave`, `src/game/look.ts`,
+  tested in `lookSave.test.ts`) (`src/net/saves.ts`; the relay side, `relay/src/saves.ts`). Words: `SAVE` in `src/content/burrow.ts`.
 - **App.tsx's helpers**: `FullScreen.tsx` (every screen that takes over the map: lazy, "Loading…", back to the map if it
   breaks), `HudButtons.tsx` (SPOTS, MAP, IDEA, sound), `usePelican.ts`, `mapLandmarks.ts` (tested); the relay's data as
   hooks in `src/net/useBoard.ts` (`useBoard`, `useBuiltWishes`); `?at=` is `startFromSearch` in `openLink.ts` (tested).

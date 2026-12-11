@@ -5,7 +5,8 @@
  * The choosing and the code are pure + tested; `dress()` paints a sprite set.
  */
 import type { Grid, Walker } from '../city';
-import { store, storedNumber } from '../city/stored';
+import { store, stored, storedNumber } from '../city/stored';
+import type { SavedLook } from '../../relay/src/saves';
 
 export interface Fur {
   name: string;
@@ -65,6 +66,35 @@ export function loadLook(): Look {
 }
 export function saveLook(l: Look) {
   store(KEY, lookCode(l)); // private window: it just isn't remembered
+}
+
+/** when you last picked a look (ISO), so in a save (save my rabbit) the newest pick wins */
+const AT_KEY = 'bearisland.look-at';
+/** before looks were saved: older than any pick, newer than nothing */
+const LONG_AGO = '2000-01-01T00:00:00.000Z';
+
+/** you picked this look in the LOOK panel: remember it, and when */
+export function pickLook(l: Look, at = new Date().toISOString()) {
+  saveLook(l);
+  store(AT_KEY, at);
+}
+
+/** your look for a save, or null when you've never picked one (so a new device takes the saved look) */
+export function lookStamp(): SavedLook | null {
+  const code = lookCode(loadLook());
+  const at = stored(AT_KEY);
+  if (at) return { code, at };
+  return code ? { code, at: LONG_AGO } : null;
+}
+
+/** the look a save came back with: the one to wear now, or null to keep yours (yours is as new, or it isn't one we have) */
+export function lookFromSave(saved: SavedLook | null | undefined): Look | null {
+  if (!saved) return null;
+  const mine = lookStamp();
+  if (mine && (mine.code === saved.code || Date.parse(mine.at) >= Date.parse(saved.at))) return null;
+  const l = lookFrom(saved.code);
+  if (l) pickLook(l, saved.at);
+  return l;
 }
 
 /**

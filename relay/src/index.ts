@@ -6,7 +6,7 @@ import { normalizeBoard, publicNotices } from './board';
 import { normalizeSwitches } from './switches';
 import { NoticeBoard } from './noticeBoard';
 import { SavedPocket } from './savedPocket';
-import { cleanPocket, CODE, makeCode, POCKET_LIMIT } from './saves';
+import { cleanLook, cleanPocket, CODE, makeCode, POCKET_LIMIT } from './saves';
 export { Stats, NoticeBoard, SavedPocket };
 
 /**
@@ -175,8 +175,9 @@ async function boardEdit(request: Request, env: Env, appId: string, email: strin
 }
 
 /**
- * Save my rabbit (src/saves.ts): POST /save/<appId> {pocket} starts a save and answers {code, pocket};
- * GET /save/<appId>/<code> reads one; PUT /save/<appId>/<code> {pocket} merges a pocket in and answers the whole one.
+ * Save my rabbit (src/saves.ts): POST /save/<appId> {pocket, look?} starts a save and answers {code, pocket, look};
+ * GET /save/<appId>/<code> reads one; PUT /save/<appId>/<code> {pocket, look?} merges them in and answers the whole save
+ * (`look` is null until one is sent; the newest look wins).
  * From allowed pages only; never cached.
  */
 async function saveRequest(request: Request, env: Env, appId: string, code: string | null): Promise<Response> {
@@ -192,8 +193,9 @@ async function saveRequest(request: Request, env: Env, appId: string, code: stri
   const at = (c: string) => env.SAVES.get(env.SAVES.idFromName(`${appId}/${c}`));
 
   if (request.method === 'GET' && code) {
-    const pocket = await at(code).read();
-    return pocket ? Response.json({ pocket }, { headers }) : Response.json({ error: 'no rabbit saved under that code' }, { status: 404, headers });
+    const store = at(code);
+    const pocket = await store.read();
+    return pocket ? Response.json({ pocket, look: await store.look() }, { headers }) : Response.json({ error: 'no rabbit saved under that code' }, { status: 404, headers });
   }
   if (request.method !== (code ? 'PUT' : 'POST')) return Response.json({ error: code ? 'expected GET or PUT' : 'expected POST' }, { status: 405, headers });
   const body = await request.text();
@@ -205,12 +207,13 @@ async function saveRequest(request: Request, env: Env, appId: string, code: stri
     return Response.json({ error: 'not JSON' }, { status: 400, headers });
   }
   const pocket = cleanPocket((sent as { pocket?: unknown } | null)?.pocket);
+  const look = cleanLook((sent as { look?: unknown } | null)?.look);
   const cap = (p: Record<string, string>) => Object.fromEntries(Object.entries(p).slice(0, POCKET_LIMIT));
 
   if (code) {
     const store = at(code);
     if (!(await store.read())) return Response.json({ error: 'no rabbit saved under that code' }, { status: 404, headers });
-    return Response.json({ pocket: cap(await store.merge(pocket)) }, { headers });
+    return Response.json({ pocket: cap(await store.merge(pocket)), look: await store.mergeLook(look) }, { headers });
   }
   // a new code nobody has yet (a few tries; there are 10 million)
   const rand = () => crypto.getRandomValues(new Uint32Array(1))[0]! / 2 ** 32;
@@ -218,7 +221,7 @@ async function saveRequest(request: Request, env: Env, appId: string, code: stri
     const fresh = makeCode(rand);
     const store = at(fresh);
     if (await store.read()) continue;
-    return Response.json({ code: fresh, pocket: cap(await store.merge(pocket)) }, { headers });
+    return Response.json({ code: fresh, pocket: cap(await store.merge(pocket)), look: await store.mergeLook(look) }, { headers });
   }
   return Response.json({ error: 'try again' }, { status: 503, headers });
 }
