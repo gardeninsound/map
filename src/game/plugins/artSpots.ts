@@ -1,5 +1,6 @@
 import { hash, type CityGame, type CityPlugin, type DrawContext, type Target } from '../../city';
 import { spotInvite, type ArtLocation } from '../../content/locations';
+import { NOTE } from '../../content/notes';
 import { SPIN_BASE, SPIN_FRAMES } from '../lemonSpin';
 import { buildHearts, buildLemons } from '../sprites';
 import { close, talk, type Action, type Actor } from '../actions';
@@ -24,18 +25,16 @@ export class ArtSpots implements CityPlugin, Actor {
 
   constructor(private locations: ArtLocation[]) {}
 
-  /** {A} at a lemon: Mike's greeting, and the spot's scene if it has one */
+  /** {A} at a lemon: Mike's greeting, then the spot's scene if it has one, or leave a note about it */
   act(t: Target): Action | null {
     if (t.kind !== 'place') return null;
     const loc = t.data as PlacedLocation;
     this.visited.add(loc.id);
+    const note = { label: NOTE.leave, next: { kind: 'note', spot: loc.id } as const };
     const choices = loc.experience
-      ? [
-          { label: spotInvite.yes, next: { kind: 'scene', spot: loc.id } as const },
-          { label: spotInvite.no, next: close },
-        ]
-      : undefined;
-    return talk(undefined, loc.greeting, choices ? { choices } : {});
+      ? [{ label: spotInvite.yes, next: { kind: 'scene', spot: loc.id } as const }, note, { label: spotInvite.no, next: close }]
+      : [note, { label: spotInvite.no, next: close }];
+    return talk(undefined, loc.greeting, { choices });
   }
 
   attach(game: CityGame) {

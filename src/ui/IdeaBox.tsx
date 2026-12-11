@@ -21,6 +21,7 @@ import {
   IDEA_THANKS_LATER,
 } from '../content/ideas';
 import { CONSENT_NOW, LETTER } from '../content/letter';
+import { NOTE } from '../content/notes';
 import { joinedList, listMemory } from '../net/listAsk';
 import { sounds } from './sounds';
 import { useTurnstile, wishEndpoint } from './turnstile';
@@ -36,9 +37,22 @@ type Status =
  * goes to the `wish/` Worker, which files it as a GitHub issue, credited to the optional
  * name. A real form: Tab runs idea → name → email → captcha → SEND → CANCEL → ✕ and wraps round
  * (never onto the map behind); Enter in the name or email field sends, Cmd/Ctrl+Enter sends from
- * anywhere; Esc / {B} closes.
+ * anywhere; Esc / {B} closes. With a `spot`, it's a note left at that art spot instead (✎ LEAVE A NOTE,
+ * src/content/notes.ts): its own words, no "tell me when it's built", filed under the `note` label.
  */
-export function IdeaBox({ street, onClose, onJoin }: { street: string | null; onClose(): void; /** open the list's form (offered in the thanks to someone not on it) */ onJoin?(): void }) {
+export function IdeaBox({
+  street,
+  spot,
+  onClose,
+  onJoin,
+}: {
+  street: string | null;
+  /** a note at this art spot, not an idea */
+  spot?: { id: string; name: string };
+  onClose(): void;
+  /** open the list's form (offered in the thanks to someone not on it) */
+  onJoin?(): void;
+}) {
   const [text, setText] = useState('');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -77,12 +91,16 @@ export function IdeaBox({ street, onClose, onJoin }: { street: string | null; on
       const res = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text: trimmed, name: name.trim() || undefined, email: email.trim() || undefined, letter: email.trim() && joinList ? CONSENT_NOW.version : undefined, token, street }),
+        body: JSON.stringify(
+          spot
+            ? { text: trimmed, name: name.trim() || undefined, token, street, spot }
+            : { text: trimmed, name: name.trim() || undefined, email: email.trim() || undefined, letter: email.trim() && joinList ? CONSENT_NOW.version : undefined, token, street },
+        ),
       });
       const data = (await res.json().catch(() => null)) as { ok?: boolean; error?: string; issue?: number } | null;
       if (!res.ok || !data?.ok) throw new Error(data?.error || 'The idea box is stuck right now. Try again later.');
       // this browser remembers it, to say so on the map once it's built (net/myWishes.ts)
-      if (typeof data.issue === 'number') rememberWish(data.issue, trimmed);
+      if (typeof data.issue === 'number' && !spot) rememberWish(data.issue, trimmed);
       sounds.confirm();
       if (email.trim() && joinList) joinedList();
       setStatus({ s: 'sent' });
@@ -119,7 +137,7 @@ export function IdeaBox({ street, onClose, onJoin }: { street: string | null; on
     }
   };
 
-  const thanks = name.trim() ? `Thank you, ${name.trim()}!` : IDEA_THANKS[0];
+  const thanks = name.trim() ? `Thank you, ${name.trim()}!` : spot ? NOTE.thanks[0] : IDEA_THANKS[0];
 
   // after sending, someone not on the list yet is offered it
   const askJoin = !!onJoin && status.s === 'sent' && !listMemory().joined;
@@ -148,15 +166,15 @@ export function IdeaBox({ street, onClose, onJoin }: { street: string | null; on
           }
         }}
       >
-        <h2 id="idea-title">{IDEA_PROMPT}</h2>
+        <h2 id="idea-title">{spot ? NOTE.prompt(spot.name) : IDEA_PROMPT}</h2>
 
         {status.s === 'sent' ? (
           <div className="idea-thanks" role="status">
-            <p className="idea-thanks-big">✿ {thanks}</p>
-            <p>{IDEA_THANKS[1]}</p>
+            <p className="idea-thanks-big">{spot ? '✎' : '✿'} {thanks}</p>
+            <p>{spot ? NOTE.thanks[1] : IDEA_THANKS[1]}</p>
             <p>
-              {IDEA_THANKS_LATER}
-              {email.trim() ? ` ${IDEA_THANKS_EMAIL}` : ''}
+              {spot ? NOTE.thanksMore : IDEA_THANKS_LATER}
+              {!spot && email.trim() ? ` ${IDEA_THANKS_EMAIL}` : ''}
               {email.trim() && joinList ? ` ${LETTER.ideaThanks}` : ''}
             </p>
             {askJoin && <p className="idea-join-ask">{LETTER.ideaJoin}</p>}
@@ -173,13 +191,13 @@ export function IdeaBox({ street, onClose, onJoin }: { street: string | null; on
           </div>
         ) : (
           <>
-            <p className="idea-hint" id="idea-hint">{IDEA_HINT}</p>
+            <p className="idea-hint" id="idea-hint">{spot ? NOTE.hint : IDEA_HINT}</p>
             <textarea
               id="idea-text"
               ref={area}
               value={text}
               maxLength={IDEA_MAX}
-              placeholder={IDEA_PLACEHOLDER}
+              placeholder={spot ? NOTE.placeholder : IDEA_PLACEHOLDER}
               aria-labelledby="idea-title"
               aria-describedby="idea-hint idea-public"
               disabled={status.s === 'sending'}
@@ -189,7 +207,7 @@ export function IdeaBox({ street, onClose, onJoin }: { street: string | null; on
               }}
             />
             <div className="idea-meta">
-              <span id="idea-public">{IDEA_PUBLIC}</span>
+              <span id="idea-public">{spot ? NOTE.public : IDEA_PUBLIC}</span>
               <span className="idea-count">
                 {text.length}/{IDEA_MAX}
               </span>
@@ -208,8 +226,9 @@ export function IdeaBox({ street, onClose, onJoin }: { street: string | null; on
                 disabled={status.s === 'sending'}
                 onChange={(e) => setName(e.target.value)}
               />
-              <span id="idea-name-hint" className="idea-name-hint">{IDEA_NAME_HINT}</span>
+              <span id="idea-name-hint" className="idea-name-hint">{spot ? NOTE.nameHint : IDEA_NAME_HINT}</span>
             </div>
+            {!spot && (
             <div className="idea-name">
               <label htmlFor="idea-email">{IDEA_EMAIL_LABEL}</label>
               <input
@@ -235,6 +254,7 @@ export function IdeaBox({ street, onClose, onJoin }: { street: string | null; on
                 </label>
               )}
             </div>
+            )}
             <div className="idea-captcha" ref={captcha} />
             {captchaFailed && (
               <p className="idea-error" role="alert">
@@ -249,7 +269,7 @@ export function IdeaBox({ street, onClose, onJoin }: { street: string | null; on
             )}
             <div className="idea-actions">
               <button type="submit" className="primary" disabled={!canSend}>
-                {status.s === 'sending' ? 'PLANTING…' : 'SEND IDEA'}
+                {status.s === 'sending' ? (spot ? NOTE.sending : 'PLANTING…') : spot ? NOTE.send : 'SEND IDEA'}
               </button>
               <button type="button" onClick={close} disabled={status.s === 'sending'}>
                 CANCEL

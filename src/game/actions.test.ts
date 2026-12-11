@@ -15,6 +15,7 @@ import { crowChoices } from '../content/crow';
 import { chickenInvite, chickenQuestions } from '../content/chicken';
 import { hamPets } from '../content/ham';
 import { locations, spotInvite } from '../content/locations';
+import { NOTE } from '../content/notes';
 import type { Action } from './actions';
 
 // jsdom has no canvas: portraits draw into a context that does nothing
@@ -132,9 +133,10 @@ describe('what {A} does, as data', () => {
     const a = spots.act(target('place', withScene));
     expect(a).toMatchObject({ kind: 'talk', lines: withScene.greeting });
     expect(pick(a, spotInvite.yes)).toEqual({ kind: 'scene', spot: withScene.id });
+    expect(pick(a, NOTE.leave)).toEqual({ kind: 'note', spot: withScene.id });
     expect(spots.visited.has(withScene.id)).toBe(true);
     const soon = spots.places.find((l) => !l.experience);
-    if (soon) expect(spots.act(target('place', soon))).not.toHaveProperty('choices');
+    if (soon) expect(pick(spots.act(target('place', soon)), NOTE.leave)).toEqual({ kind: 'note', spot: soon.id });
   });
 
   it('pick() refuses a choice that is not there', () => {

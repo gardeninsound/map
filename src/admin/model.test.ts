@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { normalizeBoard } from '../../relay/src/board';
-import { checkOf, lastDays, nameOf, otherIssues, pullOf, sourcesFrom, spotsTodo, totals, wishesOf, ageLabel, fromLocalInput, latLonOf, newNotice, noticeState, toLocalInput, waitersFor, letterCsv, switchWords, currentSection, niceScale, SECTIONS, type GhIssue, type Stats } from './model';
+import { checkOf, lastDays, nameOf, notesOf, otherIssues, pullOf, sourcesFrom, spotsTodo, totals, wishesOf, ageLabel, fromLocalInput, latLonOf, newNotice, noticeState, toLocalInput, waitersFor, letterCsv, switchWords, currentSection, niceScale, SECTIONS, type GhIssue, type Stats } from './model';
 
 const stats: Stats = {
   generated_at: '2026-11-19T20:00:00Z',
@@ -81,12 +81,15 @@ describe('GitHub', () => {
       issue(41, '[preview pr-9] Idea: test', '2026-11-18T00:00:00Z'),
       issue(42, 'Fix the crow', '2026-11-19T00:00:00Z', []),
       issue(43, 'A PR', '2026-11-19T00:00:00Z', [], true),
+      issue(44, 'Note at Rush Hour: I walked past it', '2026-11-12T00:00:00Z', ['note']),
+      issue(45, '[preview pr-9] Note at A: test', '2026-11-12T00:00:00Z', ['note']),
     ];
     expect(wishesOf(issues, now).map((w) => [w.number, w.text, w.age])).toEqual([
       [30, 'a ferris wheel', 9],
       [40, 'more dinosaurs', 1],
     ]);
     expect(otherIssues(issues, now).map((i) => i.number)).toEqual([42]);
+    expect(notesOf(issues, now).map((i) => [i.number, i.text])).toEqual([[44, 'Note at Rush Hour: I walked past it']]);
   });
 
   it('reads from the real sources, or the ones a link names', () => {

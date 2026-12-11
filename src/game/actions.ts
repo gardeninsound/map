@@ -29,6 +29,8 @@ export type Action =
   | { kind: 'arcade' }
   /** an art spot's scene, by the spot's id */
   | { kind: 'scene'; spot: string }
+  /** leave a note at an art spot, by the spot's id (the idea box's form, worded for notes; src/content/notes.ts) */
+  | { kind: 'note'; spot: string }
   /** open (or close) the SAY picker, to emote at another rabbit */
   | { kind: 'emotes' }
   /** back to the map */

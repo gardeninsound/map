@@ -150,10 +150,17 @@ export function wishesOf(issues: GhIssue[], now: number): Wish[] {
     .map((i) => ({ number: i.number, text: i.title.replace(/^Idea:\s*/, ''), url: i.html_url, age: ageDays(i.created_at, now) }))
     .sort((a, b) => b.age - a.age || a.number - b.number);
 }
-/** open issues that aren't wishes (bugs, notes to each other) */
+/** notes visitors left at art spots (✎ LEAVE A NOTE, labelled `note`), oldest first, without the previews' */
+export function notesOf(issues: GhIssue[], now: number): Wish[] {
+  return issues
+    .filter((i) => !i.pull_request && i.labels.some((l) => l.name === 'note') && !/^\[preview /.test(i.title))
+    .map((i) => ({ number: i.number, text: i.title, url: i.html_url, age: ageDays(i.created_at, now) }))
+    .sort((a, b) => b.age - a.age || a.number - b.number);
+}
+/** open issues that are neither ideas nor notes (bugs, notes to each other) */
 export const otherIssues = (issues: GhIssue[], now: number) =>
   issues
-    .filter((i) => !i.pull_request && !i.labels.some((l) => l.name === 'suggestion'))
+    .filter((i) => !i.pull_request && !i.labels.some((l) => l.name === 'suggestion' || l.name === 'note'))
     .map((i) => ({ number: i.number, text: i.title, url: i.html_url, age: ageDays(i.created_at, now) }));
 
 // --- the spots ---------------------------------------------------------------------------------

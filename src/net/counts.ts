@@ -34,6 +34,7 @@ export function countKey(t: Pick<Target, 'key' | 'npc'>, pluginId: string | null
  */
 export function overlayKey(o: { kind: string; loc?: { id: string }; ride?: string }): string | null {
   if (o.kind === 'scene') return o.loc ? `scene:${o.loc.id}` : null;
+  if (o.kind === 'note') return o.loc ? `note:${o.loc.id}` : null;
   if (o.kind === 'ride') return `ride:${o.ride ?? 'figure8'}`;
   if (o.kind === 'minigame') return 'minigame:cone-catch';
   if (o.kind === 'arcade' || o.kind === 'spots' || o.kind === 'idea' || o.kind === 'join') return o.kind;

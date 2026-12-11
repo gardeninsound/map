@@ -14,6 +14,7 @@ import {
   lastDays,
   nameOf,
   niceScale,
+  notesOf,
   otherIssues,
   pullOf,
   spotsTodo,
@@ -98,6 +99,9 @@ export function AdminPage({ stats, traffic, board, wishes, letter, github }: { s
         <p className="admin-quiet admin-why">✉ under a wish: who asked to hear when it's built. When it's closed as done, you both get an email with their addresses, and they're forgotten here.</p>
         {issues.state === 'ok' && <WishItems wishes={wishesOf(issues.data, now)} waiting={waiting} />}
         {waiting.error && <p className="admin-quiet">Couldn't read who's waiting to hear back ({waiting.error}).</p>}
+        <h3>Notes left at the spots</h3>
+        <p className="admin-quiet admin-why">What people remember about a piece (✎ LEAVE A NOTE at its lemon). Close one once you've read it.</p>
+        {issues.state === 'ok' && <Items list={notesOf(issues.data, now)} none="No notes yet." />}
         {issues.state === 'ok' && otherIssues(issues.data, now).length > 0 && (
           <>
             <h3>Other open issues</h3>

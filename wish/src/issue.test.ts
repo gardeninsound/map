@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { check, clean, issueFor, MAX_LENGTH, NAME_MAX, previewOf } from './issue';
+import { check, clean, issueFor, MAX_LENGTH, NAME_MAX, noteFor, previewOf } from './issue';
 
 describe('idea box → GitHub issue', () => {
   it('keeps newlines, drops control characters and piles of blank lines', () => {
@@ -11,7 +11,7 @@ describe('idea box → GitHub issue', () => {
     expect(check({ text: 42 }).ok).toBe(false);
     expect(check({ text: ' hi  ' }).ok).toBe(false);
     expect(check({ text: 'x'.repeat(MAX_LENGTH + 1) }).ok).toBe(false);
-    expect(check({ text: 'A bench by the seal' })).toEqual({ ok: true, text: 'A bench by the seal', street: null, name: null, email: null, letter: null });
+    expect(check({ text: 'A bench by the seal' })).toEqual({ ok: true, text: 'A bench by the seal', street: null, name: null, email: null, letter: null, spot: null });
   });
 
   it('keeps the street short and on one line', () => {
@@ -81,5 +81,20 @@ describe('the "tell me when it\'s built" email', () => {
     const issue = issueFor(c.text, c.street, c.name, null);
     expect(JSON.stringify(issue)).not.toContain('sam@example.com');
     expect(JSON.stringify(issue)).not.toContain('@example');
+  });
+
+  it('files a note at an art spot under its own label, with the spot in the title and the body', () => {
+    const c = check({ text: 'I walked past it every morning', spot: { id: 'rush-hour', name: 'Rush Hour' } });
+    expect(c).toMatchObject({ ok: true, spot: { id: 'rush-hour', name: 'Rush Hour' } });
+    expect(check({ text: 'I walked past it', spot: { id: '../x', name: 'Rush Hour' } }).ok).toBe(false);
+    expect(check({ text: 'I walked past it', spot: { id: 'rush-hour' } }).ok).toBe(false);
+    expect(check({ spot: { id: 'rush-hour', name: 'Rush Hour' } })).toEqual({ ok: false, error: 'Write your note first.' });
+    const n = noteFor('I walked past @sam every morning', { id: 'rush-hour', name: 'Rush *Hour*' }, 'Sam');
+    expect(n.labels).toEqual(['note']);
+    expect(n.title).toBe('Note at Rush Hour: I walked past @\u200bsam every morning');
+    expect(n.body).toContain('Left at **Rush Hour** on the map by **Sam**.');
+    expect(n.body).toContain('<!-- spot: rush-hour -->');
+    expect(n.body).not.toMatch(/@sam/);
+    expect(noteFor('A note', { id: 'a', name: 'A' }, null, 'pr-9').title).toBe('[preview pr-9] Note at A: A note');
   });
 });
