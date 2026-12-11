@@ -74,7 +74,9 @@ type Overlay =
   /** the idea box: "What would you love to add?" → a GitHub issue */
   | { kind: 'idea' }
   /** the newsletter list's form (JoinList), from the card after a big moment or the idea box's thanks */
-  | { kind: 'join' };
+  | { kind: 'join' }
+  /** leaving a note at an art spot (the idea box's form, worded for notes) */
+  | { kind: 'note'; loc: PlacedLocation };
 
 const ConeCatch = lazy(() => import('./experiences/minigames/ConeCatch'));
 const DuckArcade = lazy(() => import('./experiences/arcade/DuckArcade'));
@@ -179,6 +181,9 @@ export default function App() {
       else if (a.kind === 'scene') {
         const loc = art.places.find((l) => l.id === a.spot);
         setOverlay(loc ? { kind: 'scene', loc } : { kind: 'none' });
+      } else if (a.kind === 'note') {
+        const loc = art.places.find((l) => l.id === a.spot);
+        setOverlay(loc ? { kind: 'note', loc } : { kind: 'none' });
       } else if (a.kind === 'emotes') setPanel((p) => (p === 'say' ? null : 'say'));
       else if (a.kind === 'close') setOverlay({ kind: 'none' });
       else {
@@ -574,6 +579,7 @@ export default function App() {
 
       {overlay.kind === 'idea' && <IdeaBox street={street} onClose={closeOverlay} onJoin={() => setOverlay({ kind: 'join' })} />}
       {overlay.kind === 'join' && <JoinList onClose={closeOverlay} />}
+      {overlay.kind === 'note' && <IdeaBox street={street} spot={{ id: overlay.loc.id, name: overlay.loc.name }} onClose={closeOverlay} onJoin={() => setOverlay({ kind: 'join' })} />}
       {started && <ListAsk clear={overlay.kind === 'none'} onJoin={() => setOverlay({ kind: 'join' })} />}
 
       {Scene && overlay.kind === 'scene' && (

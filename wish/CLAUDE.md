@@ -12,6 +12,12 @@ installation ids are vars in `wish/wrangler.jsonc`; secrets: `TURNSTILE_SECRET`,
 (PKCS#8 PEM). `?wish=http://127.0.0.1:8791` points the site at `npm run dev` in wish/ (Turnstile's
 test key is used for a local Worker).
 
+## Notes at the spots
+
+The same `POST /` with a `spot` (`{id, name}`) is a note left at an art spot ("Did you see it when it was up?", the map's
+✎ LEAVE A NOTE): filed as `Note at <spot>: …`, labelled **`note`** (not `suggestion`), the spot's id kept in the body as
+`<!-- spot: <id> -->` (`noteFor`, `src/issue.ts`, tested). No email is kept for a note. The label must exist on the repo.
+
 ## "Tell me when it's built"
 
 The idea box has an optional email field. The address **never goes into the issue** (the repo is public; `issue.test.ts`

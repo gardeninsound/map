@@ -13,6 +13,11 @@ first, then `src/styles.css` (title, scenes, spots).
   says one is built (closed as completed), the map shows "YOUR IDEA IS ON THE ISLAND!" (`WishBuilt` in `Crier.tsx`, ahead
   of the crier's notices) with GO SEE IT to the change's first photographed place (or its `?open=` link, or the story page).
   Read from the story branch only when there's a wish not heard about yet; `?src=<base url>` feeds a log (the smoke test).
+- **Notes at the spots** (✎ LEAVE A NOTE, after Mike's lines at every lemon; a `note` action from `ArtSpots.act()`): most of
+  Mike's pieces aren't up anymore, so anyone who saw one can say so. The idea box's form with a `spot` (`IdeaBox.tsx`; App's `note`
+  overlay): its own words (`src/content/notes.ts`), no email, filed by the same Worker as an issue labelled **`note`**, never
+  `suggestion`, so nothing that reads ideas (the story log, "your idea is built", /admin/'s ideas) sees it. /admin/ lists them
+  apart ("Notes left at the spots", `notesOf`).
 - **The newsletter list**: "✉ JOIN THE LIST" on the title screen (`JoinList.tsx`) and a box under the idea box's email; both post
   to the idea box's Worker (`wish/CLAUDE.md`, "The newsletter list"). Words and the consent wording's versions in
   `src/content/letter.ts`. The captcha for both: `useTurnstile` / `wishEndpoint` in `turnstile.ts` (`?wish=` points elsewhere).

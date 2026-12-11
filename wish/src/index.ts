@@ -1,7 +1,9 @@
 /**
- * The map's idea box: "What would you love to add in the Garden in Sound?"
+ * The map's idea box: "What would you love to add in the Garden in Sound?" With a `spot`, a note left at an art spot
+ * instead ("Did you see it when it was up?"): labelled `note`, not `suggestion`, so it's never taken for an idea.
  *
- *   POST /   {"text": "...", "token": "<Turnstile token>", "name"?: "Sam", "street"?: "California Ave SW", "email"?: "sam@…"}
+ *   POST /   {"text": "...", "token": "<Turnstile token>", "name"?: "Sam", "street"?: "California Ave SW", "email"?: "sam@…",
+ *             "spot"?: {"id": "rush-hour", "name": "Rush Hour"}}
  *         →  200 {"ok": true, "issue": 12}  |  4xx/5xx {"ok": false, "error": "..."}
  *
  * "Tell me when it's built": an email, if given, never goes into the (public) issue. It's kept in the
@@ -28,7 +30,7 @@
 import { EmailMessage } from 'cloudflare:email';
 import { checkAccess, type AccessEnv } from '../../relay/src/access';
 import { installationToken } from './githubApp';
-import { check, issueFor, previewOf } from './issue';
+import { check, issueFor, noteFor, previewOf } from './issue';
 import { decide, notifyMail, type GhIssueState } from './notify';
 import { Waiting } from './waiting';
 import { checkJoin } from './letter';
@@ -149,15 +151,15 @@ export default {
     const res = await fetch(`${api}/repos/${env.GITHUB_REPO}/issues`, {
       method: 'POST',
       headers: { ...ghHeaders(token), 'Content-Type': 'application/json' },
-      body: JSON.stringify(issueFor(idea.text, idea.street, idea.name, previewOf(origin))),
+      body: JSON.stringify(idea.spot ? noteFor(idea.text, idea.spot, idea.name, previewOf(origin)) : issueFor(idea.text, idea.street, idea.name, previewOf(origin))),
     });
     if (!res.ok) {
       console.log('github', res.status, await res.text().catch(() => ''));
       return reply(502, { ok: false, error: "The idea box is stuck right now. Try again later." });
     }
     const issue = (await res.json()) as { number: number };
-    // only now, with the issue filed, is the email kept: in the Durable Object, never on GitHub
-    if (idea.email) {
+    // only now, with the issue filed, is the email kept: in the Durable Object, never on GitHub (an idea's: a note isn't "built")
+    if (idea.email && !idea.spot) {
       try {
         await waiting(env).add(issue.number, idea.email);
       } catch (e) {

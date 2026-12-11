@@ -126,8 +126,14 @@ try {
   console.log(' filed as the GitHub App: signed JWT → installation token → issue ✓');
 
   // 3 well-formed ideas a minute per address: the token-less one and the good one count
-  r = await send({ text: 'Another idea here', token: DUMMY_TOKEN });
-  assert(r.status === 200, `third idea → ${r.status}`);
+  // a note at an art spot: its own label, never an idea, and its email isn't kept waiting for a "built"
+  const waitingBefore = await (await fetch(`http://127.0.0.1:${PORT}/admin/api/wishes`)).text();
+  r = await send({ text: 'I walked past it every morning', token: DUMMY_TOKEN, spot: { id: 'rush-hour', name: 'Rush Hour' }, email: 'note@example.com' });
+  assert(r.status === 200, `a note → ${r.status} ${JSON.stringify(r.data)}`);
+  assert(issues[1].body.labels[0] === 'note' && issues[1].body.title.startsWith('Note at Rush Hour: '), `labelled note: ${JSON.stringify(issues[1].body)}`);
+  assert(issues[1].body.body.includes('<!-- spot: rush-hour -->'), 'the spot kept in the body');
+  assert((await (await fetch(`http://127.0.0.1:${PORT}/admin/api/wishes`)).text()) === waitingBefore, "a note's email isn't kept waiting");
+  console.log(' a note at a spot is filed under the note label, not as an idea ✓');
   r = await send({ text: 'And one more idea', token: DUMMY_TOKEN });
   assert(r.status === 429 && issues.length === 2, `rate limit → ${r.status}, ${issues.length} issues`);
   assert(tokenRequests === 1, `installation token reused across ideas (asked ${tokenRequests}×)`);
