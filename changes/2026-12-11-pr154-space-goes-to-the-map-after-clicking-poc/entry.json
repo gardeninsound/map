@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "kind": "change",
+  "sha": "fa142409379c8995c8fe0153138860f415e299e2",
+  "parent": "e93954d593e41cc232eb08ab20a1b6b48b71cbfc",
+  "pr": 154,
+  "title": "Space goes to the map after clicking POCKET, BURROW or any button",
+  "url": "https://github.com/gardeninsound/map/pull/154",
+  "merged_at": "2026-12-11T17:39:52Z",
+  "body": "Clicking POCKET or BURROW (or MAP, sound, LOOK…) left that button focused, and the map lets a focused button take Space and Enter. So after closing the pocket, every Space opened it again instead of talking to whoever was in front of you.\n\nNow Space and Enter go to a focused button only when you got there with Tab. A clicked button lets go of the focus on the next Space, and Space does the map's {A} as usual.\n\n## Story\nIdea: Space works on the map again after you click a button\nWhere: /?at=arcade&on=hunt:spine\nTags: \nAsked vs made: Reported that POCKET and BURROW stayed selected after closing, so Space kept pressing them. Fixed it for every button over the map, in the map's keyboard handling (src/city/engine/input.ts), keeping Tab + Space for keyboard users.\nMike:\nNote: Checked in Chrome with the spine hunt on: click POCKET open and closed, Space no longer reopens it; Tab to it and Space still does.",
+  "authors": [
+    {
+      "login": "vlandham"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "bb386fa6fc0b2d241c04205bcc9d164f41bde9ff",
+      "message": "Space goes to the map after you click a button (POCKET, BURROW, MAP…), instead of pressing that button again\n\nA clicked button kept the focus, and the map left Space and Enter to focused buttons. Now that's only for a button\nyou reached with Tab; a clicked one lets go of the focus on the next Space. Tested in input.test.ts.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-11T17:33:20Z"
+    }
+  ],
+  "files": [
+    {
+      "path": "src/city/engine/input.test.ts",
+      "status": "A",
+      "additions": 41,
+      "deletions": 0
+    },
+    {
+      "path": "src/city/engine/input.ts",
+      "status": "M",
+      "additions": 15,
+      "deletions": 2
+    }
+  ],
+  "additions": 56,
+  "deletions": 2,
+  "areas": [
+    "city"
+  ],
+  "branch": "corner-focus",
+  "opened_at": "2026-12-11T17:33:23Z",
+  "merged_by": "vlandham",
+  "summary": "Clicking POCKET or BURROW (or MAP, sound, LOOK…) left that button focused, and the map lets a focused button take Space and Enter. So after closing the pocket, every Space opened it again instead of talking to whoever was in front of you.\n\nNow Space and Enter go to a focused button only when you got there with Tab. A clicked button lets go of the focus on the next Space, and Space does the map's {A} as usual.",
+  "story": {
+    "ideas": [],
+    "where": [],
+    "askedVsMade": "Reported that POCKET and BURROW stayed selected after closing, so Space kept pressing them. Fixed it for every button over the map, in the map's keyboard handling (src/city/engine/input.ts), keeping Tab + Space for keyboard users.",
+    "mike": null,
+    "note": "Checked in Chrome with the spine hunt on: click POCKET open and closed, Space no longer reopens it; Tab to it and Space still does.",
+    "shots": true,
+    "tags": [],
+    "present": true,
+    "whereSaid": true
+  },
+  "ideas": [],
+  "requested_reviewers": [],
+  "reviews": [],
+  "labels": [],
+  "discussion": [
+    {
+      "at": "2026-12-11T17:33:37Z",
+      "by": "github-actions[bot]",
+      "body": "**Preview** · updated for bb386fa (ready when the Preview check is green)\nhttps://pr-154-garden-preview.gardeninsound.workers.dev\n\ncode · behind-the-scenes · 2 files, +56 −2\n\n<sub>A full copy of the site: the other rabbits are the real ones, and the idea box files real issues (marked `[preview pr-154]`). Edit the description and this comment follows.</sub>\n",
+      "bot": true
+    }
+  ],
+  "preview_url": null,
+  "days_open": 0,
+  "made_with": {
+    "coauthors": [
+      "Claude Opus 5.5"
+    ],
+    "tools": [
+      "Claude Code"
+    ]
+  },
+  "census": {
+    "spots": 15,
+    "plugins": 27,
+    "scenes": 16,
+    "content_files": 36,
+    "arcade_cabinets_ready": 4,
+    "source_lines": 35214,
+    "commits": 174
+  },
+  "tags": [
+    "code",
+    "behind-the-scenes"
+  ],
+  "where_from": "guessed",
+  "shots": [
+    {
+      "query": "at=47.5612,-122.3868",
+      "lat": 47.5612,
+      "lon": -122.3868,
+      "label": "the Junction, where everyone starts",
+      "guessed": true,
+      "before": "before-1.webp",
+      "after": "after-1.webp",
+      "moving": "moving-1.webp",
+      "problems": {
+        "before": [],
+        "after": []
+      },
+      "via": {
+        "before": "link",
+        "after": "link"
+      }
+    }
+  ],
+  "camera": {
+    "viewport": {
+      "width": 1280,
+      "height": 768
+    },
+    "zoom": 3,
+    "build": {
+      "before": "production",
+      "after": "production"
+    },
+    "note": "stills lossless; moving loop half size. A development build only where that commit's ?at= hook worked nowhere else. via 'way': a build from before ?open= links, walked in by pressing {A} at the place's `way`."
+  },
+  "first_recorded_at": "2026-12-11T17:40:38.120Z",
+  "earlier": [],
+  "recorded_at": "2026-12-11T17:40:38.120Z",
+  "recorded_by": "https://github.com/gardeninsound/map/actions/runs/48838773051"
+}

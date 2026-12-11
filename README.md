@@ -2,7 +2,23 @@
 
 Every change that went live on [gardeninsound.website](https://gardeninsound.website), newest first, with the wish that started it, what was made, who made it, and how the spot looked before and after. Written automatically by [`.github/workflows/story.yml`](https://github.com/gardeninsound/map/blob/main/.github/workflows/story.yml) when a change merges; the raw records are in `changes/` and `wishes/`, and `story.json` indexes them all.
 
-**156** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+**157** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+
+---
+
+### Dec 11, 2026 · Space goes to the map after clicking POCKET, BURROW or any button ([#154](https://github.com/gardeninsound/map/pull/154))
+
+**Asked vs made:** Reported that POCKET and BURROW stayed selected after closing, so Space kept pressing them. Fixed it for every button over the map, in the map's keyboard handling (src/city/engine/input.ts), keeping Tab + Space for keyboard users.
+
+Checked in Chrome with the spine hunt on: click POCKET open and closed, Space no longer reopens it; Tab to it and Space still does.
+
+| before · the Junction, where everyone starts | after |
+|---|---|
+| <img src="changes/2026-12-11-pr154-space-goes-to-the-map-after-clicking-poc/before-1.webp" width="400"> | <img src="changes/2026-12-11-pr154-space-goes-to-the-map-after-clicking-poc/after-1.webp" width="400"> |
+
+<img src="changes/2026-12-11-pr154-space-goes-to-the-map-after-clicking-poc/moving-1.webp" width="400" alt="moving">
+
+<sub>Jim · 2 files, +56 −2 · city · [record](changes/2026-12-11-pr154-space-goes-to-the-map-after-clicking-poc/entry.json)</sub>
 
 ---
 
