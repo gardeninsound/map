@@ -1,8 +1,18 @@
 # The Garden in Sound: how the island grew
 
-Every change that went live on [gardeninsound.website](https://gardeninsound.website), newest first, with the wish that started it, what was made, who made it, and how the spot looked before and after. Written automatically by [`.github/workflows/story.yml`](https://github.com/gardeninsound/map/blob/main/.github/workflows/story.yml) when a change merges; the raw records are in `changes/` and `wishes/`, and `story.json` indexes them all.
+Every change that went live on [gardeninsound.website](https://gardeninsound.website), newest first, with the idea that started it, what was made, who made it, and how the spot looked before and after. Written automatically by [`.github/workflows/story.yml`](https://github.com/gardeninsound/map/blob/main/.github/workflows/story.yml) when a change merges; the raw records are in `changes/` and `wishes/`, and `story.json` indexes them all.
 
-**160** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+**161** changes · **14** ideas from visitors, **11** answered · **1** still waiting
+
+---
+
+### Dec 11, 2026 · Call it an idea everywhere: /admin/, /story/, the story log and the emails ([#158](https://github.com/gardeninsound/map/pull/158))
+
+**Asked vs made:** Asked to make the naming consistent (idea in some places, wishes in others). Made every place people read it say "idea"; kept the code's and stored data's names, and wrote the rule into CLAUDE.md.
+
+Tests, build, smoke and the idea box's end-to-end test all green.
+
+<sub>Jim · 8 files, +33 −26 · idea box, docs, tools · [record](changes/2026-12-11-pr158-call-it-an-idea-everywhere-admin-story-t/entry.json)</sub>
 
 ---
 
@@ -865,7 +875,7 @@ The pure timing lives in `src/game/mikeHello.ts`, with tests.
 > 
 > Visiting gardeninsound.website/admin/ will ask for your email, then a 6-digit code from Cloudflare in your inbox. After that it remembers you for a while. Nothing else on the site changes.
 >
-> — a visitor, Nov 21, 2026 ([wish #98](https://github.com/gardeninsound/map/issues/98); live 15 days later)
+> — a visitor, Nov 21, 2026 ([idea #98](https://github.com/gardeninsound/map/issues/98); live 15 days later)
 
 **Asked vs made:** Asked for the login in front of /admin/; Cloudflare Access does it, and this hooks the numbers up behind it.
 
@@ -1304,11 +1314,11 @@ The log's first entry is the change that starts the log. The recorder was tried 
 
 > some little hats the rabits could wear and mini version of us and mst3k people walking around who we could talk to
 >
-> — **zia vallandingham jims kid** on California Ave SW, Nov 4, 2026 ([wish #34](https://github.com/gardeninsound/map/issues/34); live 10 days later)
+> — **zia vallandingham jims kid** on California Ave SW, Nov 4, 2026 ([idea #34](https://github.com/gardeninsound/map/issues/34); live 10 days later)
 
 > more character customization
 >
-> — a visitor on 47th Ave SW, Nov 4, 2026 ([wish #38](https://github.com/gardeninsound/map/issues/38); live 10 days later)
+> — a visitor on 47th Ave SW, Nov 4, 2026 ([idea #38](https://github.com/gardeninsound/map/issues/38); live 10 days later)
 
 A LOOK button opens a panel: five furs, eight scarves and eight hats (beanie,
 top hat, party hat, crown, flower crown, bucket hat, ball cap), each hat
@@ -1331,7 +1341,7 @@ setPlayerSprites to swap yours in. Pure + tested.
 
 > forests could be like a maze, but you could always teleport out.
 >
-> — **YOUR SON!!!!!** on SW Hudson St, Nov 5, 2026 ([wish #42](https://github.com/gardeninsound/map/issues/42); live 9 days later)
+> — **YOUR SON!!!!!** on SW Hudson St, Nov 5, 2026 ([idea #42](https://github.com/gardeninsound/map/issues/42); live 9 days later)
 
 A perfect maze (seeded, the same for everyone) carved through a 29x29 square
 of the preserve's old-growth forest, entered off the street on the west side,
@@ -1353,7 +1363,7 @@ the street by the way in. Maze pure + tested.
 
 > To see a garden with flowers growing - appropriate to the season
 >
-> — **Jimmy**, Nov 4, 2026 ([wish #12](https://github.com/gardeninsound/map/issues/12); live 10 days later)
+> — **Jimmy**, Nov 4, 2026 ([idea #12](https://github.com/gardeninsound/map/issues/12); live 10 days later)
 
 Delridge's Dragonfly Garden is cleared of its drawn forest into soil beds and
 gravel paths, planted by the real calendar: snowdrops and hellebores in late
@@ -1382,7 +1392,7 @@ what's out. Pure + tested.
 
 > add my little ponys (g1)
 >
-> — a visitor on 47th Ave SW, Nov 4, 2026 ([wish #36](https://github.com/gardeninsound/map/issues/36); live 10 days later)
+> — a visitor on 47th Ave SW, Nov 4, 2026 ([idea #36](https://github.com/gardeninsound/map/issues/36); live 10 days later)
 
 The idea asked for My Little Pony G1; those are someone else's characters, so
 this is Bear Island's own herd: five pastel ponies with their own names graze
@@ -1403,7 +1413,7 @@ Wandering pure + tested.
 
 > add mermaids saying catch phrases like "eyes closed sun so close"
 >
-> — **zia vallandingham** on 47th Ave SW, Nov 4, 2026 ([wish #37](https://github.com/gardeninsound/map/issues/37); live 10 days later)
+> — **zia vallandingham** on 47th Ave SW, Nov 4, 2026 ([idea #37](https://github.com/gardeninsound/map/issues/37); live 10 days later)
 
 Three mermaids on rocks just offshore: Marina by the 58th Ave rowboat dock
 (walk up), Coral and Pearl along the beach (row up). Near the shore they call
@@ -1430,7 +1440,7 @@ chats. Rocks and calls pure + tested.
 
 > Add some squirels that hide if humans draw neer, and ham the cat that asks for pets
 >
-> — **YOUR SON!!!!!** on 45th Ave SW, Nov 4, 2026 ([wish #30](https://github.com/gardeninsound/map/issues/30); live 10 days later)
+> — **YOUR SON!!!!!** on 45th Ave SW, Nov 4, 2026 ([idea #30](https://github.com/gardeninsound/map/issues/30); live 10 days later)
 
 Five squirrels scamper near park trees close to you; when a neighbor walks
 by, one dashes up the nearest tree and hides, tail hanging out of the
@@ -1451,7 +1461,7 @@ pets after the lines: pet, and Ham purrs with hearts floating up.
 
 > Can you add Hope Lutheran?
 >
-> — **Luca santo** on SW Dakota St, Nov 5, 2026 ([wish #44](https://github.com/gardeninsound/map/issues/44); live 9 days later)
+> — **Luca santo** on SW Dakota St, Nov 5, 2026 ([idea #44](https://github.com/gardeninsound/map/issues/44); live 9 days later)
 
 A hand-drawn landmark on its OSM footprint, east side of 42nd Ave SW at SW
 Oregon St, flush with 42nd: white walls, a steep roof running back north, the
@@ -1475,7 +1485,7 @@ Map data: only its footprint tiles (civic → landmark) and landmark entry.
 
 > Make it so that you can ride the Giant Whirl in luna park.
 >
-> — **YOUR SON!!!!!** on Luna Park, Nov 5, 2026 ([wish #41](https://github.com/gardeninsound/map/issues/41); live 9 days later)
+> — **YOUR SON!!!!!** on Luna Park, Nov 5, 2026 ([idea #41](https://github.com/gardeninsound/map/issues/41); live 9 days later)
 
 The Giant Whirl's sign now offers a ride: a first-person circle swing on the
 pier at dusk. The striped tower spins up, your car swings out on its long arm
@@ -1497,11 +1507,11 @@ pure + tested.
 
 > Add some sea gulls near the beach.
 >
-> — **YOUR SON!!!!!** on SW Hill St, Nov 5, 2026 ([wish #40](https://github.com/gardeninsound/map/issues/40); live 9 days later)
+> — **YOUR SON!!!!!** on SW Hill St, Nov 5, 2026 ([idea #40](https://github.com/gardeninsound/map/issues/40); live 9 days later)
 
 > MORE CROWS!!!
 >
-> — **YOUR SON!!!!!** on SW College St, Nov 5, 2026 ([wish #43](https://github.com/gardeninsound/map/issues/43); live 9 days later)
+> — **YOUR SON!!!!!** on SW College St, Nov 5, 2026 ([idea #43](https://github.com/gardeninsound/map/issues/43); live 9 days later)
 
 Seven crows always somewhere near you on the streets and six gulls on the
 beach sand, pecking about; walk up and one flaps off away from you with a caw
@@ -2744,6 +2754,6 @@ Co-Authored-By: Claude Opus 5.5 &lt;noreply@anthropic.com&gt;
 
 ---
 
-## Wishes still waiting
+## Ideas still waiting
 
 - Nov 18, 2026: “add more custimization for the bunny (and mayby also the bike) and alsomake it so that you can explore forests (no paths and make them more like a maze.)” — YOUR SON!!!!! ([#90](https://github.com/gardeninsound/map/issues/90))

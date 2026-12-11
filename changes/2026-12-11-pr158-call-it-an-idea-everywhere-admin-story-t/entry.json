@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "kind": "change",
+  "sha": "5563f6fbce1d1f9d86773dd9f31d7895aef0bbab",
+  "parent": "b85d3d3086d295cf3bc902f668f84ca91a66e7ff",
+  "pr": 158,
+  "title": "Call it an idea everywhere: /admin/, /story/, the story log and the emails",
+  "url": "https://github.com/gardeninsound/map/pull/158",
+  "merged_at": "2026-12-11T23:25:20Z",
+  "body": "Visitors send an **idea** (✿ IDEA, \"YOUR IDEA IS ON THE ISLAND!\"), but /admin/, the /story/ page, the story log, PR preview comments and the \"it's built\" emails called the same thing a **wish**. Now it's \"idea\" everywhere people read it:\n\n- /admin/: \"Ideas waiting in the idea box\", \"No ideas waiting.\"\n- /story/: \"ideas from visitors\", \"ideas answered\", \"days, idea to live\", \"Ideas still waiting\", \"idea #36\", the \"Answered an idea\" filter, and the `wish` tag reads \"from an idea\".\n- The story log's README and the PR preview comment (\"Answers an idea\").\n- The email to Mike and Jim: \"Idea #42 is built: …\". The idea box's Worker is already deployed with it.\n\nThe code and stored data keep the older name (the `wish/` Worker, the story branch's `wishes/` records and `wish` tag), and GitHub's label stays `suggestion`. Renaming those means moving stored data and the Worker's address for no visible gain. CLAUDE.md now says so (convention 8), so new work writes \"idea\", and a note at a spot stays a separate thing.\n\n## Story\nIdea: Use one name, \"idea\", for what visitors send from the idea box\nWhere: /story/\nTags: \nAsked vs made: Asked to make the naming consistent (idea in some places, wishes in others). Made every place people read it say \"idea\"; kept the code's and stored data's names, and wrote the rule into CLAUDE.md.\nMike:\nNote: Tests, build, smoke and the idea box's end-to-end test all green.",
+  "authors": [
+    {
+      "login": "vlandham"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "f76d602918c0a52c2681bf6047849bd119222240",
+      "message": "\"Idea\" everywhere people read it: /admin/, /story/, the story log, PR previews and the emails (not \"wish\")\n\nThe code and stored data keep `wish` (the Worker, myWishes, the story branch's records and tag) and GitHub's label\nstays `suggestion`; convention 8 in CLAUDE.md says so, and that a note at a spot is something else.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-11T23:23:25Z"
+    }
+  ],
+  "files": [
+    {
+      "path": "CLAUDE.md",
+      "status": "M",
+      "additions": 5,
+      "deletions": 1
+    },
+    {
+      "path": "scripts/story/lib.mjs",
+      "status": "M",
+      "additions": 6,
+      "deletions": 6
+    },
+    {
+      "path": "scripts/story/lib.test.mjs",
+      "status": "M",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "path": "src/admin/AdminPage.tsx",
+      "status": "M",
+      "additions": 3,
+      "deletions": 3
+    },
+    {
+      "path": "src/story/StoryPage.tsx",
+      "status": "M",
+      "additions": 11,
+      "deletions": 8
+    },
+    {
+      "path": "src/story/model.ts",
+      "status": "M",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "path": "wish/src/notify.test.ts",
+      "status": "M",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "path": "wish/src/notify.ts",
+      "status": "M",
+      "additions": 5,
+      "deletions": 5
+    }
+  ],
+  "additions": 33,
+  "deletions": 26,
+  "areas": [
+    "idea box",
+    "docs",
+    "tools"
+  ],
+  "branch": "idea-naming",
+  "opened_at": "2026-12-11T23:23:32Z",
+  "merged_by": "vlandham",
+  "summary": "Visitors send an **idea** (✿ IDEA, \"YOUR IDEA IS ON THE ISLAND!\"), but /admin/, the /story/ page, the story log, PR preview comments and the \"it's built\" emails called the same thing a **wish**. Now it's \"idea\" everywhere people read it:\n\n- /admin/: \"Ideas waiting in the idea box\", \"No ideas waiting.\"\n- /story/: \"ideas from visitors\", \"ideas answered\", \"days, idea to live\", \"Ideas still waiting\", \"idea #36\", the \"Answered an idea\" filter, and the `wish` tag reads \"from an idea\".\n- The story log's README and the PR preview comment (\"Answers an idea\").\n- The email to Mike and Jim: \"Idea #42 is built: …\". The idea box's Worker is already deployed with it.\n\nThe code and stored data keep the older name (the `wish/` Worker, the story branch's `wishes/` records and `wish` tag), and GitHub's label stays `suggestion`. Renaming those means moving stored data and the Worker's address for no visible gain. CLAUDE.md now says so (convention 8), so new work writes \"idea\", and a note at a spot stays a separate thing.",
+  "story": {
+    "ideas": [],
+    "where": [],
+    "askedVsMade": "Asked to make the naming consistent (idea in some places, wishes in others). Made every place people read it say \"idea\"; kept the code's and stored data's names, and wrote the rule into CLAUDE.md.",
+    "mike": null,
+    "note": "Tests, build, smoke and the idea box's end-to-end test all green.",
+    "shots": true,
+    "tags": [],
+    "present": true,
+    "whereSaid": true
+  },
+  "ideas": [],
+  "requested_reviewers": [],
+  "reviews": [],
+  "labels": [],
+  "discussion": [
+    {
+      "at": "2026-12-11T23:23:43Z",
+      "by": "github-actions[bot]",
+      "body": "**Preview** · updated for f76d602 (ready when the Preview check is green)\nhttps://pr-158-garden-preview.gardeninsound.workers.dev\n\nidea-box · story-log · 8 files, +33 −26\n\n<sub>A full copy of the site: the other rabbits are the real ones, and the idea box files real issues (marked `[preview pr-158]`). Edit the description and this comment follows.</sub>\n",
+      "bot": true
+    }
+  ],
+  "preview_url": null,
+  "days_open": 0,
+  "made_with": {
+    "coauthors": [
+      "Claude Opus 5.5"
+    ],
+    "tools": [
+      "Claude Code"
+    ]
+  },
+  "census": {
+    "spots": 15,
+    "plugins": 27,
+    "scenes": 16,
+    "content_files": 37,
+    "arcade_cabinets_ready": 4,
+    "source_lines": 35539,
+    "commits": 178
+  },
+  "tags": [
+    "idea-box",
+    "story-log"
+  ],
+  "where_from": "guessed",
+  "shots": [],
+  "first_recorded_at": "2026-12-11T23:26:03.987Z",
+  "earlier": [],
+  "recorded_at": "2026-12-11T23:26:03.987Z",
+  "recorded_by": "https://github.com/gardeninsound/map/actions/runs/48897694754"
+}

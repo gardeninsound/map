@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-11T23:22:25.808Z",
+  "generated_at": "2026-12-11T23:26:07.399Z",
   "changes": [
     {
       "pr": null,
@@ -8196,6 +8196,46 @@
         "arcade_cabinets_ready": 4,
         "source_lines": 35536,
         "commits": 177
+      }
+    },
+    {
+      "pr": 158,
+      "sha": "5563f6fbce1d1f9d86773dd9f31d7895aef0bbab",
+      "title": "Call it an idea everywhere: /admin/, /story/, the story log and the emails",
+      "url": "https://github.com/gardeninsound/map/pull/158",
+      "merged_at": "2026-12-11T23:25:20Z",
+      "dir": "changes/2026-12-11-pr158-call-it-an-idea-everywhere-admin-story-t",
+      "ideas": [],
+      "summary": "Visitors send an **idea** (✿ IDEA, \"YOUR IDEA IS ON THE ISLAND!\"), but /admin/, the /story/ page, the story log, PR preview comments and the \"it's built\" emails called the same thing a **wish**. Now it's \"idea\" everywhere people read it:\n\n- /admin/: \"Ideas waiting in the idea box\", \"No ideas waiting.\"\n- /story/: \"ideas from visitors\", \"ideas answered\", \"days, idea to live\", \"Ideas still waiting\", \"idea #36\", the \"Answered an idea\" filter, and the `wish` tag reads \"from an idea\".\n- The story log's README and the PR preview comment (\"Answers an idea\").\n- The email to Mike and Jim: \"Idea #42 is built: …\". The idea box's Worker is already deployed with it.\n\nThe code and stored data keep the older name (the `wish/` Worker, the story branch's `wishes/` records and `wish` tag), and GitHub's label stays `suggestion`. Renaming those means moving stored data and the Worker's address for no visible gain. CLAUDE.md now says so (convention 8), so new work writes \"idea\", and a note at a spot stays a separate thing.",
+      "story": {
+        "askedVsMade": "Asked to make the naming consistent (idea in some places, wishes in others). Made every place people read it say \"idea\"; kept the code's and stored data's names, and wrote the rule into CLAUDE.md.",
+        "mike": null,
+        "note": "Tests, build, smoke and the idea box's end-to-end test all green."
+      },
+      "authors": [
+        "Jim"
+      ],
+      "files": 8,
+      "additions": 33,
+      "deletions": 26,
+      "areas": [
+        "idea box",
+        "docs",
+        "tools"
+      ],
+      "tags": [
+        "idea-box",
+        "story-log"
+      ],
+      "shots": [],
+      "census": {
+        "spots": 15,
+        "plugins": 27,
+        "scenes": 16,
+        "content_files": 37,
+        "arcade_cabinets_ready": 4,
+        "source_lines": 35539,
+        "commits": 178
       }
     }
   ],
