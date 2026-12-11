@@ -1,0 +1,240 @@
+{
+  "schema": 1,
+  "kind": "change",
+  "sha": "3f4fec2864cc8c602d985dc0aecc6ffc48e9cbc5",
+  "parent": "12684bd2fcbb5362d8acbfcccc0f9c1364eeba0f",
+  "pr": 150,
+  "title": "Save my rabbit and the talking tools, on for everyone",
+  "url": "https://github.com/gardeninsound/map/pull/150",
+  "merged_at": "2026-12-11T04:16:19Z",
+  "body": "Both features were finished but hidden behind switches on /admin/. This turns them on for every visitor and takes their two switches out of /admin/ (the hunts keep theirs).\n\n- **Save my rabbit**: GET A SAVE CODE at the bottom of the burrow. The live relay already answers `/save` (checked).\n- **Talking**: Q, SAY or the touch ♥ opens the ring of emotes round your rabbit. Quick replies, name tags while talking, and arrows at the screen edge for rabbits out of view always run. The old SAY panel in the corner is gone, since the fan replaced it.\n\n## Story\nIdea: Let everyone save their rabbit across devices and talk to other rabbits with the SAY fan\nWhere: /?at=arcade\nTags: \nAsked vs made: Asked to turn on save my rabbit and the radial chat, then to take their switches out of /admin/. Made both always on and removed the switch code, the `?fan` / `?on=talk` links and the old corner SAY picker.\nMike:\nNote: Tests, build and smoke green; checked on the built site that Q opens the fan with no flag.",
+  "authors": [
+    {
+      "login": "vlandham"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "62360c6b0a3e9501f43fa05f79b88e676063f00e",
+      "message": "Save my rabbit and the talking tools are on for everyone, and their switches are gone from /admin/\n\nThe relay already answers /save on the live site. Q and SAY open the fan round your rabbit; quick replies,\nwho's talking and off-screen arrows always run. The old SAY picker panel in the corner is gone (the fan\nreplaced it); the hunts keep their switches.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-11T04:14:28Z"
+    }
+  ],
+  "files": [
+    {
+      "path": "docs/ideas/badges.md",
+      "status": "M",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "path": "relay/README.md",
+      "status": "M",
+      "additions": 2,
+      "deletions": 2
+    },
+    {
+      "path": "src/App.tsx",
+      "status": "M",
+      "additions": 4,
+      "deletions": 10
+    },
+    {
+      "path": "src/content/emotes.ts",
+      "status": "M",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "path": "src/game/plugins/visitors.ts",
+      "status": "M",
+      "additions": 7,
+      "deletions": 18
+    },
+    {
+      "path": "src/game/quickReply.ts",
+      "status": "M",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "path": "src/game/sayFan.ts",
+      "status": "M",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "path": "src/game/visitors.test.ts",
+      "status": "M",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "path": "src/game/visitors.ts",
+      "status": "M",
+      "additions": 3,
+      "deletions": 3
+    },
+    {
+      "path": "src/net/saves.ts",
+      "status": "M",
+      "additions": 0,
+      "deletions": 2
+    },
+    {
+      "path": "src/net/switches.test.ts",
+      "status": "M",
+      "additions": 2,
+      "deletions": 25
+    },
+    {
+      "path": "src/net/switches.ts",
+      "status": "M",
+      "additions": 2,
+      "deletions": 23
+    },
+    {
+      "path": "src/styles.css",
+      "status": "M",
+      "additions": 2,
+      "deletions": 2
+    },
+    {
+      "path": "src/ui/CLAUDE.md",
+      "status": "M",
+      "additions": 4,
+      "deletions": 6
+    },
+    {
+      "path": "src/ui/QuickReply.tsx",
+      "status": "M",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "path": "src/ui/RabbitCorner.test.tsx",
+      "status": "M",
+      "additions": 11,
+      "deletions": 20
+    },
+    {
+      "path": "src/ui/RabbitCorner.tsx",
+      "status": "M",
+      "additions": 4,
+      "deletions": 27
+    },
+    {
+      "path": "src/ui/SayFan.tsx",
+      "status": "M",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "path": "src/ui/useSave.ts",
+      "status": "M",
+      "additions": 4,
+      "deletions": 4
+    }
+  ],
+  "additions": 52,
+  "deletions": 149,
+  "areas": [
+    "characters & map life",
+    "ui",
+    "words & content",
+    "relay",
+    "docs"
+  ],
+  "branch": "talk-save-on",
+  "opened_at": "2026-12-11T04:14:31Z",
+  "merged_by": "vlandham",
+  "summary": "Both features were finished but hidden behind switches on /admin/. This turns them on for every visitor and takes their two switches out of /admin/ (the hunts keep theirs).\n\n- **Save my rabbit**: GET A SAVE CODE at the bottom of the burrow. The live relay already answers `/save` (checked).\n- **Talking**: Q, SAY or the touch ♥ opens the ring of emotes round your rabbit. Quick replies, name tags while talking, and arrows at the screen edge for rabbits out of view always run. The old SAY panel in the corner is gone, since the fan replaced it.",
+  "story": {
+    "ideas": [],
+    "where": [],
+    "askedVsMade": "Asked to turn on save my rabbit and the radial chat, then to take their switches out of /admin/. Made both always on and removed the switch code, the `?fan` / `?on=talk` links and the old corner SAY picker.",
+    "mike": null,
+    "note": "Tests, build and smoke green; checked on the built site that Q opens the fan with no flag.",
+    "shots": true,
+    "tags": [],
+    "present": true,
+    "whereSaid": true
+  },
+  "ideas": [],
+  "requested_reviewers": [],
+  "reviews": [],
+  "labels": [],
+  "discussion": [
+    {
+      "at": "2026-12-11T04:14:42Z",
+      "by": "github-actions[bot]",
+      "body": "**Preview** · updated for 62360c6 (ready when the Preview check is green)\nhttps://pr-150-garden-preview.gardeninsound.workers.dev\n\ncharacter · words · ui · multiplayer · docs · 19 files, +52 −149 · touches Mike's area (`src/content/emotes.ts`)\n\n<sub>A full copy of the site: the other rabbits are the real ones, and the idea box files real issues (marked `[preview pr-150]`). Edit the description and this comment follows.</sub>\n",
+      "bot": true
+    }
+  ],
+  "preview_url": null,
+  "days_open": 0,
+  "made_with": {
+    "coauthors": [
+      "Claude Opus 5.5"
+    ],
+    "tools": [
+      "Claude Code"
+    ]
+  },
+  "census": {
+    "spots": 15,
+    "plugins": 27,
+    "scenes": 16,
+    "content_files": 36,
+    "arcade_cabinets_ready": 4,
+    "source_lines": 34951,
+    "commits": 170
+  },
+  "tags": [
+    "character",
+    "words",
+    "ui",
+    "multiplayer",
+    "docs"
+  ],
+  "where_from": "guessed",
+  "shots": [
+    {
+      "query": "at=47.5612,-122.3868",
+      "lat": 47.5612,
+      "lon": -122.3868,
+      "label": "the Junction, where everyone starts",
+      "guessed": true,
+      "before": "before-1.webp",
+      "after": "after-1.webp",
+      "moving": "moving-1.webp",
+      "problems": {
+        "before": [],
+        "after": []
+      },
+      "via": {
+        "before": "link",
+        "after": "link"
+      }
+    }
+  ],
+  "camera": {
+    "viewport": {
+      "width": 1280,
+      "height": 768
+    },
+    "zoom": 3,
+    "build": {
+      "before": "production",
+      "after": "production"
+    },
+    "note": "stills lossless; moving loop half size. A development build only where that commit's ?at= hook worked nowhere else. via 'way': a build from before ?open= links, walked in by pressing {A} at the place's `way`."
+  },
+  "first_recorded_at": "2026-12-11T04:16:54.726Z",
+  "earlier": [],
+  "recorded_at": "2026-12-11T04:16:54.726Z",
+  "recorded_by": "https://github.com/gardeninsound/map/actions/runs/48711972879"
+}

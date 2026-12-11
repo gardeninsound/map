@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-11T03:35:32.971Z",
+  "generated_at": "2026-12-11T04:17:19.894Z",
   "changes": [
     {
       "pr": null,
@@ -7783,6 +7783,61 @@
         "arcade_cabinets_ready": 4,
         "source_lines": 35046,
         "commits": 169
+      }
+    },
+    {
+      "pr": 150,
+      "sha": "3f4fec2864cc8c602d985dc0aecc6ffc48e9cbc5",
+      "title": "Save my rabbit and the talking tools, on for everyone",
+      "url": "https://github.com/gardeninsound/map/pull/150",
+      "merged_at": "2026-12-11T04:16:19Z",
+      "dir": "changes/2026-12-10-pr150-save-my-rabbit-and-the-talking-tools-on",
+      "ideas": [],
+      "summary": "Both features were finished but hidden behind switches on /admin/. This turns them on for every visitor and takes their two switches out of /admin/ (the hunts keep theirs).\n\n- **Save my rabbit**: GET A SAVE CODE at the bottom of the burrow. The live relay already answers `/save` (checked).\n- **Talking**: Q, SAY or the touch ♥ opens the ring of emotes round your rabbit. Quick replies, name tags while talking, and arrows at the screen edge for rabbits out of view always run. The old SAY panel in the corner is gone, since the fan replaced it.",
+      "story": {
+        "askedVsMade": "Asked to turn on save my rabbit and the radial chat, then to take their switches out of /admin/. Made both always on and removed the switch code, the `?fan` / `?on=talk` links and the old corner SAY picker.",
+        "mike": null,
+        "note": "Tests, build and smoke green; checked on the built site that Q opens the fan with no flag."
+      },
+      "authors": [
+        "Jim"
+      ],
+      "files": 19,
+      "additions": 52,
+      "deletions": 149,
+      "areas": [
+        "characters & map life",
+        "ui",
+        "words & content",
+        "relay",
+        "docs"
+      ],
+      "tags": [
+        "character",
+        "words",
+        "ui",
+        "multiplayer",
+        "docs"
+      ],
+      "shots": [
+        {
+          "query": "at=47.5612,-122.3868",
+          "lat": 47.5612,
+          "lon": -122.3868,
+          "label": "the Junction, where everyone starts",
+          "before": "changes/2026-12-10-pr150-save-my-rabbit-and-the-talking-tools-on/before-1.webp",
+          "after": "changes/2026-12-10-pr150-save-my-rabbit-and-the-talking-tools-on/after-1.webp",
+          "moving": "changes/2026-12-10-pr150-save-my-rabbit-and-the-talking-tools-on/moving-1.webp"
+        }
+      ],
+      "census": {
+        "spots": 15,
+        "plugins": 27,
+        "scenes": 16,
+        "content_files": 36,
+        "arcade_cabinets_ready": 4,
+        "source_lines": 34951,
+        "commits": 170
       }
     }
   ],

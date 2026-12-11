@@ -2,7 +2,23 @@
 
 Every change that went live on [gardeninsound.website](https://gardeninsound.website), newest first, with the wish that started it, what was made, who made it, and how the spot looked before and after. Written automatically by [`.github/workflows/story.yml`](https://github.com/gardeninsound/map/blob/main/.github/workflows/story.yml) when a change merges; the raw records are in `changes/` and `wishes/`, and `story.json` indexes them all.
 
-**152** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+**153** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+
+---
+
+### Dec 10, 2026 · Save my rabbit and the talking tools, on for everyone ([#150](https://github.com/gardeninsound/map/pull/150))
+
+**Asked vs made:** Asked to turn on save my rabbit and the radial chat, then to take their switches out of /admin/. Made both always on and removed the switch code, the `?fan` / `?on=talk` links and the old corner SAY picker.
+
+Tests, build and smoke green; checked on the built site that Q opens the fan with no flag.
+
+| before · the Junction, where everyone starts | after |
+|---|---|
+| <img src="changes/2026-12-10-pr150-save-my-rabbit-and-the-talking-tools-on/before-1.webp" width="400"> | <img src="changes/2026-12-10-pr150-save-my-rabbit-and-the-talking-tools-on/after-1.webp" width="400"> |
+
+<img src="changes/2026-12-10-pr150-save-my-rabbit-and-the-talking-tools-on/moving-1.webp" width="400" alt="moving">
+
+<sub>Jim · 19 files, +52 −149 · characters & map life, ui, words & content, relay, docs · [record](changes/2026-12-10-pr150-save-my-rabbit-and-the-talking-tools-on/entry.json)</sub>
 
 ---
 
