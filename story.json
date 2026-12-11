@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T23:35:08.866Z",
+  "generated_at": "2026-12-11T00:21:20.195Z",
   "changes": [
     {
       "pr": null,
@@ -7738,6 +7738,51 @@
         "arcade_cabinets_ready": 4,
         "source_lines": 35003,
         "commits": 168
+      }
+    },
+    {
+      "pr": 149,
+      "sha": "12684bd2fcbb5362d8acbfcccc0f9c1364eeba0f",
+      "title": "/admin/: a y-axis on the visits chart, and digits you can read",
+      "url": "https://github.com/gardeninsound/map/pull/149",
+      "merged_at": "2026-12-11T00:19:52Z",
+      "dir": "changes/2026-12-10-pr149-admin-a-y-axis-on-the-visits-chart-and-d",
+      "ideas": [],
+      "summary": "Two fixes to the stats on /admin/.\n\n**A y-axis on \"Visits a day\"**\n- Round steps up the left side with dashed gridlines. A top day of 11 shows 0, 5, 10, 15.\n- Steps are 1, 2 or 5 (× 10, 100…), with at most four above zero, so it stays tidy as the numbers grow: 140 → 0, 50, 100, 150.\n- The bars are drawn against the top step, so you can read a day's count straight off the axis.\n- `niceScale` in `src/admin/model.ts`, tested.\n\n**Digits you can read**\n- Pixelify Sans, the page's body font, draws 5 almost like S (\"35\" reads as \"3S\").\n- On the admin pages, 0–9 now come from Press Start 2P, sized down to sit beside Pixelify's letters. Words stay in Pixelify.\n- That covers the axis, \"most in a day\", the \"Most opened\" counts, and numbers inside sentences (\"visits, last 30 days\").\n- It's a `@font-face` with `unicode-range` in `admin.css`, and it uses the same font file the page already loads.\n\nThe map itself still uses Pixelify's digits, for example the compass's \"2.4 km\". The same fix would work there if we want it.",
+      "story": {
+        "askedVsMade": "Asked for a nicely formatted y-axis on the visits chart and ideas for the hard-to-read 5. Made the axis with round steps, and switched only the digits on the admin pages to Press Start 2P.",
+        "mike": null,
+        "note": "Only /admin/ changes; nothing on the map does."
+      },
+      "authors": [
+        "Jim"
+      ],
+      "files": 4,
+      "additions": 74,
+      "deletions": 15,
+      "areas": [],
+      "tags": [
+        "behind-the-scenes"
+      ],
+      "shots": [
+        {
+          "query": "at=47.5612,-122.3868",
+          "lat": null,
+          "lon": null,
+          "label": null,
+          "before": "changes/2026-12-10-pr149-admin-a-y-axis-on-the-visits-chart-and-d/before-1.webp",
+          "after": "changes/2026-12-10-pr149-admin-a-y-axis-on-the-visits-chart-and-d/after-1.webp",
+          "moving": "changes/2026-12-10-pr149-admin-a-y-axis-on-the-visits-chart-and-d/moving-1.webp"
+        }
+      ],
+      "census": {
+        "spots": 15,
+        "plugins": 27,
+        "scenes": 16,
+        "content_files": 36,
+        "arcade_cabinets_ready": 4,
+        "source_lines": 35046,
+        "commits": 169
       }
     }
   ],

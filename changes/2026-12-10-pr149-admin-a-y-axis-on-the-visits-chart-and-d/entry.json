@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "kind": "change",
+  "sha": "12684bd2fcbb5362d8acbfcccc0f9c1364eeba0f",
+  "parent": "ee8aaaf8a9461f3308ec69202f6647e97c22885c",
+  "pr": 149,
+  "title": "/admin/: a y-axis on the visits chart, and digits you can read",
+  "url": "https://github.com/gardeninsound/map/pull/149",
+  "merged_at": "2026-12-11T00:19:52Z",
+  "body": "Two fixes to the stats on /admin/.\n\n**A y-axis on \"Visits a day\"**\n- Round steps up the left side with dashed gridlines. A top day of 11 shows 0, 5, 10, 15.\n- Steps are 1, 2 or 5 (× 10, 100…), with at most four above zero, so it stays tidy as the numbers grow: 140 → 0, 50, 100, 150.\n- The bars are drawn against the top step, so you can read a day's count straight off the axis.\n- `niceScale` in `src/admin/model.ts`, tested.\n\n**Digits you can read**\n- Pixelify Sans, the page's body font, draws 5 almost like S (\"35\" reads as \"3S\").\n- On the admin pages, 0–9 now come from Press Start 2P, sized down to sit beside Pixelify's letters. Words stay in Pixelify.\n- That covers the axis, \"most in a day\", the \"Most opened\" counts, and numbers inside sentences (\"visits, last 30 days\").\n- It's a `@font-face` with `unicode-range` in `admin.css`, and it uses the same font file the page already loads.\n\nThe map itself still uses Pixelify's digits, for example the compass's \"2.4 km\". The same fix would work there if we want it.\n\n## Story\nIdea: The visits chart needed a y-axis, and Pixelify's 5 was hard to tell from an S.\nWhere: ?at=47.5612,-122.3868\nTags: behind-the-scenes\nAsked vs made: Asked for a nicely formatted y-axis on the visits chart and ideas for the hard-to-read 5. Made the axis with round steps, and switched only the digits on the admin pages to Press Start 2P.\nMike:\nNote: Only /admin/ changes; nothing on the map does.",
+  "authors": [
+    {
+      "login": "vlandham"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "b388a587f0bf56c48e12f0f885bc3ce4fc399d6c",
+      "message": "/admin/: a y-axis on the visits chart, and digits you can read (Pixelify's 5 looks like S)\n\nThe chart gets round steps up the side (niceScale, tested: a top day of 11 → 0, 5, 10, 15) with dashed\ngridlines, and its bars are drawn against the top step. On the admin pages, digits now come from Press Start 2P\n(a unicode-range face for 0–9, sized to sit beside Pixelify Sans), since Pixelify draws 5 almost like S. Same\nfont file the page already loads.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-11T00:18:00Z"
+    }
+  ],
+  "files": [
+    {
+      "path": "src/admin/AdminPage.tsx",
+      "status": "M",
+      "additions": 28,
+      "deletions": 13
+    },
+    {
+      "path": "src/admin/admin.css",
+      "status": "M",
+      "additions": 17,
+      "deletions": 1
+    },
+    {
+      "path": "src/admin/model.test.ts",
+      "status": "M",
+      "additions": 15,
+      "deletions": 1
+    },
+    {
+      "path": "src/admin/model.ts",
+      "status": "M",
+      "additions": 14,
+      "deletions": 0
+    }
+  ],
+  "additions": 74,
+  "deletions": 15,
+  "areas": [],
+  "branch": "admin-chart-axis",
+  "opened_at": "2026-12-11T00:18:03Z",
+  "merged_by": "vlandham",
+  "summary": "Two fixes to the stats on /admin/.\n\n**A y-axis on \"Visits a day\"**\n- Round steps up the left side with dashed gridlines. A top day of 11 shows 0, 5, 10, 15.\n- Steps are 1, 2 or 5 (× 10, 100…), with at most four above zero, so it stays tidy as the numbers grow: 140 → 0, 50, 100, 150.\n- The bars are drawn against the top step, so you can read a day's count straight off the axis.\n- `niceScale` in `src/admin/model.ts`, tested.\n\n**Digits you can read**\n- Pixelify Sans, the page's body font, draws 5 almost like S (\"35\" reads as \"3S\").\n- On the admin pages, 0–9 now come from Press Start 2P, sized down to sit beside Pixelify's letters. Words stay in Pixelify.\n- That covers the axis, \"most in a day\", the \"Most opened\" counts, and numbers inside sentences (\"visits, last 30 days\").\n- It's a `@font-face` with `unicode-range` in `admin.css`, and it uses the same font file the page already loads.\n\nThe map itself still uses Pixelify's digits, for example the compass's \"2.4 km\". The same fix would work there if we want it.",
+  "story": {
+    "ideas": [],
+    "where": [
+      {
+        "query": "at=47.5612,-122.3868",
+        "label": null
+      }
+    ],
+    "askedVsMade": "Asked for a nicely formatted y-axis on the visits chart and ideas for the hard-to-read 5. Made the axis with round steps, and switched only the digits on the admin pages to Press Start 2P.",
+    "mike": null,
+    "note": "Only /admin/ changes; nothing on the map does.",
+    "shots": true,
+    "tags": [
+      [
+        "+",
+        "behind-the-scenes"
+      ]
+    ],
+    "present": true,
+    "whereSaid": true
+  },
+  "ideas": [],
+  "requested_reviewers": [],
+  "reviews": [],
+  "labels": [],
+  "discussion": [
+    {
+      "at": "2026-12-11T00:18:19Z",
+      "by": "github-actions[bot]",
+      "body": "**Preview** · updated for b388a58 (ready when the Preview check is green)\nhttps://pr-149-garden-preview.gardeninsound.workers.dev\n\n**Go straight to it**\n- [at=47.5612,-122.3868](https://pr-149-garden-preview.gardeninsound.workers.dev/?solo&at=47.5612,-122.3868)\n\nbehind-the-scenes · 4 files, +74 −15\n\n<sub>A full copy of the site: the other rabbits are the real ones, and the idea box files real issues (marked `[preview pr-149]`). Edit the description and this comment follows.</sub>\n",
+      "bot": true
+    }
+  ],
+  "preview_url": null,
+  "days_open": 0,
+  "made_with": {
+    "coauthors": [
+      "Claude Opus 5.5"
+    ],
+    "tools": [
+      "Claude Code"
+    ]
+  },
+  "census": {
+    "spots": 15,
+    "plugins": 27,
+    "scenes": 16,
+    "content_files": 36,
+    "arcade_cabinets_ready": 4,
+    "source_lines": 35046,
+    "commits": 169
+  },
+  "tags": [
+    "behind-the-scenes"
+  ],
+  "where_from": "pr",
+  "shots": [
+    {
+      "query": "at=47.5612,-122.3868",
+      "lat": null,
+      "lon": null,
+      "label": null,
+      "guessed": false,
+      "before": "before-1.webp",
+      "after": "after-1.webp",
+      "moving": "moving-1.webp",
+      "problems": {
+        "before": [],
+        "after": []
+      },
+      "via": {
+        "before": "link",
+        "after": "link"
+      }
+    }
+  ],
+  "camera": {
+    "viewport": {
+      "width": 1280,
+      "height": 768
+    },
+    "zoom": 3,
+    "build": {
+      "before": "production",
+      "after": "production"
+    },
+    "note": "stills lossless; moving loop half size. A development build only where that commit's ?at= hook worked nowhere else. via 'way': a build from before ?open= links, walked in by pressing {A} at the place's `way`."
+  },
+  "first_recorded_at": "2026-12-11T00:20:55.798Z",
+  "earlier": [],
+  "recorded_at": "2026-12-11T00:20:55.798Z",
+  "recorded_by": "https://github.com/gardeninsound/map/actions/runs/48680598961"
+}

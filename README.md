@@ -2,7 +2,23 @@
 
 Every change that went live on [gardeninsound.website](https://gardeninsound.website), newest first, with the wish that started it, what was made, who made it, and how the spot looked before and after. Written automatically by [`.github/workflows/story.yml`](https://github.com/gardeninsound/map/blob/main/.github/workflows/story.yml) when a change merges; the raw records are in `changes/` and `wishes/`, and `story.json` indexes them all.
 
-**151** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+**152** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+
+---
+
+### Dec 10, 2026 · /admin/: a y-axis on the visits chart, and digits you can read ([#149](https://github.com/gardeninsound/map/pull/149))
+
+**Asked vs made:** Asked for a nicely formatted y-axis on the visits chart and ideas for the hard-to-read 5. Made the axis with round steps, and switched only the digits on the admin pages to Press Start 2P.
+
+Only /admin/ changes; nothing on the map does.
+
+| before | after |
+|---|---|
+| <img src="changes/2026-12-10-pr149-admin-a-y-axis-on-the-visits-chart-and-d/before-1.webp" width="400"> | <img src="changes/2026-12-10-pr149-admin-a-y-axis-on-the-visits-chart-and-d/after-1.webp" width="400"> |
+
+<img src="changes/2026-12-10-pr149-admin-a-y-axis-on-the-visits-chart-and-d/moving-1.webp" width="400" alt="moving">
+
+<sub>Jim · 4 files, +74 −15 ·  · [record](changes/2026-12-10-pr149-admin-a-y-axis-on-the-visits-chart-and-d/entry.json)</sub>
 
 ---
 
