@@ -28,6 +28,9 @@ import {
 
 type Load = { state: 'loading' } | { state: 'empty' } | { state: 'error'; message: string } | { state: 'ok'; idx: StoryIndex };
 
+
+/** a tag as people read it: the story log's `wish` tag (kept in the records) is an idea on the site */
+const tagLabel = (t: string) => (t === 'wish' ? 'from an idea' : t);
 export function StoryPage({ src }: { src: string }) {
   const [load, setLoad] = useState<Load>({ state: 'loading' });
   const [filter, setFilter] = useState<Filter>('all');
@@ -62,7 +65,7 @@ export function StoryPage({ src }: { src: string }) {
         <p className="story-kicker">Garden in Sound · the story log</p>
         <h1 className="story-title">How the island grew</h1>
         <p className="story-lede">
-          Every change that went live on the map, newest first: the wish that started it, in the visitor's own words, what got made,
+          Every change that went live on the map, newest first: the idea that started it, in the visitor's own words, what got made,
           and how the spot looked before and after.
         </p>
       </header>
@@ -103,7 +106,7 @@ function Story({ idx, src, filter, setFilter, tag, setTag, backstage, setBacksta
   const waiting = useMemo(() => waitingWishes(idx), [idx]);
   const FILTERS: [Filter, string][] = [
     ['all', `Everything · ${shown.length}`],
-    ['wishes', `Answered a wish · ${applyFilter(shown, 'wishes').length}`],
+    ['wishes', `Answered an idea · ${applyFilter(shown, 'wishes').length}`],
     ['pictures', `With pictures · ${applyFilter(shown, 'pictures').length}`],
   ];
   const toggleBackstage = () => {
@@ -114,9 +117,9 @@ function Story({ idx, src, filter, setFilter, tag, setTag, backstage, setBacksta
     <>
       <section className="story-stats" aria-label="So far">
         <Stat n={s.changes} label="changes" />
-        <Stat n={s.wishes} label="wishes from visitors" />
-        <Stat n={s.answered} label="wishes answered" />
-        {s.medianWait !== null && <Stat n={s.medianWait} label="days, wish to live (median)" />}
+        <Stat n={s.wishes} label="ideas from visitors" />
+        <Stat n={s.answered} label="ideas answered" />
+        {s.medianWait !== null && <Stat n={s.medianWait} label="days, idea to live (median)" />}
         {s.firstDay && <Stat n={dateLabel(s.firstDay)} label="the first day" small />}
       </section>
 
@@ -149,7 +152,7 @@ function Story({ idx, src, filter, setFilter, tag, setTag, backstage, setBacksta
         <nav className="story-tags" aria-label="Tags">
           {tags.map(({ tag: t, n }) => (
             <button key={t} className={t === tag ? 'on' : ''} aria-pressed={t === tag} onClick={() => pickTag(t)}>
-              {t} <span>{n}</span>
+              {tagLabel(t)} <span>{n}</span>
             </button>
           ))}
         </nav>
@@ -173,7 +176,7 @@ function Story({ idx, src, filter, setFilter, tag, setTag, backstage, setBacksta
 
       {waiting.length > 0 && (
         <section className="story-waiting">
-          <h2 className="story-month">Wishes still waiting</h2>
+          <h2 className="story-month">Ideas still waiting</h2>
           <ul>
             {waiting.map((w) => (
               <li key={w.issue}>
@@ -257,7 +260,7 @@ function Change({ c, src, tag, onTag }: { c: StoryChange; src: string; tag: stri
           <footer>
             {w.name ?? 'a visitor'}
             {w.street ? ` on ${w.street}` : ''}
-            {w.asked_at ? `, ${dateLabel(w.asked_at)}` : ''} · <a href={w.url}>wish #{w.issue}</a>
+            {w.asked_at ? `, ${dateLabel(w.asked_at)}` : ''} · <a href={w.url}>idea #{w.issue}</a>
             {w.asked_at && <span className="story-wait"> · live {waitDays(w.asked_at, c.merged_at)} days later</span>}
           </footer>
         </blockquote>

@@ -63,13 +63,13 @@ const html = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').repla
  */
 export function notifyMail(o: { issue: number; title: string; url: string; emails: string[]; from: string; to: string; date?: Date; id?: string }): { subject: string; raw: string } {
   const what = header(shortTitle(o.title));
-  const subject = header(`Wish #${o.issue} is built: ${what}`.slice(0, 120));
+  const subject = header(`Idea #${o.issue} is built: ${what}`.slice(0, 120));
   const n = o.emails.length;
   const asked = `${n === 1 ? '1 person' : `${n} people`} asked to hear when it was built.`;
   const swap = `Before you send, change the link (${SITE}) to the spot on the map (?at=lat,lon) if you can.`;
   const gone = 'These addresses are now deleted from the idea box.';
   const text = [
-    `The idea box's wish #${o.issue} was closed as done:`,
+    `The idea box's idea #${o.issue} was closed as done:`,
     '',
     `  "${what}"`,
     `  ${o.url}`,
@@ -80,11 +80,11 @@ export function notifyMail(o: { issue: number; title: string; url: string; email
     swap,
     gone,
     '',
-    '-- the idea box (wish.gardeninsound.website)',
+    '-- the idea box (gardeninsound.website)',
   ].join('\r\n');
   const page = [
     '<!DOCTYPE html><html><body style="font-family: sans-serif; font-size: 15px; line-height: 1.5">',
-    `<p>The idea box's wish <a href="${html(o.url)}">#${o.issue}</a> was closed as done:</p>`,
+    `<p>The idea box's idea <a href="${html(o.url)}">#${o.issue}</a> was closed as done:</p>`,
     `<blockquote style="margin: 0 0 1em 1em">"${html(what)}"</blockquote>`,
     `<p>${asked}</p>`,
     '<ul>',
@@ -92,7 +92,7 @@ export function notifyMail(o: { issue: number; title: string; url: string; email
     '</ul>',
     n > 1 ? `<p><a href="${html(replyLink(what, o.emails, true))}">Write to all ${n} at once</a> (Bcc, so they don't see each other).</p>` : '',
     `<p>${html(swap)} ${gone}</p>`,
-    '<p style="color: #777">-- the idea box (wish.gardeninsound.website)</p>',
+    '<p style="color: #777">-- the idea box (gardeninsound.website)</p>',
     '</body></html>',
   ].join('\r\n');
   const date = (o.date ?? new Date()).toUTCString();

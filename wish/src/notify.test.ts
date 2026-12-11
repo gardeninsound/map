@@ -21,7 +21,7 @@ describe('tell me when it is built', () => {
       date: new Date('2026-12-09T00:00:00Z'),
       id: 'x',
     });
-    expect(m.subject).toBe('Wish #42 is built: A koi pond Bcc: everyone@example.com');
+    expect(m.subject).toBe('Idea #42 is built: A koi pond Bcc: everyone@example.com');
     const [head, ...rest] = m.raw.split('\r\n\r\n');
     const body = rest.join('\r\n\r\n');
     expect(head).not.toMatch(/^Bcc:/m); // a line break in the title can't add a header

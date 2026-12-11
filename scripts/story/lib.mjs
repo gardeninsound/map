@@ -460,13 +460,13 @@ export function renderChronicle(entries, wishes, repo) {
   const L = [];
   L.push('# The Garden in Sound: how the island grew', '');
   L.push(
-    `Every change that went live on [gardeninsound.website](https://gardeninsound.website), newest first, with the wish that started it, ` +
+    `Every change that went live on [gardeninsound.website](https://gardeninsound.website), newest first, with the idea that started it, ` +
       `what was made, who made it, and how the spot looked before and after. Written automatically by ` +
       `[\`.github/workflows/story.yml\`](https://github.com/${repo}/blob/main/.github/workflows/story.yml) when a change merges; ` +
       `the raw records are in \`changes/\` and \`wishes/\`, and \`story.json\` indexes them all.`,
     '',
   );
-  L.push(`**${entries.length}** changes · **${wishes.length}** wishes from visitors, **${answered}** answered · **${open.length}** still waiting`, '');
+  L.push(`**${entries.length}** changes · **${wishes.length}** ideas from visitors, **${answered}** answered · **${open.length}** still waiting`, '');
 
   for (const { dir, entry: e } of byDate) {
     L.push('---', '', `### ${fmtDate(e.merged_at)} · ${esc(e.title)} (${e.pr ? `[#${e.pr}](${e.url})` : `[${e.sha.slice(0, 7)}](${e.url})`})`, '');
@@ -475,7 +475,7 @@ export function renderChronicle(entries, wishes, repo) {
       const who = w.name ? `**${esc(w.name)}**` : 'a visitor';
       const where = w.street ? ` on ${esc(w.street)}` : '';
       const wait = w.asked_at ? `; live ${daysBetween(w.asked_at, e.merged_at)} days later` : '';
-      L.push(`>`, `> — ${who}${where}, ${w.asked_at ? fmtDate(w.asked_at) : ''} ([wish #${w.issue}](${w.url})${wait})`, '');
+      L.push(`>`, `> — ${who}${where}, ${w.asked_at ? fmtDate(w.asked_at) : ''} ([idea #${w.issue}](${w.url})${wait})`, '');
     }
     if (e.story?.askedVsMade) L.push(`**Asked vs made:** ${esc(e.story.askedVsMade)}`, '');
     if (e.story?.mike) L.push(`**Mike:** ${esc(e.story.mike)}`, '');
@@ -493,7 +493,7 @@ export function renderChronicle(entries, wishes, repo) {
   }
 
   if (open.length) {
-    L.push('---', '', '## Wishes still waiting', '');
+    L.push('---', '', '## Ideas still waiting', '');
     for (const w of [...open].sort((a, b) => a.asked_at.localeCompare(b.asked_at))) {
       const o = w.original;
       L.push(`- ${fmtDate(w.asked_at)}: “${esc((o.text || w.title).replace(/\s+/g, ' ').slice(0, 200))}”${o.name ? ` — ${esc(o.name)}` : ''} ([#${w.issue}](${w.url}))`);
@@ -588,7 +588,7 @@ export function renderPreviewComment({ url, pr, sha, author, title = '', body = 
   }
 
   if (wishes.length) {
-    L.push(`**Answers ${wishes.length > 1 ? `${wishes.length} wishes` : 'a wish'}**`);
+    L.push(`**Answers ${wishes.length > 1 ? `${wishes.length} ideas` : 'an idea'}**`);
     for (const w of wishes) {
       const text = (w.text || w.title || '').replace(/\s+/g, ' ').trim();
       const who = [w.name ? `**${w.name}**` : 'a visitor', w.street ? `on ${w.street}` : null].filter(Boolean).join(' ');
@@ -611,7 +611,7 @@ export function renderPreviewComment({ url, pr, sha, author, title = '', body = 
   const nudges = [];
   if (!story.present) nudges.push('No `## Story` section: the story log will only have the title (template: `.github/pull_request_template.md`).');
   else if (visible && story.shots && !story.whereSaid) nudges.push('No `Where:` line, so the story log will guess where to photograph (the Junction if the diff has no coordinates). `open:<something>` goes inside a scene or dialog.');
-  if (story.present && !story.ideas.length && /idea box|wish/i.test(title)) nudges.push('The title mentions a wish but `Idea:` names none (e.g. `Idea: #36`).');
+  if (story.present && !story.ideas.length && /idea box|wish/i.test(title)) nudges.push('The title mentions an idea but `Idea:` names none (e.g. `Idea: #36`).');
   if (nudges.length) L.push(...nudges.map((n) => `> [!NOTE]\n> ${n}`), '');
 
   L.push(`<sub>A full copy of the site: the other rabbits are the real ones, and the idea box files real issues (marked \`[preview pr-${pr}]\`). Edit the description and this comment follows.</sub>`);

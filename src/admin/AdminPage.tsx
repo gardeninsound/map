@@ -93,10 +93,10 @@ export function AdminPage({ stats, traffic, board, wishes, letter, github }: { s
             <b>Spots still "coming soon":</b> {todo.comingSoon.length ? todo.comingSoon.join(', ') : 'none'}
           </li>
         </ul>
-        <h3>Wishes waiting in the idea box</h3>
+        <h3>Ideas waiting in the idea box</h3>
         {issues.state === 'loading' && <p className="admin-quiet">Asking GitHub…</p>}
         {issues.state === 'error' && <p className="admin-quiet">Couldn't read them ({issues.message}).</p>}
-        <p className="admin-quiet admin-why">✉ under a wish: who asked to hear when it's built. When it's closed as done, you both get an email with their addresses, and they're forgotten here.</p>
+        <p className="admin-quiet admin-why">✉ under an idea: who asked to hear when it's built. When it's closed as done, you both get an email with their addresses, and they're forgotten here.</p>
         {issues.state === 'ok' && <WishItems wishes={wishesOf(issues.data, now)} waiting={waiting} />}
         {waiting.error && <p className="admin-quiet">Couldn't read who's waiting to hear back ({waiting.error}).</p>}
         <h3>Notes left at the spots</h3>
@@ -326,7 +326,7 @@ function Pulls({ list }: { list: Pull[] }) {
 /** the open wishes, each with who's waiting to hear when it's built; then any waiting on a wish just closed */
 function WishItems({ wishes, waiting }: { wishes: { number: number; text: string; url: string; age: number }[]; waiting: ReturnType<typeof useWaiting> }) {
   const { by, closed } = waitersFor(wishes, waiting.list ?? []);
-  if (!wishes.length && !closed.length) return <p className="admin-quiet">No wishes waiting.</p>;
+  if (!wishes.length && !closed.length) return <p className="admin-quiet">No ideas waiting.</p>;
   return (
     <ul className="admin-list">
       {wishes.map((i) => (

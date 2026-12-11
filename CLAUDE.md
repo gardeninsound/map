@@ -146,7 +146,7 @@ root file only for new commands, workflow, conventions or a new area.
 - `src/net/` + `relay/` — the live relay other rabbits share (`relay/README.md`; the client side
   is in `src/game/CLAUDE.md`), and the counts: visits per day and what people open (`src/net/counts.ts`, anonymous, live site
   only; anything opened over the map or by {A} is counted on its own, nothing to add for a new thing).
-- `wish/` — the idea box's Worker, files suggestions as GitHub issues. → `wish/CLAUDE.md`
+- `wish/` — the idea box's Worker, files ideas (and notes at the spots) as GitHub issues. → `wish/CLAUDE.md`
 - `docs/plugging-in.md` — **the spec to hand another AI** so what it builds drops into the map: the world and its
   coordinates, plugins and {A} actions, pixel-art and word rules, tests, screens of their own, and what "done" means.
 - `scripts/ai/` — **ideas → changes with free models** (an experiment, run by hand). → `scripts/ai/README.md`
@@ -185,6 +185,10 @@ root file only for new commands, workflow, conventions or a new area.
    `pick()`. Never add a branch to App.tsx's `onInteract`; `src/game/onInteract.test.ts` fails if you do.
    Every character already works this way: copy any of them (ponies: a dialog; chicken: questions, then a game).
    A new plugin is one line in `createIsland` (`src/game/plugins/index.ts`); App.tsx never imports one (the same test checks).
+8. **An idea is an idea.** What visitors send from ✿ IDEA is an **idea** wherever people read it: the map, /admin/, /story/,
+   the story log, PR previews and the emails. The code and stored data keep their older name, `wish` (the `wish/` Worker,
+   `myWishes`, `wishes/` on the story branch, the story log's `wish` tag), and GitHub's label is `suggestion`. Write "idea" in
+   anything new people will read. A **note** (✎ LEAVE A NOTE at a lemon, label `note`) is something else: a memory of a piece.
 
 ## Phones and page weight
 
