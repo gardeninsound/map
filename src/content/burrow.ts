@@ -4,6 +4,8 @@
  * DRAFTS, Mike's to rewrite.
  */
 export const BURROW = {
+  /** at the bottom of the burrow while there's more below */
+  more: '▼ MORE',
   title: 'YOUR BURROW',
   intro: 'Your badges: for hunts you finish, places you find and things you do. They stay here for keeps.',
   /** under a badge you earned: "DEC 2026" goes after it */
@@ -20,7 +22,8 @@ export const SAVE = {
   none: 'Your badges live in this browser. Get a save code to keep them safe and bring them to another phone or computer.',
   get: 'GET A SAVE CODE',
   have: 'Your save code. Type it on another device to bring your rabbit along. Every new find and badge is saved under it.',
-  other: 'Got a code from another device?',
+  haveOne: 'I HAVE A CODE',
+  other: 'Your code from another device',
   use: 'USE IT',
   example: 'FERN-ALKI-4821',
   busy: 'One moment…',

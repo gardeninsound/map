@@ -397,7 +397,7 @@
 .burrow-shelf small { font-size: 5px; line-height: 1.4; color: #e6c79a; }
 .burrow-shelf li:not(.is-earned) img { filter: brightness(0) opacity(0.35); }
 .burrow-shelf li:not(.is-earned) b { opacity: 0.6; }
-.rabbit-list.burrow { max-height: min(70vh, 520px); overflow-y: auto; }
+.rabbit-list.burrow { max-height: min(calc(100dvh - 170px), 680px); overflow-y: auto; scrollbar-width: thin; scrollbar-color: #ffc93c #2b1c10; }
 .burrow .burrow-row-title { font-size: 7px; color: #ffc93c; margin: 4px 0 6px; letter-spacing: 1px; }
 .burrow-row + .burrow-row { margin-top: 10px; }
 .burrow-shelf li.is-not small { font-family: var(--body); font-size: 11px; line-height: 1.2; color: #e6c79a; }
@@ -406,6 +406,9 @@
 .save-box { margin: 14px 0 10px; padding-top: 10px; border-top: 2px dashed #a8713f; }
 .burrow .save-words { font-family: var(--body); font-size: 13px; line-height: 1.35; }
 .burrow .save-code { font-size: 11px; color: #fff6a8; letter-spacing: 1px; margin: 4px 0 8px; user-select: all; }
+.rabbit-corner.is-touch .rabbit-list.burrow { max-height: calc(100dvh - 252px - 96px); }
+.burrow .burrow-more { position: sticky; bottom: -10px; display: block; width: calc(100% + 24px); margin: 0 -12px -10px; padding: 8px; background: #2b1c10; color: #ffc93c; border: 0; font-size: 8px; cursor: pointer; }
+.save-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .save-use { display: flex; gap: 6px; align-items: flex-end; margin-top: 8px; }
 .save-use label { display: flex; flex-direction: column; gap: 4px; font-family: var(--body); font-size: 13px; flex: 1; }
 .save-use input { font-family: var(--pixel); font-size: 8px; padding: 6px; border: 2px solid #2b1c10; background: #f6ead2; color: #2b1c10; text-transform: uppercase; min-width: 0; }
