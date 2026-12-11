@@ -4,7 +4,7 @@
  * One hunt at a time (huntOn picks one), and every hunt is the same size: HUNT_FINDS finds plus its medal fill the
  * pocket's two rows of five.
  */
-import type { Hunt, HuntFind } from '../content/hunts';
+import { HINT_LEAD, type Hunt, type HuntFind } from '../content/hunts';
 import { thingId, type Pocket } from './pocket';
 import { whenMs, within } from '../../relay/src/switches';
 
@@ -81,8 +81,8 @@ export function progress(hunt: Hunt, pocket: Pocket): Progress {
   return { found, next, done: !next, hint: !next ? '' : before ? (before.hint ?? '') : hunt.start };
 }
 
-/** what you read on finding `f`: the thing, how it was found, then the next hint (or the hunt's end) */
+/** what you read on finding `f`: the thing, how it was found, then the next hint, said to be one (or the hunt's end) */
 export function foundLines(hunt: Hunt, f: HuntFind): string[] {
   const last = hunt.finds[hunt.finds.length - 1] === f;
-  return [`You found ${f.thing}!`, ...f.found, ...(last ? hunt.done : f.hint ? [f.hint] : [])];
+  return [`You found ${f.thing}!`, ...f.found, ...(last ? hunt.done : f.hint ? [`${HINT_LEAD} ${f.hint}`] : [])];
 }
