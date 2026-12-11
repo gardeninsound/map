@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { HUNTS, endsWords, type Hunt } from '../content/hunts';
+import { HINT_LEAD, HUNTS, endsWords, type Hunt } from '../content/hunts';
 import { APART, CLEAR, HUNT_FINDS, around, clashes, clearSpot, daysLeft, foundLines, huntOn, huntOut, progress } from './hunt';
 import { lunaRides } from '../content/lunaPark';
 import { mergePockets, readPocket, thingId } from './pocket';
@@ -85,7 +85,7 @@ describe('a hunt', () => {
   });
 
   it('says what you found, then where next, or that it is over', () => {
-    expect(foundLines(hunt, hunt.finds[0]!)).toEqual(['You found a spoon!', 'in the sand', 'now the pool']);
+    expect(foundLines(hunt, hunt.finds[0]!)).toEqual(['You found a spoon!', 'in the sand', `${HINT_LEAD} now the pool`]);
     expect(foundLines(hunt, hunt.finds[1]!)).toEqual(['You found a hat!', 'on the seal', 'all done']);
   });
 

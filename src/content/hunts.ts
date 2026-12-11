@@ -64,6 +64,9 @@ export function endsWords(days: number): string {
   return days <= 1 ? 'LAST DAY!' : `ENDS IN ${days} DAYS`;
 }
 
+/** before the hint you read on a find, so it's clear the hint points to the next one (the pocket says NEXT) */
+export const HINT_LEAD = 'Your hint to the next one:';
+
 export const HUNTS: Hunt[] = [
   {
     id: 'spine',
