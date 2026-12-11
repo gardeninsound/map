@@ -144,6 +144,7 @@ describe('the rabbit corner', () => {
     expect(calls[0]).toMatchObject({ method: 'POST' });
     expect(localStorage.getItem('bearisland-save-code')).toBe('FERN-ALKI-4821');
 
+    fireEvent.click(screen.getByText('I HAVE A CODE'));
     const box = screen.getByPlaceholderText('FERN-ALKI-4821');
     fireEvent.change(box, { target: { value: 'not a code' } });
     fireEvent.click(screen.getByText('USE IT'));
