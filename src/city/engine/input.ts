@@ -66,7 +66,14 @@ export const input = {
 };
 
 export function bindKeyboard(target: Window = window) {
+  // the button last clicked or tapped: it keeps the focus, but Space and Enter still belong to the map
+  // (otherwise POCKET, once clicked, would open again on every Space). Tab hands the keys back to buttons.
+  let clicked: Element | null = null;
+  const pointer = (e: Event) => {
+    clicked = e.target instanceof Element ? e.target.closest('button') : null;
+  };
   const down = (e: KeyboardEvent) => {
+    if (e.code === 'Tab') clicked = null;
     if (e.target instanceof HTMLElement && e.target.closest('input, textarea')) return;
     run = e.shiftKey;
     const d = KEY_DIRS[e.code];
@@ -77,8 +84,12 @@ export function bindKeyboard(target: Window = window) {
     }
     const b = KEY_BUTTONS[e.code];
     if (b && !e.repeat) {
-      // Let real buttons handle their own Enter/Space activation.
-      if ((e.code === 'Enter' || e.code === 'Space') && e.target instanceof HTMLButtonElement) return;
+      // Let real buttons handle their own Enter/Space activation, when you got to them with the keyboard.
+      if ((e.code === 'Enter' || e.code === 'Space') && e.target instanceof HTMLButtonElement) {
+        if (e.target !== clicked) return;
+        e.target.blur();
+        clicked = null;
+      }
       e.preventDefault();
       input.press(b);
     }
@@ -89,10 +100,12 @@ export function bindKeyboard(target: Window = window) {
     if (d) held.delete(d);
   };
   const blur = () => held.clear();
+  target.addEventListener('pointerdown', pointer, true);
   target.addEventListener('keydown', down);
   target.addEventListener('keyup', up);
   target.addEventListener('blur', blur);
   return () => {
+    target.removeEventListener('pointerdown', pointer, true);
     target.removeEventListener('keydown', down);
     target.removeEventListener('keyup', up);
     target.removeEventListener('blur', blur);
