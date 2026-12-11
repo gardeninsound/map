@@ -20,7 +20,7 @@ interface Props {
 }
 
 /**
- * The SAY fan (`?fan`): the emotes in a ring around your rabbit (layout in `game/sayFan.ts`).
+ * The SAY fan: the emotes in a ring around your rabbit (layout in `game/sayFan.ts`).
  * A direction says the one that way (two at once for a diagonal), {A} the ♥ on the rabbit, {B} or Q puts it away;
  * or tap one. The rabbit stands still while it's open on a keyboard; the ring follows it on touch.
  */

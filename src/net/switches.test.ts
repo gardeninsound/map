@@ -2,8 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { HUNTS, type Hunt } from '../content/hunts';
 import { huntOn } from '../game/hunt';
 import { shelf } from '../game/burrow';
-import { huntsWithSwitches, KNOWN_SWITCHES, TALK_SWITCH, talkOn } from './switches';
-import { SAVE_SWITCH } from './saves';
+import { huntsWithSwitches, KNOWN_SWITCHES } from './switches';
 
 const hunt: Hunt = { ...HUNTS[0]!, id: 'spine', ready: false, starts: undefined, ends: undefined };
 const t = Date.parse('2027-01-15T12:00:00Z');
@@ -35,29 +34,7 @@ describe('switches and hunts', () => {
   });
 
   it('/admin/ offers a switch for every hunt, saying what its code does', () => {
-    expect(KNOWN_SWITCHES.map((k) => k.key)).toEqual([...HUNTS.map((h) => `hunt:${h.id}`), SAVE_SWITCH, TALK_SWITCH]);
+    expect(KNOWN_SWITCHES.map((k) => k.key)).toEqual(HUNTS.map((h) => `hunt:${h.id}`));
     for (const k of KNOWN_SWITCHES) expect(k.label && k.byDefault).toBeTruthy();
-  });
-});
-
-describe('the talking tools switch', () => {
-  const now = Date.parse('2026-12-10T12:00:00Z');
-  const on = { key: TALK_SWITCH, on: true, starts: null, ends: null };
-  const off = { ...on, on: false };
-  it('is off with no switch', () => {
-    expect(talkOn([], now)).toBe(false);
-  });
-  it('follows the switch on /admin/', () => {
-    expect(talkOn([on], now)).toBe(true);
-    expect(talkOn([off], now)).toBe(false);
-    expect(talkOn([{ ...on, starts: '2027-01-01' }], now)).toBe(false);
-  });
-  it('turns on with ?fan, the link it was tried with', () => {
-    expect(talkOn([off], now, '?fan')).toBe(true);
-    expect(talkOn([], now, '?at=arcade&fan')).toBe(true);
-  });
-  it('lets ?on= / ?off= beat everything', () => {
-    expect(talkOn([], now, '?on=talk')).toBe(true);
-    expect(talkOn([on], now, '?fan&off=talk')).toBe(false);
   });
 });

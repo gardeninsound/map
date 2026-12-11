@@ -10,8 +10,6 @@ import { RELAY_URL } from './relay';
 
 export { readCode } from '../../relay/src/saves';
 
-/** the switch that shows SAVE MY RABBIT in the burrow (src/net/switches.ts): off until the relay has /save */
-export const SAVE_SWITCH = 'save';
 
 /** where saves live: `?save=<url>` (tests), else the relay's (`?relay=` moves it too) */
 export function saveUrl(search: string): string {

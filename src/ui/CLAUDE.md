@@ -32,11 +32,10 @@ first, then `src/styles.css` (title, scenes, spots).
   sound stay in the top bar). LOOK (a picture of your rabbit as dressed), SAY and "N OTHER RABBITS HERE", one panel open at a time
   above them (App's `panel`). On touch screens it sits above the D-pad and SAY is a round ♥ above the A button. Tapping your own
   rabbit on the map opens LOOK (`hitsRabbit`, tested); tapping elsewhere puts the panel away.
-- **The talking tools**, all behind the **`talk` switch** on /admin/ (off by default; `?fan` or `?on=talk` turns them on, `?off=talk` off;
-  `talkOn` in `src/net/switches.ts`, read by App and the Visitors plugin). **The SAY fan** (`SayFan.tsx`, layout pure + tested in `src/game/sayFan.ts`): Q, SAY or the touch ♥
-  opens the emotes in a ring around your rabbit instead of the corner panel, each always in the same place; a direction says
+- **The talking tools** (always on). **The SAY fan** (`SayFan.tsx`, layout pure + tested in `src/game/sayFan.ts`): Q, SAY or the touch ♥
+  opens the emotes in a ring around your rabbit, each always in the same place; a direction says
   that one (two at once for a diagonal; the rabbit doesn't walk while it's open), {A} the ♥ on the rabbit, {B} or Q again
-  puts it away, or tap one. With the switch off nothing changes (Q does nothing).
+  puts it away, or tap one; 1–9 say one straight away.
   **Quick replies** (`QuickReply.tsx`, rules pure + tested in `src/game/quickReply.ts`, which answer goes with which in
   `REPLIES`, `src/content/emotes.ts`): a rabbit within `REPLY_RANGE` says something and a lavender chip under your rabbit offers the
   answer for `REPLY_TIME` s; tap it, or {A} when nothing but rabbits is nearby (a door or a lemon keeps {A}). No chip for an answer
@@ -58,8 +57,7 @@ first, then `src/styles.css` (title, scenes, spots).
   (`shelf`, `src/game/burrow.ts`). PLACES and DOINGS: every other badge, an outline with its hint and progress ("0/3") until
   earned (`badgeShelf`, `src/game/badges.ts`). All worked out from the pocket. Words in `src/content/burrow.ts` and
   `src/content/badges.ts`. **"New badge!"** (`BadgeToast.tsx`) pops up under the top bar for `TOAST_FOR` when a plugin calls
-  `earn()`; clicking it opens the burrow. **Save my rabbit** at the bottom of the burrow (`SaveBox.tsx`, `useSave.ts`; behind
-  the `save` switch until the relay has `/save`): GET A SAVE CODE, or type another device's code; with a code, every pocket change
+  `earn()`; clicking it opens the burrow. **Save my rabbit** at the bottom of the burrow (`SaveBox.tsx`, `useSave.ts`): GET A SAVE CODE, or type another device's code; with a code, every pocket change
   is merged into the save and back (`src/net/saves.ts`; the relay side, `relay/src/saves.ts`). Words: `SAVE` in `src/content/burrow.ts`.
 - **App.tsx's helpers**: `FullScreen.tsx` (every screen that takes over the map: lazy, "Loading…", back to the map if it
   breaks), `HudButtons.tsx` (SPOTS, MAP, IDEA, sound), `usePelican.ts`, `mapLandmarks.ts` (tested); the relay's data as

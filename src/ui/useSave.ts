@@ -18,9 +18,9 @@ export type SaveState = {
 
 /**
  * Save my rabbit (src/net/saves.ts): this browser's save code, and keeping the save in step. With a code, every
- * change to the pocket is merged into the save, and the save's things come back here. `on`: the switch.
+ * change to the pocket is merged into the save, and the save's things come back here.
  */
-export function useSave(on: boolean): SaveState {
+export function useSave(): SaveState {
   const [code, setCode] = useState(myCode);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -37,7 +37,7 @@ export function useSave(on: boolean): SaveState {
 
   // with a code: catch up once, then after every change
   useEffect(() => {
-    if (!on || !code) return;
+    if (!code) return;
     void sync(code);
     let t: ReturnType<typeof setTimeout> | undefined;
     const off = onPocket(() => {
@@ -48,7 +48,7 @@ export function useSave(on: boolean): SaveState {
       off();
       clearTimeout(t);
     };
-  }, [on, code, sync]);
+  }, [code, sync]);
 
   const start = () => {
     setBusy(true);

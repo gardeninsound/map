@@ -1,6 +1,5 @@
 import { useMemo } from 'react';
 import { buildRabbit } from '../city';
-import { EMOTES } from '../content/emotes';
 import { dress, LOOK_SCARVES, type Look } from '../game/look';
 import type { Visitors } from '../game/plugins/visitors';
 import { LookPicker } from './LookPicker';
@@ -13,7 +12,6 @@ import { useSave } from './useSave';
 import { now } from '../city';
 import { progress } from '../game/hunt';
 import type { Hunt } from '../content/hunts';
-import { sounds } from './sounds';
 
 export type CornerPanel = 'say' | 'look' | 'rabbits' | 'pocket' | 'burrow' | null;
 
@@ -44,10 +42,6 @@ interface Props {
   hunt: Hunt | null;
   /** every hunt, with its switch applied (BURROW's shelf) */
   hunts: Hunt[];
-  /** save my rabbit in the burrow (its switch, src/net/saves.ts) */
-  saveOn?: boolean;
-  /** `?fan`: SAY is the ring around your rabbit (App draws it, ui/SayFan.tsx), not a panel here */
-  fan?: boolean;
 }
 
 /**
@@ -56,7 +50,7 @@ interface Props {
  * On touch screens SAY is a round ♥ by the A button instead (TouchPad's corner), and the corner sits
  * above the D-pad.
  */
-export function RabbitCorner({ touch, visitors, others, look, onLook, panel, onPanel, free, onGoTo, hunt, hunts, saveOn = false, fan = false }: Props) {
+export function RabbitCorner({ touch, visitors, others, look, onLook, panel, onPanel, free, onGoTo, hunt, hunts }: Props) {
   const me = useMemo(() => dress(buildRabbit(LOOK_SCARVES[look.scarf]), look).down[0]!.toDataURL(), [look]);
   const toggle = (p: Exclude<CornerPanel, null>) => onPanel(panel === p ? null : p);
   const showOthers = !!visitors && others > 0;
@@ -65,31 +59,14 @@ export function RabbitCorner({ touch, visitors, others, look, onLook, panel, onP
   const huntBadges = shelf(hunts, pocket, now(), hunt?.id ?? null);
   const otherBadges = badgeShelf(pocket);
   const anyBadges = huntBadges.length + otherBadges.length > 0;
-  const save = useSave(saveOn);
+  const save = useSave();
 
   return (
     <>
       <div className={`rabbit-corner${touch ? ' is-touch' : ''}`}>
         {free && panel === 'pocket' && hunt && <PocketPanel hunt={hunt} onClose={() => onPanel(null)} />}
-        {free && panel === 'burrow' && anyBadges && <BurrowPanel hunts={huntBadges} others={otherBadges} save={saveOn ? save : undefined} onClose={() => onPanel(null)} />}
+        {free && panel === 'burrow' && anyBadges && <BurrowPanel hunts={huntBadges} others={otherBadges} save={save} onClose={() => onPanel(null)} />}
         {free && panel === 'look' && <LookPicker look={look} onChange={onLook} onClose={() => onPanel(null)} />}
-        {free && panel === 'say' && visitors && !fan && (
-          <div className="say-picker" role="group" aria-label="Say something">
-            {EMOTES.map((e, i) => (
-              <button
-                key={e.label}
-                aria-label={e.label}
-                onClick={() => {
-                  if (visitors.emote(i)) sounds.pop();
-                  onPanel(null);
-                }}
-              >
-                {!touch && <kbd>{i + 1}</kbd>}
-                {e.text}
-              </button>
-            ))}
-          </div>
-        )}
         {free && panel === 'rabbits' && showOthers && (
           <div className="rabbit-list">
             {visitors.myName && <p className="rabbit-me">YOU ARE <b>{visitors.myName.toUpperCase()}</b></p>}
@@ -129,7 +106,7 @@ export function RabbitCorner({ touch, visitors, others, look, onLook, panel, onP
           )}
           {visitors && !touch && (
             <button onClick={() => toggle('say')} aria-pressed={panel === 'say'} aria-label="Say something to other rabbits">
-              {fan && <kbd>Q</kbd>}♥ SAY
+              <kbd>Q</kbd>♥ SAY
             </button>
           )}
           {showOthers && (

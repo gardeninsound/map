@@ -101,8 +101,8 @@ code (`src/savedPocket.ts`, migration v4).
     GET  /save/<appId>/<code>                  → {pocket}, or 404
     PUT  /save/<appId>/<code>   body {pocket}  → {pocket}: merged in (everything in either, each at its first finding)
 
-From `ALLOWED_ORIGINS` only, never cached, at most 1000 things and 64 KB. The site shows it behind the `save` switch on
-/admin/: deploy this first (`npm run deploy`), then switch it on. `npm test` here covers it end to end.
+From `ALLOWED_ORIGINS` only, never cached, at most 1000 things and 64 KB. The site shows it at the bottom of the burrow.
+Deploy relay changes before the site that needs them (`npm run deploy`). `npm test` here covers it end to end.
 
 ## Admin access
 
