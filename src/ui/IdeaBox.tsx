@@ -21,6 +21,7 @@ import {
   IDEA_THANKS_LATER,
 } from '../content/ideas';
 import { CONSENT_NOW, LETTER } from '../content/letter';
+import { joinedList, listMemory } from '../net/listAsk';
 import { sounds } from './sounds';
 import { useTurnstile, wishEndpoint } from './turnstile';
 
@@ -37,7 +38,7 @@ type Status =
  * (never onto the map behind); Enter in the name or email field sends, Cmd/Ctrl+Enter sends from
  * anywhere; Esc / {B} closes.
  */
-export function IdeaBox({ street, onClose }: { street: string | null; onClose(): void }) {
+export function IdeaBox({ street, onClose, onJoin }: { street: string | null; onClose(): void; /** open the list's form (offered in the thanks to someone not on it) */ onJoin?(): void }) {
   const [text, setText] = useState('');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -83,6 +84,7 @@ export function IdeaBox({ street, onClose }: { street: string | null; onClose():
       // this browser remembers it, to say so on the map once it's built (net/myWishes.ts)
       if (typeof data.issue === 'number') rememberWish(data.issue, trimmed);
       sounds.confirm();
+      if (email.trim() && joinList) joinedList();
       setStatus({ s: 'sent' });
     } catch (e) {
       sounds.back();
@@ -119,6 +121,8 @@ export function IdeaBox({ street, onClose }: { street: string | null; onClose():
 
   const thanks = name.trim() ? `Thank you, ${name.trim()}!` : IDEA_THANKS[0];
 
+  // after sending, someone not on the list yet is offered it
+  const askJoin = !!onJoin && status.s === 'sent' && !listMemory().joined;
   return (
     <div className="idea-layer" onClick={close}>
       <form
@@ -155,8 +159,14 @@ export function IdeaBox({ street, onClose }: { street: string | null; onClose():
               {email.trim() ? ` ${IDEA_THANKS_EMAIL}` : ''}
               {email.trim() && joinList ? ` ${LETTER.ideaThanks}` : ''}
             </p>
+            {askJoin && <p className="idea-join-ask">{LETTER.ideaJoin}</p>}
             <div className="idea-actions">
-              <button type="button" className="primary" onClick={onClose} autoFocus>
+              {askJoin && (
+                <button type="button" className="primary" onClick={onJoin} autoFocus>
+                  {LETTER.askYes}
+                </button>
+              )}
+              <button type="button" className={askJoin ? '' : 'primary'} onClick={onClose} autoFocus={!askJoin}>
                 BACK TO THE MAP
               </button>
             </div>

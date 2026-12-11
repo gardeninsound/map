@@ -1,4 +1,5 @@
 import { now, type CityGame, type CityPlugin, type DrawContext, type Target } from '../../city';
+import { askMoment } from '../../net/listAsk';
 import { HUNTS, type Hunt, type HuntPlace } from '../../content/hunts';
 import { around, clearSpot, foundLines, huntOn, progress } from '../hunt';
 import { addToPocket, myPocket, thingId } from '../pocket';
@@ -130,7 +131,12 @@ export class HuntPlugin implements CityPlugin, Actor, Switched {
     const hunt = this.hunt;
     const s = this.nextSpot();
     if (t.kind !== 'hunt' || !hunt || !s || t.key !== `hunt:${s.next.id}`) return null;
-    return { kind: 'do', run: () => addToPocket(thingId(hunt.id, s.next.id)), then: talk(hunt.title, foundLines(hunt, s.next)) };
+    const last = hunt.finds[hunt.finds.length - 1] === s.next;
+    const run = () => {
+      addToPocket(thingId(hunt.id, s.next.id));
+      if (last) askMoment('hunt'); // the list's card, once the dialog's done (src/net/listAsk.ts)
+    };
+    return { kind: 'do', run, then: talk(hunt.title, foundLines(hunt, s.next)) };
   }
 
   /** the glint: a little four-pointed star, twinkling (still with reduced motion) */
