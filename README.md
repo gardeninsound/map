@@ -2,7 +2,23 @@
 
 Every change that went live on [gardeninsound.website](https://gardeninsound.website), newest first, with the wish that started it, what was made, who made it, and how the spot looked before and after. Written automatically by [`.github/workflows/story.yml`](https://github.com/gardeninsound/map/blob/main/.github/workflows/story.yml) when a change merges; the raw records are in `changes/` and `wishes/`, and `story.json` indexes them all.
 
-**153** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+**154** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+
+---
+
+### Dec 11, 2026 · The burrow shows GET A SAVE CODE without hunting for it ([#151](https://github.com/gardeninsound/map/pull/151))
+
+**Asked vs made:** Asked whether something needed enabling (the save box looked like it had no button). Made the button visible: taller panel, code box behind I HAVE A CODE, a ▼ MORE cue on phones.
+
+New words in src/content/burrow.ts: 'I HAVE A CODE', 'Your code from another device', '▼ MORE'.
+
+| before · the Junction, where everyone starts | after |
+|---|---|
+| <img src="changes/2026-12-11-pr151-the-burrow-shows-get-a-save-code-without/before-1.webp" width="400"> | <img src="changes/2026-12-11-pr151-the-burrow-shows-get-a-save-code-without/after-1.webp" width="400"> |
+
+<img src="changes/2026-12-11-pr151-the-burrow-shows-get-a-save-code-without/moving-1.webp" width="400" alt="moving">
+
+<sub>Jim · 5 files, +135 −42 · ui, words & content · [record](changes/2026-12-11-pr151-the-burrow-shows-get-a-save-code-without/entry.json)</sub>
 
 ---
 

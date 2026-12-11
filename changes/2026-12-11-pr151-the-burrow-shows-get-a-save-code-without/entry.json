@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "kind": "change",
+  "sha": "4d5d596c6a25a8e36a4b505dc7b3fe0895869b09",
+  "parent": "3f4fec2864cc8c602d985dc0aecc6ffc48e9cbc5",
+  "pr": 151,
+  "title": "The burrow shows GET A SAVE CODE without hunting for it",
+  "url": "https://github.com/gardeninsound/map/pull/151",
+  "merged_at": "2026-12-11T17:05:51Z",
+  "body": "SAVE MY RABBIT ended at its words: the button and code box sat below the burrow's bottom edge, and nothing showed the panel scrolls.\n\n- The burrow is taller on computers (up to the top bar), so everything fits at 800 px high.\n- GET A SAVE CODE sits right under the words, beside a new I HAVE A CODE that opens the code box.\n- On phones, where scrollbars don't show, a ▼ MORE bar sits at the bottom while there's more below (tap it to scroll). The burrow also no longer runs up over the street sign.\n\n## Story\nIdea: Make the save button easy to find in the burrow\nWhere: /?at=arcade\nTags: \nAsked vs made: Asked whether something needed enabling (the save box looked like it had no button). Made the button visible: taller panel, code box behind I HAVE A CODE, a ▼ MORE cue on phones.\nMike:\nNote: New words in src/content/burrow.ts: 'I HAVE A CODE', 'Your code from another device', '▼ MORE'.",
+  "authors": [
+    {
+      "login": "vlandham"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "c8339c52004781bce738a509c0f6d6bfd8d080cf",
+      "message": "The burrow shows GET A SAVE CODE: a taller panel, the code box behind I HAVE A CODE, and ▼ MORE when there's more below\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-11T17:04:00Z"
+    }
+  ],
+  "files": [
+    {
+      "path": "src/content/burrow.ts",
+      "status": "M",
+      "additions": 4,
+      "deletions": 1
+    },
+    {
+      "path": "src/styles.css",
+      "status": "M",
+      "additions": 4,
+      "deletions": 1
+    },
+    {
+      "path": "src/ui/BurrowPanel.tsx",
+      "status": "M",
+      "additions": 83,
+      "deletions": 18
+    },
+    {
+      "path": "src/ui/RabbitCorner.test.tsx",
+      "status": "M",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "src/ui/SaveBox.tsx",
+      "status": "M",
+      "additions": 43,
+      "deletions": 22
+    }
+  ],
+  "additions": 135,
+  "deletions": 42,
+  "areas": [
+    "ui",
+    "words & content"
+  ],
+  "branch": "burrow-save-fit",
+  "opened_at": "2026-12-11T17:04:04Z",
+  "merged_by": "vlandham",
+  "summary": "SAVE MY RABBIT ended at its words: the button and code box sat below the burrow's bottom edge, and nothing showed the panel scrolls.\n\n- The burrow is taller on computers (up to the top bar), so everything fits at 800 px high.\n- GET A SAVE CODE sits right under the words, beside a new I HAVE A CODE that opens the code box.\n- On phones, where scrollbars don't show, a ▼ MORE bar sits at the bottom while there's more below (tap it to scroll). The burrow also no longer runs up over the street sign.",
+  "story": {
+    "ideas": [],
+    "where": [],
+    "askedVsMade": "Asked whether something needed enabling (the save box looked like it had no button). Made the button visible: taller panel, code box behind I HAVE A CODE, a ▼ MORE cue on phones.",
+    "mike": null,
+    "note": "New words in src/content/burrow.ts: 'I HAVE A CODE', 'Your code from another device', '▼ MORE'.",
+    "shots": true,
+    "tags": [],
+    "present": true,
+    "whereSaid": true
+  },
+  "ideas": [],
+  "requested_reviewers": [
+    "exit320-stack"
+  ],
+  "reviews": [],
+  "labels": [],
+  "discussion": [
+    {
+      "at": "2026-12-11T17:04:15Z",
+      "by": "github-actions[bot]",
+      "body": "**Preview** · updated for c8339c5 (ready when the Preview check is green)\nhttps://pr-151-garden-preview.gardeninsound.workers.dev\n\nwords · ui · 5 files, +135 −42 · touches Mike's area (`src/content/burrow.ts`)\n\n<sub>A full copy of the site: the other rabbits are the real ones, and the idea box files real issues (marked `[preview pr-151]`). Edit the description and this comment follows.</sub>\n",
+      "bot": true
+    }
+  ],
+  "preview_url": null,
+  "days_open": 0,
+  "made_with": {
+    "coauthors": [
+      "Claude Opus 5.5"
+    ],
+    "tools": [
+      "Claude Code"
+    ]
+  },
+  "census": {
+    "spots": 15,
+    "plugins": 27,
+    "scenes": 16,
+    "content_files": 36,
+    "arcade_cabinets_ready": 4,
+    "source_lines": 35041,
+    "commits": 171
+  },
+  "tags": [
+    "words",
+    "ui"
+  ],
+  "where_from": "guessed",
+  "shots": [
+    {
+      "query": "at=47.5612,-122.3868",
+      "lat": 47.5612,
+      "lon": -122.3868,
+      "label": "the Junction, where everyone starts",
+      "guessed": true,
+      "before": "before-1.webp",
+      "after": "after-1.webp",
+      "moving": "moving-1.webp",
+      "problems": {
+        "before": [],
+        "after": []
+      },
+      "via": {
+        "before": "link",
+        "after": "link"
+      }
+    }
+  ],
+  "camera": {
+    "viewport": {
+      "width": 1280,
+      "height": 768
+    },
+    "zoom": 3,
+    "build": {
+      "before": "production",
+      "after": "production"
+    },
+    "note": "stills lossless; moving loop half size. A development build only where that commit's ?at= hook worked nowhere else. via 'way': a build from before ?open= links, walked in by pressing {A} at the place's `way`."
+  },
+  "first_recorded_at": "2026-12-11T17:06:26.231Z",
+  "earlier": [],
+  "recorded_at": "2026-12-11T17:06:26.231Z",
+  "recorded_by": "https://github.com/gardeninsound/map/actions/runs/48832402534"
+}

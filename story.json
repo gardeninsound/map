@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-11T04:17:19.894Z",
+  "generated_at": "2026-12-11T17:06:50.109Z",
   "changes": [
     {
       "pr": null,
@@ -7838,6 +7838,55 @@
         "arcade_cabinets_ready": 4,
         "source_lines": 34951,
         "commits": 170
+      }
+    },
+    {
+      "pr": 151,
+      "sha": "4d5d596c6a25a8e36a4b505dc7b3fe0895869b09",
+      "title": "The burrow shows GET A SAVE CODE without hunting for it",
+      "url": "https://github.com/gardeninsound/map/pull/151",
+      "merged_at": "2026-12-11T17:05:51Z",
+      "dir": "changes/2026-12-11-pr151-the-burrow-shows-get-a-save-code-without",
+      "ideas": [],
+      "summary": "SAVE MY RABBIT ended at its words: the button and code box sat below the burrow's bottom edge, and nothing showed the panel scrolls.\n\n- The burrow is taller on computers (up to the top bar), so everything fits at 800 px high.\n- GET A SAVE CODE sits right under the words, beside a new I HAVE A CODE that opens the code box.\n- On phones, where scrollbars don't show, a ▼ MORE bar sits at the bottom while there's more below (tap it to scroll). The burrow also no longer runs up over the street sign.",
+      "story": {
+        "askedVsMade": "Asked whether something needed enabling (the save box looked like it had no button). Made the button visible: taller panel, code box behind I HAVE A CODE, a ▼ MORE cue on phones.",
+        "mike": null,
+        "note": "New words in src/content/burrow.ts: 'I HAVE A CODE', 'Your code from another device', '▼ MORE'."
+      },
+      "authors": [
+        "Jim"
+      ],
+      "files": 5,
+      "additions": 135,
+      "deletions": 42,
+      "areas": [
+        "ui",
+        "words & content"
+      ],
+      "tags": [
+        "words",
+        "ui"
+      ],
+      "shots": [
+        {
+          "query": "at=47.5612,-122.3868",
+          "lat": 47.5612,
+          "lon": -122.3868,
+          "label": "the Junction, where everyone starts",
+          "before": "changes/2026-12-11-pr151-the-burrow-shows-get-a-save-code-without/before-1.webp",
+          "after": "changes/2026-12-11-pr151-the-burrow-shows-get-a-save-code-without/after-1.webp",
+          "moving": "changes/2026-12-11-pr151-the-burrow-shows-get-a-save-code-without/moving-1.webp"
+        }
+      ],
+      "census": {
+        "spots": 15,
+        "plugins": 27,
+        "scenes": 16,
+        "content_files": 36,
+        "arcade_cabinets_ready": 4,
+        "source_lines": 35041,
+        "commits": 171
       }
     }
   ],
