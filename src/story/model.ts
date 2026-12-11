@@ -167,6 +167,6 @@ export function growth(idx: StoryIndex): Series[] {
     measure('spots', 'Art spots'),
     measure('plugins', 'Life on the map'),
     measure('scenes', 'Scenes & games'),
-    { key: 'wishes', label: 'Wishes received', points: wishes.map((w, i) => ({ t: Date.parse(w.asked_at), v: i + 1, at: w.asked_at, what: w.text })) },
+    { key: 'wishes', label: 'Ideas received', points: wishes.map((w, i) => ({ t: Date.parse(w.asked_at), v: i + 1, at: w.asked_at, what: w.text })) },
   ].filter((s) => s.points.length > 0);
 }

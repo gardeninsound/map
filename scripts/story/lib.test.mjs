@@ -246,7 +246,7 @@ describe('chronicle', () => {
     // people by name, and no tool credits
     expect(md).toContain('<sub>Mike · 2 files');
     expect(md).not.toMatch(/claude code|exit320-stack/i);
-    expect(md).toContain('## Wishes still waiting');
+    expect(md).toContain('## Ideas still waiting');
     expect(md).toContain('“a ferry”');
   });
 
