@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { buildRabbit } from '../city';
-import { dress, LOOK_SCARVES, type Look } from '../game/look';
+import { dress, LOOK_SCARVES, pickLook, type Look } from '../game/look';
 import type { Visitors } from '../game/plugins/visitors';
 import { LookPicker } from './LookPicker';
 import { PocketPanel, usePocket } from './PocketPanel';
@@ -59,14 +59,14 @@ export function RabbitCorner({ touch, visitors, others, look, onLook, panel, onP
   const huntBadges = shelf(hunts, pocket, now(), hunt?.id ?? null);
   const otherBadges = badgeShelf(pocket);
   const anyBadges = huntBadges.length + otherBadges.length > 0;
-  const save = useSave();
+  const save = useSave(look, onLook);
 
   return (
     <>
       <div className={`rabbit-corner${touch ? ' is-touch' : ''}`}>
         {free && panel === 'pocket' && hunt && <PocketPanel hunt={hunt} onClose={() => onPanel(null)} />}
         {free && panel === 'burrow' && anyBadges && <BurrowPanel hunts={huntBadges} others={otherBadges} save={save} onClose={() => onPanel(null)} />}
-        {free && panel === 'look' && <LookPicker look={look} onChange={onLook} onClose={() => onPanel(null)} />}
+        {free && panel === 'look' && <LookPicker look={look} onChange={(l) => (pickLook(l), onLook(l))} onClose={() => onPanel(null)} />}
         {free && panel === 'rabbits' && showOthers && (
           <div className="rabbit-list">
             {visitors.myName && <p className="rabbit-me">YOU ARE <b>{visitors.myName.toUpperCase()}</b></p>}

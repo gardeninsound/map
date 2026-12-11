@@ -97,9 +97,13 @@ device. No accounts: the code is the key, and anyone with it can read and add to
 nothing personal). Rules in `src/saves.ts` (pure, tested, shared with the site); one `SavedPocket` Durable Object per
 code (`src/savedPocket.ts`, migration v4).
 
-    POST /save/<appId>          body {pocket}  → {code, pocket}: a new save
-    GET  /save/<appId>/<code>                  → {pocket}, or 404
-    PUT  /save/<appId>/<code>   body {pocket}  → {pocket}: merged in (everything in either, each at its first finding)
+    POST /save/<appId>          body {pocket, look?}  → {code, pocket, look}: a new save
+    GET  /save/<appId>/<code>                         → {pocket, look}, or 404
+    PUT  /save/<appId>/<code>   body {pocket, look?}  → {pocket, look}: merged in (everything in either, each at its
+                                                         first finding; the look picked last wins)
+
+`look` is `{code, at}`: the rabbit's look as one number (`lookCode`, `src/game/look.ts`) and when it was picked;
+null until one is sent.
 
 From `ALLOWED_ORIGINS` only, never cached, at most 1000 things and 64 KB. The site shows it at the bottom of the burrow.
 Deploy relay changes before the site that needs them (`npm run deploy`). `npm test` here covers it end to end.

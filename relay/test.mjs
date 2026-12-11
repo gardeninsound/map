@@ -311,11 +311,20 @@ async function saves() {
   assert(merged.pocket['badge:fairy-ring'] && merged.pocket['spine:record'] === '2026-12-10T00:00:00Z', `merged, each at its first finding, got ${JSON.stringify(merged)}`);
   const read = await (await send('GET', `/${code}`)).json();
   assert(Object.keys(read.pocket).length === 2, 'reading it back has both');
+  assert(read.look === null, 'no look until one is sent');
+  // the look: the one picked last wins, an older one doesn't undo it, an odd one is left out
+  const l1 = await (await send('PUT', `/${code}`, { pocket: {}, look: { code: 273, at: '2026-12-11T09:00:00Z' } })).json();
+  assert(l1.look?.code === 273, `the look is kept, got ${JSON.stringify(l1.look)}`);
+  const l2 = await (await send('PUT', `/${code}`, { pocket: {}, look: { code: 5, at: '2026-12-01T00:00:00Z' } })).json();
+  assert(l2.look.code === 273, 'an older look does not replace a newer one');
+  const l3 = await (await send('PUT', `/${code}`, { pocket: {}, look: { code: 'hat', at: 'soon' } })).json();
+  assert(l3.look.code === 273, 'an odd look is left out');
+  assert((await (await send('GET', `/${code}`)).json()).look.code === 273, 'reading it back has the look');
   assert((await send('PUT', '/FERN-ALKI-0001', { pocket: {} })).status === 404, 'a code nobody saved is not found');
   assert((await send('GET', '/not-a-code')).status === 404, 'a malformed code is not found');
   assert((await send('POST', '', { pocket: {} }, 'https://elsewhere.example')).status === 403, 'other sites are refused');
   assert((await send('OPTIONS', `/${code}`)).status === 204, 'the browser may ask first (CORS)');
-  console.log(' save my rabbit: a code, merged from two devices, unknown codes and other sites refused ✓');
+  console.log(' save my rabbit: a code, merged from two devices, the newest look, unknown codes and other sites refused ✓');
 }
 
 let failed = false;

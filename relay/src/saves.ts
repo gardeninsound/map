@@ -2,7 +2,8 @@
  * Save my rabbit: your pocket (hunt finds, badges) kept on the relay under a save code, so it follows you to
  * another device. No accounts: the code is the key. Anyone with it can read the pocket and add to it, which is
  * harmless (finds and badges, nothing personal). Pockets merge (everything in either, at its first finding), so
- * saving never loses anything.
+ * saving never loses anything. Your rabbit's look rides along too: one number (src/game/look.ts's `lookCode`) and when
+ * it was picked; the newest pick wins.
  *
  * Pure (no Workers imports): the site uses the same rules (src/game/pocket.ts, src/net/saves.ts). Tested in
  * saves.test.ts; the storage is src/savedPocket.ts.
@@ -21,6 +22,21 @@ export function cleanPocket(v: unknown): Pocket {
   const ok = Object.entries(v).filter(([k, at]) => THING.test(k) && typeof at === 'string' && at.length <= 40 && !Number.isNaN(Date.parse(at)));
   return Object.fromEntries(ok.slice(0, POCKET_LIMIT));
 }
+
+/** your rabbit's look in a save: its number on the wire (fur × 256 + scarf × 16 + hat) and when it was picked (ISO) */
+export type SavedLook = { code: number; at: string };
+
+/** a look from anywhere, read leniently: null unless it's a small whole number with a date */
+export function cleanLook(v: unknown): SavedLook | null {
+  const l = v as Partial<SavedLook> | null;
+  if (!l || typeof l !== 'object' || !Number.isInteger(l.code) || l.code! < 0 || l.code! > 0xffff) return null;
+  if (typeof l.at !== 'string' || l.at.length > 40 || Number.isNaN(Date.parse(l.at))) return null;
+  return { code: l.code!, at: l.at };
+}
+
+/** two looks as one: the one picked last (either may be missing) */
+export const newerLook = (a: SavedLook | null, b: SavedLook | null): SavedLook | null =>
+  !a ? b : !b ? a : Date.parse(b.at) > Date.parse(a.at) ? b : a;
 
 /** two pockets as one: everything in either, each at its first finding */
 export const mergePockets = (a: Pocket, b: Pocket): Pocket =>

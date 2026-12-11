@@ -21,7 +21,7 @@ export const SAVE = {
   title: 'SAVE MY RABBIT',
   none: 'Your badges live in this browser. Get a save code to keep them safe and bring them to another phone or computer.',
   get: 'GET A SAVE CODE',
-  have: 'Your save code. Type it on another device to bring your rabbit along. Every new find and badge is saved under it.',
+  have: 'Your save code. Type it on another device to bring your rabbit along. Every new find, badge and look is saved under it.',
   copy: 'COPY',
   copied: 'COPIED!',
   haveOne: 'I HAVE A CODE',
