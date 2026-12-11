@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-11T23:01:49.214Z",
+  "generated_at": "2026-12-11T23:22:25.808Z",
   "changes": [
     {
       "pr": null,
@@ -8140,6 +8140,62 @@
         "arcade_cabinets_ready": 4,
         "source_lines": 35471,
         "commits": 176
+      }
+    },
+    {
+      "pr": 157,
+      "sha": "b85d3d3086d295cf3bc902f668f84ca91a66e7ff",
+      "title": "✎ LEAVE A NOTE at every lemon: what people remember about a piece",
+      "url": "https://github.com/gardeninsound/map/pull/157",
+      "merged_at": "2026-12-11T23:21:27Z",
+      "dir": "changes/2026-12-11-pr157-leave-a-note-at-every-lemon-what-people",
+      "ideas": [],
+      "summary": "Most of Mike's pieces aren't up anymore, so the island now asks the people who saw them. At every lemon, after Mike's lines, there's a new choice: **✎ LEAVE A NOTE**. It opens the idea box's form, reworded: \"Did you see Rush Hour when it was up?\", \"Tell us about it: when you saw it, what it meant to you, anything.\" Name optional, no email.\n\n**Telling notes from ideas:** each note becomes a GitHub issue titled `Note at <spot>: …` with its own **`note`** label (new, yellow), never `suggestion`. So nothing that reads ideas sees notes: the story log, \"your idea is built\", and /admin/'s list of ideas. /admin/ gets its own list, \"Notes left at the spots\". The spot's id is kept in the issue so the notes Mike picks can show at their spot later.\n\nThe idea box's Worker is already deployed with this (an older site never sends a spot, so nothing changes for ideas).",
+      "story": {
+        "askedVsMade": "Asked for a way for people to write about a piece (\"leave a note\"), and whether notes can be told apart from ideas. Made ✎ LEAVE A NOTE at every lemon (the idea box's form with its own words), filed under a new `note` label, listed apart on /admin/.",
+        "mike": null,
+        "note": "All the wording is drafts in src/content/notes.ts. Checked on a phone-sized screen in Chrome with the server faked: the choice, the form, what's sent, and the thanks."
+      },
+      "authors": [
+        "Jim"
+      ],
+      "files": 16,
+      "additions": 167,
+      "deletions": 41,
+      "areas": [
+        "characters & map life",
+        "ui",
+        "words & content",
+        "relay",
+        "idea box"
+      ],
+      "tags": [
+        "character",
+        "words",
+        "ui",
+        "multiplayer",
+        "idea-box",
+        "code"
+      ],
+      "shots": [
+        {
+          "query": "at=47.5612,-122.3868",
+          "lat": 47.5612,
+          "lon": -122.3868,
+          "label": "the Junction, where everyone starts",
+          "before": "changes/2026-12-11-pr157-leave-a-note-at-every-lemon-what-people/before-1.webp",
+          "after": "changes/2026-12-11-pr157-leave-a-note-at-every-lemon-what-people/after-1.webp",
+          "moving": "changes/2026-12-11-pr157-leave-a-note-at-every-lemon-what-people/moving-1.webp"
+        }
+      ],
+      "census": {
+        "spots": 15,
+        "plugins": 27,
+        "scenes": 16,
+        "content_files": 37,
+        "arcade_cabinets_ready": 4,
+        "source_lines": 35536,
+        "commits": 177
       }
     }
   ],

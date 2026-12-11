@@ -2,7 +2,23 @@
 
 Every change that went live on [gardeninsound.website](https://gardeninsound.website), newest first, with the wish that started it, what was made, who made it, and how the spot looked before and after. Written automatically by [`.github/workflows/story.yml`](https://github.com/gardeninsound/map/blob/main/.github/workflows/story.yml) when a change merges; the raw records are in `changes/` and `wishes/`, and `story.json` indexes them all.
 
-**159** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+**160** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+
+---
+
+### Dec 11, 2026 · ✎ LEAVE A NOTE at every lemon: what people remember about a piece ([#157](https://github.com/gardeninsound/map/pull/157))
+
+**Asked vs made:** Asked for a way for people to write about a piece ("leave a note"), and whether notes can be told apart from ideas. Made ✎ LEAVE A NOTE at every lemon (the idea box's form with its own words), filed under a new `note` label, listed apart on /admin/.
+
+All the wording is drafts in src/content/notes.ts. Checked on a phone-sized screen in Chrome with the server faked: the choice, the form, what's sent, and the thanks.
+
+| before · the Junction, where everyone starts | after |
+|---|---|
+| <img src="changes/2026-12-11-pr157-leave-a-note-at-every-lemon-what-people/before-1.webp" width="400"> | <img src="changes/2026-12-11-pr157-leave-a-note-at-every-lemon-what-people/after-1.webp" width="400"> |
+
+<img src="changes/2026-12-11-pr157-leave-a-note-at-every-lemon-what-people/moving-1.webp" width="400" alt="moving">
+
+<sub>Jim · 16 files, +167 −41 · characters & map life, ui, words & content, relay, idea box · [record](changes/2026-12-11-pr157-leave-a-note-at-every-lemon-what-people/entry.json)</sub>
 
 ---
 

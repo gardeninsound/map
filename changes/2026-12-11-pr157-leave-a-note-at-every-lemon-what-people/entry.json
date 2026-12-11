@@ -1,0 +1,225 @@
+{
+  "schema": 1,
+  "kind": "change",
+  "sha": "b85d3d3086d295cf3bc902f668f84ca91a66e7ff",
+  "parent": "2398b370d143a79f4b04a29610d207dfc201d7e9",
+  "pr": 157,
+  "title": "✎ LEAVE A NOTE at every lemon: what people remember about a piece",
+  "url": "https://github.com/gardeninsound/map/pull/157",
+  "merged_at": "2026-12-11T23:21:27Z",
+  "body": "Most of Mike's pieces aren't up anymore, so the island now asks the people who saw them. At every lemon, after Mike's lines, there's a new choice: **✎ LEAVE A NOTE**. It opens the idea box's form, reworded: \"Did you see Rush Hour when it was up?\", \"Tell us about it: when you saw it, what it meant to you, anything.\" Name optional, no email.\n\n**Telling notes from ideas:** each note becomes a GitHub issue titled `Note at <spot>: …` with its own **`note`** label (new, yellow), never `suggestion`. So nothing that reads ideas sees notes: the story log, \"your idea is built\", and /admin/'s list of ideas. /admin/ gets its own list, \"Notes left at the spots\". The spot's id is kept in the issue so the notes Mike picks can show at their spot later.\n\nThe idea box's Worker is already deployed with this (an older site never sends a spot, so nothing changes for ideas).\n\n## Story\nIdea: Let neighbors leave a note about a piece they remember, at its lemon\nWhere: /?open=rush-hour\nTags: \nAsked vs made: Asked for a way for people to write about a piece (\"leave a note\"), and whether notes can be told apart from ideas. Made ✎ LEAVE A NOTE at every lemon (the idea box's form with its own words), filed under a new `note` label, listed apart on /admin/.\nMike:\nNote: All the wording is drafts in src/content/notes.ts. Checked on a phone-sized screen in Chrome with the server faked: the choice, the form, what's sent, and the thanks.",
+  "authors": [
+    {
+      "login": "vlandham"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "d66c6ee81830c68b36ef60d85856eec6c5ad8910",
+      "message": "✎ LEAVE A NOTE at every lemon: tell us about a piece you saw when it was up\n\nThe idea box's form with a spot (its own words in src/content/notes.ts, no email), filed by the same Worker as an\nissue labelled `note`, never `suggestion`, with the spot's id in the body. /admin/ lists notes apart from ideas.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-11T23:19:25Z"
+    }
+  ],
+  "files": [
+    {
+      "path": "src/App.tsx",
+      "status": "M",
+      "additions": 7,
+      "deletions": 1
+    },
+    {
+      "path": "src/admin/AdminPage.tsx",
+      "status": "M",
+      "additions": 4,
+      "deletions": 0
+    },
+    {
+      "path": "src/admin/model.test.ts",
+      "status": "M",
+      "additions": 4,
+      "deletions": 1
+    },
+    {
+      "path": "src/admin/model.ts",
+      "status": "M",
+      "additions": 9,
+      "deletions": 2
+    },
+    {
+      "path": "src/content/notes.ts",
+      "status": "A",
+      "additions": 21,
+      "deletions": 0
+    },
+    {
+      "path": "src/game/actions.test.ts",
+      "status": "M",
+      "additions": 3,
+      "deletions": 1
+    },
+    {
+      "path": "src/game/actions.ts",
+      "status": "M",
+      "additions": 2,
+      "deletions": 0
+    },
+    {
+      "path": "src/game/plugins/artSpots.ts",
+      "status": "M",
+      "additions": 6,
+      "deletions": 7
+    },
+    {
+      "path": "src/net/counts.ts",
+      "status": "M",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "src/ui/CLAUDE.md",
+      "status": "M",
+      "additions": 5,
+      "deletions": 0
+    },
+    {
+      "path": "src/ui/IdeaBox.tsx",
+      "status": "M",
+      "additions": 35,
+      "deletions": 15
+    },
+    {
+      "path": "wish/CLAUDE.md",
+      "status": "M",
+      "additions": 6,
+      "deletions": 0
+    },
+    {
+      "path": "wish/src/index.ts",
+      "status": "M",
+      "additions": 8,
+      "deletions": 6
+    },
+    {
+      "path": "wish/src/issue.test.ts",
+      "status": "M",
+      "additions": 17,
+      "deletions": 2
+    },
+    {
+      "path": "wish/src/issue.ts",
+      "status": "M",
+      "additions": 31,
+      "deletions": 4
+    },
+    {
+      "path": "wish/test.mjs",
+      "status": "M",
+      "additions": 8,
+      "deletions": 2
+    }
+  ],
+  "additions": 167,
+  "deletions": 41,
+  "areas": [
+    "characters & map life",
+    "ui",
+    "words & content",
+    "relay",
+    "idea box"
+  ],
+  "branch": "spot-notes",
+  "opened_at": "2026-12-11T23:19:41Z",
+  "merged_by": "vlandham",
+  "summary": "Most of Mike's pieces aren't up anymore, so the island now asks the people who saw them. At every lemon, after Mike's lines, there's a new choice: **✎ LEAVE A NOTE**. It opens the idea box's form, reworded: \"Did you see Rush Hour when it was up?\", \"Tell us about it: when you saw it, what it meant to you, anything.\" Name optional, no email.\n\n**Telling notes from ideas:** each note becomes a GitHub issue titled `Note at <spot>: …` with its own **`note`** label (new, yellow), never `suggestion`. So nothing that reads ideas sees notes: the story log, \"your idea is built\", and /admin/'s list of ideas. /admin/ gets its own list, \"Notes left at the spots\". The spot's id is kept in the issue so the notes Mike picks can show at their spot later.\n\nThe idea box's Worker is already deployed with this (an older site never sends a spot, so nothing changes for ideas).",
+  "story": {
+    "ideas": [],
+    "where": [],
+    "askedVsMade": "Asked for a way for people to write about a piece (\"leave a note\"), and whether notes can be told apart from ideas. Made ✎ LEAVE A NOTE at every lemon (the idea box's form with its own words), filed under a new `note` label, listed apart on /admin/.",
+    "mike": null,
+    "note": "All the wording is drafts in src/content/notes.ts. Checked on a phone-sized screen in Chrome with the server faked: the choice, the form, what's sent, and the thanks.",
+    "shots": true,
+    "tags": [],
+    "present": true,
+    "whereSaid": true
+  },
+  "ideas": [],
+  "requested_reviewers": [
+    "exit320-stack"
+  ],
+  "reviews": [],
+  "labels": [],
+  "discussion": [
+    {
+      "at": "2026-12-11T23:19:53Z",
+      "by": "github-actions[bot]",
+      "body": "**Preview** · updated for d66c6ee (ready when the Preview check is green)\nhttps://pr-157-garden-preview.gardeninsound.workers.dev\n\ncharacter · words · ui · multiplayer · idea-box · code · 16 files, +167 −41 · touches Mike's area (`src/content/notes.ts`)\n\n<sub>A full copy of the site: the other rabbits are the real ones, and the idea box files real issues (marked `[preview pr-157]`). Edit the description and this comment follows.</sub>\n",
+      "bot": true
+    }
+  ],
+  "preview_url": null,
+  "days_open": 0,
+  "made_with": {
+    "coauthors": [
+      "Claude Opus 5.5"
+    ],
+    "tools": [
+      "Claude Code"
+    ]
+  },
+  "census": {
+    "spots": 15,
+    "plugins": 27,
+    "scenes": 16,
+    "content_files": 37,
+    "arcade_cabinets_ready": 4,
+    "source_lines": 35536,
+    "commits": 177
+  },
+  "tags": [
+    "character",
+    "words",
+    "ui",
+    "multiplayer",
+    "idea-box",
+    "code"
+  ],
+  "where_from": "guessed",
+  "shots": [
+    {
+      "query": "at=47.5612,-122.3868",
+      "lat": 47.5612,
+      "lon": -122.3868,
+      "label": "the Junction, where everyone starts",
+      "guessed": true,
+      "before": "before-1.webp",
+      "after": "after-1.webp",
+      "moving": "moving-1.webp",
+      "problems": {
+        "before": [],
+        "after": []
+      },
+      "via": {
+        "before": "link",
+        "after": "link"
+      }
+    }
+  ],
+  "camera": {
+    "viewport": {
+      "width": 1280,
+      "height": 768
+    },
+    "zoom": 3,
+    "build": {
+      "before": "production",
+      "after": "production"
+    },
+    "note": "stills lossless; moving loop half size. A development build only where that commit's ?at= hook worked nowhere else. via 'way': a build from before ?open= links, walked in by pressing {A} at the place's `way`."
+  },
+  "first_recorded_at": "2026-12-11T23:22:01.588Z",
+  "earlier": [],
+  "recorded_at": "2026-12-11T23:22:01.588Z",
+  "recorded_by": "https://github.com/gardeninsound/map/actions/runs/48897142422"
+}
