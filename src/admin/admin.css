@@ -1,4 +1,15 @@
 /* /admin/: the story page's paper and fonts (story.css), plus cards for the numbers */
+
+/* Pixelify Sans draws 5 almost like S, so on these pages its digits come from Press Start 2P, scaled down to sit
+   beside Pixelify's letters. Only 0–9 (unicode-range): words stay in Pixelify. */
+@font-face {
+  font-family: 'Clear Digits';
+  src: url('@fontsource/press-start-2p/files/press-start-2p-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0030-0039;
+  size-adjust: 68%;
+  ascent-override: 92%;
+}
+:root { --body: 'Clear Digits', 'Pixelify Sans', system-ui, sans-serif; }
 .admin-card { background: var(--paper); box-shadow: 0 0 0 4px var(--ink), 8px 8px 0 4px rgba(0,0,0,0.2); padding: 20px; margin: 0 0 28px; }
 .admin-card h2 { font-family: var(--pixel); font-weight: 400; font-size: 14px; margin: 0 0 16px; color: var(--plum); }
 .admin-card h3 { font-family: var(--pixel); font-weight: 400; font-size: 10px; margin: 22px 0 10px; }
@@ -12,7 +23,12 @@
 .admin-bar-mark { fill: var(--plum); }
 .admin-bar-on { fill: var(--pink); }
 .admin-axis { stroke: var(--ink); stroke-opacity: 0.35; }
-.admin-ticks { display: flex; justify-content: space-between; font-size: 13px; opacity: 0.7; margin-top: 4px; }
+.admin-grid { stroke: var(--ink); stroke-opacity: 0.12; stroke-dasharray: 3 3; }
+/* the y-axis: labels beside the chart, each centred on its gridline */
+.admin-plot { display: grid; grid-template-columns: auto 1fr; gap: 10px; }
+.admin-yaxis { position: relative; min-width: 2.2em; font-size: 13px; opacity: 0.7; font-variant-numeric: tabular-nums; }
+.admin-yaxis span { position: absolute; right: 0; transform: translateY(50%); line-height: 1; white-space: nowrap; }
+.admin-ticks { display: flex; justify-content: space-between; font-size: 13px; opacity: 0.7; margin-top: 6px; padding-left: calc(2.2em + 10px); }
 .admin-bars-note { margin: 6px 0 0; font-size: 15px; min-height: 1.4em; font-variant-numeric: tabular-nums; }
 
 .admin-range-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }

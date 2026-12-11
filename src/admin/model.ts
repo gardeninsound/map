@@ -279,3 +279,17 @@ export function currentSection(tops: number[], line: number, atBottom: boolean):
   });
   return at;
 }
+
+/**
+ * A y-axis for counts up to `max`: steps of 1, 2 or 5 (× 10, 100…), at most `most` of them above 0, and a top that's
+ * a whole number of steps at or above `max`. Bars are drawn against `top`, so the tallest one meets a gridline or
+ * sits just under it. Max 11 → 0, 5, 10, 15.
+ */
+export function niceScale(max: number, most = 4): { top: number; ticks: number[] } {
+  if (!(max > 0)) return { top: 1, ticks: [0, 1] };
+  const raw = max / most;
+  const mag = 10 ** Math.floor(Math.log10(raw));
+  const step = Math.max(1, [1, 2, 5, 10].map((m) => m * mag).find((v) => v >= raw)!);
+  const top = Math.ceil(max / step) * step;
+  return { top, ticks: Array.from({ length: top / step + 1 }, (_, i) => i * step) };
+}

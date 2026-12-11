@@ -13,6 +13,7 @@ import {
   checkOf,
   lastDays,
   nameOf,
+  niceScale,
   otherIssues,
   pullOf,
   spotsTodo,
@@ -200,28 +201,42 @@ function Visitors({ s }: { s: Stats }) {
   );
 }
 
-/** one bar per day; hover a day for its numbers (`say` puts a day in words) */
+/** one bar per day against a y-axis of round steps (`niceScale`); hover a day for its numbers (`say` puts a day in words) */
 function Bars({ days, say }: { days: { day: string; n: number }[]; say: (i: number) => string }) {
   const [hover, setHover] = useState<number | null>(null);
   const W = 600;
   const H = 120;
   const max = Math.max(0, ...days.map((d) => d.n));
+  const { top, ticks } = niceScale(max);
   const slot = W / days.length;
   const bar = Math.max(2, slot - 2); // a 2px gap between bars
+  const y = (v: number) => H - (v / top) * H;
   return (
     <div className="admin-bars">
-      <svg viewBox={`0 0 ${W} ${H + 1}`} role="img" aria-label={days.map((d) => `${d.day}: ${d.n}`).join(', ')} onPointerLeave={() => setHover(null)}>
-        <line x1={0} x2={W} y1={H + 0.5} y2={H + 0.5} className="admin-axis" />
-        {days.map((d, i) => {
-          const h = d.n ? Math.max(2, (d.n / Math.max(1, max)) * (H - 6)) : 0;
-          return (
-            <g key={d.day} onPointerEnter={() => setHover(i)}>
-              <rect x={i * slot} y={0} width={slot} height={H} fill="transparent" />
-              {h > 0 && <path className={i === hover ? 'admin-bar-on' : 'admin-bar-mark'} d={roundTop(i * slot + 1, H, bar, h)} />}
-            </g>
-          );
-        })}
-      </svg>
+      <div className="admin-plot">
+        <div className="admin-yaxis" aria-hidden>
+          {ticks.map((v) => (
+            <span key={v} style={{ bottom: `${(v / top) * (H / (H + 1)) * 100}%` }}>
+              {v.toLocaleString()}
+            </span>
+          ))}
+        </div>
+        <svg viewBox={`0 0 ${W} ${H + 1}`} role="img" aria-label={days.map((d) => `${d.day}: ${d.n}`).join(', ')} onPointerLeave={() => setHover(null)}>
+          {ticks.slice(1).map((v) => (
+            <line key={v} x1={0} x2={W} y1={y(v) + 0.5} y2={y(v) + 0.5} className="admin-grid" />
+          ))}
+          <line x1={0} x2={W} y1={H + 0.5} y2={H + 0.5} className="admin-axis" />
+          {days.map((d, i) => {
+            const h = d.n ? Math.max(2, (d.n / top) * H) : 0;
+            return (
+              <g key={d.day} onPointerEnter={() => setHover(i)}>
+                <rect x={i * slot} y={0} width={slot} height={H} fill="transparent" />
+                {h > 0 && <path className={i === hover ? 'admin-bar-on' : 'admin-bar-mark'} d={roundTop(i * slot + 1, H, bar, h)} />}
+              </g>
+            );
+          })}
+        </svg>
+      </div>
       <div className="admin-ticks" aria-hidden>
         <span>{days[0]!.day.slice(5)}</span>
         <span>today</span>
