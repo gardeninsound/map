@@ -2,7 +2,23 @@
 
 Every change that went live on [gardeninsound.website](https://gardeninsound.website), newest first, with the wish that started it, what was made, who made it, and how the spot looked before and after. Written automatically by [`.github/workflows/story.yml`](https://github.com/gardeninsound/map/blob/main/.github/workflows/story.yml) when a change merges; the raw records are in `changes/` and `wishes/`, and `story.json` indexes them all.
 
-**158** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+**159** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+
+---
+
+### Dec 11, 2026 · Ask people to join the list when they've just enjoyed something ([#156](https://github.com/gardeninsound/map/pull/156))
+
+**Asked vs made:** Asked to start on the first step of the plan: in-the-moment list asks plus a bigger title-screen button. Made the card after hunts and badges, the offer in the idea box's thanks, and the new title-screen button, with limits on how often it asks.
+
+All the words are drafts for Mike, in src/content/letter.ts (LETTER.pitch, LETTER.ask, askYes, askNo, ideaJoin). The consent wording itself is unchanged.
+
+| before · the Junction, where everyone starts | after |
+|---|---|
+| <img src="changes/2026-12-11-pr156-ask-people-to-join-the-list-when-theyve/before-1.webp" width="400"> | <img src="changes/2026-12-11-pr156-ask-people-to-join-the-list-when-theyve/after-1.webp" width="400"> |
+
+<img src="changes/2026-12-11-pr156-ask-people-to-join-the-list-when-theyve/moving-1.webp" width="400" alt="moving">
+
+<sub>Jim · 13 files, +288 −13 · characters & map life, ui, words & content, relay · [record](changes/2026-12-11-pr156-ask-people-to-join-the-list-when-theyve/entry.json)</sub>
 
 ---
 

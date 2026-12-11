@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-11T17:45:23.468Z",
+  "generated_at": "2026-12-11T23:01:49.214Z",
   "changes": [
     {
       "pr": null,
@@ -8086,6 +8086,60 @@
         "arcade_cabinets_ready": 4,
         "source_lines": 35217,
         "commits": 175
+      }
+    },
+    {
+      "pr": 156,
+      "sha": "2398b370d143a79f4b04a29610d207dfc201d7e9",
+      "title": "Ask people to join the list when they've just enjoyed something",
+      "url": "https://github.com/gardeninsound/map/pull/156",
+      "merged_at": "2026-12-11T23:00:52Z",
+      "dir": "changes/2026-12-11-pr156-ask-people-to-join-the-list-when-theyve",
+      "ideas": [],
+      "summary": "The first step toward a bigger call to action, with community engagement as the aim: ask at the moments people are happiest, and make the title screen's ask stand out.\n\n- **After a hunt:** once the last find's dialog closes, a card asks \"That's the whole hunt! Want to hear when the next one starts?\" with JOIN THE LIST and NOT NOW.\n- **After a badge:** the same card, once the \"New badge!\" card has gone (\"Nice one! Want to hear when there's more to find on the island?\").\n- **After an idea:** the idea box's thanks offers JOIN THE LIST to anyone who didn't tick the list box (\"Want to hear what neighbors are dreaming up next?\").\n- **Title screen:** the list button is now a solid pink button under a line on why: \"New hunts, island get-togethers, and what neighbors dream up next.\"\n\nIt never nags: no asks once this browser has joined, at most one every 3 days, and none after 3 NOT NOWs.",
+      "story": {
+        "askedVsMade": "Asked to start on the first step of the plan: in-the-moment list asks plus a bigger title-screen button. Made the card after hunts and badges, the offer in the idea box's thanks, and the new title-screen button, with limits on how often it asks.",
+        "mike": null,
+        "note": "All the words are drafts for Mike, in src/content/letter.ts (LETTER.pitch, LETTER.ask, askYes, askNo, ideaJoin). The consent wording itself is unchanged."
+      },
+      "authors": [
+        "Jim"
+      ],
+      "files": 13,
+      "additions": 288,
+      "deletions": 13,
+      "areas": [
+        "characters & map life",
+        "ui",
+        "words & content",
+        "relay"
+      ],
+      "tags": [
+        "character",
+        "words",
+        "ui",
+        "multiplayer",
+        "idea-box"
+      ],
+      "shots": [
+        {
+          "query": "at=47.5612,-122.3868",
+          "lat": 47.5612,
+          "lon": -122.3868,
+          "label": "the Junction, where everyone starts",
+          "before": "changes/2026-12-11-pr156-ask-people-to-join-the-list-when-theyve/before-1.webp",
+          "after": "changes/2026-12-11-pr156-ask-people-to-join-the-list-when-theyve/after-1.webp",
+          "moving": "changes/2026-12-11-pr156-ask-people-to-join-the-list-when-theyve/moving-1.webp"
+        }
+      ],
+      "census": {
+        "spots": 15,
+        "plugins": 27,
+        "scenes": 16,
+        "content_files": 36,
+        "arcade_cabinets_ready": 4,
+        "source_lines": 35471,
+        "commits": 176
       }
     }
   ],
