@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-11T17:41:01.346Z",
+  "generated_at": "2026-12-11T17:45:23.468Z",
   "changes": [
     {
       "pr": null,
@@ -8037,6 +8037,55 @@
         "arcade_cabinets_ready": 4,
         "source_lines": 35214,
         "commits": 174
+      }
+    },
+    {
+      "pr": 155,
+      "sha": "34e08622b099c8a5b0c97c8e683cc81b4124b5d9",
+      "title": "Hunts: the hint after a find says it's the hint to the next one",
+      "url": "https://github.com/gardeninsound/map/pull/155",
+      "merged_at": "2026-12-11T17:43:56Z",
+      "dir": "changes/2026-12-11-pr155-hunts-the-hint-after-a-find-says-its-the",
+      "ideas": [],
+      "summary": "On a find, the last thing you read was the clue itself (\"Stamped on the back: …\"), so it wasn't clear it pointed to the next place. Now it starts with \"Your hint to the next one:\". The pocket already labels it NEXT.",
+      "story": {
+        "askedVsMade": "Asked for the last message on a find to be clearer that it's a hint for the next one. Made every hunt's hint start with \"Your hint to the next one:\" (one line, HINT_LEAD in src/content/hunts.ts, so it's easy to reword).",
+        "mike": null,
+        "note": "Walked the whole spine hunt in Chrome (npm run hunt:walk); every find reads that way."
+      },
+      "authors": [
+        "Jim"
+      ],
+      "files": 3,
+      "additions": 8,
+      "deletions": 5,
+      "areas": [
+        "characters & map life",
+        "words & content"
+      ],
+      "tags": [
+        "character",
+        "words"
+      ],
+      "shots": [
+        {
+          "query": "at=47.5612,-122.3868",
+          "lat": 47.5612,
+          "lon": -122.3868,
+          "label": "the Junction, where everyone starts",
+          "before": "changes/2026-12-11-pr155-hunts-the-hint-after-a-find-says-its-the/before-1.webp",
+          "after": "changes/2026-12-11-pr155-hunts-the-hint-after-a-find-says-its-the/after-1.webp",
+          "moving": "changes/2026-12-11-pr155-hunts-the-hint-after-a-find-says-its-the/moving-1.webp"
+        }
+      ],
+      "census": {
+        "spots": 15,
+        "plugins": 27,
+        "scenes": 16,
+        "content_files": 36,
+        "arcade_cabinets_ready": 4,
+        "source_lines": 35217,
+        "commits": 175
       }
     }
   ],

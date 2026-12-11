@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "kind": "change",
+  "sha": "34e08622b099c8a5b0c97c8e683cc81b4124b5d9",
+  "parent": "fa142409379c8995c8fe0153138860f415e299e2",
+  "pr": 155,
+  "title": "Hunts: the hint after a find says it's the hint to the next one",
+  "url": "https://github.com/gardeninsound/map/pull/155",
+  "merged_at": "2026-12-11T17:43:56Z",
+  "body": "On a find, the last thing you read was the clue itself (\"Stamped on the back: …\"), so it wasn't clear it pointed to the next place. Now it starts with \"Your hint to the next one:\". The pocket already labels it NEXT.\n\n## Story\nIdea: Make it clear the last line on a find is the hint to the next one\nWhere: /?at=arcade&on=hunt:spine\nTags: \nAsked vs made: Asked for the last message on a find to be clearer that it's a hint for the next one. Made every hunt's hint start with \"Your hint to the next one:\" (one line, HINT_LEAD in src/content/hunts.ts, so it's easy to reword).\nMike:\nNote: Walked the whole spine hunt in Chrome (npm run hunt:walk); every find reads that way.",
+  "authors": [
+    {
+      "login": "vlandham"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "fa1765fbb82edf2563adf38bf81a9e7568b00873",
+      "message": "Hunts: the hint you read on a find starts \"Your hint to the next one:\"\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-11T17:41:49Z"
+    }
+  ],
+  "files": [
+    {
+      "path": "src/content/hunts.ts",
+      "status": "M",
+      "additions": 3,
+      "deletions": 0
+    },
+    {
+      "path": "src/game/hunt.test.ts",
+      "status": "M",
+      "additions": 2,
+      "deletions": 2
+    },
+    {
+      "path": "src/game/hunt.ts",
+      "status": "M",
+      "additions": 3,
+      "deletions": 3
+    }
+  ],
+  "additions": 8,
+  "deletions": 5,
+  "areas": [
+    "characters & map life",
+    "words & content"
+  ],
+  "branch": "hunt-hint-label",
+  "opened_at": "2026-12-11T17:41:52Z",
+  "merged_by": "vlandham",
+  "summary": "On a find, the last thing you read was the clue itself (\"Stamped on the back: …\"), so it wasn't clear it pointed to the next place. Now it starts with \"Your hint to the next one:\". The pocket already labels it NEXT.",
+  "story": {
+    "ideas": [],
+    "where": [],
+    "askedVsMade": "Asked for the last message on a find to be clearer that it's a hint for the next one. Made every hunt's hint start with \"Your hint to the next one:\" (one line, HINT_LEAD in src/content/hunts.ts, so it's easy to reword).",
+    "mike": null,
+    "note": "Walked the whole spine hunt in Chrome (npm run hunt:walk); every find reads that way.",
+    "shots": true,
+    "tags": [],
+    "present": true,
+    "whereSaid": true
+  },
+  "ideas": [],
+  "requested_reviewers": [
+    "exit320-stack"
+  ],
+  "reviews": [],
+  "labels": [],
+  "discussion": [
+    {
+      "at": "2026-12-11T17:42:03Z",
+      "by": "github-actions[bot]",
+      "body": "**Preview** · updated for fa1765f (ready when the Preview check is green)\nhttps://pr-155-garden-preview.gardeninsound.workers.dev\n\ncharacter · words · 3 files, +8 −5 · touches Mike's area (`src/content/hunts.ts`)\n\n<sub>A full copy of the site: the other rabbits are the real ones, and the idea box files real issues (marked `[preview pr-155]`). Edit the description and this comment follows.</sub>\n",
+      "bot": true
+    }
+  ],
+  "preview_url": null,
+  "days_open": 0,
+  "made_with": {
+    "coauthors": [
+      "Claude Opus 5.5"
+    ],
+    "tools": [
+      "Claude Code"
+    ]
+  },
+  "census": {
+    "spots": 15,
+    "plugins": 27,
+    "scenes": 16,
+    "content_files": 36,
+    "arcade_cabinets_ready": 4,
+    "source_lines": 35217,
+    "commits": 175
+  },
+  "tags": [
+    "character",
+    "words"
+  ],
+  "where_from": "guessed",
+  "shots": [
+    {
+      "query": "at=47.5612,-122.3868",
+      "lat": 47.5612,
+      "lon": -122.3868,
+      "label": "the Junction, where everyone starts",
+      "guessed": true,
+      "before": "before-1.webp",
+      "after": "after-1.webp",
+      "moving": "moving-1.webp",
+      "problems": {
+        "before": [],
+        "after": []
+      },
+      "via": {
+        "before": "link",
+        "after": "link"
+      }
+    }
+  ],
+  "camera": {
+    "viewport": {
+      "width": 1280,
+      "height": 768
+    },
+    "zoom": 3,
+    "build": {
+      "before": "production",
+      "after": "production"
+    },
+    "note": "stills lossless; moving loop half size. A development build only where that commit's ?at= hook worked nowhere else. via 'way': a build from before ?open= links, walked in by pressing {A} at the place's `way`."
+  },
+  "first_recorded_at": "2026-12-11T17:44:58.962Z",
+  "earlier": [],
+  "recorded_at": "2026-12-11T17:44:58.962Z",
+  "recorded_by": "https://github.com/gardeninsound/map/actions/runs/48839515997"
+}

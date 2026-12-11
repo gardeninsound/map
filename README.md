@@ -2,7 +2,23 @@
 
 Every change that went live on [gardeninsound.website](https://gardeninsound.website), newest first, with the wish that started it, what was made, who made it, and how the spot looked before and after. Written automatically by [`.github/workflows/story.yml`](https://github.com/gardeninsound/map/blob/main/.github/workflows/story.yml) when a change merges; the raw records are in `changes/` and `wishes/`, and `story.json` indexes them all.
 
-**157** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+**158** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+
+---
+
+### Dec 11, 2026 · Hunts: the hint after a find says it's the hint to the next one ([#155](https://github.com/gardeninsound/map/pull/155))
+
+**Asked vs made:** Asked for the last message on a find to be clearer that it's a hint for the next one. Made every hunt's hint start with "Your hint to the next one:" (one line, HINT_LEAD in src/content/hunts.ts, so it's easy to reword).
+
+Walked the whole spine hunt in Chrome (npm run hunt:walk); every find reads that way.
+
+| before · the Junction, where everyone starts | after |
+|---|---|
+| <img src="changes/2026-12-11-pr155-hunts-the-hint-after-a-find-says-its-the/before-1.webp" width="400"> | <img src="changes/2026-12-11-pr155-hunts-the-hint-after-a-find-says-its-the/after-1.webp" width="400"> |
+
+<img src="changes/2026-12-11-pr155-hunts-the-hint-after-a-find-says-its-the/moving-1.webp" width="400" alt="moving">
+
+<sub>Jim · 3 files, +8 −5 · characters & map life, words & content · [record](changes/2026-12-11-pr155-hunts-the-hint-after-a-find-says-its-the/entry.json)</sub>
 
 ---
 
