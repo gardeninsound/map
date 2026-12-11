@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-11T17:06:50.109Z",
+  "generated_at": "2026-12-11T17:12:54.500Z",
   "changes": [
     {
       "pr": null,
@@ -7887,6 +7887,55 @@
         "arcade_cabinets_ready": 4,
         "source_lines": 35041,
         "commits": 171
+      }
+    },
+    {
+      "pr": 152,
+      "sha": "97d1e9aa660ea8e99b740ea5ef108ee79d38aa34",
+      "title": "A COPY button beside your save code",
+      "url": "https://github.com/gardeninsound/map/pull/152",
+      "merged_at": "2026-12-11T17:11:48Z",
+      "dir": "changes/2026-12-11-pr152-a-copy-button-beside-your-save-code",
+      "ideas": [],
+      "summary": "Your save code now has a COPY button beside it in the burrow (it reads COPIED! for 2 seconds), so you can paste it into a note or a message to yourself instead of writing it down.",
+      "story": {
+        "askedVsMade": "Asked for a copy-to-clipboard button for the save code. Made COPY / COPIED! beside the code (hidden where the browser has no clipboard).",
+        "mike": null,
+        "note": "New words in src/content/burrow.ts: 'COPY', 'COPIED!'."
+      },
+      "authors": [
+        "Jim"
+      ],
+      "files": 4,
+      "additions": 30,
+      "deletions": 1,
+      "areas": [
+        "ui",
+        "words & content"
+      ],
+      "tags": [
+        "words",
+        "ui"
+      ],
+      "shots": [
+        {
+          "query": "at=47.5612,-122.3868",
+          "lat": 47.5612,
+          "lon": -122.3868,
+          "label": "the Junction, where everyone starts",
+          "before": "changes/2026-12-11-pr152-a-copy-button-beside-your-save-code/before-1.webp",
+          "after": "changes/2026-12-11-pr152-a-copy-button-beside-your-save-code/after-1.webp",
+          "moving": "changes/2026-12-11-pr152-a-copy-button-beside-your-save-code/moving-1.webp"
+        }
+      ],
+      "census": {
+        "spots": 15,
+        "plugins": 27,
+        "scenes": 16,
+        "content_files": 36,
+        "arcade_cabinets_ready": 4,
+        "source_lines": 35067,
+        "commits": 172
       }
     }
   ],

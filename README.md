@@ -2,7 +2,23 @@
 
 Every change that went live on [gardeninsound.website](https://gardeninsound.website), newest first, with the wish that started it, what was made, who made it, and how the spot looked before and after. Written automatically by [`.github/workflows/story.yml`](https://github.com/gardeninsound/map/blob/main/.github/workflows/story.yml) when a change merges; the raw records are in `changes/` and `wishes/`, and `story.json` indexes them all.
 
-**154** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+**155** changes · **14** wishes from visitors, **11** answered · **1** still waiting
+
+---
+
+### Dec 11, 2026 · A COPY button beside your save code ([#152](https://github.com/gardeninsound/map/pull/152))
+
+**Asked vs made:** Asked for a copy-to-clipboard button for the save code. Made COPY / COPIED! beside the code (hidden where the browser has no clipboard).
+
+New words in src/content/burrow.ts: 'COPY', 'COPIED!'.
+
+| before · the Junction, where everyone starts | after |
+|---|---|
+| <img src="changes/2026-12-11-pr152-a-copy-button-beside-your-save-code/before-1.webp" width="400"> | <img src="changes/2026-12-11-pr152-a-copy-button-beside-your-save-code/after-1.webp" width="400"> |
+
+<img src="changes/2026-12-11-pr152-a-copy-button-beside-your-save-code/moving-1.webp" width="400" alt="moving">
+
+<sub>Jim · 4 files, +30 −1 · ui, words & content · [record](changes/2026-12-11-pr152-a-copy-button-beside-your-save-code/entry.json)</sub>
 
 ---
 
