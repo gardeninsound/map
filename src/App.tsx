@@ -30,6 +30,8 @@ import { dress, loadLook, lookCode, LOOK_SCARVES, saveLook } from './game/look';
 import type { MiniGameResult } from './experiences/minigames/ConeCatch';
 import { DialogBox } from './ui/MikeDialog';
 import { FullScreen } from './ui/FullScreen';
+import { JoinList } from './ui/JoinList';
+import { ListAsk } from './ui/ListAsk';
 import { HudButtons } from './ui/HudButtons';
 import { LANDMARK_COLOR, mapLandmarks } from './ui/mapLandmarks';
 import { usePelican } from './ui/usePelican';
@@ -70,7 +72,9 @@ type Overlay =
   | { kind: 'view'; view: 'downtown' }
   | { kind: 'spots' }
   /** the idea box: "What would you love to add?" → a GitHub issue */
-  | { kind: 'idea' };
+  | { kind: 'idea' }
+  /** the newsletter list's form (JoinList), from the card after a big moment or the idea box's thanks */
+  | { kind: 'join' };
 
 const ConeCatch = lazy(() => import('./experiences/minigames/ConeCatch'));
 const DuckArcade = lazy(() => import('./experiences/arcade/DuckArcade'));
@@ -568,7 +572,9 @@ export default function App() {
         />
       )}
 
-      {overlay.kind === 'idea' && <IdeaBox street={street} onClose={closeOverlay} />}
+      {overlay.kind === 'idea' && <IdeaBox street={street} onClose={closeOverlay} onJoin={() => setOverlay({ kind: 'join' })} />}
+      {overlay.kind === 'join' && <JoinList onClose={closeOverlay} />}
+      {started && <ListAsk clear={overlay.kind === 'none'} onJoin={() => setOverlay({ kind: 'join' })} />}
 
       {Scene && overlay.kind === 'scene' && (
         <FullScreen onError={closeOverlay}>

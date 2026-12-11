@@ -48,9 +48,12 @@ export function TitleScreen({ onStart, board }: { onStart(): void; board?: React
             ? 'The pad walks · A looks · SPOTS lists the art'
             : 'Arrows / WASD walk · Shift runs · Space looks · M map · T art spots'}
         </p>
-        <button className="title-join" onClick={() => { sfx.confirm(); setJoining(true); }}>
-          {LETTER.open}
-        </button>
+        <div className="title-list">
+          <p>{LETTER.pitch}</p>
+          <button className="title-join" onClick={() => { sfx.confirm(); setJoining(true); }}>
+            {LETTER.open}
+          </button>
+        </div>
       </div>
       <div className="title-front" aria-hidden>
         <TitleFerns />

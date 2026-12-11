@@ -16,6 +16,10 @@ first, then `src/styles.css` (title, scenes, spots).
 - **The newsletter list**: "✉ JOIN THE LIST" on the title screen (`JoinList.tsx`) and a box under the idea box's email; both post
   to the idea box's Worker (`wish/CLAUDE.md`, "The newsletter list"). Words and the consent wording's versions in
   `src/content/letter.ts`. The captcha for both: `useTurnstile` / `wishEndpoint` in `turnstile.ts` (`?wish=` points elsewhere).
+  **Asking at the right moment** (`ListAsk.tsx`, rules pure + tested in `src/net/listAsk.ts`): after you finish a hunt (the hunt
+  plugin calls `askMoment('hunt')`) or earn a badge, once the map is clear, a card asks you to join; JOIN THE LIST opens the form
+  (App's `join` overlay), and the idea box's thanks offers it too. Never once this browser joined, at most every 3 days, never after
+  3 NOT NOWs. Words: `LETTER.ask*` in `src/content/letter.ts`.
 - **The pelican** (`src/ui/Pelican.tsx`): once a session, 5 minutes after you join (`PELICAN_AFTER`, 300 s; it waits if a dialog or scene is open), it flies in over the map and lands
   beside your rabbit ("Anything you want to add, pumpkin?"), flies up onto the ✿ IDEA button ("Dream it out!"),
   then off the screen. Tap {A} (Space) while it's flying in or asking and it heads for the button right away

@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { IDEA_EMAIL_MAX } from '../content/ideas';
 import { CONSENT_NOW, LETTER } from '../content/letter';
+import { joinedList } from '../net/listAsk';
 import { sounds } from './sounds';
 import { useTurnstile, wishEndpoint } from './turnstile';
 
 /**
  * "Join the list", from the title screen: an email for the newsletter list, kept privately by the idea
- * box's Worker until there's a newsletter (wish/src/letter.ts). What they agree to is CONSENT_NOW, sent as
+ * box's Worker until there's a newsletter (wish/src/letter.ts). Opened from the title screen, the card after a
+ * big moment (ListAsk.tsx) and the idea box's thanks. What they agree to is CONSENT_NOW, sent as
  * its version. Looks like the idea box (its CSS); Esc or CANCEL closes.
  */
 export function JoinList({ onClose }: { onClose(): void }) {
@@ -32,6 +34,7 @@ export function JoinList({ onClose }: { onClose(): void }) {
       const data = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
       if (!res.ok || !data?.ok) throw new Error(data?.error || 'The list is stuck right now. Try again later.');
       sounds.confirm();
+      joinedList();
       setStatus({ s: 'sent' });
     } catch (e) {
       sounds.back();

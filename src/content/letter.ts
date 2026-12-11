@@ -14,6 +14,8 @@ export const CONSENT_NOW = CONSENT[CONSENT.length - 1]!;
 export const LETTER = {
   /** the title screen's link that opens the form */
   open: '✉ JOIN THE LIST',
+  /** above it: why join */
+  pitch: 'New hunts, island get-togethers, and what neighbors dream up next.',
   title: 'Hear about the next weird thing',
   label: 'Your email',
   placeholder: 'you@example.com',
@@ -25,4 +27,13 @@ export const LETTER = {
   thanksMore: "We'll write when something weird is coming.",
   /** in the idea box, with the email: the box's label is CONSENT_NOW.text; this is added to the thanks */
   ideaThanks: "And you're on the list.",
+  /** the card after a big moment (ListAsk.tsx), by what just happened */
+  ask: {
+    hunt: "That's the whole hunt! Want to hear when the next one starts?",
+    badge: "Nice one! Want to hear when there's more to find on the island?",
+  },
+  askYes: '✉ JOIN THE LIST',
+  askNo: 'NOT NOW',
+  /** the idea box's thanks, for someone not on the list yet */
+  ideaJoin: "Want to hear what neighbors are dreaming up next?",
 };
