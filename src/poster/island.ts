@@ -14,8 +14,8 @@ export function setUpIsland() {
   const game = new CityGame(document.createElement('canvas'), world, { start: world.project(START.lat, START.lon), plugins });
   const cast = Object.entries(island).flatMap(([id, p]) => (p && !POSTER.leaveOut.includes(id as PluginId) ? [p as CityPlugin] : []));
 
-  /** everyone and everything on the map within view, back to front; `ctx` is in map pixels from `cam` */
-  const drawCast = (ctx: CanvasRenderingContext2D, { cam, view, time }: CastView) => {
+  /** everyone and everything on the map within view (or just `who`), back to front; `ctx` is in map pixels from `cam` */
+  const drawCast = (ctx: CanvasRenderingContext2D, { cam, view, time }: CastView, who = cast, neighbors = true) => {
     const items: DrawItem[] = [];
     const toScreen = (q: Vec) => ({ x: Math.round(q.x * TS - cam.x), y: Math.round(q.y * TS - cam.y) });
     const dc: DrawContext = {
@@ -23,12 +23,12 @@ export function setUpIsland() {
       onScreen: (s, m = 32) => s.x > -m && s.y > -m && s.x < view.w + m && s.y < view.h + m,
       push: (item) => items.push(item),
     };
-    for (const p of cast) {
+    for (const p of who) {
       ctx.save();
       p.draw?.(dc, game);
       ctx.restore();
     }
-    for (const npc of game.npcs) {
+    for (const npc of neighbors ? game.npcs : []) {
       if (npc.custom || npc.inactive) continue;
       const s = toScreen(npc.pos);
       if (!dc.onScreen(s, 16)) continue;
@@ -47,7 +47,7 @@ export function setUpIsland() {
       ctx.restore();
     }
   };
-  return { world, island, game, drawCast };
+  return { world, island, game, cast, drawCast };
 }
 
 /** A copy of a sprite without its see-through pixels (its ground shadow), for one that floats. */

@@ -20,6 +20,10 @@ export { Stats, NoticeBoard, SavedPocket };
  *   server →  {"k":"peers","ids":[...]}              once, on connect
  *             {"k":"join","id":...} / {"k":"leave","id":...}
  *             {"k":"msg","from":...,"t":...,"d":...}
+ *             {"k":"watching","n":...}             how many are only watching, when it changes
+ *
+ * `&watch=1` on connect only watches (the /overview/ page): it hears everyone and can say nothing, takes no
+ * player's place, and isn't a visit. Players hear it join, like anyone, so that they greet it with where they are.
  *
  * Sockets use the hibernation API, so a quiet room costs nothing, and
  * "ping" is answered by the runtime itself without waking the object.
@@ -72,6 +76,10 @@ const MAX_MESSAGE = 16 * 1024;
 const CLOSE_REPLACED = 4000;
 const CLOSE_FULL = 4001;
 const CLOSE_STALE = 4002;
+/** the tag on a socket that only watches (not a possible peer id) */
+const WATCH = '!watch';
+/** most watching one room */
+const MAX_WATCHERS = 200;
 
 const NAME = /^[A-Za-z0-9_-]{1,64}$/;
 const PEER_ID = /^[A-Za-z0-9]{4,32}$/;
@@ -277,7 +285,8 @@ export class Room extends DurableObject<Env> {
     const id = url.searchParams.get('id')!;
     const appId = decodeURIComponent(url.pathname.split('/')[2] ?? '');
     const { 0: client, 1: server } = new WebSocketPair();
-    this.ctx.acceptWebSocket(server, [id]);
+    const watch = url.searchParams.get('watch') === '1';
+    this.ctx.acceptWebSocket(server, watch ? [id, WATCH] : [id]);
 
     // The same peer reconnecting (after a network blip) replaces its old
     // socket. Everyone sees it leave and rejoin, which re-runs the hello
@@ -292,11 +301,19 @@ export class Room extends DurableObject<Env> {
     await this.sweepLater();
 
     const others = this.peerIds().filter((p) => p !== id);
+    const watchers = this.watchers(server);
     const max = Number(this.env.MAX_PEERS) || 64;
-    if (others.length >= max) {
+    if (watch ? watchers.length >= MAX_WATCHERS : others.length >= max) {
       this.close(server, CLOSE_FULL, 'room full');
-    } else {
+    } else if (watch) {
       server.send(JSON.stringify({ k: 'peers', ids: others }));
+      const out = JSON.stringify({ k: 'join', id });
+      for (const s of this.ctx.getWebSockets()) if (s !== server && !this.isWatch(s)) this.sendRaw(s, out);
+      this.tellWatching();
+    } else {
+      // a player greets the watchers too, so they're in its list
+      server.send(JSON.stringify({ k: 'peers', ids: [...others, ...watchers.map((w) => this.idOf(w))] }));
+      if (watchers.length) server.send(JSON.stringify({ k: 'watching', n: watchers.length }));
       this.broadcast({ k: 'join', id }, server);
       // counted for the day (stats.ts); a count that fails never stops a rabbit joining
       const live = !!this.env.COUNT_ORIGINS && originAllowed(request.headers.get('Origin'), this.env.COUNT_ORIGINS);
@@ -313,7 +330,7 @@ export class Room extends DurableObject<Env> {
 
   async webSocketMessage(ws: WebSocket, message: string | ArrayBuffer): Promise<void> {
     // a socket the sweep already dropped (its owner may not have noticed yet) is ignored
-    if (ws.readyState !== WebSocket.OPEN || typeof message !== 'string' || message.length > MAX_MESSAGE) return;
+    if (ws.readyState !== WebSocket.OPEN || typeof message !== 'string' || message.length > MAX_MESSAGE || this.isWatch(ws)) return;
     let msg: { t?: unknown; d?: unknown; to?: unknown };
     try {
       msg = JSON.parse(message);
@@ -365,15 +382,32 @@ export class Room extends DurableObject<Env> {
     const id = this.idOf(ws);
     const stillHere = this.ctx.getWebSockets(id).some((s) => s !== ws && s.readyState === WebSocket.OPEN);
     if (!stillHere) this.broadcast({ k: 'leave', id }, ws);
+    if (this.isWatch(ws)) this.tellWatching(ws);
+  }
+
+  private isWatch(ws: WebSocket): boolean {
+    return this.ctx.getTags(ws).includes(WATCH);
+  }
+
+  /** the open sockets that only watch, but `except` */
+  private watchers(except?: WebSocket): WebSocket[] {
+    return this.ctx.getWebSockets(WATCH).filter((ws) => ws !== except && ws.readyState === WebSocket.OPEN);
+  }
+
+  /** tell everyone how many are watching (`gone`: a socket on its way out) */
+  private tellWatching(gone?: WebSocket): void {
+    const out = JSON.stringify({ k: 'watching', n: this.watchers(gone).length });
+    for (const s of this.ctx.getWebSockets()) if (s !== gone) this.sendRaw(s, out);
   }
 
   private idOf(ws: WebSocket): string {
     return this.ctx.getTags(ws)[0] ?? '';
   }
 
+  /** the players here (not those only watching) */
   private peerIds(): string[] {
     const ids = new Set<string>();
-    for (const ws of this.ctx.getWebSockets()) if (ws.readyState === WebSocket.OPEN) ids.add(this.idOf(ws));
+    for (const ws of this.ctx.getWebSockets()) if (ws.readyState === WebSocket.OPEN && !this.isWatch(ws)) ids.add(this.idOf(ws));
     return [...ids];
   }
 

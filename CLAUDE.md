@@ -161,10 +161,10 @@ root file only for new commands, workflow, conventions or a new area.
   `model.ts` (tested); covered by the smoke test on a made-up log.
 - `src/poster/` — the island poster (`poster/index.html`, dev only, not in the build; look at `/poster/` with `npm run dev` up): drawing in
   `main.ts`, where words and lemons go in `layout.ts` (tested), settings in `config.ts`.
-- `src/overview/` — the **/overview/** page: the whole island live, to zoom, with layers to switch off and a card for every piece (another Vite entry,
+- `src/overview/` — the **/overview/** page: the whole island live, to zoom, with who's walking it now, layers to switch off and a card for every piece (another Vite entry,
   `overview/index.html`; not linked from the map yet). `OverviewMap.ts` draws it with the map's own code (chunks near, `public/overview/ground.avif` far),
   the camera and links (`?at=lat,lon&z=0.5&spot=cup&off=streets`) in `view.ts` (tested), words in `src/content/overview.ts`; what it shares with the poster is in
-  `src/poster/island.ts` and `layout.ts`. Covered by the smoke test.
+  `src/poster/island.ts` and `layout.ts`. It watches the live island through the relay without being a rabbit (`src/game/CLAUDE.md`, "Watching from above"; `?solo` doesn't look). Covered by the smoke test.
 - `src/admin/` — the **/admin/** page for Mike and Jim (a third Vite entry, `admin/index.html`; not linked, `noindex`; its contents sidebar lists the cards in `SECTIONS`, `model.ts`): in this order: stats (the
   relay's counts, `relay/README.md` "Counts", and where visitors came from by Cloudflare Web Analytics; Cloudflare's whole-site visitor counts include bots, so they aren't shown), to do (pins to confirm and
   spots still "coming soon", wishes waiting), the controls below, then open PRs with their Check and preview; who's waiting to hear when their wish is built (under each wish; `wish/CLAUDE.md`), the newsletter list with its CSV download (`wish/CLAUDE.md`), the **notice board** editor ("On the island now": what's on, by date; shown on the title screen

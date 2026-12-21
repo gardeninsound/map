@@ -3,6 +3,7 @@ import { TS } from '../city';
 import { artUrl } from '../content/art';
 import { artManifest } from '../content/artManifest';
 import type { PlacedLocation } from '../game/plugins/artSpots';
+import { Visitors, type RabbitInfo } from '../game/plugins/visitors';
 import { OVERVIEW as WORDS } from '../content/overview';
 import { OverviewMap } from './OverviewMap';
 import { LAYERS, readLink, writeLink, type Layer } from './view';
@@ -15,13 +16,20 @@ const photo = (s: PlacedLocation) => {
   return first ? artUrl(s.set, first.id, true) : null;
 };
 
+const whereabouts = (r: RabbitInfo) => (r.away ? WORDS.away : (r.street ?? WORDS.offStreet));
+
 export function OverviewPage() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const map = useRef<OverviewMap | null>(null);
-  const [link] = useState(() => readLink(location.search));
+  const [search] = useState(() => location.search);
+  const [link] = useState(() => readLink(search));
   const [spots, setSpots] = useState<PlacedLocation[]>([]);
   const [off, setOff] = useState<Layer[]>(link.off);
   const [picked, setPicked] = useState<string | null>(link.spot ?? null);
+  const [rabbits, setRabbits] = useState<RabbitInfo[]>([]);
+  /** the rabbit whose card is open, and whether the map keeps up with it */
+  const [hopper, setHopper] = useState<string | null>(null);
+  const [following, setFollowing] = useState(false);
   /** the address bar follows the view, once it's still */
   const save = useRef<() => void>(() => {});
   const timer = useRef(0);
@@ -30,9 +38,32 @@ export function OverviewPage() {
     timer.current = window.setTimeout(() => save.current(), 400);
   };
 
+  /** open a rabbit's card and go along with it */
+  const meet = (id: string) => {
+    setPicked(null);
+    setHopper(id);
+    setFollowing(true);
+    map.current?.follow(id);
+  };
+
   useEffect(() => {
-    const m = new OverviewMap(canvas.current!, { onView: saveSoon, onPick: setPicked });
+    // `?solo` doesn't look for rabbits, `?relay=` looks elsewhere; in dev, `?island=<name>` watches a private room (as in the game)
+    const q = new URLSearchParams(search);
+    const live = q.has('solo') ? null : new Visitors(q.get('relay') ?? undefined, (import.meta.env.DEV && q.get('island')) || undefined, undefined, true);
+    const m = new OverviewMap(canvas.current!, {
+      onView: saveSoon,
+      onPick: (what) => {
+        setPicked(what && 'spot' in what ? what.spot : null);
+        if (what && 'rabbit' in what) meet(what.rabbit);
+        else setHopper(null);
+      },
+      onUnfollow: () => setFollowing(false),
+    }, live);
     map.current = m;
+    const look = () => setRabbits(live?.list() ?? []);
+    if (live) live.onChange = look;
+    // they walk on: their streets, now and then
+    const again = window.setInterval(look, 2000);
     if (import.meta.env.DEV) Object.assign(window, { __overview: m });
     setSpots(m.spots);
     if (link.at) {
@@ -41,9 +72,11 @@ export function OverviewPage() {
     } else if (link.spot) m.goToSpot(link.spot);
     return () => {
       clearTimeout(timer.current);
+      clearInterval(again);
+      if (live) live.onChange = null;
       m.destroy();
     };
-  }, [link]);
+  }, [link, search]);
 
   useEffect(() => {
     map.current?.setOff(off);
@@ -60,11 +93,16 @@ export function OverviewPage() {
   }, [off, picked]);
 
   useEffect(() => {
-    const esc = (e: KeyboardEvent) => e.key === 'Escape' && setPicked(null);
+    const esc = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      setPicked(null);
+      setHopper(null);
+    };
     window.addEventListener('keydown', esc);
     return () => window.removeEventListener('keydown', esc);
   }, []);
 
+  const rabbit = rabbits.find((r) => r.id === hopper);
   const n = spots.findIndex((s) => s.id === picked);
   const spot = spots[n];
   const src = spot && photo(spot);
@@ -98,6 +136,7 @@ export function OverviewPage() {
                   onClick={(e) => {
                     // on a phone the list covers the map: close it
                     if (!wide) e.currentTarget.closest('details')!.open = false;
+                    setHopper(null);
                     setPicked(s.id);
                     map.current?.goToSpot(s.id);
                   }}
@@ -115,6 +154,60 @@ export function OverviewPage() {
         <button onClick={() => map.current?.zoom(0.5)} aria-label={WORDS.zoomOut}>−</button>
         <button onClick={() => map.current?.home()} aria-label={WORDS.whole}>⌂</button>
       </div>
+
+      {!off.includes('rabbits') && (
+        <details className="ov-panel ov-rabbits">
+          <summary aria-live="polite">{WORDS.rabbits(rabbits.length)}</summary>
+          {rabbits.length === 0 && <p>{WORDS.noRabbits} <a href={import.meta.env.BASE_URL}>{WORDS.beFirst}</a></p>}
+          <ul>
+            {rabbits.map((r) => (
+              <li key={r.id}>
+                <button
+                  onClick={(e) => {
+                    if (!wide) e.currentTarget.closest('details')!.open = false;
+                    meet(r.id);
+                  }}
+                >
+                  <i style={{ background: r.color }} aria-hidden="true" />
+                  <span>{r.name}<small>{whereabouts(r)}</small></span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+
+      {rabbit && (
+        <section className="ov-card" aria-label={rabbit.name}>
+          <button className="ov-close" onClick={() => setHopper(null)} aria-label={WORDS.close}>✕</button>
+          <div className="ov-words">
+            <h2><i style={{ background: rabbit.color }} aria-hidden="true" /> {rabbit.name}</h2>
+            <p className="ov-where">{whereabouts(rabbit)}</p>
+            <div className="ov-actions">
+              <button
+                className="ov-button"
+                aria-pressed={following}
+                onClick={() => {
+                  setFollowing(!following);
+                  map.current?.follow(following ? null : rabbit.id);
+                }}
+              >
+                {following ? WORDS.following : WORDS.follow}
+              </button>
+              <button
+                className="ov-button"
+                onClick={() => {
+                  // where it is by now
+                  const p = map.current?.visitors?.where(rabbit.id);
+                  if (p) location.href = `${import.meta.env.BASE_URL}?atTile=${p.x.toFixed(1)},${p.y.toFixed(1)}`;
+                }}
+              >
+                {WORDS.walkBeside}
+              </button>
+            </div>
+          </div>
+        </section>
+      )}
 
       {spot && (
         <section className="ov-card" aria-label={spot.name} aria-live="polite">

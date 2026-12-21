@@ -3,7 +3,7 @@ export interface Size { w: number; h: number }
 /** the map pixel at the middle of the screen, and screen px per map px */
 export interface View { x: number; y: number; z: number }
 
-export const LAYERS = ['art', 'streets', 'names', 'characters'] as const;
+export const LAYERS = ['art', 'rabbits', 'streets', 'names', 'characters'] as const;
 export type Layer = (typeof LAYERS)[number];
 
 export const MAX_ZOOM = 4;

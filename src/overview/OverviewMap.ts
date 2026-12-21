@@ -4,7 +4,9 @@
  */
 import { CHUNK, INK, PAL, rng, TS, wander } from '../city';
 import { ChunkCache } from '../city/render/tileArt';
+import { Visitors } from '../game/plugins/visitors';
 import { buildLemons } from '../game/sprites';
+import { scarfFor } from '../game/visitors';
 import { POSTER } from '../poster/config';
 import { setUpIsland, withoutShadow } from '../poster/island';
 import { fit, spread, streetNames, wrap, type Box, type StreetName } from '../poster/layout';
@@ -18,15 +20,22 @@ const PHONE_TOP = 116;
 const SPAN = CHUNK * TS;
 /** drawn chunks kept beyond the ones on screen, bytes */
 const SPARE_BYTES = 48e6;
+/** from here a rabbit is drawn as itself, with its name; further out it's a dot in its scarf's colour */
+const RABBITS_FROM = 1;
 /** characters move at this many frames a second */
 const CAST_FPS = 12;
 
 interface Label { lines: string[]; box: Box; /** px off its place */ dx: number; dy: number; px: number; fill: string; stroke: string }
 interface Tile { canvas: HTMLCanvasElement; fine: boolean; used: number }
 
+/** an art spot or a rabbit, by id */
+export type Pick = { spot: string } | { rabbit: string };
+
 export interface OverviewEvents {
   onView(v: View): void;
-  onPick(id: string | null): void;
+  onPick(what: Pick | null): void;
+  /** following a rabbit stopped (you moved the map, or it left) */
+  onUnfollow(): void;
 }
 
 export class OverviewMap {
@@ -47,6 +56,8 @@ export class OverviewMap {
   private placed: { key: string; lemons: Box[]; labels: Label[] } = { key: '', lemons: [], labels: [] };
   private dirty = true;
   private raf = 0;
+  private lastTick = 0;
+  private followed: string | null = null;
   private frame = 0;
   private lastCast = 0;
   private rand = rng(42);
@@ -56,7 +67,9 @@ export class OverviewMap {
   private moved = 0;
   private stopListening = new AbortController();
 
-  constructor(private canvas: HTMLCanvasElement, private events: OverviewEvents) {
+  /** `visitors`: who's walking the island now, watched through the relay (null: don't look) */
+  constructor(private canvas: HTMLCanvasElement, private events: OverviewEvents, readonly visitors: Visitors | null) {
+    visitors?.attach(this.isle.game);
     this.ctx = canvas.getContext('2d')!;
     const { world } = this.isle;
     this.streets = streetNames(world.roadLines, (x, y) => world.streetAt(x, y), POSTER.streetRepeat);
@@ -76,10 +89,14 @@ export class OverviewMap {
   destroy() {
     cancelAnimationFrame(this.raf);
     this.stopListening.abort();
+    this.visitors?.leave();
   }
 
   setOff(off: Iterable<Layer>) {
     this.off = new Set(off);
+    // looking only while they're shown
+    if (this.off.has('rabbits')) this.visitors?.leave();
+    else this.visitors?.join();
     this.dirty = true;
   }
 
@@ -95,7 +112,26 @@ export class OverviewMap {
     else this.set(to);
   }
 
+  /** keep a rabbit in the middle as it goes */
+  follow(id: string | null) {
+    this.followed = id;
+    const v = id && this.visitors?.visitors.get(id);
+    if (v) this.go(this.over(v.shown, Math.max(this.view.z, 2)));
+  }
+
+  private unfollow() {
+    if (!this.followed) return;
+    this.followed = null;
+    this.events.onUnfollow();
+  }
+
+  /** a view of a place (tile coords), clear of a phone's card, which fills the bottom half */
+  private over(p: { x: number; y: number }, z: number): View {
+    return { x: p.x * TS, y: p.y * TS + (this.small ? (this.screen.h * 0.12) / z : 0), z };
+  }
+
   home() {
+    this.unfollow();
     this.go(this.fitted());
   }
 
@@ -107,9 +143,8 @@ export class OverviewMap {
   goToSpot(id: string) {
     const s = this.spots.find((p) => p.id === id);
     if (!s) return;
-    const z = Math.max(this.view.z, 1);
-    // on a phone the card fills the bottom half, so the spot goes in the top one
-    this.go({ x: s.x * TS, y: s.y * TS + (this.small ? (this.screen.h * 0.12) / z : 0), z });
+    this.unfollow();
+    this.go(this.over(s, Math.max(this.view.z, 1)));
   }
 
   private get small() {
@@ -159,12 +194,13 @@ export class OverviewMap {
       const was = this.pointers.get(e.pointerId);
       const p = at(e);
       if (!was) {
-        c.style.cursor = this.hit(p) ? 'pointer' : '';
+        c.style.cursor = this.pick(p) ? 'pointer' : '';
         return;
       }
       const other = [...this.pointers].find(([id]) => id !== e.pointerId)?.[1];
       this.pointers.set(e.pointerId, p);
       this.moved += Math.hypot(p.x - was.x, p.y - was.y);
+      if (this.moved >= 6) this.unfollow();
       if (!other) {
         this.set({ ...this.view, x: this.view.x - (p.x - was.x) / this.view.z, y: this.view.y - (p.y - was.y) / this.view.z });
         return;
@@ -178,7 +214,7 @@ export class OverviewMap {
     }, { signal });
     const up = (e: PointerEvent) => {
       if (!this.pointers.delete(e.pointerId) || e.type === 'pointercancel' || this.pointers.size) return;
-      if (this.moved < 6) this.events.onPick(this.hit(at(e)));
+      if (this.moved < 6) this.events.onPick(this.pick(at(e)));
     };
     c.addEventListener('pointerup', up, { signal });
     c.addEventListener('pointercancel', up, { signal });
@@ -191,11 +227,12 @@ export class OverviewMap {
       this.set(zoomAt(this.view, by, at(e), this.size, this.screen));
     }, { signal, passive: false });
     c.addEventListener('dblclick', (e) => {
-      if (!this.hit(at(e))) this.go(zoomAt(this.view, 2, at(e), this.size, this.screen));
+      if (!this.pick(at(e))) this.go(zoomAt(this.view, 2, at(e), this.size, this.screen));
     }, { signal });
     c.addEventListener('keydown', (e) => {
       const step = 120 / this.view.z;
       const to = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+      if (to) this.unfollow();
       if (to) this.set({ ...this.view, x: this.view.x + to[0] * step, y: this.view.y + to[1] * step });
       else if (e.key === '+' || e.key === '=') this.zoom(1.5);
       else if (e.key === '-') this.zoom(1 / 1.5);
@@ -203,6 +240,21 @@ export class OverviewMap {
       else return;
       e.preventDefault();
     }, { signal });
+  }
+
+  /** what's under a point: a rabbit first (it's smaller), else a lemon */
+  private pick(p: { x: number; y: number }): Pick | null {
+    if (!this.off.has('rabbits')) {
+      let best: string | null = null, near = 22;
+      for (const v of this.visitors?.visitors.values() ?? []) {
+        const s = this.toScreen(v.shown.x * TS, v.shown.y * TS - (this.view.z >= RABBITS_FROM ? 8 : 0));
+        const d = Math.hypot(p.x - s.x, p.y - s.y);
+        if (d < near) [best, near] = [v.id, d];
+      }
+      if (best) return { rabbit: best };
+    }
+    const spot = this.hit(p);
+    return spot ? { spot } : null;
   }
 
   private hit(p: { x: number; y: number }): string | null {
@@ -280,13 +332,26 @@ export class OverviewMap {
       this.set({ x: from.x + (to.x - from.x) * m, y: from.y + (to.y - from.y) * m, z });
       if (k >= 1) this.fly = null;
     }
+    const dt = Math.min(0.1, (t - this.lastTick) / 1000);
+    this.lastTick = t;
+    if (this.visitors && !this.off.has('rabbits')) {
+      this.visitors.update(dt);
+      if (this.visitors.visitors.size) this.dirty = true;
+      const v = this.followed ? this.visitors.visitors.get(this.followed) : null;
+      if (this.followed && !v) this.unfollow();
+      else if (v && !this.fly) {
+        const to = this.over(v.shown, this.view.z);
+        const k = 1 - Math.exp(-6 * dt);
+        if (Math.hypot(to.x - this.view.x, to.y - this.view.y) > 0.5) this.set({ ...this.view, x: this.view.x + (to.x - this.view.x) * k, y: this.view.y + (to.y - this.view.y) * k });
+      }
+    } else if (this.followed) this.unfollow();
     const cast = !this.off.has('characters');
     // with motion off, they still get a look now and then, as their pictures arrive
     if (cast && t - this.lastCast > (this.still ? 1500 : 1000 / CAST_FPS)) {
-      const dt = Math.min(0.1, (t - this.lastCast) / 1000);
+      const since = Math.min(0.1, (t - this.lastCast) / 1000);
       this.lastCast = t;
       this.dirty = true;
-      if (!this.still) this.stroll(dt);
+      if (!this.still) this.stroll(since);
     }
     if (!this.dirty) return;
     this.dirty = false;
@@ -324,11 +389,13 @@ export class OverviewMap {
     ctx.imageSmoothingEnabled = false;
     if (!this.off.has('streets') && view.z >= STREETS_FROM) this.drawStreets(left, top);
     ctx.imageSmoothingEnabled = s < 1;
-    if (cast) {
+    const rabbits = this.visitors && !this.off.has('rabbits') ? this.visitors : null;
+    const near = rabbits && view.z >= RABBITS_FROM ? [rabbits] : [];
+    if (cast || near.length) {
       const cam = { x: Math.floor(left), y: Math.floor(top) };
       ctx.save();
       ctx.translate(cam.x, cam.y);
-      this.isle.drawCast(ctx, { cam, time, view: { w: Math.ceil(screen.w / view.z) + 1, h: Math.ceil(screen.h / view.z) + 1 } });
+      this.isle.drawCast(ctx, { cam, time, view: { w: Math.ceil(screen.w / view.z) + 1, h: Math.ceil(screen.h / view.z) + 1 } }, [...(cast ? this.isle.cast : []), ...near], cast);
       ctx.restore();
     }
     ctx.restore();
@@ -343,6 +410,7 @@ export class OverviewMap {
       }
     }
     if (!this.off.has('art')) this.drawLemons();
+    if (rabbits && !near.length) this.drawDots(rabbits);
   }
 
   private write(text: string, x: number, y: number, px: number, fill: string, stroke?: string) {
@@ -415,6 +483,21 @@ export class OverviewMap {
       this.write(n.name.toUpperCase(), 0, 0, n.size, PAL.sidewalk);
       ctx.restore();
     }
+  }
+
+  private drawDots(rabbits: Visitors) {
+    const { ctx } = this;
+    for (const v of rabbits.visitors.values()) {
+      const p = this.toScreen(v.shown.x * TS, v.shown.y * TS);
+      const x = Math.round(p.x), y = Math.round(p.y);
+      ctx.globalAlpha = v.target.away ? 0.6 : 1;
+      // square, like the minimap's: white, ink, then its scarf
+      for (const [r, c] of [[9, '#ffffff'], [7, INK], [5, scarfFor(v.id)]] as const) {
+        ctx.fillStyle = c;
+        ctx.fillRect(x - r, y - r, 2 * r, 2 * r);
+      }
+    }
+    ctx.globalAlpha = 1;
   }
 
   private drawLemons() {

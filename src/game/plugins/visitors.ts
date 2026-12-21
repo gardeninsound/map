@@ -74,6 +74,8 @@ export class Visitors implements CityPlugin, Actor {
   readonly visitors = new Map<string, Visitor>();
   /** called when the set of other rabbits changes (for the HUD) */
   onChange: (() => void) | null = null;
+  /** how many people are watching from above (/overview/) */
+  watching = 0;
   private room: RelayRoom | null = null;
   private game: CityGame | null = null;
   private sprites = new Map<string, Walker>();
@@ -105,14 +107,19 @@ export class Visitors implements CityPlugin, Actor {
   private lastInput = performance.now();
   private presenceTimer = 0;
   private unlisten: (() => void) | null = null;
-  private _hidden = storedFlag(HIDE_KEY);
+  private _hidden: boolean;
 
   constructor(
     private readonly relayUrl?: string,
     private readonly roomId = ROOM,
     /** presence timings in seconds (dev can shorten them to test) */
     private readonly timings = PRESENCE,
-  ) {}
+    /** only watch, from /overview/: see everyone with their names, send nothing, be no rabbit yourself */
+    private readonly watch = false,
+  ) {
+    // hiding the others is for when you walk among them
+    this._hidden = !watch && storedFlag(HIDE_KEY);
+  }
 
   /** here, away (faded) or gone (out of the room) — for the HUD and tests */
   get presence(): Presence {
@@ -148,8 +155,13 @@ export class Visitors implements CityPlugin, Actor {
 
   join() {
     if (this.room) return;
-    const room = joinRelay(APP_ID, this.roomId, this.relayUrl);
+    const room = joinRelay(APP_ID, this.roomId, this.relayUrl, this.watch);
     this.room = room;
+    room.onWatching = (n) => {
+      if (n === this.watching) return;
+      this.watching = n;
+      this.onChange?.();
+    };
     room.onPeerJoin = (id) => {
       const me = this.mine();
       if (me) room.send('r', me, id);
@@ -271,6 +283,7 @@ export class Visitors implements CityPlugin, Actor {
     this.said.set(from, { emote, until: this.clock + EMOTE_TIME });
     this.spoke.set(from, { at: this.clock, emote });
     const g = this.game;
+    if (this.watch) return;
     if (this.replies && !this._hidden && g) {
       const dist = Math.hypot(v.shown.x - g.player.pos.x, v.shown.y - g.player.pos.y);
       const offer = offerReply({ from, emote, dist }, this.clock, this.lastSaid);
@@ -347,7 +360,7 @@ export class Visitors implements CityPlugin, Actor {
 
   private mine(): RabbitWire | null {
     const g = this.game;
-    if (!g) return null;
+    if (!g || this.watch) return null;
     const p = g.player;
     return encode({ pos: p.pos, facing: p.facing, moving: p.moving && !g.paused && this.state === 'here', away: g.paused || this.state !== 'here', riding: p.riding && !g.paused, look: this.look });
   }
@@ -402,14 +415,14 @@ export class Visitors implements CityPlugin, Actor {
       if (!d.onScreen(s, -4)) {
         const sp = this.spoke.get(v.id);
         const dist = Math.hypot(v.shown.x - me.x, v.shown.y - me.y);
-        if (this.talkNames && sp && !v.target.away && dist < EDGE_RANGE) edges.push({ s, id: v.id, emote: sp.emote, left: sp.at + TALK_NAME_TIME - this.clock });
+        if (!this.watch && this.talkNames && sp && !v.target.away && dist < EDGE_RANGE) edges.push({ s, id: v.id, emote: sp.emote, left: sp.at + TALK_NAME_TIME - this.clock });
       }
       if (!d.onScreen(s, 40)) continue;
       const frames = this.spriteFor(v.id, v.target.riding, v.target.look)[v.target.facing];
       const frame = v.walkT ? Math.floor(v.walkT * 8) % 2 : 0;
       const said = this.said.get(v.id);
       const spoke = this.spoke.get(v.id);
-      const tag = tagAlpha(Math.hypot(v.shown.x - me.x, v.shown.y - me.y), spoke === undefined ? null : this.clock - spoke.at, this.talkNames);
+      const tag = this.watch ? 1 : tagAlpha(Math.hypot(v.shown.x - me.x, v.shown.y - me.y), spoke === undefined ? null : this.clock - spoke.at, this.talkNames);
       if (said) talking.push({ x: s.x, y: s.y - 18, emote: said.emote, left: said.until - this.clock });
       if (tag > 0) tags.push({ x: s.x, y: s.y, id: v.id, alpha: tag * (v.target.away ? 0.6 : 1) });
       d.push({

@@ -202,7 +202,7 @@ try {
 
   // /overview/ (the whole island): the map draws, a piece opens its card, a layer switches off, and the link remembers
   check('/overview/ page');
-  await page.goto(`${base}overview/`);
+  await page.goto(`${base}overview/?solo`);
   await page.getByText('THE ART').click();
   await page.getByRole('button', { name: 'The Big Cup' }).click();
   await page.getByRole('heading', { name: /The Big Cup/ }).waitFor();

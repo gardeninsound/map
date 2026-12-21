@@ -35,6 +35,7 @@ function fakeVisitors() {
   return {
     myName: 'Teal Alki',
     hidden: false,
+    watching: 0,
     emote: vi.fn(() => true),
     list: () => [
       { id: 'a', name: 'Pink Admiral', color: '#f0f', street: 'California Ave SW', away: false },
@@ -102,6 +103,15 @@ describe('the rabbit corner', () => {
     expect(onGoTo).toHaveBeenCalledWith('b');
     fireEvent.click(screen.getByText('HIDE OTHER RABBITS'));
     expect(v.hidden).toBe(true);
+  });
+
+  it('says so when someone is watching from above, and only then', () => {
+    const v = fakeVisitors();
+    const { rerender } = render(<Corner visitors={v} />);
+    expect(screen.queryByText(/WATCHING/)).toBeNull();
+    v.watching = 2;
+    rerender(<Corner visitors={v} onGoTo={() => {}} />);
+    expect(screen.getByText('2 WATCHING FROM ABOVE')).toBeTruthy();
   });
 
   it('walking alone: no SAY, no other rabbits, no pocket without a hunt', () => {

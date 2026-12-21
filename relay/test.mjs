@@ -48,9 +48,9 @@ function startWrangler(port = PORT, vars = {}) {
 // outside ALLOWED_ORIGINS (wrangler.jsonc), so the test sends one too.
 const ORIGIN = 'http://localhost:5173';
 
-function client(room, id, { app = 'test', origin = ORIGIN, base = BASE } = {}) {
+function client(room, id, { app = 'test', origin = ORIGIN, base = BASE, watch = false } = {}) {
   const headers = origin ? { Origin: origin } : {};
-  const ws = new WebSocket(`${base}/room/${app}/${room}?id=${id}`, { headers });
+  const ws = new WebSocket(`${base}/room/${app}/${room}?id=${id}${watch ? '&watch=1' : ''}`, { headers });
   const got = [];
   const waiters = [];
   ws.onmessage = (e) => {
@@ -252,6 +252,39 @@ async function counts() {
   console.log(' no public /stats or /traffic ✓');
 }
 
+/** only watching (/overview/): hears and is greeted, says nothing, isn't a visit or a player */
+async function watching() {
+  const HTTP = BASE.replace('ws:', 'http:');
+  const app = `watch${Date.now().toString(36)}`;
+  const live = { app, origin: 'https://gardeninsound.website' };
+  const a = client('isle', 'play1', live);
+  await a.next((m) => m.k === 'peers', 'peer list');
+  const w = client('isle', 'watch1', { ...live, watch: true });
+  assert((await w.next((m) => m.k === 'peers', 'peer list')).ids.join() === 'play1', 'a watcher sees who is playing');
+  await a.next((m) => m.k === 'join' && m.id === 'watch1', 'the watcher, to greet');
+  assert((await a.next((m) => m.k === 'watching', 'how many watch')).n === 1, 'one watching');
+  a.send('r', [1, 2], 'watch1');
+  await w.next((m) => m.k === 'msg' && m.from === 'play1', 'the greeting');
+  // a player who comes later greets the watcher too, and hears that it's watched
+  const b = client('isle', 'play2', live);
+  assert((await b.next((m) => m.k === 'peers', 'peer list')).ids.sort().join() === 'play1,watch1', 'a new player knows whom to greet');
+  assert((await b.next((m) => m.k === 'watching', 'how many watch')).n === 1, 'a new player hears how many watch');
+  await w.next((m) => m.k === 'join' && m.id === 'play2', 'the new player');
+  // it can say nothing
+  w.send('e', 1);
+  await sleep(200);
+  assert(![...a.got, ...b.got].some((m) => m.k === 'msg'), 'a watcher is never heard');
+  const s = await (await fetch(`${HTTP}/admin/api/stats/${app}/isle`)).json();
+  assert(s.now === 2 && s.days[0].visits === 2 && s.days[0].peak === 2, `a watcher counts as nobody, got ${JSON.stringify(s)}`);
+  a.ws.close();
+  await w.next((m) => m.k === 'leave' && m.id === 'play1', 'a player leaving');
+  b.got.length = 0;
+  w.ws.close();
+  assert((await b.next((m) => m.k === 'watching', 'the watcher leaving')).n === 0, 'nobody watching any more');
+  b.ws.close();
+  console.log(' watching: greeted, hears everyone, is never heard, counts as nobody; players hear how many ✓');
+}
+
 /** the notice board: Mike and Jim write it at /admin/api/board, the site reads /board */
 async function board() {
   const HTTP = BASE.replace('ws:', 'http:');
@@ -331,9 +364,8 @@ let failed = false;
 let wrangler = await startWrangler(PORT, { ACCESS_DEV: 'open' });
 try {
   await run();
-  await counts();
-  await board();
-  await saves();
+  // each has its own app and rooms, so they can share the relay
+  await Promise.all([counts(), watching(), board(), saves()]);
   wrangler.kill();
   wrangler = await startWrangler(PORT + 1, { STALE_MS: 2000, SWEEP_MS: 1000 });
   await sweep();

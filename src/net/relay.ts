@@ -7,7 +7,9 @@
  *   connect   wss://<host>/room/<appId>/<roomId>?id=<peerId>
  *   client →  {"t": type, "d": data, "to"?: peerId}   (or the text "ping")
  *   server →  {"k":"peers","ids":[...]} once, then {"k":"join"|"leave","id"} and
- *             {"k":"msg","from","t","d"}
+ *             {"k":"msg","from","t","d"}, and {"k":"watching","n"}: how many only watch
+ *
+ * `watch`: only watch (/overview/): hears everyone, sends nothing, isn't counted as a visitor.
  *
  * Drops reconnect on their own with backoff. While disconnected everyone else appears to
  * have left, and they rejoin when the socket comes back. A socket that stops hearing
@@ -25,6 +27,8 @@ export interface RelayRoom {
   onMessage: ((type: string, data: Json, from: string) => void) | null;
   onPeerJoin: ((id: string) => void) | null;
   onPeerLeave: ((id: string) => void) | null;
+  /** how many are only watching (/overview/), when it changes */
+  onWatching: ((n: number) => void) | null;
   /** Step out of the room for now (everyone sees you leave), keeping your id… */
   pause(): void;
   /** …and come back in as the same peer. */
@@ -37,6 +41,7 @@ type Wire =
   | { k: 'peers'; ids: string[] }
   | { k: 'join'; id: string }
   | { k: 'leave'; id: string }
+  | { k: 'watching'; n: number }
   | { k: 'msg'; from: string; t: string; d: Json };
 
 const PING_MS = 25_000;
@@ -48,10 +53,10 @@ const CLOSE_FULL = 4001;
 
 const randomId = () => Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 6);
 
-export function joinRelay(appId: string, roomId: string, relayUrl = RELAY_URL): RelayRoom {
+export function joinRelay(appId: string, roomId: string, relayUrl = RELAY_URL, watch = false): RelayRoom {
   const selfId = randomId().replace(/[^a-z0-9]/g, 'x');
   const base = relayUrl.replace(/^http/, 'ws').replace(/\/+$/, '');
-  const endpoint = `${base}/room/${encodeURIComponent(appId)}/${encodeURIComponent(roomId)}?id=${selfId}`;
+  const endpoint = `${base}/room/${encodeURIComponent(appId)}/${encodeURIComponent(roomId)}?id=${selfId}${watch ? '&watch=1' : ''}`;
   const peers = new Set<string>();
   let ws: WebSocket | null = null;
   let left = false;
@@ -65,11 +70,12 @@ export function joinRelay(appId: string, roomId: string, relayUrl = RELAY_URL): 
     // Nothing is queued while disconnected: the island only sends state, and the next
     // update (or the hello to each peer on reconnect) supersedes anything missed.
     send(type, data, to) {
-      if (ws?.readyState === WebSocket.OPEN) ws.send(JSON.stringify(to ? { t: type, d: data, to } : { t: type, d: data }));
+      if (!watch && ws?.readyState === WebSocket.OPEN) ws.send(JSON.stringify(to ? { t: type, d: data, to } : { t: type, d: data }));
     },
     onMessage: null,
     onPeerJoin: null,
     onPeerLeave: null,
+    onWatching: null,
     get paused() {
       return paused;
     },
@@ -105,7 +111,10 @@ export function joinRelay(appId: string, roomId: string, relayUrl = RELAY_URL): 
   const gone = (id: string) => {
     if (peers.delete(id)) room.onPeerLeave?.(id);
   };
-  const dropAll = () => [...peers].forEach(gone);
+  const dropAll = () => {
+    [...peers].forEach(gone);
+    room.onWatching?.(0);
+  };
 
   const connect = () => {
     const socket = new WebSocket(endpoint);
@@ -126,6 +135,7 @@ export function joinRelay(appId: string, roomId: string, relayUrl = RELAY_URL): 
       if (w.k === 'peers') w.ids.forEach(joined);
       else if (w.k === 'join') joined(w.id);
       else if (w.k === 'leave') gone(w.id);
+      else if (w.k === 'watching') room.onWatching?.(w.n);
       else if (w.k === 'msg') room.onMessage?.(w.t, w.d, w.from);
     };
     socket.onclose = (e: CloseEvent) => {
