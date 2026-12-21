@@ -9,6 +9,8 @@
  *   server →  {"k":"peers","ids":[...]} once, then {"k":"join"|"leave","id"} and
  *             {"k":"msg","from","t","d"}
  *
+ * `watch`: only watch (/overview/): hears everyone, sends nothing, isn't counted as a visitor.
+ *
  * Drops reconnect on their own with backoff. While disconnected everyone else appears to
  * have left, and they rejoin when the socket comes back. A socket that stops hearing
  * anything (no "pong" to two pings: a laptop waking from sleep, or the relay dropped us as
@@ -48,10 +50,10 @@ const CLOSE_FULL = 4001;
 
 const randomId = () => Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 6);
 
-export function joinRelay(appId: string, roomId: string, relayUrl = RELAY_URL): RelayRoom {
+export function joinRelay(appId: string, roomId: string, relayUrl = RELAY_URL, watch = false): RelayRoom {
   const selfId = randomId().replace(/[^a-z0-9]/g, 'x');
   const base = relayUrl.replace(/^http/, 'ws').replace(/\/+$/, '');
-  const endpoint = `${base}/room/${encodeURIComponent(appId)}/${encodeURIComponent(roomId)}?id=${selfId}`;
+  const endpoint = `${base}/room/${encodeURIComponent(appId)}/${encodeURIComponent(roomId)}?id=${selfId}${watch ? '&watch=1' : ''}`;
   const peers = new Set<string>();
   let ws: WebSocket | null = null;
   let left = false;
@@ -65,7 +67,7 @@ export function joinRelay(appId: string, roomId: string, relayUrl = RELAY_URL): 
     // Nothing is queued while disconnected: the island only sends state, and the next
     // update (or the hello to each peer on reconnect) supersedes anything missed.
     send(type, data, to) {
-      if (ws?.readyState === WebSocket.OPEN) ws.send(JSON.stringify(to ? { t: type, d: data, to } : { t: type, d: data }));
+      if (!watch && ws?.readyState === WebSocket.OPEN) ws.send(JSON.stringify(to ? { t: type, d: data, to } : { t: type, d: data }));
     },
     onMessage: null,
     onPeerJoin: null,

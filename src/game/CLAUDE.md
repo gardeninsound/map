@@ -183,6 +183,9 @@ emote, rabbits stop being targets for `TALK_QUIET` s; append only, the wire send
 when sent and when shown (`RateLimit`), bubbles stacked clear of each other (`stackBubbles`). No free
 text, and rabbits pass through each other on purpose.
 
+**Watching from above**: /overview/ joins the same room with `&watch=1` (`Visitors`' `watch`): it's greeted and hears everyone, can say nothing,
+takes no rabbit's place and isn't a visit.
+
 **Presence** (`presence()` in `src/game/visitors.ts`, pure + tested): a hidden tab fades your rabbit at
 once and leaves the room after 2 min; 10 min without input (keys, mouse, taps) fades, 30 min leaves;
 showing the tab or any input rejoins as the same rabbit (`RelayRoom.pause/resume` keep the id).

@@ -1,7 +1,7 @@
 /**
  * Smoke test of the built site in a real browser: does it boot, can you walk into the Duck
  * Arcade, does every playable cabinet open and close, does the bear hand you a licorice? Fails on any page error, console error
- * or failed request (a missing file is a 404). Also tries the ?open= links and opens /story/ and /admin/ on made-up data. Runs in CI on every PR after `npm run build`.
+ * or failed request (a missing file is a 404). Also tries the ?open= links and opens /overview/, /story/ and /admin/ on made-up data. Runs in CI on every PR after `npm run build`.
  *
  * Also keeps a startup budget: the images and media loaded from the title until you're standing on the map must stay
  * under STARTUP_MEDIA_KB, so a phone on a slow connection isn't downloading art it won't see (CLAUDE.md, "Phones and page weight").
@@ -200,6 +200,18 @@ try {
   await page.locator('.dialog button', { hasText: 'Share a carrot' }).waitFor({ timeout: 5_000 });
   assertClean();
 
+  // /overview/ (the whole island): the map draws, a piece opens its card, a layer switches off, and the link remembers
+  check('/overview/ page');
+  await page.goto(`${base}overview/?solo`);
+  await page.getByText('THE ART').click();
+  await page.getByRole('button', { name: 'The Big Cup' }).click();
+  await page.getByRole('heading', { name: /The Big Cup/ }).waitFor();
+  await page.getByLabel('Street names').uncheck();
+  await page.waitForFunction(() => /spot=cup/.test(location.search) && /off=streets/.test(location.search));
+  await settle();
+  if (!(await page.getByRole('link', { name: 'WALK THERE' }).getAttribute('href')).includes('?at=47.')) throw new Error('/overview/: WALK THERE goes nowhere');
+  assertClean();
+
   // /story/ (the story log page): fed a one-change log, so it doesn't depend on the story branch
   check('/story/ page');
   await page.route((u) => u.pathname.startsWith('/__story/'), (route) =>
@@ -343,7 +355,7 @@ try {
   await page.locator('.title-start').waitFor();
   assertClean();
 
-  console.log(`smoke ok: boots, LOOK, arcade, ${titles.length} cabinets, the bear, ?open= links, a sign's ride, the snack crow, /story/, /admin/, /admin/design/, the notice board and a switch, a built wish, joining the list`);
+  console.log(`smoke ok: boots, LOOK, arcade, ${titles.length} cabinets, the bear, ?open= links, a sign's ride, the snack crow, /overview/, /story/, /admin/, /admin/design/, the notice board and a switch, a built wish, joining the list`);
 } catch (e) {
   mkdirSync('screenshots/smoke', { recursive: true });
   await page.screenshot({ path: 'screenshots/smoke/failure.png' }).catch(() => {});

@@ -1,6 +1,8 @@
 node_modules
 dist
 screenshots
+# the island poster (`npm run poster` makes it)
+posters/
 *.local
 .DS_Store
 data/osm/
