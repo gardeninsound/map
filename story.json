@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-21T23:21:19.714Z",
+  "generated_at": "2026-12-21T23:31:47.693Z",
   "changes": [
     {
       "pr": null,
@@ -8293,6 +8293,43 @@
         "arcade_cabinets_ready": 4,
         "source_lines": 36950,
         "commits": 179
+      }
+    },
+    {
+      "pr": 160,
+      "sha": "07bb49d5c48cd4a1d7cf4ff41a2549e4d7b4dda0",
+      "title": "/admin/: a link to the island from above",
+      "url": "https://github.com/gardeninsound/map/pull/160",
+      "merged_at": "2026-12-21T23:31:06Z",
+      "dir": "changes/2026-12-21-pr160-admin-a-link-to-the-island-from-above",
+      "ideas": [],
+      "summary": "The bar at the top of the admin pages has a new tile, **From above**, that opens /overview/: the whole island, and who's out now.",
+      "story": {
+        "askedVsMade": null,
+        "mike": null,
+        "note": null
+      },
+      "authors": [
+        "Jim"
+      ],
+      "files": 3,
+      "additions": 6,
+      "deletions": 4,
+      "areas": [
+        "docs"
+      ],
+      "tags": [
+        "behind-the-scenes"
+      ],
+      "shots": [],
+      "census": {
+        "spots": 15,
+        "plugins": 27,
+        "scenes": 16,
+        "content_files": 38,
+        "arcade_cabinets_ready": 4,
+        "source_lines": 36951,
+        "commits": 180
       }
     }
   ],
