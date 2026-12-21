@@ -12,7 +12,7 @@ import { buildLemons } from '../game/sprites';
 import { POSTER } from './config';
 import { fit, spread, streetNames, wrap, type Box } from './layout';
 
-const { mat, size, dpi, lemonScale, tag } = POSTER;
+const { mat, size, dpi, lemonScale } = POSTER;
 const font = (px: number) => `${px}px "Press Start 2P", sans-serif`;
 const CREAM = PAL.wall;
 
@@ -125,8 +125,7 @@ async function draw() {
   const px = fx.getImageData(0, 0, lemon.width, lemon.height);
   for (let i = 3; i < px.data.length; i += 4) if (px.data[i] < 255) px.data[i] = 0;
   fx.putImageData(px, 0, 0);
-  // each box holds the lemon and the number tag on its right side
-  const big = spread(pins.map((p) => ({ x: p.x + tag / 2, y: p.y - lh * 0.8, w: lw + tag, h: lh })), { w: W, h: H }, 16, pins.map((p) => ({ ...p, w: lemon.width, h: lemon.height })));
+  const big = spread(pins.map((p) => ({ x: p.x, y: p.y - lh * 0.8, w: lw, h: lh })), { w: W, h: H }, 16, pins.map((p) => ({ ...p, w: lemon.width, h: lemon.height })));
 
   // names: neighborhoods, then parks and schools, biggest first, wherever they fit
   const labels = world.labels
@@ -149,29 +148,26 @@ async function draw() {
     lines.forEach((t, n) => write(t, b.x, b.y + (n - (lines.length - 1) / 2) * px * 1.4, px, fill, stroke, 'center'));
   });
 
-  const number = (n: number, x: number, y: number, px: number) => {
-    const r = px * 1.15;
-    ctx.fillStyle = INK;
-    ctx.fillRect(x - r - 6, y - r - 6, 2 * r + 12, 2 * r + 12);
-    ctx.fillStyle = CREAM;
-    ctx.fillRect(x - r, y - r, 2 * r, 2 * r);
-    write(String(n), x + px * 0.06, y + px * 0.06, px, INK, undefined, 'center');
+  /** a floating lemon centred on (x, y), its number written on it */
+  const numbered = (n: number, x: number, y: number, scale: number) => {
+    const w = lemon.width * scale, h = lemon.height * scale;
+    ctx.drawImage(floating, Math.round(x - w / 2), Math.round(y - h / 2), w, h);
+    // the fruit sits a little above the middle of its frame
+    const px = Math.round((scale * 6.5) / 8) * 8;
+    write(String(n), x + px * 0.06, y - h * 0.06, px, INK, undefined, 'center');
   };
   big.forEach((b, i) => {
     for (const [w, c] of [[14, INK], [6, '#ffe066']] as const) {
       ctx.lineWidth = w;
       ctx.strokeStyle = c;
       ctx.beginPath();
-      ctx.moveTo(b.x - tag / 2, b.y);
+      ctx.moveTo(b.x, b.y);
       ctx.lineTo(pins[i].x, pins[i].y);
       ctx.stroke();
     }
     ctx.drawImage(lemon, Math.round(pins[i].x) - lemon.width / 2, Math.round(pins[i].y) - 14);
   });
-  big.forEach((b, i) => {
-    ctx.drawImage(floating, Math.round(b.x - b.w / 2), Math.round(b.y - lh / 2), lw, lh);
-    number(i + 1, Math.round(b.x + b.w / 2 - 52), Math.round(b.y - lh * 0.07), 40);
-  });
+  big.forEach((b, i) => numbered(i + 1, b.x, b.y, lemonScale));
 
   // the words, out in the Sound
   const at = (k: keyof typeof POSTER.at) => ({ x: POSTER.at[k][0] * TS, y: POSTER.at[k][1] * TS });
@@ -183,7 +179,7 @@ async function draw() {
   const ix = at('index');
   let y = ix.y;
   spots.forEach((s, i) => {
-    number(i + 1, ix.x + size.index, y + size.index * 0.6, size.index * 0.7);
+    numbered(i + 1, ix.x + size.index, y + size.index * 0.6, 5);
     write(s.name, ix.x + size.index * 2.6, y, size.index, CREAM, INK);
     const where = wrap(s.approx ? `${s.where} (${POSTER.approx})` : s.where, 50);
     where.forEach((w, n) => write(w, ix.x + size.index * 2.6, y + size.index * 1.2 + n * size.where * 1.4, size.where, PAL.foam, INK));

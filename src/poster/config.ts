@@ -26,8 +26,6 @@ export const POSTER = {
 
   /** each numbered lemon is the map's own, this many times bigger */
   lemonScale: 11,
-  /** how far its number tag sticks out past its right side */
-  tag: 60,
   /** a street's name is repeated once it's this many tiles from the last one */
   streetRepeat: 110,
   /** parks and schools smaller than this (tiles) go unnamed */
