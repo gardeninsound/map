@@ -1,5 +1,5 @@
 /* PagesNav.tsx: the bar of pages at the top of /admin/ and /admin/design/ (literal colours: it sits on both pages' styles) */
-.pages-nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0 0 22px; text-align: left; }
+.pages-nav { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 0 0 22px; text-align: left; }
 .pages-nav a {
   display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; text-decoration: none;
   background: #fff1e0; color: #3b1f2b; border: 3px solid #3b1f2b; box-shadow: 4px 4px 0 #3b1f2b;
@@ -12,5 +12,6 @@
 .pages-nav a[aria-current='page'] { background: #ffb627; }
 @media (max-width: 720px) {
   .pages-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pages-nav a:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .pages-nav span { display: none; }
 }
