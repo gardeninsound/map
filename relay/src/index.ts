@@ -20,7 +20,6 @@ export { Stats, NoticeBoard, SavedPocket };
  *   server →  {"k":"peers","ids":[...]}              once, on connect
  *             {"k":"join","id":...} / {"k":"leave","id":...}
  *             {"k":"msg","from":...,"t":...,"d":...}
- *             {"k":"watching","n":...}             how many are only watching, when it changes
  *
  * `&watch=1` on connect only watches (the /overview/ page): it hears everyone and can say nothing, takes no
  * player's place, and isn't a visit. Players hear it join, like anyone, so that they greet it with where they are.
@@ -309,11 +308,9 @@ export class Room extends DurableObject<Env> {
       server.send(JSON.stringify({ k: 'peers', ids: others }));
       const out = JSON.stringify({ k: 'join', id });
       for (const s of this.ctx.getWebSockets()) if (s !== server && !this.isWatch(s)) this.sendRaw(s, out);
-      this.tellWatching();
     } else {
       // a player greets the watchers too, so they're in its list
       server.send(JSON.stringify({ k: 'peers', ids: [...others, ...watchers.map((w) => this.idOf(w))] }));
-      if (watchers.length) server.send(JSON.stringify({ k: 'watching', n: watchers.length }));
       this.broadcast({ k: 'join', id }, server);
       // counted for the day (stats.ts); a count that fails never stops a rabbit joining
       const live = !!this.env.COUNT_ORIGINS && originAllowed(request.headers.get('Origin'), this.env.COUNT_ORIGINS);
@@ -382,7 +379,6 @@ export class Room extends DurableObject<Env> {
     const id = this.idOf(ws);
     const stillHere = this.ctx.getWebSockets(id).some((s) => s !== ws && s.readyState === WebSocket.OPEN);
     if (!stillHere) this.broadcast({ k: 'leave', id }, ws);
-    if (this.isWatch(ws)) this.tellWatching(ws);
   }
 
   private isWatch(ws: WebSocket): boolean {
@@ -392,12 +388,6 @@ export class Room extends DurableObject<Env> {
   /** the open sockets that only watch, but `except` */
   private watchers(except?: WebSocket): WebSocket[] {
     return this.ctx.getWebSockets(WATCH).filter((ws) => ws !== except && ws.readyState === WebSocket.OPEN);
-  }
-
-  /** tell everyone how many are watching (`gone`: a socket on its way out) */
-  private tellWatching(gone?: WebSocket): void {
-    const out = JSON.stringify({ k: 'watching', n: this.watchers(gone).length });
-    for (const s of this.ctx.getWebSockets()) if (s !== gone) this.sendRaw(s, out);
   }
 
   private idOf(ws: WebSocket): string {

@@ -74,8 +74,6 @@ export class Visitors implements CityPlugin, Actor {
   readonly visitors = new Map<string, Visitor>();
   /** called when the set of other rabbits changes (for the HUD) */
   onChange: (() => void) | null = null;
-  /** how many people are watching from above (/overview/) */
-  watching = 0;
   private room: RelayRoom | null = null;
   private game: CityGame | null = null;
   private sprites = new Map<string, Walker>();
@@ -157,11 +155,6 @@ export class Visitors implements CityPlugin, Actor {
     if (this.room) return;
     const room = joinRelay(APP_ID, this.roomId, this.relayUrl, this.watch);
     this.room = room;
-    room.onWatching = (n) => {
-      if (n === this.watching) return;
-      this.watching = n;
-      this.onChange?.();
-    };
     room.onPeerJoin = (id) => {
       const me = this.mine();
       if (me) room.send('r', me, id);

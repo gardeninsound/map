@@ -184,7 +184,7 @@ when sent and when shown (`RateLimit`), bubbles stacked clear of each other (`st
 text, and rabbits pass through each other on purpose.
 
 **Watching from above**: /overview/ joins the same room with `&watch=1` (`Visitors`' `watch`): it's greeted and hears everyone, can say nothing,
-takes no rabbit's place and isn't a visit. The relay tells rabbits how many watch (`Visitors.watching`), shown in the corner as "2 WATCHING FROM ABOVE".
+takes no rabbit's place and isn't a visit.
 
 **Presence** (`presence()` in `src/game/visitors.ts`, pure + tested): a hidden tab fades your rabbit at
 once and leaves the room after 2 min; 10 min without input (keys, mouse, taps) fades, 30 min leaves;

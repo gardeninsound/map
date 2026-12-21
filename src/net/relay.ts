@@ -7,7 +7,7 @@
  *   connect   wss://<host>/room/<appId>/<roomId>?id=<peerId>
  *   client →  {"t": type, "d": data, "to"?: peerId}   (or the text "ping")
  *   server →  {"k":"peers","ids":[...]} once, then {"k":"join"|"leave","id"} and
- *             {"k":"msg","from","t","d"}, and {"k":"watching","n"}: how many only watch
+ *             {"k":"msg","from","t","d"}
  *
  * `watch`: only watch (/overview/): hears everyone, sends nothing, isn't counted as a visitor.
  *
@@ -27,8 +27,6 @@ export interface RelayRoom {
   onMessage: ((type: string, data: Json, from: string) => void) | null;
   onPeerJoin: ((id: string) => void) | null;
   onPeerLeave: ((id: string) => void) | null;
-  /** how many are only watching (/overview/), when it changes */
-  onWatching: ((n: number) => void) | null;
   /** Step out of the room for now (everyone sees you leave), keeping your id… */
   pause(): void;
   /** …and come back in as the same peer. */
@@ -41,7 +39,6 @@ type Wire =
   | { k: 'peers'; ids: string[] }
   | { k: 'join'; id: string }
   | { k: 'leave'; id: string }
-  | { k: 'watching'; n: number }
   | { k: 'msg'; from: string; t: string; d: Json };
 
 const PING_MS = 25_000;
@@ -75,7 +72,6 @@ export function joinRelay(appId: string, roomId: string, relayUrl = RELAY_URL, w
     onMessage: null,
     onPeerJoin: null,
     onPeerLeave: null,
-    onWatching: null,
     get paused() {
       return paused;
     },
@@ -111,10 +107,7 @@ export function joinRelay(appId: string, roomId: string, relayUrl = RELAY_URL, w
   const gone = (id: string) => {
     if (peers.delete(id)) room.onPeerLeave?.(id);
   };
-  const dropAll = () => {
-    [...peers].forEach(gone);
-    room.onWatching?.(0);
-  };
+  const dropAll = () => [...peers].forEach(gone);
 
   const connect = () => {
     const socket = new WebSocket(endpoint);
@@ -135,7 +128,6 @@ export function joinRelay(appId: string, roomId: string, relayUrl = RELAY_URL, w
       if (w.k === 'peers') w.ids.forEach(joined);
       else if (w.k === 'join') joined(w.id);
       else if (w.k === 'leave') gone(w.id);
-      else if (w.k === 'watching') room.onWatching?.(w.n);
       else if (w.k === 'msg') room.onMessage?.(w.t, w.d, w.from);
     };
     socket.onclose = (e: CloseEvent) => {

@@ -88,11 +88,6 @@ export function RabbitCorner({ touch, visitors, others, look, onLook, panel, onP
             </button>
           </div>
         )}
-        {!!visitors && visitors.watching > 0 && (
-          <span className="corner-watching" title="Someone has the whole island open and can see the rabbits">
-            {touch ? `${visitors.watching} WATCHING` : `${visitors.watching} WATCHING FROM ABOVE`}
-          </span>
-        )}
         <div className="rabbit-corner-buttons">
           <button className="corner-look" onClick={() => toggle('look')} aria-pressed={panel === 'look'} aria-label="Change how your rabbit looks">
             <img src={me} alt="" />

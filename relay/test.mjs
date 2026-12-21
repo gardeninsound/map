@@ -262,13 +262,11 @@ async function watching() {
   const w = client('isle', 'watch1', { ...live, watch: true });
   assert((await w.next((m) => m.k === 'peers', 'peer list')).ids.join() === 'play1', 'a watcher sees who is playing');
   await a.next((m) => m.k === 'join' && m.id === 'watch1', 'the watcher, to greet');
-  assert((await a.next((m) => m.k === 'watching', 'how many watch')).n === 1, 'one watching');
   a.send('r', [1, 2], 'watch1');
   await w.next((m) => m.k === 'msg' && m.from === 'play1', 'the greeting');
-  // a player who comes later greets the watcher too, and hears that it's watched
+  // a player who comes later greets the watcher too
   const b = client('isle', 'play2', live);
   assert((await b.next((m) => m.k === 'peers', 'peer list')).ids.sort().join() === 'play1,watch1', 'a new player knows whom to greet');
-  assert((await b.next((m) => m.k === 'watching', 'how many watch')).n === 1, 'a new player hears how many watch');
   await w.next((m) => m.k === 'join' && m.id === 'play2', 'the new player');
   // it can say nothing
   w.send('e', 1);
@@ -278,11 +276,9 @@ async function watching() {
   assert(s.now === 2 && s.days[0].visits === 2 && s.days[0].peak === 2, `a watcher counts as nobody, got ${JSON.stringify(s)}`);
   a.ws.close();
   await w.next((m) => m.k === 'leave' && m.id === 'play1', 'a player leaving');
-  b.got.length = 0;
   w.ws.close();
-  assert((await b.next((m) => m.k === 'watching', 'the watcher leaving')).n === 0, 'nobody watching any more');
   b.ws.close();
-  console.log(' watching: greeted, hears everyone, is never heard, counts as nobody; players hear how many ✓');
+  console.log(' watching: greeted, hears everyone, is never heard, counts as nobody ✓');
 }
 
 /** the notice board: Mike and Jim write it at /admin/api/board, the site reads /board */
