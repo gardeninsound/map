@@ -4,12 +4,11 @@
  * Dev only: /poster/ isn't in the build. `npm run poster` (scripts/poster.mjs) saves it as files.
  */
 import '@fontsource/press-start-2p/400.css';
-import { CHUNK, CityGame, clockFromSearch, createWorld, groundShadow, INK, PAL, setClock, TS, type CityPlugin, type DrawContext, type DrawItem, type Vec } from '../city';
+import { CHUNK, clockFromSearch, INK, PAL, setClock, TS } from '../city';
 import { ChunkCache } from '../city/render/tileArt';
-import { START } from '../content/locations';
-import { createIsland, type PluginId } from '../game/plugins';
 import { buildLemons } from '../game/sprites';
-import { POSTER } from './config';
+import { GROUND_SCALE, POSTER } from './config';
+import { setUpIsland, withoutShadow } from './island';
 import { fit, spread, streetNames, wrap, type Box } from './layout';
 
 const { mat, size, dpi, lemonScale } = POSTER;
@@ -20,11 +19,8 @@ async function draw() {
   setClock(clockFromSearch(POSTER.clock));
   await document.fonts.load(font(16));
 
-  // the island, set up as the game does it (plugins change the ground when they attach) but never started
-  const world = createWorld();
-  const island = createIsland({ visitors: null });
-  const plugins = Object.values(island).filter((p) => p !== null);
-  const game = new CityGame(document.createElement('canvas'), world, { start: world.project(START.lat, START.lon), plugins });
+  const isle = setUpIsland();
+  const { world, island } = isle;
 
   const W = world.w * TS, H = world.h * TS;
   const canvas = document.createElement('canvas');
@@ -50,6 +46,13 @@ async function draw() {
     await new Promise((r) => setTimeout(r)); // let the browser breathe
   }
   ctx.imageSmoothingEnabled = false;
+  // the bare ground, small: what /overview/ shows zoomed out (public/overview/ground.avif)
+  const ground = document.createElement('canvas');
+  ground.width = Math.round(W * GROUND_SCALE);
+  ground.height = Math.round(H * GROUND_SCALE);
+  const gx = ground.getContext('2d')!;
+  gx.imageSmoothingQuality = 'high';
+  gx.drawImage(canvas, mat, mat, W, H, 0, 0, ground.width, ground.height);
 
   const write = (text: string, x: number, y: number, px: number, fill: string, stroke?: string, align: CanvasTextAlign = 'left') => {
     ctx.font = font(px);
@@ -75,56 +78,17 @@ async function draw() {
   }
 
   // everyone and everything on the map. The first pass has them fetch their pictures, the second draws
-  const cast = Object.entries(island).flatMap(([id, p]) => (p && !POSTER.leaveOut.includes(id as PluginId) ? [p as CityPlugin] : []));
-  const items: DrawItem[] = [];
-  const pass = (to: CanvasRenderingContext2D) => {
-    items.length = 0;
-    const toScreen = (q: Vec) => ({ x: Math.round(q.x * TS), y: Math.round(q.y * TS) });
-    const dc: DrawContext = {
-      ctx: to, time: 1, cam: { x: 0, y: 0 }, view: { w: W, h: H }, toScreen,
-      onScreen: (s, m = 32) => s.x > -m && s.y > -m && s.x < W + m && s.y < H + m,
-      push: (item) => items.push(item),
-    };
-    for (const p of cast) {
-      to.save();
-      p.draw?.(dc, game);
-      to.restore();
-    }
-  };
-  pass(document.createElement('canvas').getContext('2d')!);
+  const whole = { cam: { x: 0, y: 0 }, view: { w: W, h: H }, time: 1 };
+  isle.drawCast(document.createElement('canvas').getContext('2d')!, whole);
   await new Promise((r) => setTimeout(r, 2500));
-  pass(ctx);
-  for (const npc of game.npcs) {
-    if (npc.custom || npc.inactive) continue;
-    const x = Math.round(npc.pos.x * TS), y = Math.round(npc.pos.y * TS);
-    items.push({
-      y: npc.pos.y,
-      draw: () => {
-        groundShadow(ctx, x, y, 10);
-        ctx.drawImage(npc.sprite[npc.facing][0], x - 8, y - 15);
-      },
-    });
-  }
-  for (const it of items.sort((a, b) => a.y - b.y)) {
-    ctx.save();
-    it.draw();
-    ctx.restore();
-  }
+  isle.drawCast(ctx, whole);
 
   // the lemons: a small one on the exact spot, a big numbered one as near as they all fit
   const lemon = buildLemons().ripe[0];
   const spots = island.art.places;
   const lw = lemon.width * lemonScale, lh = lemon.height * lemonScale;
   const pins = spots.map((p) => ({ x: p.x * TS, y: p.y * TS }));
-  // the big one floats, so it has no shadow (the see-through pixels)
-  const floating = document.createElement('canvas');
-  floating.width = lemon.width;
-  floating.height = lemon.height;
-  const fx = floating.getContext('2d')!;
-  fx.drawImage(lemon, 0, 0);
-  const px = fx.getImageData(0, 0, lemon.width, lemon.height);
-  for (let i = 3; i < px.data.length; i += 4) if (px.data[i] < 255) px.data[i] = 0;
-  fx.putImageData(px, 0, 0);
+  const floating = withoutShadow(lemon);
   const big = spread(pins.map((p) => ({ x: p.x, y: p.y - lh * 0.8, w: lw, h: lh })), { w: W, h: H }, 16, pins.map((p) => ({ ...p, w: lemon.width, h: lemon.height })));
 
   // names: neighborhoods, then parks and schools, biggest first, wherever they fit
@@ -140,7 +104,7 @@ async function draw() {
       box.x = Math.max(box.w / 2 + 24, Math.min(W - box.w / 2 - 24, box.x));
       return { l, px, lines, box };
     });
-  const placed = fit(labels.map((l) => l.box), big);
+  const placed = fit(labels.map((l) => l.box), big, { w: W, h: H });
   labels.forEach(({ l, px, lines }, i) => {
     const b = placed[i];
     if (!b) return;
@@ -218,6 +182,7 @@ async function draw() {
   document.body.append(canvas);
   return {
     canvas,
+    ground,
     dpi,
     guesses: spots.filter((s) => s.approx).map((s) => s.name),
     unplaced: labels.filter((_, i) => !placed[i]).map(({ l }) => l.name),

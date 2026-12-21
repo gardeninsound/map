@@ -22,9 +22,11 @@ describe('the poster layout', () => {
     expect(spread([box(0, 0)], { w: 100, h: 100 })[0]).toEqual(box(5, 5));
   });
 
-  it('nudges a label off a taken place, or drops it', () => {
-    expect(fit([box(50, 50)], [box(50, 50)])[0]).toEqual(box(50, 29));
-    expect(fit([box(50, 50)], [{ x: 50, y: 50, w: 500, h: 500 }])[0]).toBeNull();
+  it('nudges a label off a taken place, never off the map, or drops it', () => {
+    const area = { w: 100, h: 100 };
+    expect(fit([box(50, 6)], [box(50, 6)], area)[0]).toEqual(box(50, 27));
+    expect(fit([box(50, 50)], [box(50, 50)], area)[0]).toEqual(box(50, 29));
+    expect(fit([box(50, 50)], [{ x: 50, y: 50, w: 500, h: 500 }], area)[0]).toBeNull();
   });
 
   it('wraps names, a semicolon always starting a new line', () => {

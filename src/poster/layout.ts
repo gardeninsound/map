@@ -36,12 +36,17 @@ export function spread(boxes: Box[], area: { w: number; h: number }, gap = 0, fi
   return placed;
 }
 
-/** Place each box in order, nudged up or down (in steps of about half its height) to miss what's there already; null where nothing fits. */
-export function fit(boxes: Box[], taken: Box[]): (Box | null)[] {
+/** ways to nudge a label, nearest first: [sideways, down], in steps of about half its own size */
+const NUDGES = [[0, 0], [0, -1], [0, 1], [1, 0], [-1, 0], [0, -2], [0, 2], [1, 1], [-1, 1], [1, -1], [-1, -1], [0, -3], [0, 3], [2, 0], [-2, 0], [0, -4], [0, 4]];
+
+/** Place each box in order, nudged to miss what's there already; null where nothing fits. */
+export function fit(boxes: Box[], taken: Box[], area: { w: number; h: number }): (Box | null)[] {
   const all = [...taken];
   return boxes.map((b) => {
-    for (const k of [0, -1, 1, -2, 2, -3, 3, -4, 4]) {
-      const t = { ...b, y: b.y + k * (b.h / 2 + 16) };
+    for (const [i, j] of NUDGES) {
+      const t = { ...b, x: b.x + i * (b.w / 2 + 8), y: b.y + j * (b.h / 2 + 16) };
+      // a nudge never takes one off the map
+      if ((i || j) && (t.x < t.w / 2 || t.x > area.w - t.w / 2 || t.y < t.h / 2 || t.y > area.h - t.h / 2)) continue;
       if (all.some((o) => overlaps(t, o, 8))) continue;
       all.push(t);
       return t;

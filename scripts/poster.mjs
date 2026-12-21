@@ -3,6 +3,7 @@
  * (src/poster/, settings in src/poster/config.ts). Starts its own dev server. Writes to posters/ (gitignored):
  *   island-poster.png   full size, for print
  *   island-poster.jpg   under 10 MB (the Atlas of Design's upload limit), as sharp as fits
+ * and public/overview/ground.avif, the bare island small, which the live /overview/ page shows zoomed out (commit that one).
  */
 import { mkdirSync, statSync, writeFileSync } from 'node:fs';
 import { chromium } from 'playwright';
@@ -10,8 +11,10 @@ import sharp from 'sharp';
 import { createServer } from 'vite';
 
 const OUT = 'posters';
+const GROUND = 'public/overview/ground.avif';
 const MAX_BYTES = 10_000_000;
 mkdirSync(OUT, { recursive: true });
+mkdirSync('public/overview', { recursive: true });
 
 const server = await createServer({ server: { port: 5199 }, logLevel: 'warn' });
 await server.listen();
@@ -35,11 +38,13 @@ try {
     Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: 'poster.png' }).click();
   });
   const raw = await (await saved).path();
+  const ground = await page.evaluate(async () => (await window.__poster).ground.toDataURL('image/png'));
   const open = () => sharp(raw, { limitInputPixels: false }).withMetadata({ density: info.dpi });
 
   // both files at once; for the small one, every size at once, then the biggest that fits
   const sizes = [[1, 85], [0.75, 85], [0.6, 85], [0.5, 85], [0.4, 80]];
-  const [, ...tries] = await Promise.all([
+  const [, , ...tries] = await Promise.all([
+    sharp(Buffer.from(ground.split(',')[1], 'base64')).avif({ quality: 24, effort: 6 }).toFile(GROUND),
     open().png({ compressionLevel: 9 }).toFile(`${OUT}/island-poster.png`),
     ...sizes.map(async ([scale, quality]) => {
       const width = Math.round(info.w * scale);
@@ -53,6 +58,7 @@ try {
   const mb = (f) => `${(statSync(`${OUT}/${f}`).size / 1e6).toFixed(1)} MB`;
   console.log(`${OUT}/island-poster.png: ${info.w} × ${info.h}, ${mb('island-poster.png')} (${(info.w / info.dpi).toFixed(1)} × ${(info.h / info.dpi).toFixed(1)} in)`);
   if (small) console.log(`${OUT}/island-poster.jpg: ${small.width} wide, quality ${small.quality}, ${mb('island-poster.jpg')}`);
+  console.log(`${GROUND} (commit it: /overview/ zoomed out): ${Math.round(statSync(GROUND).size / 1000)} KB`);
   if (info.guesses.length) console.log(`pins still guessed (content/places.csv): ${info.guesses.join(', ')}`);
   if (info.unplaced.length) console.log(`names with no room: ${info.unplaced.join(', ')}`);
   if (problems.length) {

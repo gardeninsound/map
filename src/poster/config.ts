@@ -7,6 +7,9 @@
  */
 import type { PluginId } from '../game/plugins';
 
+/** the size of the overview page's zoomed-out picture, against the map's own pixels */
+export const GROUND_SCALE = 0.25;
+
 export const POSTER = {
   title: ['BEAR', 'ISLAND'],
   subtitle: ['Garden in Sound:', "Mike's art around", 'West Seattle'],
