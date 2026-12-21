@@ -162,7 +162,7 @@ root file only for new commands, workflow, conventions or a new area.
 - `src/poster/` — the island poster (`poster/index.html`, dev only, not in the build; look at `/poster/` with `npm run dev` up): drawing in
   `main.ts`, where words and lemons go in `layout.ts` (tested), settings in `config.ts`.
 - `src/overview/` — the **/overview/** page: the whole island live, to zoom, with who's walking it now, layers to switch off and a card for every piece (another Vite entry,
-  `overview/index.html`; not linked from the map yet). `OverviewMap.ts` draws it with the map's own code (chunks near, `public/overview/ground.avif` far),
+  `overview/index.html`; linked from the admin pages' bar, not from the map yet). `OverviewMap.ts` draws it with the map's own code (chunks near, `public/overview/ground.avif` far),
   the camera and links (`?at=lat,lon&z=0.5&spot=cup&off=streets`) in `view.ts` (tested), words in `src/content/overview.ts`; what it shares with the poster is in
   `src/poster/island.ts` and `layout.ts`. It watches the live island through the relay without being a rabbit (`src/game/CLAUDE.md`, "Watching from above"; `?solo` doesn't look). Covered by the smoke test.
 - `src/admin/` — the **/admin/** page for Mike and Jim (a third Vite entry, `admin/index.html`; not linked, `noindex`; its contents sidebar lists the cards in `SECTIONS`, `model.ts`): in this order: stats (the
@@ -170,7 +170,7 @@ root file only for new commands, workflow, conventions or a new area.
   spots still "coming soon", wishes waiting), the controls below, then open PRs with their Check and preview; who's waiting to hear when their wish is built (under each wish; `wish/CLAUDE.md`), the newsletter list with its CSV download (`wish/CLAUDE.md`), the **notice board** editor ("On the island now": what's on, by date; shown on the title screen
   and called out by the crier on the map, `src/ui/CLAUDE.md`), and **switches** (features on or off by date without a deploy, kept beside the board; rules in `relay/src/switches.ts`, which features have one in `src/net/switches.ts`; `?on=key` / `?off=key` on the site beat them). Mike and Jim only (Cloudflare Access; its numbers at `/admin/api/`, `relay/README.md`, "Admin access"). `?stats=` / `?traffic=` / `?board=` / `?wishes=` / `?letter=` / `?gh=` point it elsewhere; words for count keys in
   `nameOf` (`model.ts`, tested); every call goes through `adminFetch` (`src/admin/api.ts`, so errors read the same); covered by the smoke test on made-up data.
-  Both admin pages open with the same bar of big links (`PagesNav.tsx`, its list in `PAGES`): the island today, design, the story log, the map.
+  Both admin pages open with the same bar of big links (`PagesNav.tsx`, its list in `PAGES`): the island today, design, the story log, the island from above (/overview/), the map.
   **/admin/design/** (a fourth Vite entry, `admin/design/index.html`, `src/admin/design/`; same login): the island's design sheet, drawn by the
   map's own code and CSS: Mike's installations (every art spot with its photo and, with a scene, a still of it in the game, open or coming soon, its scene, its hunts, a guessed pin or
   photos borrowed from a shared folder, and links into the map), games & rides (the arcade, each cabinet with its colours and `files`, Luna Park's
