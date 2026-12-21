@@ -47,7 +47,7 @@ describe('the poster layout', () => {
   it('fits every real art spot: no lemon over another, or over any exact spot', () => {
     const world = createWorld();
     const pins = locations.map((l) => world.project(l.lat, l.lon)).map((p) => ({ x: p.x * 16, y: p.y * 16, w: 24, h: 24 }));
-    const w = 24 * POSTER.lemonScale, h = 20 * POSTER.lemonScale;
+    const w = 24 * POSTER.lemonScale + POSTER.tag, h = 20 * POSTER.lemonScale;
     const out = spread(pins.map((p) => ({ x: p.x, y: p.y - h * 0.8, w, h })), { w: world.w * 16, h: world.h * 16 }, 16, pins);
     out.forEach((b, i) => [...out.slice(0, i), ...pins].forEach((o) => expect(overlaps(b, o)).toBe(false)));
   });

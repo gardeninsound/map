@@ -12,7 +12,7 @@ import { buildLemons } from '../game/sprites';
 import { POSTER } from './config';
 import { fit, spread, streetNames, wrap, type Box } from './layout';
 
-const { mat, size, dpi, lemonScale } = POSTER;
+const { mat, size, dpi, lemonScale, tag } = POSTER;
 const font = (px: number) => `${px}px "Press Start 2P", sans-serif`;
 const CREAM = PAL.wall;
 
@@ -116,7 +116,17 @@ async function draw() {
   const spots = island.art.places;
   const lw = lemon.width * lemonScale, lh = lemon.height * lemonScale;
   const pins = spots.map((p) => ({ x: p.x * TS, y: p.y * TS }));
-  const big = spread(pins.map((p) => ({ x: p.x, y: p.y - lh * 0.8, w: lw, h: lh })), { w: W, h: H }, 16, pins.map((p) => ({ ...p, w: lemon.width, h: lemon.height })));
+  // the big one floats, so it has no shadow (the see-through pixels)
+  const floating = document.createElement('canvas');
+  floating.width = lemon.width;
+  floating.height = lemon.height;
+  const fx = floating.getContext('2d')!;
+  fx.drawImage(lemon, 0, 0);
+  const px = fx.getImageData(0, 0, lemon.width, lemon.height);
+  for (let i = 3; i < px.data.length; i += 4) if (px.data[i] < 255) px.data[i] = 0;
+  fx.putImageData(px, 0, 0);
+  // each box holds the lemon and the number tag on its right side
+  const big = spread(pins.map((p) => ({ x: p.x + tag / 2, y: p.y - lh * 0.8, w: lw + tag, h: lh })), { w: W, h: H }, 16, pins.map((p) => ({ ...p, w: lemon.width, h: lemon.height })));
 
   // names: neighborhoods, then parks and schools, biggest first, wherever they fit
   const labels = world.labels
@@ -152,16 +162,15 @@ async function draw() {
       ctx.lineWidth = w;
       ctx.strokeStyle = c;
       ctx.beginPath();
-      ctx.moveTo(b.x, b.y);
+      ctx.moveTo(b.x - tag / 2, b.y);
       ctx.lineTo(pins[i].x, pins[i].y);
       ctx.stroke();
     }
     ctx.drawImage(lemon, Math.round(pins[i].x) - lemon.width / 2, Math.round(pins[i].y) - 14);
   });
   big.forEach((b, i) => {
-    ctx.drawImage(lemon, Math.round(b.x - lw / 2), Math.round(b.y - lh / 2), lw, lh);
-    // at the lemon's foot, so the lemon shows
-    number(i + 1, b.x, b.y + lh * 0.3, 40);
+    ctx.drawImage(floating, Math.round(b.x - b.w / 2), Math.round(b.y - lh / 2), lw, lh);
+    number(i + 1, Math.round(b.x + b.w / 2 - 52), Math.round(b.y - lh * 0.07), 40);
   });
 
   // the words, out in the Sound
