@@ -1,0 +1,330 @@
+{
+  "schema": 1,
+  "kind": "change",
+  "sha": "5d28abe4f3f0dbdfca10b3067ef077abc804c646",
+  "parent": "5563f6fbce1d1f9d86773dd9f31d7895aef0bbab",
+  "pr": 159,
+  "title": "The whole island at once: a live /overview/ page with who's out right now, and a print poster",
+  "url": "https://github.com/gardeninsound/map/pull/159",
+  "merged_at": "2026-12-21T23:20:03Z",
+  "body": "The whole island at once, two ways. **/overview/** is a live map you can zoom from all of West Seattle down to single houses: click a lemon for the piece, switch layers on and off, and see who's walking around right now (click a rabbit to follow it, or go walk beside it). **`npm run poster`** draws the same island as a 25 × 41 inch print, with every piece numbered. Nothing in the game links to /overview/ yet.\n\nMike: the words on the page are in `src/content/overview.ts` and the poster's are in `src/poster/config.ts`, yours to change. Three pins are still guesses (The Tailor Wall, Small Kindnesses, The Bears), and four cards have no photo because their pictures share one mixed folder (Land Use Takeover, Undersea Aviary, 7-Eleven, PROM).\n\nThe relay change it needs (a connection that only watches) is already deployed.\n\n## Story\nIdea:\nWhere: none\nTags: map, ui\nAsked vs made:\nMike:\nNote: Started as a poster for the Atlas of Design (Volume 8, due January 18, 2027), then we wanted to zoom around in it. The poster and the page are drawn by the game's own code, so new spots and characters show up in both.\n",
+  "authors": [
+    {
+      "login": "vlandham"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "cc67f2df77be17860a2628f4381503581970c9ef",
+      "message": "npm run poster: the whole island as a print poster, drawn fresh from the map\n\nEvery street, house, landmark and character, with street names, numbered lemons,\nan index and a scale bar. Settings in src/poster/config.ts; dev only, not in the build.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-21T22:16:27Z"
+    },
+    {
+      "sha": "ee148de7f79b4617d82d6274171c6ad1168634b5",
+      "message": "Poster: lemon numbers sit at the side like a tag, not underneath like a pedestal\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-21T22:26:38Z"
+    },
+    {
+      "sha": "59c3524c29316da7b1775e63b0ca542b852068a0",
+      "message": "Poster: numbers written right on the lemons, on the map and in the index\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-21T22:27:23Z"
+    },
+    {
+      "sha": "83f957909beea9e48b3049fccccb2981708a9f94",
+      "message": "/overview/: the whole island live, to zoom, with layers and a card for every piece\n\nZoomed out it shows a small baked picture (npm run poster makes it); closer in it\ndraws the chunks on screen with the map's own code. Not linked from the map yet.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-21T22:38:33Z"
+    },
+    {
+      "sha": "7da00190be76497d4d2277104bf6f370dc52c6c9",
+      "message": "/overview/: see who's walking the island right now, follow a rabbit, or go walk beside it\n\nThe page joins the relay with &watch=1: it hears everyone, can say nothing, takes no\nrabbit's place and isn't a visit. Rabbits see \"2 WATCHING FROM ABOVE\" in their corner.\nDeploy relay/ before this goes live.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-21T23:01:12Z"
+    },
+    {
+      "sha": "681f4734d6754f7142e2f80192371216c1a52279",
+      "message": "Take out \"WATCHING FROM ABOVE\" in the game, and the relay's count behind it\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+      "author": "vlandham",
+      "login": "vlandham",
+      "at": "2026-12-21T23:08:23Z"
+    }
+  ],
+  "files": [
+    {
+      "path": ".gitignore",
+      "status": "M",
+      "additions": 2,
+      "deletions": 0
+    },
+    {
+      "path": "CLAUDE.md",
+      "status": "M",
+      "additions": 10,
+      "deletions": 0
+    },
+    {
+      "path": "overview/index.html",
+      "status": "A",
+      "additions": 16,
+      "deletions": 0
+    },
+    {
+      "path": "package.json",
+      "status": "M",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "poster/index.html",
+      "status": "A",
+      "additions": 16,
+      "deletions": 0
+    },
+    {
+      "path": "public/overview/ground.avif",
+      "status": "A",
+      "additions": null,
+      "deletions": null
+    },
+    {
+      "path": "relay/src/index.ts",
+      "status": "M",
+      "additions": 29,
+      "deletions": 5
+    },
+    {
+      "path": "relay/test.mjs",
+      "status": "M",
+      "additions": 33,
+      "deletions": 5
+    },
+    {
+      "path": "scripts/poster.mjs",
+      "status": "A",
+      "additions": 72,
+      "deletions": 0
+    },
+    {
+      "path": "scripts/smoke.mjs",
+      "status": "M",
+      "additions": 14,
+      "deletions": 2
+    },
+    {
+      "path": "src/content/overview.ts",
+      "status": "A",
+      "additions": 25,
+      "deletions": 0
+    },
+    {
+      "path": "src/game/CLAUDE.md",
+      "status": "M",
+      "additions": 3,
+      "deletions": 0
+    },
+    {
+      "path": "src/game/plugins/visitors.ts",
+      "status": "M",
+      "additions": 12,
+      "deletions": 6
+    },
+    {
+      "path": "src/net/relay.ts",
+      "status": "M",
+      "additions": 5,
+      "deletions": 3
+    },
+    {
+      "path": "src/overview/OverviewMap.ts",
+      "status": "A",
+      "additions": 536,
+      "deletions": 0
+    },
+    {
+      "path": "src/overview/OverviewPage.tsx",
+      "status": "A",
+      "additions": 230,
+      "deletions": 0
+    },
+    {
+      "path": "src/overview/main.tsx",
+      "status": "A",
+      "additions": 17,
+      "deletions": 0
+    },
+    {
+      "path": "src/overview/overview.css",
+      "status": "A",
+      "additions": 74,
+      "deletions": 0
+    },
+    {
+      "path": "src/overview/view.test.ts",
+      "status": "A",
+      "additions": 43,
+      "deletions": 0
+    },
+    {
+      "path": "src/overview/view.ts",
+      "status": "A",
+      "additions": 60,
+      "deletions": 0
+    },
+    {
+      "path": "src/poster/config.ts",
+      "status": "A",
+      "additions": 45,
+      "deletions": 0
+    },
+    {
+      "path": "src/poster/island.ts",
+      "status": "A",
+      "additions": 64,
+      "deletions": 0
+    },
+    {
+      "path": "src/poster/layout.test.ts",
+      "status": "A",
+      "additions": 62,
+      "deletions": 0
+    },
+    {
+      "path": "src/poster/layout.ts",
+      "status": "A",
+      "additions": 128,
+      "deletions": 0
+    },
+    {
+      "path": "src/poster/main.ts",
+      "status": "A",
+      "additions": 193,
+      "deletions": 0
+    },
+    {
+      "path": "vite.config.ts",
+      "status": "M",
+      "additions": 2,
+      "deletions": 1
+    }
+  ],
+  "additions": 1692,
+  "deletions": 22,
+  "areas": [
+    "characters & map life",
+    "words & content",
+    "art & sound",
+    "relay",
+    "docs",
+    "tools"
+  ],
+  "branch": "island-poster",
+  "opened_at": "2026-12-21T23:17:30Z",
+  "merged_by": "vlandham",
+  "summary": "The whole island at once, two ways. **/overview/** is a live map you can zoom from all of West Seattle down to single houses: click a lemon for the piece, switch layers on and off, and see who's walking around right now (click a rabbit to follow it, or go walk beside it). **`npm run poster`** draws the same island as a 25 × 41 inch print, with every piece numbered. Nothing in the game links to /overview/ yet.\n\nMike: the words on the page are in `src/content/overview.ts` and the poster's are in `src/poster/config.ts`, yours to change. Three pins are still guesses (The Tailor Wall, Small Kindnesses, The Bears), and four cards have no photo because their pictures share one mixed folder (Land Use Takeover, Undersea Aviary, 7-Eleven, PROM).\n\nThe relay change it needs (a connection that only watches) is already deployed.",
+  "story": {
+    "ideas": [],
+    "where": [],
+    "askedVsMade": null,
+    "mike": null,
+    "note": "Started as a poster for the Atlas of Design (Volume 8, due January 18, 2027), then we wanted to zoom around in it. The poster and the page are drawn by the game's own code, so new spots and characters show up in both.",
+    "shots": true,
+    "tags": [
+      [
+        "+",
+        "map"
+      ],
+      [
+        "+",
+        "ui"
+      ]
+    ],
+    "present": true,
+    "whereSaid": true
+  },
+  "ideas": [],
+  "requested_reviewers": [
+    "exit320-stack"
+  ],
+  "reviews": [],
+  "labels": [],
+  "discussion": [
+    {
+      "at": "2026-12-21T23:17:47Z",
+      "by": "github-actions[bot]",
+      "body": "**Preview** · updated for 681f473 (ready when the Preview check is green)\nhttps://pr-159-garden-preview.gardeninsound.workers.dev\n\nmap · character · words · ui · multiplayer · code · 26 files, +1692 −22 · touches Mike's area (`src/content/overview.ts`)\n\n<sub>A full copy of the site: the other rabbits are the real ones, and the idea box files real issues (marked `[preview pr-159]`). Edit the description and this comment follows.</sub>\n",
+      "bot": true
+    }
+  ],
+  "preview_url": null,
+  "days_open": 0,
+  "made_with": {
+    "coauthors": [
+      "Claude Opus 5.6"
+    ],
+    "tools": [
+      "Claude Code"
+    ]
+  },
+  "census": {
+    "spots": 15,
+    "plugins": 27,
+    "scenes": 16,
+    "content_files": 38,
+    "arcade_cabinets_ready": 4,
+    "source_lines": 36950,
+    "commits": 179
+  },
+  "tags": [
+    "map",
+    "character",
+    "words",
+    "ui",
+    "multiplayer",
+    "code"
+  ],
+  "where_from": "guessed",
+  "shots": [
+    {
+      "query": "at=47.5612,-122.3868",
+      "lat": 47.5612,
+      "lon": -122.3868,
+      "label": null,
+      "guessed": true,
+      "before": "before-1.webp",
+      "after": "after-1.webp",
+      "moving": "moving-1.webp",
+      "problems": {
+        "before": [],
+        "after": []
+      },
+      "via": {
+        "before": "link",
+        "after": "link"
+      }
+    }
+  ],
+  "camera": {
+    "viewport": {
+      "width": 1280,
+      "height": 768
+    },
+    "zoom": 3,
+    "build": {
+      "before": "production",
+      "after": "production"
+    },
+    "note": "stills lossless; moving loop half size. A development build only where that commit's ?at= hook worked nowhere else. via 'way': a build from before ?open= links, walked in by pressing {A} at the place's `way`."
+  },
+  "first_recorded_at": "2026-12-21T23:20:52.857Z",
+  "earlier": [],
+  "recorded_at": "2026-12-21T23:20:52.857Z",
+  "recorded_by": "https://github.com/gardeninsound/map/actions/runs/50923888970"
+}

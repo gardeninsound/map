@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-21T19:52:26.838Z",
+  "generated_at": "2026-12-21T23:21:19.714Z",
   "changes": [
     {
       "pr": null,
@@ -8236,6 +8236,63 @@
         "arcade_cabinets_ready": 4,
         "source_lines": 35539,
         "commits": 178
+      }
+    },
+    {
+      "pr": 159,
+      "sha": "5d28abe4f3f0dbdfca10b3067ef077abc804c646",
+      "title": "The whole island at once: a live /overview/ page with who's out right now, and a print poster",
+      "url": "https://github.com/gardeninsound/map/pull/159",
+      "merged_at": "2026-12-21T23:20:03Z",
+      "dir": "changes/2026-12-21-pr159-the-whole-island-at-once-a-live-overview",
+      "ideas": [],
+      "summary": "The whole island at once, two ways. **/overview/** is a live map you can zoom from all of West Seattle down to single houses: click a lemon for the piece, switch layers on and off, and see who's walking around right now (click a rabbit to follow it, or go walk beside it). **`npm run poster`** draws the same island as a 25 × 41 inch print, with every piece numbered. Nothing in the game links to /overview/ yet.\n\nMike: the words on the page are in `src/content/overview.ts` and the poster's are in `src/poster/config.ts`, yours to change. Three pins are still guesses (The Tailor Wall, Small Kindnesses, The Bears), and four cards have no photo because their pictures share one mixed folder (Land Use Takeover, Undersea Aviary, 7-Eleven, PROM).\n\nThe relay change it needs (a connection that only watches) is already deployed.",
+      "story": {
+        "askedVsMade": null,
+        "mike": null,
+        "note": "Started as a poster for the Atlas of Design (Volume 8, due January 18, 2027), then we wanted to zoom around in it. The poster and the page are drawn by the game's own code, so new spots and characters show up in both."
+      },
+      "authors": [
+        "Jim"
+      ],
+      "files": 26,
+      "additions": 1692,
+      "deletions": 22,
+      "areas": [
+        "characters & map life",
+        "words & content",
+        "art & sound",
+        "relay",
+        "docs",
+        "tools"
+      ],
+      "tags": [
+        "map",
+        "character",
+        "words",
+        "ui",
+        "multiplayer",
+        "code"
+      ],
+      "shots": [
+        {
+          "query": "at=47.5612,-122.3868",
+          "lat": 47.5612,
+          "lon": -122.3868,
+          "label": null,
+          "before": "changes/2026-12-21-pr159-the-whole-island-at-once-a-live-overview/before-1.webp",
+          "after": "changes/2026-12-21-pr159-the-whole-island-at-once-a-live-overview/after-1.webp",
+          "moving": "changes/2026-12-21-pr159-the-whole-island-at-once-a-live-overview/moving-1.webp"
+        }
+      ],
+      "census": {
+        "spots": 15,
+        "plugins": 27,
+        "scenes": 16,
+        "content_files": 38,
+        "arcade_cabinets_ready": 4,
+        "source_lines": 36950,
+        "commits": 179
       }
     }
   ],
