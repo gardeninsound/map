@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-24T17:19:12.128Z",
+  "generated_at": "2026-12-25T14:40:04.835Z",
   "changes": [
     {
       "pr": null,
@@ -8330,6 +8330,49 @@
         "arcade_cabinets_ready": 4,
         "source_lines": 36951,
         "commits": 180
+      }
+    },
+    {
+      "pr": 161,
+      "sha": "e05765851c9247569ff8da18477e611f0314c6a6",
+      "title": "/admin/: how close we are to Cloudflare's free limits, and an email at 70%",
+      "url": "https://github.com/gardeninsound/map/pull/161",
+      "merged_at": "2026-12-25T14:39:27Z",
+      "dir": "changes/2026-12-25-pr161-admin-how-close-we-are-to-cloudflares-fr",
+      "ideas": [],
+      "summary": "/admin/ gets a \"Cloudflare limits\" card: how much of the free plan's daily allowance the island has used today, and the busiest day of the last 7. If one passes 70%, Mike and Jim get an email, at most once a day for each limit.\n\nPast a limit, other rabbits, the counts, the notice board, saved pockets and the idea box can stop working until midnight UTC. The map stays up. This past week we were under 1% of all of them.\n\n- `relay/src/limits.ts` reads the use with the token the relay already has. The idea box Worker's hourly check asks for it over a service binding.\n- The admin sidebar now marks the card you picked when it's a short one near the bottom.\n- Both Workers are already deployed, relay first.",
+      "story": {
+        "askedVsMade": null,
+        "mike": null,
+        "note": "The limit that matters is Durable Object requests, where 20 messages from a walking rabbit count as one. The check is hourly, so a very sudden spike could beat the email, and the 5 GB storage cap isn't tracked."
+      },
+      "authors": [
+        "Jim"
+      ],
+      "files": 22,
+      "additions": 489,
+      "deletions": 66,
+      "areas": [
+        "relay",
+        "idea box",
+        "docs",
+        "tools"
+      ],
+      "tags": [
+        "multiplayer",
+        "idea-box",
+        "docs",
+        "behind-the-scenes"
+      ],
+      "shots": [],
+      "census": {
+        "spots": 15,
+        "plugins": 27,
+        "scenes": 16,
+        "content_files": 38,
+        "arcade_cabinets_ready": 4,
+        "source_lines": 37040,
+        "commits": 181
       }
     }
   ],

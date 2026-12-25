@@ -2,7 +2,15 @@
 
 Every change that went live on [gardeninsound.website](https://gardeninsound.website), newest first, with the idea that started it, what was made, who made it, and how the spot looked before and after. Written automatically by [`.github/workflows/story.yml`](https://github.com/gardeninsound/map/blob/main/.github/workflows/story.yml) when a change merges; the raw records are in `changes/` and `wishes/`, and `story.json` indexes them all.
 
-**163** changes · **14** ideas from visitors, **11** answered · **1** still waiting
+**164** changes · **14** ideas from visitors, **11** answered · **1** still waiting
+
+---
+
+### Dec 25, 2026 · /admin/: how close we are to Cloudflare's free limits, and an email at 70% ([#161](https://github.com/gardeninsound/map/pull/161))
+
+The limit that matters is Durable Object requests, where 20 messages from a walking rabbit count as one. The check is hourly, so a very sudden spike could beat the email, and the 5 GB storage cap isn't tracked.
+
+<sub>Jim · 22 files, +489 −66 · relay, idea box, docs, tools · [record](changes/2026-12-25-pr161-admin-how-close-we-are-to-cloudflares-fr/entry.json)</sub>
 
 ---
 
