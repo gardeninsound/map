@@ -31,6 +31,8 @@ import { EmailMessage } from 'cloudflare:email';
 import { checkAccess, type AccessEnv } from '../../relay/src/access';
 import { installationToken } from './githubApp';
 import { check, issueFor, noteFor, previewOf } from './issue';
+import { toTell, type Limits } from '../../relay/src/limits';
+import { limitsMail } from './limitsMail';
 import { decide, notifyMail, type GhIssueState } from './notify';
 import { Waiting } from './waiting';
 import { checkJoin } from './letter';
@@ -56,6 +58,8 @@ interface Env extends AccessEnv {
   NOTIFY_TO?: string;
   /** the address it comes from, on a domain with Email Routing */
   NOTIFY_FROM?: string;
+  /** the relay's `Limits` entrypoint (relay/src/index.ts): how close we are to Cloudflare's free limits */
+  RELAY?: { limits(): Promise<Limits> };
   /** `open` skips the Access check: only ever `--var ACCESS_DEV:open` on wrangler dev (tests), never in wrangler.jsonc */
   ACCESS_DEV?: string;
 }
@@ -87,7 +91,7 @@ export default {
     const path = new URL(req.url).pathname;
     if (path.startsWith('/admin/api/wishes') || path.startsWith('/admin/api/letter')) return adminRequest(req, env, path);
     if (path === '/__check' && env.ACCESS_DEV === 'open') {
-      await checkWaiting(env); // tests run the hourly check on demand
+      await Promise.all([checkWaiting(env), checkLimits(env)]); // tests run the hourly check on demand
       return new Response('checked\n');
     }
     const origin = req.headers.get('Origin');
@@ -176,9 +180,10 @@ export default {
     return reply(200, { ok: true, issue: issue.number });
   },
 
-  /** every hour: has a wish someone's waiting on been built? */
+  /** every hour: has a wish someone's waiting on been built? are we close to one of Cloudflare's limits? */
   async scheduled(_event: ScheduledController, env: Env, ctx: ExecutionContext) {
     ctx.waitUntil(checkWaiting(env));
+    ctx.waitUntil(checkLimits(env));
   },
 };
 
@@ -199,18 +204,39 @@ async function checkWaiting(env: Env): Promise<void> {
   }
 }
 
-/** one email to each of NOTIFY_TO; true if it went to all of them (else the addresses wait for the next try) */
-async function tellBuilt(env: Env, n: number, issue: GhIssueState, emails: string[]): Promise<boolean> {
+/** close to one of Cloudflare's free limits (relay/src/limits.ts)? tell Mike and Jim, once a day for each */
+async function checkLimits(env: Env): Promise<void> {
+  if (!env.RELAY) return;
+  try {
+    const now = await env.RELAY.limits();
+    if ('error' in now) return console.log('limits', now.error);
+    if (!toTell(now.limits, []).length) return;
+    const store = waiting(env);
+    // past a limit the store itself can fail: better the same email twice than none
+    const told = await store.toldLimits(now.day).catch(() => [] as string[]);
+    const over = toTell(now.limits, told);
+    if (!over.length) return;
+    if (await tell(env, 'close to a Cloudflare limit', (from, to) => limitsMail({ over, from, to }))) await store.tellLimits(now.day, over.map((l) => l.key));
+  } catch (e) {
+    console.log('limits', (e as Error).message);
+  }
+}
+
+/** a built wish: who asked to hear (if it doesn't go through, the addresses wait for the next try) */
+const tellBuilt = (env: Env, n: number, issue: GhIssueState, emails: string[]) =>
+  tell(env, `wish #${n} built; ${emails.length} waiting`, (from, to) => notifyMail({ issue: n, title: issue.title, url: issue.html_url, emails, from, to }));
+
+/** one email to each of NOTIFY_TO; true if it went to all of them. `what` is for the log */
+async function tell(env: Env, what: string, mail: (from: string, to: string) => { raw: string }): Promise<boolean> {
   const to = (env.NOTIFY_TO ?? '').split(',').map((s) => s.trim()).filter(Boolean);
   const from = env.NOTIFY_FROM ?? 'wishes@gardeninsound.website';
   if (!env.NOTIFY || !to.length) {
-    console.log(`wish #${n} built; ${emails.length} waiting, but NOTIFY / NOTIFY_TO aren't set up (wish/CLAUDE.md)`);
+    console.log(`${what}, but NOTIFY / NOTIFY_TO aren't set up (wish/CLAUDE.md)`);
     return false;
   }
   try {
     for (const t of to) {
-      const m = notifyMail({ issue: n, title: issue.title, url: issue.html_url, emails, from, to: t });
-      await env.NOTIFY.send(new EmailMessage(from, t, m.raw));
+      await env.NOTIFY.send(new EmailMessage(from, t, mail(from, t).raw));
     }
     return true;
   } catch (e) {

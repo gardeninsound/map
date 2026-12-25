@@ -15,14 +15,16 @@ export function AdminNav() {
     const look = () => {
       const tops = SECTIONS.map((s) => document.getElementById(s.id)?.getBoundingClientRect().top ?? Infinity);
       const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-      setAt(currentSection(tops, LINE, atBottom));
+      setAt(currentSection(tops, LINE, atBottom, SECTIONS.findIndex((s) => `#${s.id}` === window.location.hash)));
     };
     look();
     window.addEventListener('scroll', look, { passive: true });
     window.addEventListener('resize', look);
+    window.addEventListener('hashchange', look); // picked while already at the bottom: nothing scrolls
     return () => {
       window.removeEventListener('scroll', look);
       window.removeEventListener('resize', look);
+      window.removeEventListener('hashchange', look);
     };
   }, []);
   // as a bar along the top, slide it sideways so the current one stays in sight

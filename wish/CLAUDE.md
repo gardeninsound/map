@@ -43,6 +43,12 @@ To set up the email (once; until then addresses wait and show on /admin/, and th
 `npm test` here runs the whole loop locally (`ACCESS_DEV=open`, a fake GitHub, wrangler's local email); `/__check` runs the
 hourly check on demand, only when `ACCESS_DEV=open`.
 
+## Close to a Cloudflare limit
+
+The same hourly check asks the relay how much of Cloudflare's free plan we've used today (the `RELAY` service binding →
+`relay/src/limits.ts`), and emails Mike and Jim (`NOTIFY_TO`) when a limit passes 70%, once a day for each (`checkLimits` in
+`src/index.ts`; words in `src/limitsMail.ts`, tested). Deploy the relay before this Worker: the binding needs its `Limits` entrypoint.
+
 ## The newsletter list
 
 "Tell me when the next weird thing happens": addresses kept here until there's a newsletter (Substack, Buttondown…) to import

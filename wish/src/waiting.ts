@@ -39,6 +39,24 @@ export class Waiting extends DurableObject {
     return [...by.values()];
   }
 
+  /** which of Cloudflare's limits Mike and Jim have been emailed about on `day` (relay/src/limits.ts) */
+  toldLimits(day: string): string[] {
+    return [...this.limitsSql().exec('SELECT key FROM told_limits WHERE day = ?', day)].map((r) => r.key as string);
+  }
+
+  /** they've been told about these on `day`; earlier days are forgotten */
+  tellLimits(day: string, keys: string[]): void {
+    const sql = this.limitsSql();
+    sql.exec('DELETE FROM told_limits WHERE day < ?', day);
+    for (const key of keys) sql.exec('INSERT OR IGNORE INTO told_limits (day, key) VALUES (?, ?)', day, key);
+  }
+
+  private limitsSql() {
+    const sql = this.ctx.storage.sql;
+    sql.exec('CREATE TABLE IF NOT EXISTS told_limits (day TEXT NOT NULL, key TEXT NOT NULL, PRIMARY KEY (day, key))');
+    return sql;
+  }
+
   /** a wish is done with (built and told, or closed): forget everyone who waited on it */
   drop(issue: number): void {
     this.sql().exec('DELETE FROM waiting WHERE issue = ?', issue);

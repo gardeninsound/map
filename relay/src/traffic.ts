@@ -75,7 +75,7 @@ export function variables(env: TrafficEnv, now = Date.now()) {
   };
 }
 
-type GqlReply = { data?: { viewer?: { zones?: Record<string, unknown>[]; accounts?: Record<string, unknown>[] } } | null; errors?: { message: string }[] | null };
+export type GqlReply = { data?: { viewer?: { zones?: Record<string, unknown>[]; accounts?: Record<string, unknown>[] } } | null; errors?: { message: string }[] | null };
 const why = (r: GqlReply) => r.errors?.map((e) => e.message).join('; ') || null;
 
 /** GraphQL's zone reply → our days (or the error Cloudflare gave) */
@@ -113,23 +113,26 @@ export function missing(env: TrafficEnv) {
   return { zone: say(zone), web: say(web) };
 }
 
+/** one GraphQL question to Cloudflare; anything that goes wrong comes back as `errors` */
+export async function askCloudflare(env: TrafficEnv, query: string, vars: object, fetcher: typeof fetch = fetch): Promise<GqlReply> {
+  try {
+    const res = await fetcher(env.CF_GRAPHQL_URL || GRAPHQL, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${env.CF_API_TOKEN}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ query, variables: vars }),
+    });
+    if (!res.ok) return { errors: [{ message: `Cloudflare said HTTP ${res.status}` }] };
+    return (await res.json()) as GqlReply;
+  } catch (e) {
+    return { errors: [{ message: `couldn't reach Cloudflare (${(e as Error).message})` }] };
+  }
+}
+
 /** ask Cloudflare for both halves (each skipped with a reason when it isn't set up) */
 export async function readTraffic(env: TrafficEnv, now = Date.now(), fetcher: typeof fetch = fetch): Promise<Traffic> {
   const v = variables(env, now);
   const gone = missing(env);
-  const ask = async (query: string, vars: object): Promise<GqlReply> => {
-    try {
-      const res = await fetcher(env.CF_GRAPHQL_URL || GRAPHQL, {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${env.CF_API_TOKEN}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ query, variables: vars }),
-      });
-      if (!res.ok) return { errors: [{ message: `Cloudflare said HTTP ${res.status}` }] };
-      return (await res.json()) as GqlReply;
-    } catch (e) {
-      return { errors: [{ message: `couldn't reach Cloudflare (${(e as Error).message})` }] };
-    }
-  };
+  const ask = (query: string, vars: object) => askCloudflare(env, query, vars, fetcher);
   const [zone, web] = await Promise.all([
     gone.zone ? { error: gone.zone } : ask(ZONE_QUERY, v.zone).then(zoneOf),
     gone.web ? { error: gone.web } : ask(WEB_QUERY, v.web).then(webOf),

@@ -11,7 +11,7 @@ import { join } from 'node:path';
 
 const PORT = 8798;
 const GH_PORT = 8797;
-const here = fileURLToPath(new URL('.', import.meta.url));
+const RELAY_PORT = 8796;
 const ORIGIN = 'http://localhost:5173';
 // Cloudflare's documented Turnstile test values: this secret accepts the dummy token.
 const PASS_SECRET = '1x0000000000000000000000000000000AA';
@@ -31,12 +31,19 @@ const issues = [];
 /** what the fake GitHub says about an issue when asked (GET), by number */
 const states = new Map();
 let tokenRequests = 0;
+/** Durable Object requests today, says the fake Cloudflare */
+let used = 120;
 const github = createServer((req, res) => {
   let data = '';
   req.on('data', (c) => (data += c));
   req.on('end', () => {
     const auth = req.headers.authorization ?? '';
     const send = (status, body) => { res.writeHead(status, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(body)); };
+    // the relay asks Cloudflare here how much of the free limits we've used
+    if (req.url === '/graphql') {
+      const date = new Date().toISOString().slice(0, 10);
+      return send(200, { data: { viewer: { accounts: [{ calls: [{ sum: { requests: used }, dimensions: { date, type: 'jsrpc' } }], periods: [], workers: [] }] } } });
+    }
     if (req.url === `/app/installations/${INSTALLATION}/access_tokens`) {
       tokenRequests++;
       const [h, p, sig] = auth.replace(/^Bearer /, '').split('.');
@@ -58,25 +65,35 @@ const github = createServer((req, res) => {
 });
 await new Promise((r) => github.listen(GH_PORT, '127.0.0.1', r));
 
+/** everything both Workers print: wrangler's local email is written there */
+let log = '';
+
+/** the relay beside it, for the RELAY binding (wrangler finds it by name) */
+const startRelay = () => start(new URL('../relay/', import.meta.url), RELAY_PORT, { CF_API_TOKEN: 't', CF_GRAPHQL_URL: `http://127.0.0.1:${GH_PORT}/graphql` });
+
 function startWrangler() {
-  const bin = fileURLToPath(new URL('./node_modules/.bin/wrangler', import.meta.url));
   const vars = {
     GITHUB_API: `http://127.0.0.1:${GH_PORT}`, TURNSTILE_SECRET: PASS_SECRET,
     GITHUB_APP_ID: APP_ID, GITHUB_INSTALLATION_ID: INSTALLATION,
     GITHUB_APP_KEY: APP_KEY.replace(/\n/g, '\\n'), // one line on the command line
     ACCESS_DEV: 'open', NOTIFY_TO: 'mike@example.com,jim@example.com',
   };
-  const child = spawn(bin, ['dev', '--port', String(PORT), '--ip', '127.0.0.1', '--show-interactive-dev-session=false', '--persist-to', STATE,
+  return start(new URL('.', import.meta.url), PORT, vars);
+}
+
+function start(dir, port, vars) {
+  const bin = fileURLToPath(new URL('./node_modules/.bin/wrangler', import.meta.url));
+  const child = spawn(bin, ['dev', '--port', String(port), '--ip', '127.0.0.1', '--show-interactive-dev-session=false', '--persist-to', STATE,
     ...Object.entries(vars).flatMap(([k, v]) => ['--var', `${k}:${v}`])], {
-    cwd: here, env: { ...process.env, WRANGLER_SEND_METRICS: 'false' }, stdio: ['ignore', 'pipe', 'pipe'],
+    cwd: fileURLToPath(dir), env: { ...process.env, WRANGLER_SEND_METRICS: 'false' }, stdio: ['ignore', 'pipe', 'pipe'],
   });
-  let log = '';
+  let own = '';
   return new Promise((resolve, reject) => {
-    const timer = setTimeout(() => reject(new Error(`wrangler dev didn't start:\n${log}`)), 60_000);
-    const onData = (b) => { log += b; if (/Ready on/.test(log)) { clearTimeout(timer); resolve(child); } };
+    const timer = setTimeout(() => reject(new Error(`wrangler dev didn't start:\n${own}`)), 60_000);
+    const onData = (b) => { own += b; log += b; if (/Ready on/.test(own)) { clearTimeout(timer); resolve(child); } };
     child.stdout.on('data', onData);
     child.stderr.on('data', onData);
-    child.on('exit', (code) => reject(new Error(`wrangler dev exited (${code}):\n${log}`)));
+    child.on('exit', (code) => reject(new Error(`wrangler dev exited (${code}):\n${own}`)));
   });
 }
 
@@ -87,6 +104,7 @@ const send = (body, origin = ORIGIN) =>
     body: typeof body === 'string' ? body : JSON.stringify(body),
   }).then(async (r) => ({ status: r.status, cors: r.headers.get('access-control-allow-origin'), data: await r.json().catch(() => null) }));
 
+const relay = await startRelay();
 const wrangler = await startWrangler();
 try {
   console.log('Verifying the idea box...');
@@ -199,9 +217,24 @@ try {
   assert(l.list.length === 1, 'forgotten on request');
   console.log(' and forgotten on request ✓');
 
+  // close to one of Cloudflare's free limits: asked of the real relay Worker, one email each, once a day
+  const mails = () => (log.match(/send_email binding called/g) ?? []).length;
+  const checked = async () => { await fetch(`http://127.0.0.1:${PORT}/__check`); await new Promise((r) => setTimeout(r, 500)); };
+  const before = mails();
+  await checked();
+  assert(mails() === before, 'a quiet day: no email');
+  used = 72_000;
+  await checked();
+  assert(mails() === before + 2, `72%: one email each to Mike and Jim (${mails() - before})\n${log.slice(-1500)}`);
+  used = 80_000;
+  await checked();
+  assert(mails() === before + 2, 'told once a day, not every hour');
+  console.log(" past 70% of a Cloudflare limit, Mike and Jim get one email that day ✓");
+
   console.log('Idea box OK');
 } finally {
   wrangler.kill();
+  relay.kill();
   github.close();
   rmSync(STATE, { recursive: true, force: true });
 }

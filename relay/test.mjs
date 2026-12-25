@@ -245,6 +245,9 @@ async function counts() {
   const tj = await (await fetch(`${HTTP}/admin/api/traffic`)).json();
   assert(/CF_API_TOKEN/.test(tj.zone.error) && /CF_API_TOKEN/.test(tj.web.error), `expected "not set up yet", got ${JSON.stringify(tj)}`);
   console.log(' /admin/api/traffic says what is missing until the token is set ✓');
+  const lj = await (await fetch(`${HTTP}/admin/api/limits`)).json();
+  assert(/CF_API_TOKEN/.test(lj.error), `limits: ${JSON.stringify(lj)}`);
+  console.log(' and /admin/api/limits ✓');
 
   // the old public addresses are gone
   assert((await fetch(`${HTTP}/stats/${app}/isle`)).status === 404, 'no public /stats');

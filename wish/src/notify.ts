@@ -54,7 +54,7 @@ export function replyLink(what: string, to: string[], bcc = false): string {
   return bcc ? `mailto:?bcc=${to.map(encodeURIComponent).join(',')}&${q}` : `mailto:${encodeURIComponent(to[0] ?? '')}?${q}`;
 }
 
-const html = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+export const html = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 /**
  * The email to Mike and Jim, as a raw RFC 5322 message (what Cloudflare's send_email binding takes):
@@ -95,29 +95,31 @@ export function notifyMail(o: { issue: number; title: string; url: string; email
     '<p style="color: #777">-- the idea box (gardeninsound.website)</p>',
     '</body></html>',
   ].join('\r\n');
-  const date = (o.date ?? new Date()).toUTCString();
-  const boundary = `wish-${o.issue}-alt`;
-  const raw = [
+  return { subject, raw: rawMail({ ...o, subject, text, page, id: o.id ?? `wish-${o.issue}-${Date.now()}`, boundary: `wish-${o.issue}-alt` }) };
+}
+
+/** a raw RFC 5322 message, plain text and HTML (what Cloudflare's send_email binding takes) */
+export function rawMail(o: { from: string; to: string; subject: string; text: string; page: string; id: string; boundary: string; date?: Date }): string {
+  return [
     `From: Garden in Sound idea box <${header(o.from)}>`,
     `To: ${header(o.to)}`,
-    `Subject: ${subject}`,
-    `Date: ${date}`,
-    `Message-ID: <${o.id ?? `wish-${o.issue}-${Date.now()}`}@${o.from.split('@')[1] ?? 'gardeninsound.website'}>`,
+    `Subject: ${header(o.subject)}`,
+    `Date: ${(o.date ?? new Date()).toUTCString()}`,
+    `Message-ID: <${o.id}@${o.from.split('@')[1] ?? 'gardeninsound.website'}>`,
     'MIME-Version: 1.0',
-    `Content-Type: multipart/alternative; boundary="${boundary}"`,
+    `Content-Type: multipart/alternative; boundary="${o.boundary}"`,
     '',
-    `--${boundary}`,
+    `--${o.boundary}`,
     'Content-Type: text/plain; charset=utf-8',
     'Content-Transfer-Encoding: 8bit',
     '',
-    text,
-    `--${boundary}`,
+    o.text,
+    `--${o.boundary}`,
     'Content-Type: text/html; charset=utf-8',
     'Content-Transfer-Encoding: 8bit',
     '',
-    page,
-    `--${boundary}--`,
+    o.page,
+    `--${o.boundary}--`,
     '',
   ].join('\r\n');
-  return { subject, raw };
 }
