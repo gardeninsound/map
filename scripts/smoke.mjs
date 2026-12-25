@@ -263,7 +263,7 @@ try {
   await page.route((u) => u.pathname === '/__limits', reply({
     generated_at: '2026-11-19T20:00:00Z', day: '2026-11-19',
     limits: [
-      { key: 'objects', name: 'Live room requests', unit: '', limit: 100_000, today: 74_000, busiest: { day: '2026-11-19', n: 74_000 } },
+      { key: 'objects', name: 'Live room requests', unit: '', limit: 100_000, today: 94_000, busiest: { day: '2026-11-19', n: 94_000 } },
       { key: 'duration', name: 'Live room time', unit: 'GB-s', limit: 13_000, today: 1, busiest: { day: '2026-11-17', n: 117 } },
     ],
   }));
@@ -291,7 +291,7 @@ try {
   await page.locator('.admin-nav a', { hasText: 'Pull requests' }).click();
   await page.locator('.admin-nav a[aria-current]', { hasText: 'Pull requests' }).waitFor({ timeout: 5_000 });
   await page.locator('.admin-rank', { hasText: 'l.instagram.com' }).waitFor({ timeout: 10_000 });
-  await page.locator('.admin-limits .is-close', { hasText: '74%' }).waitFor({ timeout: 10_000 });
+  await page.locator('.admin-limits .is-close', { hasText: '94%' }).waitFor({ timeout: 10_000 });
   await page.locator('.admin-top:not(.admin-limits) th', { hasText: 'the snack crow' }).waitFor({ timeout: 10_000 });
   await page.locator('.admin-pulls', { hasText: 'Check passed' }).waitFor({ timeout: 10_000 });
   await page.locator('.admin-list', { hasText: 'more dinosaurs' }).waitFor({ timeout: 10_000 });

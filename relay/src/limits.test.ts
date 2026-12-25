@@ -45,9 +45,9 @@ describe("Cloudflare's free limits", () => {
     expect(sent!.variables).toEqual({ account: 'a', since: '2026-12-19', until: '2026-12-25' });
   });
 
-  it('tells about a limit from 70%, once', () => {
+  it('tells about a limit from 90%, once', () => {
     const at = (key: 'objects' | 'workers', today: number): LimitUse => ({ key, ...FREE[key], today, busiest: { day: '2026-12-25', n: today } });
-    const list = [at('objects', 70_000), at('workers', 69_999)];
+    const list = [at('objects', 90_000), at('workers', 89_999)];
     expect(toTell(list, []).map((l) => l.key)).toEqual(['objects']);
     expect(toTell(list, ['objects'])).toEqual([]);
   });

@@ -223,13 +223,13 @@ try {
   const before = mails();
   await checked();
   assert(mails() === before, 'a quiet day: no email');
-  used = 72_000;
+  used = 92_000;
   await checked();
-  assert(mails() === before + 2, `72%: one email each to Mike and Jim (${mails() - before})\n${log.slice(-1500)}`);
-  used = 80_000;
+  assert(mails() === before + 2, `92%: one email each to Mike and Jim (${mails() - before})\n${log.slice(-1500)}`);
+  used = 96_000;
   await checked();
   assert(mails() === before + 2, 'told once a day, not every hour');
-  console.log(" past 70% of a Cloudflare limit, Mike and Jim get one email that day ✓");
+  console.log(" past 90% of a Cloudflare limit, Mike and Jim get one email that day ✓");
 
   console.log('Idea box OK');
 } finally {
