@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-25T14:40:04.835Z",
+  "generated_at": "2026-12-25T14:46:14.247Z",
   "changes": [
     {
       "pr": null,
@@ -8373,6 +8373,49 @@
         "arcade_cabinets_ready": 4,
         "source_lines": 37040,
         "commits": 181
+      }
+    },
+    {
+      "pr": 162,
+      "sha": "68b864fb07c6835780984d8760cf380571bb8870",
+      "title": "Cloudflare limits: the email at 90%, not 70%",
+      "url": "https://github.com/gardeninsound/map/pull/162",
+      "merged_at": "2026-12-25T14:45:05Z",
+      "dir": "changes/2026-12-25-pr162-cloudflare-limits-the-email-at-90-not-70",
+      "ideas": [],
+      "summary": "The Cloudflare limits email, and the warning on the /admin/ card, now come at 90% of a daily limit instead of 70%. The card takes its words from the setting (`WARN_AT`, `relay/src/limits.ts`), so they always match. The idea box Worker, which sends the email, is deployed with it.",
+      "story": {
+        "askedVsMade": null,
+        "mike": null,
+        "note": null
+      },
+      "authors": [
+        "Jim"
+      ],
+      "files": 10,
+      "additions": 18,
+      "deletions": 15,
+      "areas": [
+        "relay",
+        "idea box",
+        "docs",
+        "tools"
+      ],
+      "tags": [
+        "multiplayer",
+        "idea-box",
+        "docs",
+        "behind-the-scenes"
+      ],
+      "shots": [],
+      "census": {
+        "spots": 15,
+        "plugins": 27,
+        "scenes": 16,
+        "content_files": 38,
+        "arcade_cabinets_ready": 4,
+        "source_lines": 37043,
+        "commits": 182
       }
     }
   ],

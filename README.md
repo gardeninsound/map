@@ -2,7 +2,13 @@
 
 Every change that went live on [gardeninsound.website](https://gardeninsound.website), newest first, with the idea that started it, what was made, who made it, and how the spot looked before and after. Written automatically by [`.github/workflows/story.yml`](https://github.com/gardeninsound/map/blob/main/.github/workflows/story.yml) when a change merges; the raw records are in `changes/` and `wishes/`, and `story.json` indexes them all.
 
-**164** changes · **14** ideas from visitors, **11** answered · **1** still waiting
+**165** changes · **14** ideas from visitors, **11** answered · **1** still waiting
+
+---
+
+### Dec 25, 2026 · Cloudflare limits: the email at 90%, not 70% ([#162](https://github.com/gardeninsound/map/pull/162))
+
+<sub>Jim · 10 files, +18 −15 · relay, idea box, docs, tools · [record](changes/2026-12-25-pr162-cloudflare-limits-the-email-at-90-not-70/entry.json)</sub>
 
 ---
 
