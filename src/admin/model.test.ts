@@ -109,10 +109,11 @@ describe('GitHub', () => {
 
 describe("Cloudflare's limits", () => {
   const use = (today: number) => ({ key: 'objects' as const, name: 'Live room requests', unit: '', limit: 100_000, today, busiest: { day: '2026-12-22', n: 1234 } });
-  it('puts one in words, and flags it from 70%', () => {
+  it('puts one in words, and flags it from 90%', () => {
     expect(limitRow(use(0))).toMatchObject({ percent: '0%', close: false });
     expect(limitRow(use(120))).toMatchObject({ of: '120 of 100,000', percent: 'under 1%', busiest: '1,234', close: false });
-    expect(limitRow(use(70_000))).toMatchObject({ percent: '70%', close: true });
+    expect(limitRow(use(89_999))).toMatchObject({ percent: '89%', close: false });
+    expect(limitRow(use(90_000))).toMatchObject({ percent: '90%', close: true });
     expect(limitRow(use(130_000))).toMatchObject({ percent: '130%', fill: 100 });
   });
   it('resets at midnight UTC, on your clock', () => {

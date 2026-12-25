@@ -21,6 +21,7 @@ import {
   spotsTodo,
   totals,
   waitersFor,
+  WARN_AT,
   wishesOf,
   type GhCheckRuns,
   type GhIssue,
@@ -142,7 +143,7 @@ export function AdminPage({ stats, traffic, limits, board, wishes, letter, githu
 
       <section className="admin-card" aria-labelledby="limits">
         <h2 id="limits">Cloudflare limits</h2>
-        <p className="admin-quiet admin-why">What the free plan allows in a day. You both get an email if one passes 70%.</p>
+        <p className="admin-quiet admin-why">What the free plan allows in a day. You both get an email if one passes {WARN_AT * 100}%.</p>
         {cloudflare.state === 'loading' && <p className="admin-quiet">Asking Cloudflare…</p>}
         {cloudflare.state === 'error' && <p className="admin-quiet">Couldn't read them ({cloudflare.message}).</p>}
         {cloudflare.state === 'ok' && <LimitsCard l={cloudflare.data} />}

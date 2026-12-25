@@ -12,7 +12,7 @@ import { askCloudflare, type GqlReply, type TrafficEnv } from './traffic';
 
 export const LIMITS_TTL = 300;
 /** the share of a limit that's worth an email */
-export const WARN_AT = 0.7;
+export const WARN_AT = 0.9;
 const DAYS = 7;
 
 /**

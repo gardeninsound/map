@@ -111,6 +111,7 @@ export function nameOf(key: string, names: Names): string {
 
 export type { Traffic, TrafficDay, BeaconDay, Ranked } from '../../relay/src/traffic';
 export type { Limits } from '../../relay/src/limits';
+export { WARN_AT };
 
 /** one of Cloudflare's free limits, in words: how much of it today, how full its bar is */
 export function limitRow(u: LimitUse) {

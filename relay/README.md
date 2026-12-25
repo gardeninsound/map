@@ -96,7 +96,7 @@ hour at most. Until it's set up, each half says what's missing. To set it up:
 the last 7 days, for the "Cloudflare limits" card on /admin/: Durable Object requests, time and rows, and Worker requests.
 `src/limits.ts` (tested) holds the limits (`FREE`) and reads the use with the same token as the traffic; cached 5 minutes.
 The idea box Worker asks for the same numbers every hour, over the `Limits` entrypoint (only Workers in the account can
-call it), and emails Mike and Jim when one passes `WARN_AT` (70%). On Workers Paid, change `FREE`.
+call it), and emails Mike and Jim when one passes `WARN_AT` (90%). On Workers Paid, change `FREE`.
 
 ## Save my rabbit
 
