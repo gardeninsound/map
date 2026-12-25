@@ -1,7 +1,8 @@
-import { DurableObject } from 'cloudflare:workers';
+import { DurableObject, WorkerEntrypoint } from 'cloudflare:workers';
 import { Stats, type StatsReply } from './stats';
 import { checkAccess, type AccessEnv } from './access';
 import { readTraffic, TRAFFIC_TTL, type TrafficEnv } from './traffic';
+import { LIMITS_TTL, readLimits, type Limits as LimitsReply } from './limits';
 import { normalizeBoard, publicNotices } from './board';
 import { normalizeSwitches } from './switches';
 import { NoticeBoard } from './noticeBoard';
@@ -38,6 +39,7 @@ export { Stats, NoticeBoard, SavedPocket };
  *
  *   GET  /admin/api/stats/<appId>/<roomId>   → {now, days: [{day, visits, peak, opened: {key: n}}]}, ?days=30
  *   GET  /admin/api/traffic                  → the site's traffic from Cloudflare (src/traffic.ts), cached 10 minutes
+ *   GET  /admin/api/limits                   → how close we are to Cloudflare's free limits (src/limits.ts), cached 5 minutes
  *   GET  /admin/api/board/<appId>            → the whole notice board, {notices, updated_at, by}
  *   PUT  /admin/api/board/<appId>            body {notices?, switches?}: replace either or both (checked by normalizeBoard
  *                                            and normalizeSwitches; 400 with {error} if not); what isn't sent is kept
@@ -120,6 +122,16 @@ export default {
   },
 } satisfies ExportedHandler<Env>;
 
+/**
+ * For the idea box Worker's hourly check (its RELAY binding, wish/wrangler.jsonc). A named entrypoint has no
+ * public address: only Workers in this account can call it, so it needs no Access check, and the token stays here.
+ */
+export class Limits extends WorkerEntrypoint<Env> {
+  limits(): Promise<LimitsReply> {
+    return readLimits(this.env);
+  }
+}
+
 /** the admin page's numbers: for the signed-in browser only, never kept by anything in between */
 const PRIVATE = { 'Cache-Control': 'private, no-store' };
 /** `wrangler dev --var ACCESS_DEV:open` (the relay's tests, a local admin page) skips the check; never set it in wrangler.jsonc */
@@ -140,7 +152,12 @@ async function adminRequest(request: Request, env: Env, ctx: ExecutionContext, u
   }
   const edit = /^\/admin\/api\/board\/([^/]+)$/.exec(url.pathname);
   if (edit) return boardEdit(request, env, decodeURIComponent(edit[1]!), email, headers);
-  if (url.pathname === '/admin/api/traffic') return trafficRequest(request, env, ctx, headers);
+  if (url.pathname === '/admin/api/traffic') {
+    return cachedRequest({ request, ctx, headers, name: 'traffic', ttl: TRAFFIC_TTL, read: () => readTraffic(env), bad: (t) => 'error' in t.zone || 'error' in t.web });
+  }
+  if (url.pathname === '/admin/api/limits') {
+    return cachedRequest({ request, ctx, headers, name: 'limits', ttl: LIMITS_TTL, read: () => readLimits(env), bad: (l) => 'error' in l });
+  }
   const asked = /^\/admin\/api\/stats\/([^/]+)\/([^/]+)$/.exec(url.pathname);
   if (asked) return statsRequest(env, decodeURIComponent(asked[1]!), decodeURIComponent(asked[2]!), url, headers);
   return Response.json({ error: 'not found' }, { status: 404, headers });
@@ -243,18 +260,18 @@ async function countRequest(request: Request, env: Env, appId: string): Promise<
   return new Response(null, { status: ok ? 204 : 400 });
 }
 
-/** Cloudflare's numbers for the site, asked at most every TRAFFIC_TTL seconds (the Workers cache) */
-async function trafficRequest(request: Request, env: Env, ctx: ExecutionContext, headers: Record<string, string>): Promise<Response> {
-  // the Workers cache, keyed on a URL nobody can ask for directly; only reached after the Access check
-  const key = new Request(new URL('/__traffic-cache', request.url).toString());
+/** something read from Cloudflare, asked at most every `ttl` seconds (the Workers cache) */
+async function cachedRequest<T extends object>(o: { request: Request; ctx: ExecutionContext; headers: Record<string, string>; name: string; ttl: number; read: () => Promise<T>; bad: (body: T) => boolean }): Promise<Response> {
+  // keyed on a URL nobody can ask for directly; only reached after the Access check
+  const key = new Request(new URL(`/__${o.name}-cache`, o.request.url).toString());
   const cache = (caches as unknown as { default: Cache }).default;
   const hit = await cache.match(key);
-  if (hit) return new Response(hit.body, { headers: { ...headers, 'Content-Type': 'application/json' } });
-  const body = await readTraffic(env);
+  if (hit) return new Response(hit.body, { headers: { ...o.headers, 'Content-Type': 'application/json' } });
+  const body = await o.read();
   // an answer with a problem in it is kept only a minute, so a fix (the token set) shows soon
-  const ttl = 'error' in body.zone || 'error' in body.web ? 60 : TRAFFIC_TTL;
-  ctx.waitUntil(cache.put(key, Response.json(body, { headers: { 'Cache-Control': `public, max-age=${ttl}` } })));
-  return Response.json(body, { headers });
+  const ttl = o.bad(body) ? 60 : o.ttl;
+  o.ctx.waitUntil(cache.put(key, Response.json(body, { headers: { 'Cache-Control': `public, max-age=${ttl}` } })));
+  return Response.json(body, { headers: o.headers });
 }
 
 async function statsRequest(env: Env, appId: string, roomId: string, url: URL, headers: Record<string, string>): Promise<Response> {

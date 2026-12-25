@@ -7,6 +7,7 @@ import { AdminNav } from './AdminNav';
 import { PagesNav } from './PagesNav';
 import { useWaiting, Waiters } from './WaitingList';
 import { LetterList } from './LetterList';
+import { LimitsCard } from './LimitsCard';
 import { locations } from '../content/locations';
 import {
   ageLabel,
@@ -24,6 +25,7 @@ import {
   type GhCheckRuns,
   type GhIssue,
   type GhPull,
+  type Limits,
   type Names,
   type Pull,
   type Ranked,
@@ -51,9 +53,10 @@ function useLoad<T>(load: () => Promise<T>, deps: unknown[]): Load<T> {
   return s;
 }
 
-export function AdminPage({ stats, traffic, board, wishes, letter, github }: { stats: string; traffic: string; board: string; wishes: string; letter: string; github: string }) {
+export function AdminPage({ stats, traffic, limits, board, wishes, letter, github }: { stats: string; traffic: string; limits: string; board: string; wishes: string; letter: string; github: string }) {
   const counts = useLoad(() => json<Stats>(stats), [stats]);
   const site = useLoad(() => json<Traffic>(traffic), [traffic]);
+  const cloudflare = useLoad(() => json<Limits>(limits), [limits]);
   const now = useMemo(() => Date.now(), []);
   const pulls = useLoad(async () => {
     const open = await json<GhPull[]>(`${github}/pulls?state=open&per_page=30`);
@@ -137,6 +140,13 @@ export function AdminPage({ stats, traffic, board, wishes, letter, github }: { s
         {pulls.state === 'ok' && (pulls.data.length ? <Pulls list={pulls.data} /> : <p className="admin-quiet">None open. Everything's live.</p>)}
       </section>
 
+      <section className="admin-card" aria-labelledby="limits">
+        <h2 id="limits">Cloudflare limits</h2>
+        <p className="admin-quiet admin-why">What the free plan allows in a day. You both get an email if one passes 70%.</p>
+        {cloudflare.state === 'loading' && <p className="admin-quiet">Asking Cloudflare…</p>}
+        {cloudflare.state === 'error' && <p className="admin-quiet">Couldn't read them ({cloudflare.message}).</p>}
+        {cloudflare.state === 'ok' && <LimitsCard l={cloudflare.data} />}
+      </section>
 
       <footer className="story-foot">
         Only Mike and Jim can open this page (Cloudflare Access). Counts are anonymous, per day, from the live site (relay/README.md). <a href={import.meta.env.BASE_URL}>Back to the map →</a> ·{' '}

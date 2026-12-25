@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { normalizeBoard } from '../../relay/src/board';
-import { checkOf, lastDays, nameOf, notesOf, otherIssues, pullOf, sourcesFrom, spotsTodo, totals, wishesOf, ageLabel, fromLocalInput, latLonOf, newNotice, noticeState, toLocalInput, waitersFor, letterCsv, switchWords, currentSection, niceScale, SECTIONS, type GhIssue, type Stats } from './model';
+import { checkOf, lastDays, nameOf, notesOf, otherIssues, pullOf, sourcesFrom, spotsTodo, totals, wishesOf, ageLabel, fromLocalInput, latLonOf, newNotice, noticeState, toLocalInput, waitersFor, letterCsv, switchWords, currentSection, niceScale, SECTIONS, type GhIssue, type Stats, limitRow, resetTime } from './model';
 
 const stats: Stats = {
   generated_at: '2026-11-19T20:00:00Z',
@@ -96,6 +96,7 @@ describe('GitHub', () => {
     expect(sourcesFrom('')).toEqual({
       stats: '/admin/api/stats/bearisland/island',
       traffic: '/admin/api/traffic',
+      limits: '/admin/api/limits',
       board: '/admin/api/board/bearisland',
       wishes: '/admin/api/wishes',
       letter: '/admin/api/letter',
@@ -103,6 +104,20 @@ describe('GitHub', () => {
     });
     expect(sourcesFrom('?stats=/x.json&gh=/gh/').github).toBe('/gh');
     expect(sourcesFrom('?board=/__board').board).toBe('/__board');
+  });
+});
+
+describe("Cloudflare's limits", () => {
+  const use = (today: number) => ({ key: 'objects' as const, name: 'Live room requests', unit: '', limit: 100_000, today, busiest: { day: '2026-12-22', n: 1234 } });
+  it('puts one in words, and flags it from 70%', () => {
+    expect(limitRow(use(0))).toMatchObject({ percent: '0%', close: false });
+    expect(limitRow(use(120))).toMatchObject({ of: '120 of 100,000', percent: 'under 1%', busiest: '1,234', close: false });
+    expect(limitRow(use(70_000))).toMatchObject({ percent: '70%', close: true });
+    expect(limitRow(use(130_000))).toMatchObject({ percent: '130%', fill: 100 });
+  });
+  it('resets at midnight UTC, on your clock', () => {
+    expect(resetTime('2026-12-25', 'America/Los_Angeles')).toMatch(/^4:00\sPM$/);
+    expect(resetTime('2026-07-01', 'America/Los_Angeles')).toMatch(/^5:00\sPM$/);
   });
 });
 
@@ -184,6 +199,9 @@ describe('the contents', () => {
     expect(currentSection([300, 900, 1500], 100, false)).toBe(0);
     expect(currentSection([-400, 80, 700], 100, false)).toBe(1);
     expect(currentSection([-1400, -800, 400], 100, true)).toBe(2);
+    // at the bottom, the short card you picked, unless you've scrolled past it
+    expect(currentSection([-1400, 200, 400], 100, true, 1)).toBe(1);
+    expect(currentSection([-1400, -800, 400], 100, true, 0)).toBe(2);
   });
   it('names every card once', () => {
     expect(new Set(SECTIONS.map((s) => s.id)).size).toBe(SECTIONS.length);

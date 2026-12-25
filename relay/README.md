@@ -90,6 +90,14 @@ hour at most. Until it's set up, each half says what's missing. To set it up:
    `npx wrangler secret put CF_API_TOKEN` and paste it. It lives in Cloudflare only, never in git.
 4. `npm run deploy`, then open https://gardeninsound.website/admin/.
 
+## Limits
+
+`GET /admin/api/limits`: how much of Cloudflare's free plan the whole account has used today (UTC), and the busiest of
+the last 7 days, for the "Cloudflare limits" card on /admin/: Durable Object requests, time and rows, and Worker requests.
+`src/limits.ts` (tested) holds the limits (`FREE`) and reads the use with the same token as the traffic; cached 5 minutes.
+The idea box Worker asks for the same numbers every hour, over the `Limits` entrypoint (only Workers in the account can
+call it), and emails Mike and Jim when one passes `WARN_AT` (70%). On Workers Paid, change `FREE`.
+
 ## Save my rabbit
 
 A visitor's pocket (hunt finds, badges) kept under a **save code** like `FERN-ALKI-4821`, so it follows them to another

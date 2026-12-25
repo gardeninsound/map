@@ -3,11 +3,13 @@
  * Everything it reads is public: the relay's counts (relay/src/stats.ts), the repo's open pull
  * requests and issues on GitHub, and the spots in src/content. Tested in model.test.ts.
  */
+import { WARN_AT, type LimitUse } from '../../relay/src/limits';
 import { personOf } from '../story/people.mjs';
 
 /** on the site itself, behind the same Cloudflare Access login as the page (relay/src/access.ts) */
 export const STATS_URL = '/admin/api/stats/bearisland/island';
 export const TRAFFIC_URL = '/admin/api/traffic';
+export const LIMITS_URL = '/admin/api/limits';
 /** the notice board, read and saved behind the same login (relay/src/board.ts) */
 export const BOARD_URL = '/admin/api/board/bearisland';
 /** who asked to hear when their wish is built (wish/src/waiting.ts), behind the same login */
@@ -17,12 +19,13 @@ export const LETTER_URL = '/admin/api/letter';
 export const REPO = 'gardeninsound/map';
 export const GITHUB = `https://api.github.com/repos/${REPO}`;
 
-/** `?stats=<url>` for a local relay (`wrangler dev --var ACCESS_DEV:open`: http://127.0.0.1:8790/admin/api/stats/bearisland/island) or a fixture; `?traffic=`, `?board=`, `?wishes=`, `?letter=` and `?gh=` likewise */
+/** `?stats=<url>` for a local relay (`wrangler dev --var ACCESS_DEV:open`: http://127.0.0.1:8790/admin/api/stats/bearisland/island) or a fixture; `?traffic=`, `?limits=`, `?board=`, `?wishes=`, `?letter=` and `?gh=` likewise */
 export function sourcesFrom(search: string) {
   const q = new URLSearchParams(search);
   return {
     stats: q.get('stats') ?? STATS_URL,
     traffic: q.get('traffic') ?? TRAFFIC_URL,
+    limits: q.get('limits') ?? LIMITS_URL,
     board: q.get('board') ?? BOARD_URL,
     wishes: q.get('wishes') ?? WISHES_URL,
     letter: q.get('letter') ?? LETTER_URL,
@@ -107,6 +110,23 @@ export function nameOf(key: string, names: Names): string {
 // --- Cloudflare (relay/src/traffic.ts) -------------------------------------------------------
 
 export type { Traffic, TrafficDay, BeaconDay, Ranked } from '../../relay/src/traffic';
+export type { Limits } from '../../relay/src/limits';
+
+/** one of Cloudflare's free limits, in words: how much of it today, how full its bar is */
+export function limitRow(u: LimitUse) {
+  const share = u.today / u.limit;
+  const n = (v: number) => v.toLocaleString('en-US');
+  return {
+    of: `${n(u.today)} of ${n(u.limit)}${u.unit && ` ${u.unit}`}`,
+    busiest: n(u.busiest.n),
+    percent: share > 0 && share < 0.01 ? 'under 1%' : `${Math.floor(share * 100)}%`,
+    fill: Math.min(100, share * 100),
+    close: share >= WARN_AT,
+  };
+}
+/** when a UTC day's limits reset, on the reader's own clock */
+export const resetTime = (day: string, timeZone?: string) =>
+  new Date(Date.parse(`${day}T00:00:00Z`) + 86_400_000).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone });
 
 // --- GitHub ------------------------------------------------------------------------------------
 
@@ -271,19 +291,21 @@ export const SECTIONS = [
   { id: 'switches', label: 'Switches' },
   { id: 'letter', label: 'The list' },
   { id: 'prs', label: 'Pull requests' },
+  { id: 'limits', label: 'Cloudflare' },
 ] as const;
 
 /**
  * Which section you're in: the last one whose top has scrolled up past `line` (px from the window's
- * top), else the first. At the very bottom, the last (a short last card never reaches the line).
+ * top), else the first. At the very bottom the short last cards never reach the line: the one you `picked`
+ * from the sidebar (its index, -1 for none) if it's among them, else the last.
  */
-export function currentSection(tops: number[], line: number, atBottom: boolean): number {
+export function currentSection(tops: number[], line: number, atBottom: boolean, picked = -1): number {
   if (!tops.length) return -1;
-  if (atBottom) return tops.length - 1;
   let at = 0;
   tops.forEach((t, i) => {
     if (t <= line) at = i;
   });
+  if (atBottom) return picked >= at ? picked : tops.length - 1;
   return at;
 }
 
